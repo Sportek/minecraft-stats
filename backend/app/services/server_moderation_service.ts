@@ -57,21 +57,23 @@ export default class ServerModerationService {
       const owner = await server.related('user').query().first()
       if (!owner) return
 
-      // Les comptes n'ont pas de langue enregistrée : on se base sur celle du serveur.
-      const isFrench = await server
-        .related('languages')
-        .query()
-        .where('code', LanguageCode.FRENCH)
-        .first()
-
-      await mail.sendLater(
-        new ServerModerationNotification(owner, server, verdict, isFrench ? 'fr' : 'en')
-      )
+      const locale = owner.locale ?? (await this.serverLocale(server))
+      await mail.sendLater(new ServerModerationNotification(owner, server, verdict, locale))
     } catch (error) {
       logger.warn(
         { serverId: server.id, err: (error as Error).message },
         'MODERATION: owner email failed'
       )
     }
+  }
+
+  // Repli pour les comptes qui n'ont jamais choisi de langue : celle du serveur.
+  private static async serverLocale(server: Server) {
+    const isFrench = await server
+      .related('languages')
+      .query()
+      .where('code', LanguageCode.FRENCH)
+      .first()
+    return isFrench ? 'fr' : 'en'
   }
 }

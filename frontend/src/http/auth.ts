@@ -2,6 +2,7 @@
 
 import { localeHeaders } from "@/app/_cheatcode";
 import { AccessToken, LinkedProvider, OAuthProvider, User } from "@/types/auth";
+import type { Locale } from "@/i18n/routing";
 import { apiFetch } from "./client";
 
 export const registerUser = (credentials: {
@@ -60,6 +61,16 @@ export const changeUsername = async (credentials: { username: string }, token: s
     method: "POST",
     token,
     body: credentials,
+    headers: localeHeaders(),
+  });
+  return body.user;
+};
+
+export const updateUserLocale = async (locale: Locale, token: string) => {
+  const body = await apiFetch<{ user: User }>("/account/locale", {
+    method: "PATCH",
+    token,
+    body: { locale },
     headers: localeHeaders(),
   });
   return body.user;

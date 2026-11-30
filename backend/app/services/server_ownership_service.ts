@@ -327,7 +327,7 @@ export default class ServerOwnershipService {
           server,
           decision,
           claim.reviewNote,
-          claim.locale ?? undefined
+          requester.locale ?? claim.locale ?? undefined
         )
       )
     } catch (error) {

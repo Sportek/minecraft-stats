@@ -656,7 +656,7 @@ export class UserProviderSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['avatarUrl', 'blacklistReason', 'blacklistedAt', 'blacklistedBy', 'createdAt', 'email', 'id', 'password', 'passwordResetToken', 'passwordResetTokenExpires', 'provider', 'role', 'updatedAt', 'username', 'verificationToken', 'verificationTokenExpires', 'verified'] as const
+  static $columns = ['avatarUrl', 'blacklistReason', 'blacklistedAt', 'blacklistedBy', 'createdAt', 'email', 'id', 'locale', 'password', 'passwordResetToken', 'passwordResetTokenExpires', 'provider', 'role', 'updatedAt', 'username', 'verificationToken', 'verificationTokenExpires', 'verified'] as const
   $columns = UserSchema.$columns
   @column()
   declare avatarUrl: string | null
@@ -672,6 +672,8 @@ export class UserSchema extends BaseModel {
   declare email: string
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare locale: string | null
   @column({ serializeAs: null })
   declare password: string
   @column()

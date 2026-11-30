@@ -1,4 +1,5 @@
 import vine from '@vinejs/vine'
+import { SUPPORTED_LOCALES } from '../constants/locales.js'
 
 export const CreateUserValidator = vine.compile(
   vine.object({
@@ -39,6 +40,12 @@ export const ChangePasswordValidator = vine.compile(
 export const ChangeUsernameValidator = vine.compile(
   vine.object({
     username: vine.string().trim().minLength(3).maxLength(254),
+  })
+)
+
+export const UpdateLocaleValidator = vine.compile(
+  vine.object({
+    locale: vine.enum(SUPPORTED_LOCALES),
   })
 )
 

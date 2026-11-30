@@ -1,5 +1,6 @@
 "use client";
 
+import ChangeLocaleForm from "@/components/form/change-locale-form";
 import ChangePasswordForm from "@/components/form/change-password-form";
 import ChangeUsernameForm from "@/components/form/change-username-form";
 import DashboardLayout from "@/components/account/dashboard-layout";
@@ -10,7 +11,7 @@ import LinkedProviders from "@/components/account/linked-providers";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
-import { KeyRound, User as UserIcon, UserCog } from "lucide-react";
+import { KeyRound, Languages, User as UserIcon, UserCog } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -115,6 +116,20 @@ const SettingsPage = () => {
         </div>
         <div className="px-6 py-5">
           <ChangePasswordForm />
+        </div>
+      </section>
+
+      {/* Communication language */}
+      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
+        <div className="flex items-center gap-2.5 border-b border-border px-6 py-4">
+          <Languages className="h-5 w-5 shrink-0 text-muted-foreground" />
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold tracking-tight text-foreground">{t("settings.preferredLanguage")}</h2>
+            <p className="text-sm text-muted-foreground">{t("settings.preferredLanguageSubtitle")}</p>
+          </div>
+        </div>
+        <div className="px-6 py-5">
+          <ChangeLocaleForm />
         </div>
       </section>
 

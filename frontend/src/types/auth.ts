@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/routing";
+
 /** How a user signed up: `null` means email & password, otherwise the OAuth provider. */
 export type RegistrationProvider = "discord" | "google" | null;
 
@@ -12,6 +14,7 @@ export type User = {
   provider: RegistrationProvider;
   verificationTokenExpires: Date;
   avatarUrl: string | null;
+  locale: Locale | null;
   blacklistedAt: string | null;
   blacklistReason: string | null;
   createdAt: Date;
