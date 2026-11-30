@@ -2,7 +2,12 @@ import env from '#start/env'
 import redis from '@adonisjs/redis/services/main'
 import db from '@adonisjs/lucid/services/db'
 import { test } from '@japa/runner'
-import { PING_RUN_REDIS_KEY, type PingRunSummary } from '../../app/constants/metrics.js'
+import {
+  EMAIL_DAILY_QUOTA,
+  EMAIL_MONTHLY_QUOTA,
+  PING_RUN_REDIS_KEY,
+  type PingRunSummary,
+} from '../../app/constants/metrics.js'
 
 const TOKEN = 'test-metrics-token'
 const prefix = `${env.get('APP_NAME')}_`
@@ -79,5 +84,22 @@ test.group('Métriques applicatives', (group) => {
     const body = response.text()
 
     assert.include(body, `${prefix}lucid_query_duration_seconds_count{`)
+  })
+
+  test('expose le suivi des e-mails et les quotas Resend', async ({ client, assert }) => {
+    const response = await client.get('/metrics').bearerToken(TOKEN)
+    const body = response.text()
+
+    for (const name of [
+      'emails_sent_today',
+      'emails_sent_this_month',
+      'emails_sent_all_time',
+      'emails_failed_today',
+      'emails_failed_this_month',
+    ]) {
+      assert.isDefined(metricValue(body, name), name)
+    }
+    assert.equal(metricValue(body, 'emails_daily_quota'), EMAIL_DAILY_QUOTA)
+    assert.equal(metricValue(body, 'emails_monthly_quota'), EMAIL_MONTHLY_QUOTA)
   })
 })

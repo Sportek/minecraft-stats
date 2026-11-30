@@ -82,6 +82,10 @@ export default defineConfig({
       file: () => import('#start/scheduler'),
       environment: ['console'],
     },
+    {
+      file: () => import('#start/mail_tracking'),
+      environment: ['web', 'test'],
+    },
   ],
 
   /*
