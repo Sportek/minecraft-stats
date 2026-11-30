@@ -15,7 +15,12 @@ import logger from '@adonisjs/core/services/logger'
 import db from '@adonisjs/lucid/services/db'
 import redis from '@adonisjs/redis/services/main'
 import { Gauge, Histogram } from 'prom-client'
-import { PING_RUN_REDIS_KEY, type PingRunSummary } from '../app/constants/metrics.js'
+import {
+  EMAIL_DAILY_QUOTA,
+  EMAIL_MONTHLY_QUOTA,
+  PING_RUN_REDIS_KEY,
+  type PingRunSummary,
+} from '../app/constants/metrics.js'
 
 const prefix = `${env.get('APP_NAME')}_`
 
@@ -102,19 +107,66 @@ async function loadSnapshot(): Promise<Snapshot> {
   }
 }
 
-let cached: { at: number; snapshot: Promise<Snapshot> } | null = null
-
-function getSnapshot(): Promise<Snapshot> {
-  if (!cached || Date.now() - cached.at > SNAPSHOT_TTL_MS) {
-    const snapshot = loadSnapshot()
-    cached = { at: Date.now(), snapshot }
-    // Un échec ne doit pas rester en cache 30 s : le prochain scrape réessaie.
-    snapshot.catch(() => {
-      cached = null
-    })
-  }
-  return cached.snapshot
+type EmailSnapshot = {
+  sentToday: number
+  sentThisMonth: number
+  sentAllTime: number
+  failedToday: number
+  failedThisMonth: number
+  sentThisMonthByTemplate: { template: string; count: number }[]
 }
+
+// Jour et mois en UTC, comme les quotas Resend.
+export async function loadEmailSnapshot(): Promise<EmailSnapshot> {
+  const [totals, byTemplate] = await Promise.all([
+    db.rawQuery(`
+      select
+        count(*) filter (where status = 'sent' and created_at >= date_trunc('day', now(), 'UTC')) as sent_today,
+        count(*) filter (where status = 'sent' and created_at >= date_trunc('month', now(), 'UTC')) as sent_month,
+        count(*) filter (where status = 'sent') as sent_all,
+        count(*) filter (where status = 'failed' and created_at >= date_trunc('day', now(), 'UTC')) as failed_today,
+        count(*) filter (where status = 'failed' and created_at >= date_trunc('month', now(), 'UTC')) as failed_month
+      from sent_emails
+    `),
+    db.rawQuery(`
+      select template, count(*) as count
+      from sent_emails
+      where status = 'sent' and created_at >= date_trunc('month', now(), 'UTC')
+      group by template
+    `),
+  ])
+  const row = totals.rows[0]
+
+  return {
+    sentToday: Number(row.sent_today),
+    sentThisMonth: Number(row.sent_month),
+    sentAllTime: Number(row.sent_all),
+    failedToday: Number(row.failed_today),
+    failedThisMonth: Number(row.failed_month),
+    sentThisMonthByTemplate: byTemplate.rows.map((r: { template: string; count: string }) => ({
+      template: r.template,
+      count: Number(r.count),
+    })),
+  }
+}
+
+function cachedLoader<T>(load: () => Promise<T>): () => Promise<T> {
+  let cached: { at: number; value: Promise<T> } | null = null
+  return () => {
+    if (!cached || Date.now() - cached.at > SNAPSHOT_TTL_MS) {
+      const value = load()
+      cached = { at: Date.now(), value }
+      // Un échec ne doit pas rester en cache 30 s : le prochain scrape réessaie.
+      value.catch(() => {
+        cached = null
+      })
+    }
+    return cached.value
+  }
+}
+
+const getSnapshot = cachedLoader(loadSnapshot)
+const getEmailSnapshot = cachedLoader(loadEmailSnapshot)
 
 /**
  * Jauge calculée au moment du scrape. Une valeur `null` (donnée absente) n'est
@@ -191,4 +243,40 @@ pingRunGauge(
   'ping_run_succeeded',
   'Serveurs pingués avec succès lors du dernier passage',
   (run) => run.pinged
+)
+
+function emailGauge(name: string, help: string, read: (snapshot: EmailSnapshot) => number) {
+  return scrapeGauge(name, help, async () => read(await getEmailSnapshot()))
+}
+
+emailGauge('emails_sent_today', 'E-mails envoyés depuis minuit UTC', (s) => s.sentToday)
+emailGauge(
+  'emails_sent_this_month',
+  'E-mails envoyés depuis le début du mois (UTC)',
+  (s) => s.sentThisMonth
+)
+emailGauge('emails_sent_all_time', 'E-mails envoyés depuis le début du suivi', (s) => s.sentAllTime)
+emailGauge('emails_failed_today', 'E-mails en échec depuis minuit UTC', (s) => s.failedToday)
+emailGauge(
+  'emails_failed_this_month',
+  'E-mails en échec depuis le début du mois (UTC)',
+  (s) => s.failedThisMonth
+)
+
+new Gauge({
+  name: `${prefix}emails_sent_this_month_by_template`,
+  help: 'E-mails envoyés depuis le début du mois (UTC), par template',
+  labelNames: ['template'],
+  async collect() {
+    const { sentThisMonthByTemplate } = await getEmailSnapshot()
+    this.reset()
+    for (const { template, count } of sentThisMonthByTemplate) this.set({ template }, count)
+  },
+})
+
+new Gauge({ name: `${prefix}emails_daily_quota`, help: 'Quota journalier Resend' }).set(
+  EMAIL_DAILY_QUOTA
+)
+new Gauge({ name: `${prefix}emails_monthly_quota`, help: 'Quota mensuel Resend' }).set(
+  EMAIL_MONTHLY_QUOTA
 )

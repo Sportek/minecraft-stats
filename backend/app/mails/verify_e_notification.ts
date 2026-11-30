@@ -14,7 +14,7 @@ export default class VerifyENotification extends BaseMail {
     public locale: string = 'en'
   ) {
     super()
-    this.t = i18nManager.locale(locale)
+    this.t = i18nManager.locale(i18nManager.getSupportedLocaleFor(locale) ?? 'en')
     this.subject = this.t.t('emails.verifyEmail.subject')
   }
 

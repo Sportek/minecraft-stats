@@ -11,3 +11,7 @@ export type PingRunSummary = {
   due: number
   pinged: number
 }
+
+/** Plan gratuit Resend : quotas comptés par jour et par mois calendaires, en UTC. */
+export const EMAIL_DAILY_QUOTA = 100
+export const EMAIL_MONTHLY_QUOTA = 3000

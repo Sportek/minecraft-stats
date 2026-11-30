@@ -183,6 +183,10 @@ router
       .use(middleware.auth())
       .use([throttleLight('account.avatar', 5), NO_STORE])
     router
+      .patch('/account/locale', '#controllers/auth_controller.updateLocale')
+      .use(middleware.auth())
+      .use([throttleLight('account.locale', 10), NO_STORE])
+    router
       .post('/logout', '#controllers/auth_controller.logout')
       .use(middleware.auth())
       .use([throttleLight('logout', 10), NO_STORE])
