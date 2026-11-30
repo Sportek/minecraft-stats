@@ -288,6 +288,21 @@ export class RateLimitSchema extends BaseModel {
   declare points: number
 }
 
+export class SentEmailSchema extends BaseModel {
+  static $columns = ['createdAt', 'errorCode', 'id', 'status', 'template'] as const
+  $columns = SentEmailSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare errorCode: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare status: string
+  @column()
+  declare template: string | null
+}
+
 export class ServerBoostReviewSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'note', 'reviewedBy', 'scoreAtReview', 'serverId', 'signalsAtReview', 'updatedAt', 'verdict'] as const
   $columns = ServerBoostReviewSchema.$columns
