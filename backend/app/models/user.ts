@@ -8,6 +8,7 @@ import { DateTime } from 'luxon'
 import { randomBytes } from 'node:crypto'
 import Post from '#models/post'
 import UserProvider from '#models/user_provider'
+import type { SupportedLocale } from '../constants/locales.js'
 
 const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
   uids: ['email'],
@@ -35,6 +36,9 @@ export default class User extends compose(BaseModel, AuthFinder) {
 
   @column()
   declare avatarUrl: string | null
+
+  @column()
+  declare locale: SupportedLocale | null
 
   @column({ serializeAs: null })
   declare verificationToken: string | null

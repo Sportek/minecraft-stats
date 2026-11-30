@@ -300,6 +300,23 @@ test.group('Server moderation — e-mail au propriétaire', (group) => {
     )
   })
 
+  test('suit la langue choisie par le propriétaire plutôt que celle du serveur', async ({
+    client,
+  }) => {
+    const { mails } = mail.fake()
+    const owner = await createUser()
+    owner.locale = 'en'
+    await owner.save()
+    const server = await createServer({ userId: owner.id, moderationStatus: 'pending' })
+    const french = await Language.getOrCreate(LanguageCode.FRENCH)
+    await server.related('languages').attach([french.id])
+
+    const response = await review(client, server.id, 'approved')
+    response.assertStatus(200)
+
+    mails.assertQueued(ServerModerationNotification, (message) => message.locale === 'en')
+  })
+
   test("n'envoie rien si le verdict ne change pas le statut", async ({ client }) => {
     const { mails } = mail.fake()
     const owner = await createUser()

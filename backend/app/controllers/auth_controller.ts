@@ -14,6 +14,7 @@ import {
   ForgotPasswordValidator,
   LoginUserValidator,
   ResetPasswordValidator,
+  UpdateLocaleValidator,
   VerifyEmailValidator,
 } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -22,6 +23,7 @@ import jwt from 'jsonwebtoken'
 import { DateTime } from 'luxon'
 import { createHash, randomBytes } from 'node:crypto'
 import { readUploadedImage } from '#utils/uploaded_image'
+import { SUPPORTED_LOCALES, type SupportedLocale } from '../constants/locales.js'
 
 export default class AuthController {
   /**
@@ -120,7 +122,9 @@ export default class AuthController {
       user.passwordResetToken = createHash('sha256').update(rawToken).digest('hex')
       user.passwordResetTokenExpires = DateTime.now().plus({ hours: 1 })
       await user.save()
-      await mail.sendLater(new ResetPasswordNotification(user, rawToken, i18n.locale))
+      await mail.sendLater(
+        new ResetPasswordNotification(user, rawToken, user.locale ?? i18n.locale)
+      )
     }
 
     return response.ok({ message: i18n.t('messages.auth.passwordResetSent') })
@@ -194,12 +198,15 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.emailAlreadyRegistered') })
     if (await User.isUsernameTaken(validatedUserData.username))
       return response.badRequest({ message: i18n.t('messages.auth.usernameTaken') })
-    const newUser = await User.create(validatedUserData)
+    const newUser = await User.create({
+      ...validatedUserData,
+      locale: request.language([...SUPPORTED_LOCALES]) as SupportedLocale | null,
+    })
     const jwtToken = jwt.sign(
       { email: newUser.email, verificationToken: newUser.verificationToken },
       env.get('APP_KEY')
     )
-    await mail.sendLater(new VerifyENotification(newUser, jwtToken, i18n.locale))
+    await mail.sendLater(new VerifyENotification(newUser, jwtToken, newUser.locale ?? i18n.locale))
     return response.ok(newUser)
   }
 
@@ -277,6 +284,25 @@ export default class AuthController {
     if (await User.isUsernameTaken(username, user.id))
       return response.badRequest({ message: i18n.t('messages.auth.usernameTaken') })
     user.username = username
+    await user.save()
+    return response.ok({ user: { ...user.serialize(), email: user.email } })
+  }
+
+  /**
+   * @updateLocale
+   * @operationId updateLocale
+   * @tag AUTH
+   * @summary Change the authenticated user's preferred language
+   * @description Sets the language used for the emails sent to the authenticated user (verification, password reset, moderation verdicts, ownership claims). It is first set at sign-up from the site language. `es` is accepted as a site language; emails without a Spanish translation are sent in English. Requires authentication. Returns the updated user (including their own email).
+   * @requestBody <UpdateLocaleValidator>
+   * @responseBody 200 - {"user": {"id": 1, "username": "player", "email": "player@example.com", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "locale": "fr", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}}
+   * @responseBody 401 - {"errors": [{"message": "Unauthorized access"}]}
+   * @responseBody 422 - {"errors": [{"message": "The selected locale is invalid", "rule": "enum", "field": "locale"}]}
+   */
+  async updateLocale({ request, response, auth }: HttpContext) {
+    const user = auth.getUserOrFail()
+    const { locale } = await UpdateLocaleValidator.validate(request.only(['locale']))
+    user.locale = locale
     await user.save()
     return response.ok({ user: { ...user.serialize(), email: user.email } })
   }
@@ -482,6 +508,7 @@ export default class AuthController {
         verified: provider === 'google' || oauthUser.emailVerificationState === 'verified',
         provider,
         avatarUrl: oauthUser.avatarUrl,
+        locale: request.language([...SUPPORTED_LOCALES]) as SupportedLocale | null,
       })
       await UserProvider.create({
         userId: user.id,
@@ -508,7 +535,9 @@ export default class AuthController {
           linkTokenExpiresAt: DateTime.now().plus({ hours: 1 }),
         }
       )
-      await mail.sendLater(new ProviderLinkNotification(user, provider, rawToken, i18n.locale))
+      await mail.sendLater(
+        new ProviderLinkNotification(user, provider, rawToken, user.locale ?? i18n.locale)
+      )
       return response.accepted({
         status: 'link_email_sent',
         message: i18n.t('messages.auth.providerLinkEmailSent'),
