@@ -49,5 +49,22 @@
     "noteLabel": "Reason",
     "cta": "View the server",
     "footerReason": "You are receiving this email because you requested ownership of a server on Minecraft-Stats."
+  },
+  "serverModeration": {
+    "greeting": "Hi {username},",
+    "approved": {
+      "subject": "Your server {server} has been approved",
+      "title": "Your server is live!",
+      "intro": "Good news: our moderation team approved {server}. It is now listed on Minecraft-Stats.fr and its statistics are collected every 10 minutes.",
+      "cta": "View my server"
+    },
+    "blocked": {
+      "subject": "Your server {server} has been rejected",
+      "title": "Your server was not approved",
+      "intro": "Our moderation team rejected {server}. It is not listed on Minecraft-Stats.fr and its statistics are no longer collected. If you think this is a mistake, please contact us.",
+      "cta": "Contact us"
+    },
+    "footerReason": "You are receiving this email because you added this server on Minecraft-Stats.fr.",
+    "copyright": "© Minecraft-Stats.fr, All Rights Reserved."
   }
 }

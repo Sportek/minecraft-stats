@@ -1,11 +1,16 @@
+import ServerModerationNotification from '#mails/server_moderation_notification'
+import Language from '#models/language'
 import Server from '#models/server'
 import ServerModerationReview from '#models/server_moderation_review'
 import User from '#models/user'
 import ServerRegistrationService from '#services/server_registration_service'
 import testUtils from '@adonisjs/core/services/test_utils'
+import mail from '@adonisjs/mail/services/main'
+import type { ApiClient } from '@japa/api-client'
 import { test } from '@japa/runner'
 import { DateTime } from 'luxon'
 import { randomUUID } from 'node:crypto'
+import { LanguageCode } from '../../app/constants/languages.js'
 
 function uid() {
   return randomUUID().replace(/-/g, '').slice(0, 10)
@@ -247,6 +252,73 @@ test.group('Server moderation — blocage, indépendant du masquage propriétair
 
     const show = await client.get(`/api/v1/servers/${server.id}`)
     show.assertStatus(200)
+  })
+})
+
+test.group('Server moderation — e-mail au propriétaire', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.teardown(() => mail.restore())
+
+  async function review(client: ApiClient, serverId: number, verdict: 'approved' | 'blocked') {
+    const support = await createUser('support')
+    return client
+      .post(`/api/v1/admin/servers/${serverId}/review`)
+      .bearerToken(await tokenFor(support))
+      .json({ verdict })
+  }
+
+  test('prévient le propriétaire quand son serveur est approuvé', async ({ client, assert }) => {
+    const { mails } = mail.fake()
+    const owner = await createUser()
+    const server = await createServer({ userId: owner.id, moderationStatus: 'pending' })
+
+    const response = await review(client, server.id, 'approved')
+    response.assertStatus(200)
+
+    mails.assertQueued(ServerModerationNotification, (message) => {
+      message.message.assertTo(owner.email)
+      return message.verdict === 'approved' && message.locale === 'en'
+    })
+    assert.lengthOf(mails.queued(), 1)
+  })
+
+  test('prévient le propriétaire en français quand son serveur FR est refusé', async ({
+    client,
+  }) => {
+    const { mails } = mail.fake()
+    const owner = await createUser()
+    const server = await createServer({ userId: owner.id, moderationStatus: 'pending' })
+    const french = await Language.getOrCreate(LanguageCode.FRENCH)
+    await server.related('languages').attach([french.id])
+
+    const response = await review(client, server.id, 'blocked')
+    response.assertStatus(200)
+
+    mails.assertQueued(
+      ServerModerationNotification,
+      (message) => message.verdict === 'blocked' && message.locale === 'fr'
+    )
+  })
+
+  test("n'envoie rien si le verdict ne change pas le statut", async ({ client }) => {
+    const { mails } = mail.fake()
+    const owner = await createUser()
+    const server = await createServer({ userId: owner.id, moderationStatus: 'approved' })
+
+    const response = await review(client, server.id, 'approved')
+    response.assertStatus(200)
+
+    mails.assertNoneQueued()
+  })
+
+  test("n'envoie rien pour un serveur sans propriétaire", async ({ client }) => {
+    const { mails } = mail.fake()
+    const server = await createServer({ moderationStatus: 'pending' })
+
+    const response = await review(client, server.id, 'approved')
+    response.assertStatus(200)
+
+    mails.assertNoneQueued()
   })
 })
 
