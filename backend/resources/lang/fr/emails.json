@@ -49,5 +49,22 @@
     "noteLabel": "Motif",
     "cta": "Voir le serveur",
     "footerReason": "Vous recevez cet e-mail car vous avez demandé la propriété d'un serveur sur Minecraft-Stats.fr."
+  },
+  "serverModeration": {
+    "greeting": "Bonjour {username},",
+    "approved": {
+      "subject": "Votre serveur {server} a été approuvé",
+      "title": "Votre serveur est en ligne !",
+      "intro": "Bonne nouvelle : notre équipe de modération a approuvé {server}. Il est désormais visible sur Minecraft-Stats.fr et ses statistiques sont collectées toutes les 10 minutes.",
+      "cta": "Voir mon serveur"
+    },
+    "blocked": {
+      "subject": "Votre serveur {server} a été refusé",
+      "title": "Votre serveur n'a pas été retenu",
+      "intro": "Notre équipe de modération a refusé {server}. Il n'apparaît pas sur Minecraft-Stats.fr et ses statistiques ne sont plus collectées. Si vous pensez qu'il s'agit d'une erreur, contactez-nous.",
+      "cta": "Nous contacter"
+    },
+    "footerReason": "Vous recevez cet e-mail car vous avez ajouté ce serveur sur Minecraft-Stats.fr.",
+    "copyright": "© Minecraft-Stats.fr, Tous droits réservés."
   }
 }
