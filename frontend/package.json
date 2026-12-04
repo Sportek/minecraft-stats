@@ -32,7 +32,7 @@
     "@tiptap/extensions": "^3.35.0",
     "@tiptap/pm": "^3.13.0",
     "@tiptap/react": "^3.13.0",
-    "@tiptap/starter-kit": "^3.14.0",
+    "@tiptap/starter-kit": "^3.35.1",
     "ag-charts-community": "^14.3.0",
     "ag-charts-react": "^14.3.0",
     "class-variance-authority": "^0.7.0",
