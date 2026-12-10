@@ -75,7 +75,7 @@
     "@adonisjs/lucid": "^22.4.2",
     "@adonisjs/mail": "^10.2.0",
     "@adonisjs/redis": "^10.0.0",
-    "@adonisjs/static": "^2.0.1",
+    "@adonisjs/static": "^2.0.2",
     "@aws-sdk/client-s3": "^3.1093.0",
     "@aws-sdk/s3-request-presigner": "^3.1093.0",
     "@julr/adonisjs-prometheus": "^2.1.0",
