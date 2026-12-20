@@ -76,7 +76,10 @@ test.group('Server ownership — claims', (group) => {
     assert.isUndefined(body.claim.token)
   })
 
-  test('startDns fonctionne sur un serveur en attente d’approbation', async ({ client, assert }) => {
+  test('startDns fonctionne sur un serveur en attente d’approbation', async ({
+    client,
+    assert,
+  }) => {
     const user = await createUser()
     const server = await createServer()
     server.moderationStatus = 'pending'
