@@ -1,8 +1,7 @@
 import Server from '#models/server'
 import { snapshotTrafficDay } from '#services/analytics_counters'
 import BoostDetectionService from '#services/boost_detection_service'
-import DuplicateDetectionService from '#services/duplicate_detection_service'
-import { storeFaviconIfChanged } from '#services/server_favicon'
+import ServerPingService, { type ServerStatRow } from '#services/server_ping_service'
 import StatsService from '#services/stat_service'
 import logger from '@adonisjs/core/services/logger'
 import Database from '@adonisjs/lucid/services/db'
@@ -11,14 +10,11 @@ import scheduler from 'adonisjs-scheduler/services/main'
 import { DateTime } from 'luxon'
 import pLimit from 'p-limit'
 import { PING_RUN_REDIS_KEY, type PingRunSummary } from '../app/constants/metrics.js'
-import { DEFAULT_PING_TIMEOUT, pingMinecraftServer } from '../minecraft-ping/minecraft_ping.js'
-
-type ServerStatRow = {
-  server_id: number
-  player_count: number | null
-  max_count: number | null
-  created_at: Date
-}
+import {
+  DEFAULT_PING_TIMEOUT,
+  pingMinecraftServer,
+  type NormalizedPing,
+} from '../minecraft-ping/minecraft_ping.js'
 
 /**
  * Concurrence du pinger (Niveau 1.1 de P.5.1).
@@ -28,48 +24,10 @@ type ServerStatRow = {
 const PING_CONCURRENCY = 20
 
 /**
- * Cadences (Niveau 2.1 — cadence différentielle).
- */
-const CADENCE = {
-  hot: { minutes: 5 },
-  normal: { minutes: 10 },
-  recentFailure: { minutes: 10 },
-  cold: { minutes: 30 },
-  dead: { hours: 6 },
-}
-const HOT_THRESHOLD_PLAYERS = 100
-
-/**
  * TTL du lock Redis "ping en cours" (Niveau 2.3).
  * Garantit qu'un ping abandonné/crashé ne bloque pas le serveur > 60s.
  */
 const PING_LOCK_TTL_SECONDS = 60
-
-/**
- * Calcule quand on va re-pinger un serveur, en fonction du résultat du ping et de
- * son historique. Voir CADENCE ci-dessus.
- */
-function computeNextPingAt(server: Server, success: boolean): DateTime {
-  const now = DateTime.now()
-
-  if (success) {
-    if ((server.lastPlayerCount ?? 0) > HOT_THRESHOLD_PLAYERS) {
-      return now.plus(CADENCE.hot)
-    }
-    return now.plus(CADENCE.normal)
-  }
-
-  // Échec — on grade en fonction de l'ancienneté du dernier succès.
-  const lastSuccess = server.lastStatsAt
-  if (!lastSuccess) {
-    // Jamais pingué avec succès → on le considère "cold" d'emblée (pas d'acharnement).
-    return now.plus(CADENCE.cold)
-  }
-  const hoursSince = now.diff(lastSuccess, 'hours').hours
-  if (hoursSince < 1) return now.plus(CADENCE.recentFailure)
-  if (hoursSince < 6) return now.plus(CADENCE.cold)
-  return now.plus(CADENCE.dead)
-}
 
 /**
  * Verrou Redis (NX + TTL) pour empêcher qu'un même serveur soit pingué deux fois
@@ -110,84 +68,34 @@ function pingableServers() {
     .whereIn('servers.moderation_status', ['approved', 'pending'])
 }
 
-/**
- * Met à jour les informations du serveur et retourne la stat à insérer.
- * - 1 seule tentative (Niveau 1.2/1.3 — pas de retry sur les pings périodiques)
- * - Timeout court (DEFAULT_PING_TIMEOUT côté lib)
- * - Petit jitter pour étaler les départs concurrents (Niveau 1.4)
- * - Met à jour `next_ping_at` même en cas d'échec
- */
 async function updateServerInfo(server: Server, overwriteImage = false): Promise<ServerStatRow> {
-  // Petit jitter (0-200ms) pour éviter que tous les pings concurrents partent au
-  // même millième de seconde — étale les pics de bande passante et de DNS lookups.
   await new Promise((resolve) => setTimeout(resolve, Math.random() * 200))
 
-  let playerOnline: number | null = null
-  let maxPlayer: number | null = null
-  let success = false
   const createdAt = new Date()
+  let ping: NormalizedPing | null = null
 
   try {
     // `overwriteImage` marque le balayage 6h : c'est là qu'on peut se permettre un
     // appel API dédié par serveur chez un hébergeur mutualisé, seul moyen d'obtenir
     // son favicon (l'instantané mutualisé du cycle 5 min ne l'expose pas).
-    const data = await pingMinecraftServer(
+    ping = await pingMinecraftServer(
       server.type,
       server.address,
       server.port,
       DEFAULT_PING_TIMEOUT,
-      { detailed: overwriteImage }
+      {
+        detailed: overwriteImage,
+      }
     )
-    if (data) {
-      await storeFaviconIfChanged(server, data.favicon)
-
-      playerOnline = data.players?.online ?? 0
-      maxPlayer = data.players?.max ?? 0
-
-      // Absente quand les stats viennent d'une API d'hébergeur : on garde la connue.
-      if (data.version) server.version = data.version.name
-      server.lastPlayerCount = playerOnline
-      server.lastMaxCount = maxPlayer
-      server.lastStatsAt = DateTime.fromJSDate(createdAt)
-      server.lastOnlineAt = DateTime.fromJSDate(createdAt)
-
-      // Pic all-time : on ne le déplace que vers le haut.
-      if (playerOnline > (server.peakPlayerCount ?? 0)) {
-        server.peakPlayerCount = playerOnline
-        server.peakPlayerAt = DateTime.fromJSDate(createdAt)
-      }
-
-      // Rafraîchit les empreintes de détection de doublon. Le favicon est déjà
-      // haché plus haut ; le MOTD est recalculé à chaque ping (il bouge souvent) ;
-      // l'endpoint DNS, qui ne change quasi jamais, n'est re-résolu que lors du
-      // job 6h (overwriteImage).
-      server.motdHash = DuplicateDetectionService.hashMotd(data.description)
-      if (overwriteImage) {
-        server.resolvedEndpoint = await DuplicateDetectionService.resolveEndpoint(
-          server.address,
-          server.port
-        )
-      }
-
-      success = true
-    }
   } catch (error) {
     logger.warn(
       `SCHEDULER: ping failed for ${server.name} (${server.address}:${server.port}): ${error instanceof Error ? error.message : String(error)}`
     )
   }
 
-  // Mettre à jour `next_ping_at` même en cas d'échec — sinon le serveur resterait
-  // éligible à chaque tick et on le pingerait en boucle.
-  server.nextPingAt = computeNextPingAt(server, success)
+  const row = await ServerPingService.applyPing(server, ping, createdAt, overwriteImage)
   await server.save()
-
-  return {
-    server_id: server.id,
-    player_count: playerOnline,
-    max_count: maxPlayer,
-    created_at: createdAt,
-  }
+  return row
 }
 
 /**
@@ -216,9 +124,8 @@ async function pingWithLock(
  * sur la clé primaire.
  */
 async function flushStatsBatch(batch: ServerStatRow[]): Promise<void> {
-  if (batch.length === 0) return
-  await Database.table('server_stats').multiInsert(batch).onConflict().ignore()
-  logger.info(`SCHEDULER: bulk-inserted ${batch.length} server_stats rows`)
+  await ServerPingService.storeStats(batch)
+  if (batch.length > 0) logger.info(`SCHEDULER: bulk-inserted ${batch.length} server_stats rows`)
 }
 
 /**
