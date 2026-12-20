@@ -100,6 +100,17 @@ async function releasePingLock(serverId: number): Promise<void> {
 }
 
 /**
+ * Serveurs à pinger : les masqués et les bloqués en sont exclus (cf. ServerVisibilityService),
+ * mais pas ceux en attente d'approbation, sinon leur propriétaire ne pourrait pas les vérifier.
+ */
+function pingableServers() {
+  return Server.query()
+    .apply((scopes) => scopes.withHidden())
+    .whereNull('servers.hidden_at')
+    .whereIn('servers.moderation_status', ['approved', 'pending'])
+}
+
+/**
  * Met à jour les informations du serveur et retourne la stat à insérer.
  * - 1 seule tentative (Niveau 1.2/1.3 — pas de retry sur les pings périodiques)
  * - Timeout court (DEFAULT_PING_TIMEOUT côté lib)
@@ -241,8 +252,7 @@ async function recordPingRun(start: number, due: number, pinged: number): Promis
 async function pingDueServers(overwriteImage = false): Promise<void> {
   const start = Date.now()
 
-  // Les serveurs masqués ne sont plus pingués (cf. ServerVisibilityService).
-  const due = await Server.query()
+  const due = await pingableServers()
     .where((builder) => {
       builder.whereNull('next_ping_at').orWhere('next_ping_at', '<=', DateTime.now().toSQL())
     })
@@ -295,7 +305,7 @@ scheduler
 scheduler
   .call(async () => {
     const start = Date.now()
-    const servers = await Server.query()
+    const servers = await pingableServers()
     if (servers.length === 0) return
 
     const limit = pLimit(PING_CONCURRENCY)

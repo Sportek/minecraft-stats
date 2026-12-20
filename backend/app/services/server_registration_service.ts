@@ -1,5 +1,8 @@
 import Server from '#models/server'
 import type User from '#models/user'
+import { storeFaviconIfChanged } from '#services/server_favicon'
+import db from '@adonisjs/lucid/services/db'
+import { DateTime } from 'luxon'
 import DuplicateDetectionService from '#services/duplicate_detection_service'
 import { type CreateServerValidator, type UpdateServerValidator } from '#validators/server'
 import { deriveServerWebsite } from '#utils/server_website'
@@ -87,9 +90,41 @@ export default class ServerRegistrationService {
     await server.related('categories').attach(await Server.resolveCategoryIds(categories))
     await server.related('languages').attach(await Server.resolveLanguageIds(languages))
     await server.related('user').associate(user)
+    await this.recordFirstPing(server, pingData)
     await WebhookService.notifyServerSubmitted(server, user)
 
     return { status: 'created', server }
+  }
+
+  /**
+   * Le ping d'inscription est déjà fait : on l'exploite tout de suite (icône, version,
+   * compteurs, premier relevé) au lieu d'attendre le prochain passage du scheduler.
+   */
+  private static async recordFirstPing(server: Server, ping: NormalizedPing): Promise<void> {
+    const now = DateTime.now()
+    const online = ping.players?.online ?? 0
+    const max = ping.players?.max ?? 0
+
+    await storeFaviconIfChanged(server, ping.favicon)
+    server.lastPlayerCount = online
+    server.lastMaxCount = max
+    server.lastStatsAt = now
+    server.lastOnlineAt = now
+    server.peakPlayerCount = online
+    server.peakPlayerAt = now
+    server.nextPingAt = now.plus({ minutes: 10 })
+    await server.save()
+
+    await db
+      .table('server_stats')
+      .insert({
+        server_id: server.id,
+        player_count: online,
+        max_count: max,
+        created_at: now.toJSDate(),
+      })
+      .onConflict()
+      .ignore()
   }
 
   static async update(server: Server, data: UpdateServerData): Promise<ServerUpdateResult> {
