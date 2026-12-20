@@ -76,6 +76,23 @@ test.group('Server ownership — claims', (group) => {
     assert.isUndefined(body.claim.token)
   })
 
+  test('startDns fonctionne sur un serveur en attente d’approbation', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser()
+    const server = await createServer()
+    server.moderationStatus = 'pending'
+    await server.save()
+
+    const response = await client
+      .post(`/api/v1/servers/${server.id}/claim/dns`)
+      .bearerToken(await tokenFor(user))
+
+    response.assertStatus(200)
+    assert.equal(response.body().claim.method, 'dns')
+  })
+
   test('startDns refuse un serveur en IP nue (409 dns_unavailable)', async ({ client, assert }) => {
     const user = await createUser()
     const server = await createServer('192.0.2.10')

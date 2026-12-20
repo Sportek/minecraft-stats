@@ -1,5 +1,6 @@
 import Server from '#models/server'
 import type User from '#models/user'
+import ServerPingService from '#services/server_ping_service'
 import DuplicateDetectionService from '#services/duplicate_detection_service'
 import { type CreateServerValidator, type UpdateServerValidator } from '#validators/server'
 import { deriveServerWebsite } from '#utils/server_website'
@@ -87,9 +88,16 @@ export default class ServerRegistrationService {
     await server.related('categories').attach(await Server.resolveCategoryIds(categories))
     await server.related('languages').attach(await Server.resolveLanguageIds(languages))
     await server.related('user').associate(user)
+    await this.recordFirstPing(server, pingData)
     await WebhookService.notifyServerSubmitted(server, user)
 
     return { status: 'created', server }
+  }
+
+  private static async recordFirstPing(server: Server, ping: NormalizedPing): Promise<void> {
+    const row = await ServerPingService.applyPing(server, ping, new Date())
+    await server.save()
+    await ServerPingService.storeStats([row])
   }
 
   static async update(server: Server, data: UpdateServerData): Promise<ServerUpdateResult> {

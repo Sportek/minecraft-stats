@@ -47,7 +47,10 @@ export default class ServerOwnershipController {
   }
 
   private async findServer(id: number, ctx: HttpContext): Promise<Server | null> {
-    const server = await Server.find(id)
+    const server = await Server.query()
+      .apply((scopes) => scopes.withHidden())
+      .where('id', id)
+      .first()
     if (!server) {
       ctx.response.notFound({ message: ctx.i18n.t('messages.servers.notFound') })
       return null
