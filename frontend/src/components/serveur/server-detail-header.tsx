@@ -26,7 +26,8 @@ const ServerDetailHeader = ({ server, stats, categories, growthStat }: ServerDet
   const format = useFormatter();
   const t = useTranslations("Servers");
   const lastStat = stats.length > 0 ? getLastStat(stats) : null;
-  const playerCount = lastStat?.playerCount ?? server.lastPlayerCount;
+  const playerCount = lastStat ? lastStat.playerCount : server.lastPlayerCount;
+  const online = playerCount != null;
   const monthlyGrowth = growthStat?.monthlyGrowth;
 
   return (
@@ -59,9 +60,14 @@ const ServerDetailHeader = ({ server, stats, categories, growthStat }: ServerDet
           <div className="flex shrink-0 items-center justify-between gap-0.5 sm:flex-col sm:items-end">
             <span className="text-xs text-muted-foreground">{t("detail.playersOnline")}</span>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-success ring-2 ring-success/20" />
+              <span
+                className={cn(
+                  "h-2.5 w-2.5 rounded-full ring-2",
+                  online ? "bg-success ring-success/20" : "bg-muted-foreground/50 ring-muted-foreground/10"
+                )}
+              />
               <span className="text-3xl font-extrabold leading-none tabular-nums text-foreground">
-                {playerCount != null ? format.number(playerCount) : "N/A"}
+                {online ? format.number(playerCount) : "N/A"}
               </span>
               {monthlyGrowth != null && (
                 <span
