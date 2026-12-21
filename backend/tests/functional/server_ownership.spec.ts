@@ -307,7 +307,11 @@ test.group('Server ownership — claims', (group) => {
     const response = await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(user))
-      .json({ discordFriendConfirmed: true, evidence: 'Je suis le proprio, voici la preuve.', evidenceUrl: 'imgur.com/proof' })
+      .json({
+        discordFriendConfirmed: true,
+        evidence: 'Je suis le proprio, voici la preuve.',
+        evidenceUrl: 'imgur.com/proof',
+      })
 
     response.assertStatus(200)
     const claim = await ServerOwnershipClaim.query()
@@ -371,7 +375,10 @@ test.group('Server ownership — claims', (group) => {
     await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(realOwner))
-      .json({ discordFriendConfirmed: true, evidence: 'Propriétaire légitime, preuve en pièce jointe.' })
+      .json({
+        discordFriendConfirmed: true,
+        evidence: 'Propriétaire légitime, preuve en pièce jointe.',
+      })
 
     const claim = await ServerOwnershipClaim.query()
       .where('server_id', server.id)
