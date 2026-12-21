@@ -460,9 +460,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@adonisjs/limiter@npm:^3.0.1":
-  version: 3.0.1
-  resolution: "@adonisjs/limiter@npm:3.0.1"
+"@adonisjs/limiter@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@adonisjs/limiter@npm:3.1.0"
   dependencies:
     rate-limiter-flexible: "npm:^9.1.1"
   peerDependencies:
@@ -470,7 +470,7 @@ __metadata:
     "@adonisjs/core": ^7.0.0-next.1 || ^7.0.0
     "@adonisjs/i18n": ^3.0.0-next.0 || ^3.0.0
     "@adonisjs/lucid": ^22.0.0-next.0 || ^22.0.0
-    "@adonisjs/redis": ^10.0.0-next.1 || ^10.0.0
+    "@adonisjs/redis": ^10.0.0-next.1 || ^10.0.0 || ^11.0.0
   peerDependenciesMeta:
     "@adonisjs/assembler":
       optional: true
@@ -480,7 +480,7 @@ __metadata:
       optional: true
     "@adonisjs/redis":
       optional: true
-  checksum: 10c0/8afd1dd5b6dd98790ce96d78d71b828409cb4a056aaaba048495cce44b35ed0b19ed6869465e423f2269863dfd0c7c19b483a189d2964f957d377cca26290a7c
+  checksum: 10c0/771b221f53af1b97e67f802354fb411176e3a5de10c82ba731d40ee50898f000e46d6b46926f7562fb442ac348a568a50243abb50ea5daf7b16eea444b4387a1
   languageName: node
   linkType: hard
 
@@ -2900,7 +2900,7 @@ __metadata:
     "@adonisjs/drive": "npm:^4.0.0"
     "@adonisjs/eslint-config": "npm:^3.0.0"
     "@adonisjs/i18n": "npm:^3.0.1"
-    "@adonisjs/limiter": "npm:^3.0.1"
+    "@adonisjs/limiter": "npm:^3.1.0"
     "@adonisjs/lucid": "npm:^22.4.2"
     "@adonisjs/mail": "npm:^10.2.0"
     "@adonisjs/prettier-config": "npm:^1.4.5"
