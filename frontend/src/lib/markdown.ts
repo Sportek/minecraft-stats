@@ -22,6 +22,7 @@ const md = new MarkdownIt({
   linkify: true,
   breaks: false,
 });
+md.linkify.set({ fuzzyLink: true });
 
 /**
  * La page d'article a déjà son `<h1>` (le titre). Un `#` écrit dans le corps
