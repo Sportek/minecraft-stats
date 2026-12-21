@@ -38,7 +38,7 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "isomorphic-dompurify": "^3.23.0",
+    "isomorphic-dompurify": "^4.10.0",
     "lucide-react": "^1.21.0",
     "markdown-it": "^14.3.3",
     "next": "^16.4.6",
