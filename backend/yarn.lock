@@ -610,9 +610,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@adonisjs/static@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "@adonisjs/static@npm:2.0.1"
+"@adonisjs/static@npm:^2.0.2":
+  version: 2.0.2
+  resolution: "@adonisjs/static@npm:2.0.2"
   dependencies:
     serve-static: "npm:^2.2.1"
   peerDependencies:
@@ -621,7 +621,7 @@ __metadata:
   peerDependenciesMeta:
     "@adonisjs/assembler":
       optional: true
-  checksum: 10c0/2c513646ebf58e41e4c9253d0030999e7e35bdc527f03b81f5ff594bed50c80f3818f73acd4ddfaaf3df1ef39ed4012143f4a3fd88ab725824b2a455a1835e5b
+  checksum: 10c0/b3dbc4d836c7f20a02dd240991d4e8e47c8959d9a88b365827f5410245ac8e54dd00f1e4dae4d224a6ef1021cee9805b2c32d01781764fac29b1aa5b43eb3044
   languageName: node
   linkType: hard
 
@@ -2905,7 +2905,7 @@ __metadata:
     "@adonisjs/mail": "npm:^10.2.0"
     "@adonisjs/prettier-config": "npm:^1.4.5"
     "@adonisjs/redis": "npm:^10.0.0"
-    "@adonisjs/static": "npm:^2.0.1"
+    "@adonisjs/static": "npm:^2.0.2"
     "@adonisjs/tsconfig": "npm:^2.0.0"
     "@aws-sdk/client-s3": "npm:^3.1093.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1093.0"
