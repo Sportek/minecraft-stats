@@ -1,6 +1,7 @@
 import { pingBedrock, pingJava } from '@minescope/mineping'
 import type { ServerType } from '../app/constants/server_type.js'
 import { resolveHostProvider } from './host_providers/index.js'
+import { pingNetherNet } from './nethernet.js'
 
 /**
  * Timeout par défaut pour les pings périodiques. 5s : laisse une chance aux serveurs
@@ -67,13 +68,7 @@ export const pingMinecraftServer = async (
   }
 
   if (type === 'bedrock') {
-    const data = await pingBedrock(address, { port, timeout })
-    return {
-      players: { online: data.players.online, max: data.players.max },
-      version: { name: data.version.minecraft },
-      // Pas de favicon en Bedrock ; le nom du MOTD sert d'empreinte de doublon.
-      description: data.name,
-    }
+    return pingBedrockServer(address, port, timeout)
   }
 
   const data = await pingJava(address, { port, timeout })
@@ -82,6 +77,47 @@ export const pingMinecraftServer = async (
     version: { name: data.version.name },
     favicon: data.favicon,
     description: data.description,
+  }
+}
+
+async function pingRakNet(address: string, port: number, timeout: number): Promise<NormalizedPing> {
+  const data = await pingBedrock(address, { port, timeout })
+  return {
+    players: { online: data.players.online, max: data.players.max },
+    version: { name: data.version.minecraft },
+    // Pas de favicon en Bedrock ; le nom du MOTD sert d'empreinte de doublon.
+    description: data.name,
+  }
+}
+
+async function pingNetherNetServer(
+  address: string,
+  port: number,
+  timeout: number
+): Promise<NormalizedPing> {
+  const data = await pingNetherNet(address, port, timeout)
+  return {
+    players: { online: data.players, max: data.maxPlayers },
+    version: { name: data.version },
+    description: data.name,
+  }
+}
+
+async function pingBedrockServer(
+  address: string,
+  port: number,
+  timeout: number
+): Promise<NormalizedPing> {
+  try {
+    return await Promise.any([
+      pingRakNet(address, port, timeout),
+      pingNetherNetServer(address, port, timeout),
+    ])
+  } catch (error) {
+    const reasons = (error as AggregateError).errors.map((reason) =>
+      reason instanceof Error ? reason.message : String(reason)
+    )
+    throw new Error(`Bedrock ping failed (RakNet: ${reasons[0]}; NetherNet: ${reasons[1]})`)
   }
 }
 

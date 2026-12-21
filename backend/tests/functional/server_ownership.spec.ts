@@ -76,6 +76,23 @@ test.group('Server ownership — claims', (group) => {
     assert.isUndefined(body.claim.token)
   })
 
+  test('startDns fonctionne sur un serveur en attente d’approbation', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser()
+    const server = await createServer()
+    server.moderationStatus = 'pending'
+    await server.save()
+
+    const response = await client
+      .post(`/api/v1/servers/${server.id}/claim/dns`)
+      .bearerToken(await tokenFor(user))
+
+    response.assertStatus(200)
+    assert.equal(response.body().claim.method, 'dns')
+  })
+
   test('startDns refuse un serveur en IP nue (409 dns_unavailable)', async ({ client, assert }) => {
     const user = await createUser()
     const server = await createServer('192.0.2.10')
@@ -262,6 +279,7 @@ test.group('Server ownership — claims', (group) => {
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(user))
       .json({
+        discordFriendConfirmed: true,
         evidence: 'Je suis le proprio, Discord: owner#1234',
         evidenceUrl: 'https://imgur.com/proof',
       })
@@ -276,6 +294,7 @@ test.group('Server ownership — claims', (group) => {
       .firstOrFail()
     assert.equal(claim.status, 'pending')
     assert.equal(claim.evidenceUrl, 'https://imgur.com/proof')
+    assert.isTrue(claim.discordFriendConfirmed)
   })
 
   test('submitManual complète une URL de preuve saisie sans protocole', async ({
@@ -288,7 +307,11 @@ test.group('Server ownership — claims', (group) => {
     const response = await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(user))
-      .json({ evidence: 'Je suis le proprio, voici la preuve.', evidenceUrl: 'imgur.com/proof' })
+      .json({
+        discordFriendConfirmed: true,
+        evidence: 'Je suis le proprio, voici la preuve.',
+        evidenceUrl: 'imgur.com/proof',
+      })
 
     response.assertStatus(200)
     const claim = await ServerOwnershipClaim.query()
@@ -306,9 +329,22 @@ test.group('Server ownership — claims', (group) => {
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(user))
       .json({
+        discordFriendConfirmed: true,
         evidence: 'Je suis le proprio, voici la preuve.',
         evidenceUrl: 'javascript:alert(1)',
       })
+
+    response.assertStatus(422)
+  })
+
+  test('submitManual refuse une demande sans confirmation Discord (422)', async ({ client }) => {
+    const user = await createUser()
+    const server = await createServer()
+
+    const response = await client
+      .post(`/api/v1/servers/${server.id}/claim/manual`)
+      .bearerToken(await tokenFor(user))
+      .json({ evidence: 'Je suis le proprio, voici la preuve.' })
 
     response.assertStatus(422)
   })
@@ -320,7 +356,7 @@ test.group('Server ownership — claims', (group) => {
     const response = await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(user))
-      .json({ evidence: 'moi' })
+      .json({ discordFriendConfirmed: true, evidence: 'moi' })
 
     response.assertStatus(422)
   })
@@ -339,7 +375,10 @@ test.group('Server ownership — claims', (group) => {
     await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(realOwner))
-      .json({ evidence: 'Propriétaire légitime, preuve en pièce jointe.' })
+      .json({
+        discordFriendConfirmed: true,
+        evidence: 'Propriétaire légitime, preuve en pièce jointe.',
+      })
 
     const claim = await ServerOwnershipClaim.query()
       .where('server_id', server.id)
@@ -386,7 +425,7 @@ test.group('Server ownership — claims', (group) => {
     await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(requester))
-      .json({ evidence: 'Demande de propriété à revoir.' })
+      .json({ discordFriendConfirmed: true, evidence: 'Demande de propriété à revoir.' })
 
     const support = await createUser('support')
     const response = await client
@@ -403,7 +442,7 @@ test.group('Server ownership — claims', (group) => {
     await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(requester))
-      .json({ evidence: 'Preuve insuffisante, à refuser.' })
+      .json({ discordFriendConfirmed: true, evidence: 'Preuve insuffisante, à refuser.' })
     const claim = await ServerOwnershipClaim.query()
       .where('server_id', server.id)
       .where('user_id', requester.id)
@@ -429,7 +468,7 @@ test.group('Server ownership — claims', (group) => {
     await client
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(requester))
-      .json({ evidence: 'Demande de propriété à revoir.' })
+      .json({ discordFriendConfirmed: true, evidence: 'Demande de propriété à revoir.' })
 
     const admin = await createUser('admin')
     const response = await client

@@ -233,7 +233,10 @@ test.group('Webhooks — notifications', (group) => {
       const response = await client
         .post(`/api/v1/servers/${server.id}/claim/manual`)
         .bearerToken(await tokenFor(requester))
-        .json({ evidence: 'Je suis le propriétaire, voici ma preuve.' })
+        .json({
+          discordFriendConfirmed: true,
+          evidence: 'Je suis le propriétaire, voici ma preuve.',
+        })
 
       response.assertStatus(200)
       await waitForDelivery(webhook)

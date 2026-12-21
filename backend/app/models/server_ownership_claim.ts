@@ -47,6 +47,9 @@ export default class ServerOwnershipClaim extends BaseModel {
   @column({ columnName: 'evidence_url' })
   declare evidenceUrl: string | null
 
+  @column({ columnName: 'discord_friend_confirmed' })
+  declare discordFriendConfirmed: boolean
+
   @column.dateTime({ columnName: 'expires_at' })
   declare expiresAt: DateTime | null
 

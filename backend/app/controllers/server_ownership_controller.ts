@@ -24,6 +24,7 @@ export default class ServerOwnershipController {
       status: claim.status,
       evidence: claim.evidence,
       evidenceUrl: claim.evidenceUrl,
+      discordFriendConfirmed: claim.discordFriendConfirmed,
       expiresAt: claim.expiresAt,
       verifiedAt: claim.verifiedAt,
       reviewNote: claim.reviewNote,
@@ -47,7 +48,10 @@ export default class ServerOwnershipController {
   }
 
   private async findServer(id: number, ctx: HttpContext): Promise<Server | null> {
-    const server = await Server.find(id)
+    const server = await Server.query()
+      .apply((scopes) => scopes.withHidden())
+      .where('id', id)
+      .first()
     if (!server) {
       ctx.response.notFound({ message: ctx.i18n.t('messages.servers.notFound') })
       return null
@@ -252,7 +256,7 @@ export default class ServerOwnershipController {
    * @operationId submitServerManualClaim
    * @tag SERVER OWNERSHIP
    * @summary Submit a manual ownership claim
-   * @description Files a manual ownership request (evidence text + optional proof URL) for admin or support review. Used when neither MOTD nor DNS verification is possible. Rejected if the server is already verified. Requires authentication.
+   * @description Files a manual ownership request (evidence text + optional proof URL + required Discord friend-request confirmation) for admin or support review. Used when neither MOTD nor DNS verification is possible. Rejected if the server is already verified. Requires authentication.
    * @paramPath id - The server id - @type(number) @required
    * @requestBody <CreateManualClaimValidator>
    * @responseBody 200 - {"claim": {"method": "manual", "status": "pending"}, "message": "Your request was submitted for review."}
@@ -271,7 +275,7 @@ export default class ServerOwnershipController {
     if (!server) return
 
     const data = await CreateManualClaimValidator.validate(
-      request.only(['evidence', 'evidenceUrl'])
+      request.only(['evidence', 'evidenceUrl', 'discordFriendConfirmed'])
     )
     const result = await ServerOwnershipService.submitManualClaim(server, user, data, i18n.locale)
     if (result.status !== 'ok') return this.blocked(ctx, result.status)

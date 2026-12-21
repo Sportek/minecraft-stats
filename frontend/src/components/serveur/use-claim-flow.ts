@@ -38,6 +38,7 @@ export function useClaimFlow(serverId: number, open: boolean, onVerified?: () =>
   const [dns, setDns] = useState<DnsInstructions | null>(null);
   const [evidence, setEvidence] = useState("");
   const [evidenceUrl, setEvidenceUrl] = useState("");
+  const [discordFriendConfirmed, setDiscordFriendConfirmed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [pending, setPending] = useState(false);
@@ -128,7 +129,11 @@ export function useClaimFlow(serverId: number, open: boolean, onVerified?: () =>
     if (!token) return;
     setLoading(true);
     try {
-      await submitManualClaim(serverId, { evidence, evidenceUrl: evidenceUrl || undefined }, token);
+      await submitManualClaim(
+        serverId,
+        { evidence, evidenceUrl: evidenceUrl || undefined, discordFriendConfirmed },
+        token
+      );
       setDone("manual");
     } catch (error) {
       notifyError(error);
@@ -150,6 +155,7 @@ export function useClaimFlow(serverId: number, open: boolean, onVerified?: () =>
     dns,
     evidence,
     evidenceUrl,
+    discordFriendConfirmed,
     loading,
     verifying,
     pending,
@@ -160,6 +166,7 @@ export function useClaimFlow(serverId: number, open: boolean, onVerified?: () =>
     setStep,
     setEvidence,
     setEvidenceUrl,
+    setDiscordFriendConfirmed,
     generate,
     attempt,
     submitManual,

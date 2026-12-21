@@ -210,7 +210,7 @@ export const verifyDnsClaim = (serverId: number, token: string) =>
 /** Soumet une demande manuelle (preuve + lien) pour revue admin. */
 export const submitManualClaim = (
   serverId: number,
-  data: { evidence: string; evidenceUrl?: string },
+  data: { evidence: string; evidenceUrl?: string; discordFriendConfirmed: boolean },
   token: string
 ) =>
   apiFetch<{ claim: ServerOwnershipClaim; message: string }>(
