@@ -12,14 +12,24 @@ const serverInfoSchema = vine.compile(
 export type NetherNetServerInfo = Awaited<ReturnType<typeof serverInfoSchema.validate>>
 
 // Depuis Bedrock 26.60, un serveur peut n'exposer que NetherNet et ignorer le ping
-// RakNet : les infos de la liste des serveurs passent par GET /v1/join en HTTPS.
+// RakNet : les infos de la liste des serveurs passent par GET /v1/join, en HTTPS
+// ou en HTTP clair selon le serveur.
 // https://mojang.github.io/bedrock-protocol-docs/guides/nether-net-onboarding-guide/
-export async function pingNetherNet(
+export function pingNetherNet(
   host: string,
   port: number,
   timeout: number
 ): Promise<NetherNetServerInfo> {
-  const res = await fetch(`https://${host}:${port}/v1/join`, {
+  return Promise.any([
+    fetchServerInfo(`https://${host}:${port}/v1/join`, timeout),
+    fetchServerInfo(`http://${host}:${port}/v1/join`, timeout),
+  ]).catch((error: AggregateError) => {
+    throw error.errors[0]
+  })
+}
+
+async function fetchServerInfo(url: string, timeout: number): Promise<NetherNetServerInfo> {
+  const res = await fetch(url, {
     headers: { Accept: 'application/json' },
     redirect: 'error',
     signal: AbortSignal.timeout(timeout),
