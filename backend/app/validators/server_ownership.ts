@@ -10,6 +10,7 @@ const withProtocol = (url: string) => (/^https?:\/\//i.test(url) ? url : `https:
 export const CreateManualClaimValidator = vine.compile(
   vine.object({
     evidence: vine.string().trim().minLength(10).maxLength(2000),
+    discordFriendConfirmed: vine.accepted(),
     evidenceUrl: vine
       .string()
       .trim()

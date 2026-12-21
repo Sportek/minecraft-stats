@@ -8,11 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Check,
   Copy,
+  ExternalLink,
   Globe,
   Loader2,
   MessageSquareText,
@@ -21,6 +23,9 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { TokenMethod, useClaimFlow } from "./use-claim-flow";
+
+const DISCORD_USERNAME = "sportek";
+const DISCORD_PROFILE_URL = "https://discord.com/users/231228861168222216";
 
 interface ClaimServerDialogProps {
   serverId: number;
@@ -238,6 +243,29 @@ const ClaimServerDialog = ({
                     type="url"
                   />
                 </div>
+                <div className="flex flex-col gap-3 rounded-md border border-border bg-secondary/40 p-3">
+                  <p className="text-sm font-medium text-foreground">{t("manual.discordTitle")}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("manual.discordBody", { username: DISCORD_USERNAME })}
+                  </p>
+                  <a
+                    href={DISCORD_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    {t("manual.discordProfile")}
+                  </a>
+                  <label className="flex items-start gap-2 text-sm text-foreground">
+                    <Checkbox
+                      checked={flow.discordFriendConfirmed}
+                      onCheckedChange={(value) => flow.setDiscordFriendConfirmed(value === true)}
+                      className="mt-0.5"
+                    />
+                    <span>{t("manual.discordConfirm", { username: DISCORD_USERNAME })}</span>
+                  </label>
+                </div>
                 <div className="flex gap-2">
                   <Button variant="ghost" onClick={flow.resetToChoose} className="flex-1">
                     {t("back")}
@@ -245,7 +273,11 @@ const ClaimServerDialog = ({
                   <Button
                     variant="accent"
                     onClick={flow.submitManual}
-                    disabled={flow.loading || flow.evidence.trim().length < 10}
+                    disabled={
+                      flow.loading ||
+                      flow.evidence.trim().length < 10 ||
+                      !flow.discordFriendConfirmed
+                    }
                     className="flex-1 gap-2"
                   >
                     {flow.loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserCheck className="h-4 w-4" />}

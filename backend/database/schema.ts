@@ -420,10 +420,12 @@ export class ServerModerationReviewSchema extends BaseModel {
 }
 
 export class ServerOwnershipClaimSchema extends BaseModel {
-  static $columns = ['createdAt', 'evidence', 'evidenceUrl', 'expiresAt', 'id', 'locale', 'method', 'reviewNote', 'reviewedBy', 'serverId', 'status', 'token', 'updatedAt', 'userId', 'verifiedAt'] as const
+  static $columns = ['createdAt', 'discordFriendConfirmed', 'evidence', 'evidenceUrl', 'expiresAt', 'id', 'locale', 'method', 'reviewNote', 'reviewedBy', 'serverId', 'status', 'token', 'updatedAt', 'userId', 'verifiedAt'] as const
   $columns = ServerOwnershipClaimSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
+  @column()
+  declare discordFriendConfirmed: boolean
   @column()
   declare evidence: string | null
   @column()

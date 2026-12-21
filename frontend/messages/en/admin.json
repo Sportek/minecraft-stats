@@ -388,6 +388,8 @@
     "emptyTitle": "No pending requests",
     "emptyDescription": "Manual ownership requests will appear here for review.",
     "viewProof": "View proof",
+    "discordConfirmed": "Discord friend request confirmed by the requester",
+    "discordMissing": "Discord friend request not confirmed",
     "approve": "Approve",
     "reject": "Reject",
     "confirmApprove": "Transfer ownership of “{server}” to {user}?",

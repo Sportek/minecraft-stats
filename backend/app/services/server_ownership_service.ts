@@ -138,6 +138,7 @@ export default class ServerOwnershipService {
       expiresAt: null,
       evidence: null,
       evidenceUrl: null,
+      discordFriendConfirmed: false,
       verifiedAt: null,
       reviewedBy: null,
       reviewNote: null,
@@ -242,7 +243,7 @@ export default class ServerOwnershipService {
   static async submitManualClaim(
     server: Server,
     user: User,
-    data: { evidence: string; evidenceUrl?: string },
+    data: { evidence: string; evidenceUrl?: string; discordFriendConfirmed: boolean },
     locale?: string
   ): Promise<ClaimOutcome> {
     const blocked = this.conflict(server, user)
@@ -252,6 +253,7 @@ export default class ServerOwnershipService {
       method: 'manual',
       evidence: data.evidence,
       evidenceUrl: data.evidenceUrl ?? null,
+      discordFriendConfirmed: data.discordFriendConfirmed,
       locale: locale ?? null,
     })
     await WebhookService.notifyOwnershipClaim(claim, server, user)

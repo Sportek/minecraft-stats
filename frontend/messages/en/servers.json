@@ -176,7 +176,11 @@
       "evidencePlaceholder": "e.g. I'm the server admin, Discord: name#0000, domain email owner@…",
       "urlLabel": "Proof link (optional)",
       "urlPlaceholder": "https://…",
-      "submit": "Send request"
+      "submit": "Send request",
+      "discordTitle": "Prove you own the server's Discord",
+      "discordBody": "Add me as a friend on Discord (@{username}) from the account that administers your server or its Discord, then message me to explain who you are and how you own this server.",
+      "discordProfile": "Open my Discord profile",
+      "discordConfirm": "I sent a friend request to @{username} on Discord and explained how I own this server."
     },
     "pending": {
       "title": "Not verified yet",

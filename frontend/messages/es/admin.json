@@ -388,6 +388,8 @@
     "emptyTitle": "No hay solicitudes pendientes",
     "emptyDescription": "Las solicitudes manuales de propiedad aparecerán aquí para su revisión.",
     "viewProof": "Ver prueba",
+    "discordConfirmed": "Solicitud de amistad de Discord confirmada por el solicitante",
+    "discordMissing": "Solicitud de amistad de Discord no confirmada",
     "approve": "Aprobar",
     "reject": "Rechazar",
     "confirmApprove": "¿Transferir la propiedad de «{server}» a {user}?",

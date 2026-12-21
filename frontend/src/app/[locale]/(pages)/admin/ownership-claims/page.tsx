@@ -127,6 +127,9 @@ const AdminOwnershipClaimsPage = () => {
                     {claim.evidence}
                   </p>
                 )}
+                <Badge variant={claim.discordFriendConfirmed ? "secondary" : "destructive"} className="w-fit">
+                  {claim.discordFriendConfirmed ? t("discordConfirmed") : t("discordMissing")}
+                </Badge>
                 {claim.evidenceUrl && (
                   <a
                     href={externalUrl(claim.evidenceUrl)}
