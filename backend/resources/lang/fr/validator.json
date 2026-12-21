@@ -5,6 +5,7 @@
       "string": "Le champ {field} doit être une chaîne de caractères",
       "email": "Le champ {field} doit être une adresse e-mail valide",
       "number": "Le champ {field} doit être un nombre",
+      "accepted": "Le champ {field} doit être accepté",
       "boolean": "Le champ {field} doit être un booléen",
       "array": "Le champ {field} doit être un tableau",
       "enum": "La valeur sélectionnée pour {field} est invalide",

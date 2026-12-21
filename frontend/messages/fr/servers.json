@@ -176,7 +176,11 @@
       "evidencePlaceholder": "Ex. : Je suis l'admin, Discord : pseudo#0000, e-mail du domaine owner@…",
       "urlLabel": "Lien de preuve (optionnel)",
       "urlPlaceholder": "https://…",
-      "submit": "Envoyer la demande"
+      "submit": "Envoyer la demande",
+      "discordTitle": "Prouvez que vous possédez le Discord du serveur",
+      "discordBody": "Ajoutez-moi en ami sur Discord (@{username}) depuis le compte administrateur de votre serveur ou de son Discord, puis envoyez-moi un message pour m'expliquer qui vous êtes et comment vous possédez ce serveur.",
+      "discordProfile": "Ouvrir mon profil Discord",
+      "discordConfirm": "J'ai envoyé une demande d'ami à @{username} sur Discord et je lui ai expliqué comment je possède ce serveur."
     },
     "pending": {
       "title": "Pas encore vérifié",

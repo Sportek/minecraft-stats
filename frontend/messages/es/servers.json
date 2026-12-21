@@ -176,7 +176,11 @@
       "evidencePlaceholder": "Ej.: Soy el admin, Discord: nombre#0000, correo del dominio owner@…",
       "urlLabel": "Enlace de prueba (opcional)",
       "urlPlaceholder": "https://…",
-      "submit": "Enviar solicitud"
+      "submit": "Enviar solicitud",
+      "discordTitle": "Demuestra que eres dueño del Discord del servidor",
+      "discordBody": "Agrégame como amigo en Discord (@{username}) desde la cuenta que administra tu servidor o su Discord y envíame un mensaje para explicarme quién eres y cómo eres dueño de este servidor.",
+      "discordProfile": "Abrir mi perfil de Discord",
+      "discordConfirm": "Envié una solicitud de amistad a @{username} en Discord y le expliqué cómo soy dueño de este servidor."
     },
     "pending": {
       "title": "Aún no verificado",

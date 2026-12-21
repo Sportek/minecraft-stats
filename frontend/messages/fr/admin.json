@@ -388,6 +388,8 @@
     "emptyTitle": "Aucune demande en attente",
     "emptyDescription": "Les demandes manuelles de propriété apparaîtront ici pour revue.",
     "viewProof": "Voir la preuve",
+    "discordConfirmed": "Demande d'ami Discord confirmée par le demandeur",
+    "discordMissing": "Demande d'ami Discord non confirmée",
     "approve": "Approuver",
     "reject": "Refuser",
     "confirmApprove": "Transférer la propriété de « {server} » à {user} ?",

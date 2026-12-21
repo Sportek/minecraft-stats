@@ -54,7 +54,7 @@ test.group('Demandes de propriété — emails au demandeur', (group) => {
     await ServerOwnershipService.submitManualClaim(
       server,
       requester,
-      { evidence: 'Je suis le propriétaire, voici ma preuve.' },
+      { evidence: 'Je suis le propriétaire, voici ma preuve.', discordFriendConfirmed: true },
       language
     )
     return ServerOwnershipClaim.query()
@@ -71,7 +71,7 @@ test.group('Demandes de propriété — emails au demandeur', (group) => {
       .post(`/api/v1/servers/${server.id}/claim/manual`)
       .bearerToken(await tokenFor(requester))
       .header('Accept-Language', 'fr-FR,fr;q=0.9')
-      .json({ evidence: 'Je suis le propriétaire, voici ma preuve.' })
+      .json({ discordFriendConfirmed: true, evidence: 'Je suis le propriétaire, voici ma preuve.' })
 
     const claim = await ServerOwnershipClaim.query()
       .where('server_id', server.id)

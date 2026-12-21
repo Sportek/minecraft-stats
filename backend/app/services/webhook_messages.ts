@@ -84,7 +84,8 @@ export function ownershipClaimMessage(
     description: lines(
       `**${escapeMarkdown(user.username)}** affirme être le propriétaire de ce serveur.`,
       claim.evidence && `\n${quote(claim.evidence)}`,
-      claim.evidenceUrl && `\n🔗 ${link('Voir la preuve', claim.evidenceUrl)}`
+      claim.evidenceUrl && `\n🔗 ${link('Voir la preuve', claim.evidenceUrl)}`,
+      claim.discordFriendConfirmed && '\n✅ Demande d’ami Discord envoyée'
     ),
     fields: [
       { name: 'Adresse', value: serverAddress(server), inline: true },

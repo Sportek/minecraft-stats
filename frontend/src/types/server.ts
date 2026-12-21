@@ -100,6 +100,7 @@ export interface ServerOwnershipClaim {
   status: OwnershipClaimStatus;
   evidence: string | null;
   evidenceUrl: string | null;
+  discordFriendConfirmed: boolean;
   expiresAt: string | null;
   verifiedAt: string | null;
   reviewNote: string | null;
@@ -134,6 +135,7 @@ export interface AdminOwnershipClaim {
   status: OwnershipClaimStatus;
   evidence: string | null;
   evidenceUrl: string | null;
+  discordFriendConfirmed: boolean;
   createdAt: string;
   server: Server;
   user: { id: number; username: string; email: string; avatarUrl: string | null };
