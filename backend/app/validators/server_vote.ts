@@ -11,7 +11,7 @@ const username = () =>
  * Validateur d'un vote de serveur. `username` est un pseudo Minecraft non vérifié
  * auprès de Mojang (serveurs crack, Bedrock) ; `visitorId` est l'UUID anonyme du
  * visiteur tracké ; `acceptedTerms` doit valoir `true` (le contrôleur le refuse
- * sinon) et vaut consentement RGPD ; `turnstileToken` est vérifié côté serveur
+ * sinon) ; `turnstileToken` est vérifié côté serveur
  * quand le captcha est activé.
  */
 export const CreateServerVoteValidator = vine.compile(

@@ -4,6 +4,7 @@ import Visitor from '#models/visitor'
 import VoteService from '#services/vote_service'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { test } from '@japa/runner'
+import { DateTime } from 'luxon'
 import { randomUUID } from 'node:crypto'
 
 // Pseudo au format valide mais très improbablement un vrai compte Mojang :
@@ -195,5 +196,28 @@ test.group('Server votes', (group) => {
     second.assertStatus(429)
 
     assert.isNull(await Visitor.findBy('uuid', blockedVisitorId))
+  })
+})
+
+test.group('Server votes — conservation', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  test('anonymise les votes de plus de 90 jours', async ({ assert }) => {
+    const server = await createServer()
+    const vote = (username: string) =>
+      ServerVote.create({ serverId: server.id, username, ipHash: 'a'.repeat(64), country: 'CA' })
+    const old = await vote('Ancien')
+    const recent = await vote('Recent')
+    await ServerVote.query()
+      .where('id', old.id)
+      .update({ created_at: DateTime.now().minus({ days: 91 }).toSQL() })
+
+    assert.equal(await VoteService.anonymizeExpired(), 1)
+    assert.equal(await VoteService.anonymizeExpired(), 0)
+
+    await old.refresh()
+    await recent.refresh()
+    assert.include(old, { username: '', ipHash: null, country: 'CA' })
+    assert.equal(recent.username, 'Recent')
   })
 })

@@ -8,7 +8,7 @@
   "dialogDescription": "Enter your Minecraft username. You can vote once every 90 minutes, no account needed.",
   "usernameLabel": "Minecraft username",
   "usernamePlaceholder": "e.g. Notch",
-  "termsLabel": "I accept the <link>terms of use</link>, which enables analytics tracking.",
+  "termsLabel": "I accept the <link>terms of use</link>.",
   "errors": {
     "termsRequired": "You must accept the terms of use to vote.",
     "captcha": "Please complete the anti-bot check.",

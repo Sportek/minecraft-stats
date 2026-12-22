@@ -53,7 +53,7 @@
     },
     "eyebrow": "Legal",
     "title": "Terms of Service",
-    "lastUpdated": "Last updated: June 2, 2024",
+    "lastUpdated": "Last updated: December 22, 2026",
     "legalInfo": {
       "title": "1. Legal Information",
       "body": "This website is published by Gabriel Landry. For any question or complaint, you can contact us by email at: <mail>legal@minecraft-stats.com</mail>."
@@ -98,9 +98,9 @@
       "title": "11. Server votes",
       "intro": "You can vote for a server without creating an account, using only your Minecraft username. By voting, you agree to the following:",
       "item1": "A vote is limited to once every 90 minutes per server (enforced by username, IP fingerprint and visitor identifier).",
-      "item2": "Data tied to the vote is retained: the Minecraft username you enter, a non-reversible fingerprint of your IP address, an anonymous visitor identifier and a country code. Your username may be enriched via the public Mojang API (UUID and rendered head).",
-      "item3": "Your vote is linked to your anonymous visitor identifier, and to your account if you are signed in.",
-      "consent": "Ticking the terms acceptance box when voting constitutes consent to the analytics tracking described in our <link>Privacy Policy</link>. You can withdraw this consent at any time via the consent banner."
+      "item2": "Vote data is stored: the Minecraft username you enter, a non-reversible fingerprint of your IP address, the anonymous visitor identifier and the country code. Your username may be enriched through Mojang's public API (UUID and head render). After 90 days the vote is anonymized: only its date and country code are kept.",
+      "item3": "Your vote is linked to your anonymous visitor identifier, and to your account if you are signed in. If the server has enabled vote rewards, your username (and UUID when known) is sent to it.",
+      "consent": "Voting is not consent to analytics: that consent is only given through the consent banner, as described in our <link>Privacy Policy</link>."
     },
     "intellectualProperty": {
       "title": "5. Intellectual Property",
@@ -142,7 +142,7 @@
     },
     "eyebrow": "Legal",
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: June 24, 2026",
+    "lastUpdated": "Last updated: December 22, 2026",
     "overview": {
       "title": "Overview",
       "body": "Minecraft Stats is a free, open-source platform for tracking Minecraft server statistics. We try to collect as little personal data as possible and to be transparent about what we do collect. This policy explains what data we process, why, and the rights you have over it. It complements our <link>Terms of Service</link>."
@@ -166,7 +166,7 @@
     },
     "cookies": {
       "title": "Cookies and Local Storage",
-      "body": "We use browser local storage to keep you signed in, to remember your analytics consent choice, and — once you have consented — to store the anonymous visitor identifier used by our first-party analytics. Our third-party providers (analytics and advertising) may also set cookies or similar identifiers on your device. You can control or delete cookies and local storage through your browser settings, and you can manage advertising preferences as described below. Disabling some of these may affect how parts of the site work."
+      "body": "We use browser local storage to keep you signed in, to remember your analytics consent choice, and — once you have consented — to store the anonymous visitor identifier used by our first-party analytics. Our third-party providers (analytics and advertising) may also set cookies or similar identifiers on your device. You can control or delete cookies and local storage through your browser settings, and you can manage advertising preferences as described below. Disabling some of these may affect how parts of the site work. If you vote, the anonymous visitor identifier is also created, even without that consent, to limit abusive voting."
     },
     "firstParty": {
       "title": "First-Party Analytics",
@@ -181,7 +181,7 @@
       "whatItem3": "An approximate country, derived from your connection.",
       "whatItem4": "A hashed, non-reversible form of your IP address. We never store your IP address in clear text; the hash only lets us group visits from the same connection without keeping the address itself.",
       "consentTitle": "Consent",
-      "consentBody": "You opt in to the detailed analytics above through the consent banner shown on your first visit, or by accepting the terms of use when you vote for a server (in which case your vote is linked to your anonymous visitor identifier). If you decline, we do not record those detailed events — only the anonymous aggregate count described earlier continues. You can change your mind at any time by clearing your browser's local storage for this site, which also resets your anonymous visitor identifier.",
+      "consentBody": "You consent to the detailed analytics above through the consent banner shown on your first visit. Voting for a server does not count as consent. If you decline, we do not record these detailed events — only the anonymous aggregate count described earlier continues. You can change your mind at any time by clearing your browser's local storage for this site, which also resets your anonymous visitor identifier.",
       "linkTitle": "Link with your account",
       "linkBody": "If you are signed in, we may associate your anonymous visits with your account so we can understand usage by logged-in members. A single device or connection can be linked to more than one account, and a single account to several devices. You can request deletion of this data at any time (see Your Rights below).",
       "retentionTitle": "Retention",
@@ -210,7 +210,7 @@
     },
     "retention": {
       "title": "Data Retention",
-      "body": "We keep your personal data for as long as your account is active and the services are provided. If you delete your account or ask us to remove your data, we will delete it unless we are required to retain it for legal reasons. First-party analytics page-view records are deleted after 90 days, as described above. Aggregate, anonymized statistics may be kept indefinitely."
+      "body": "We keep your personal data for as long as your account is active and the services are provided. If you delete your account or ask us to remove your data, we will delete it unless we are required to retain it for legal reasons. First-party analytics page-view records are deleted after 90 days, as described above. Aggregate, anonymized statistics may be kept indefinitely. Votes are anonymized after 90 days (username, UUID, IP address fingerprint, visitor identifier and the link to your account are erased)."
     },
     "rights": {
       "title": "Your Rights",
