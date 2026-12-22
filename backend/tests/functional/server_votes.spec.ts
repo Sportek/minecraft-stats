@@ -12,13 +12,8 @@ function fakeUsername() {
   return `test_${randomUUID().replace(/-/g, '').slice(0, 8)}`
 }
 
-async function createServer() {
-  return Server.create({
-    name: 'Test Vote Server',
-    address: 'vote.test.example.com',
-    port: 25565,
-    type: 'java',
-  })
+async function createServer(type: 'java' | 'bedrock' = 'java', address = 'vote.test.example.com') {
+  return Server.create({ name: 'Test Vote Server', address, port: 25565, type })
 }
 
 test.group('Server votes', (group) => {
@@ -156,9 +151,7 @@ test.group('Server votes', (group) => {
   })
 
   test('accepte un gamertag avec espaces sur un serveur Bedrock seulement', async ({ client }) => {
-    const bedrock = await createServer()
-    bedrock.type = 'bedrock'
-    await bedrock.save()
+    const bedrock = await createServer('bedrock', 'bedrock.test.example.com')
     const java = await createServer()
     const payload = { username: 'Test Gamer 42', visitorId: randomUUID(), acceptedTerms: true }
 
