@@ -6,7 +6,6 @@ import TurnstileService from '#services/turnstile_service'
 import VoteService from '#services/vote_service'
 import { CreateServerVoteValidator, ServerVoteStatusValidator } from '#validators/server_vote'
 import type { HttpContext } from '@adonisjs/core/http'
-import { DateTime } from 'luxon'
 
 export default class ServerVotesController {
   /**
@@ -14,7 +13,7 @@ export default class ServerVotesController {
    * @operationId voteForServer
    * @tag SERVERS
    * @summary Vote for a server
-   * @description Registers an anonymous vote for a server. The voter only supplies a Minecraft username; no account is required. Accepting the terms (`acceptedTerms: true`) is mandatory and also grants tracking consent. A voter may vote once per server every 90 minutes (enforced across the tracked visitor, the hashed IP and the username). When enabled, a Cloudflare Turnstile token is verified. The vote is linked to the tracked visitor, and to the logged-in account when authenticated. The Minecraft username is enriched best-effort via Mojang (UUID + self-hosted head). Publicly accessible.
+   * @description Registers an anonymous vote for a server. The voter only supplies a Minecraft username; no account is required. Accepting the terms (`acceptedTerms: true`) is mandatory and also grants tracking consent. A voter may vote once per server every 90 minutes (enforced across the tracked visitor, the hashed network and the username), and a network (IPv4 address or IPv6 /64) is limited to 5 votes per server over 24 hours. When enabled, a Cloudflare Turnstile token is verified. The vote is linked to the tracked visitor, and to the logged-in account when authenticated. The Minecraft username is enriched best-effort via Mojang (UUID + self-hosted head). Publicly accessible.
    * @paramPath serverId - Server id - @type(number) @example(42) @required
    * @requestBody <CreateServerVoteValidator>
    * @responseBody 200 - {"voteCount": 128, "monthlyVoteCount": 12, "nextVoteAt": "2026-07-04T13:30:00.000Z", "player": {"username": "Notch", "uuid": "069a79f444e94726a5befca90e38aaf5", "headPath": "/images/heads/069a79f444e94726a5befca90e38aaf5"}}
@@ -51,7 +50,7 @@ export default class ServerVotesController {
     // Endpoint public : on lit l'utilisateur s'il est connecté, sans l'imposer.
     await auth.check()
 
-    const ipHash = AnalyticsService.hashIp(ip)
+    const ipHash = AnalyticsService.hashNetwork(ip)
     const country = AnalyticsService.normalizeCountry(request.header('CF-IPCountry'))
     const userAgent = request.header('user-agent') ?? null
 
@@ -96,12 +95,15 @@ export default class ServerVotesController {
       })
     }
 
-    const monthlyVoteCount = await VoteService.monthlyCount(server.id)
+    const [monthlyVoteCount, next] = await Promise.all([
+      VoteService.monthlyCount(server.id),
+      VoteService.checkCooldown(server.id, { visitorPk, ipHash, username: player.username }),
+    ])
 
     return response.ok({
       voteCount: result.voteCount,
       monthlyVoteCount,
-      nextVoteAt: DateTime.now().plus({ minutes: VoteService.COOLDOWN_MINUTES }).toISO(),
+      nextVoteAt: next.nextVoteAt?.toISO() ?? null,
       player,
     })
   }
@@ -131,7 +133,7 @@ export default class ServerVotesController {
     const { visitorId, username } = await request.validateUsing(ServerVoteStatusValidator, {
       data: request.qs(),
     })
-    const ipHash = AnalyticsService.hashIp(AnalyticsService.realIp(request))
+    const ipHash = AnalyticsService.hashNetwork(AnalyticsService.realIp(request))
 
     const visitor = visitorId ? await Visitor.findBy('uuid', visitorId) : null
     const [cooldown, monthlyVoteCount] = await Promise.all([

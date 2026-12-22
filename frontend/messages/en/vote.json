@@ -5,7 +5,7 @@
   "alreadyVoted": "Already voted",
   "nextVoteIn": "Next vote in {time}",
   "dialogTitle": "Vote for {name}",
-  "dialogDescription": "Enter your Minecraft username. You can vote once every 90 minutes, no account needed.",
+  "dialogDescription": "Enter your Minecraft username. You can vote once every 90 minutes (5 times a day at most per network), no account needed.",
   "usernameLabel": "Minecraft username",
   "usernamePlaceholder": "e.g. Notch",
   "termsLabel": "I accept the <link>terms of use</link>, which enables analytics tracking.",

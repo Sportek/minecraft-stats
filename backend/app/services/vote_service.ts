@@ -35,21 +35,55 @@ type RecordResult =
 export default class VoteService {
   // Un même votant ne peut voter qu'une fois par serveur toutes les 90 minutes.
   static readonly COOLDOWN_MINUTES = 90
+  // Par serveur et par réseau (IPv4, ou /64 IPv6), sur 24 h glissantes.
+  static readonly DAILY_NETWORK_LIMIT = 5
 
   /**
-   * Vérifie qu'aucun vote ne bloque le votant pour ce serveur dans les 90 dernières
-   * minutes. Un vote bloque s'il partage le visiteur, l'IP hashée ou le pseudo —
-   * chacun étant contournable seul, mais pas les trois ensemble.
+   * Bloque le votant si son réseau a atteint le plafond quotidien, ou si un vote des
+   * 90 dernières minutes partage son visiteur, son réseau ou son pseudo.
    */
   static async checkCooldown(
     serverId: number,
-    { visitorPk, ipHash, username }: VoterIdentity,
+    voter: VoterIdentity,
     client?: TransactionClientContract
   ): Promise<CooldownResult> {
+    const blockedUntil = [
+      await this.cooldownEnd(serverId, voter, client),
+      await this.dailyLimitEnd(serverId, voter.ipHash, client),
+    ].filter((date) => date !== null)
+
+    if (blockedUntil.length === 0) return { allowed: true, nextVoteAt: null }
+
+    return { allowed: false, nextVoteAt: DateTime.max(...blockedUntil) ?? null }
+  }
+
+  private static async dailyLimitEnd(
+    serverId: number,
+    ipHash: string | null,
+    client?: TransactionClientContract
+  ): Promise<DateTime | null> {
+    if (ipHash === null) return null
+
+    const votes = await ServerVote.query({ client })
+      .where('server_id', serverId)
+      .where('ip_hash', ipHash)
+      .where('created_at', '>=', DateTime.now().minus({ hours: 24 }).toSQL())
+      .orderBy('created_at', 'desc')
+      .limit(this.DAILY_NETWORK_LIMIT)
+
+    if (votes.length < this.DAILY_NETWORK_LIMIT) return null
+    return votes[votes.length - 1].createdAt.plus({ hours: 24 })
+  }
+
+  private static async cooldownEnd(
+    serverId: number,
+    { visitorPk, ipHash, username }: VoterIdentity,
+    client?: TransactionClientContract
+  ): Promise<DateTime | null> {
     // Sans aucun identifiant, il n'y a rien à bloquer (ne peut pas arriver au vote,
     // possible sur `status` avant tout tracking).
     if (visitorPk === null && ipHash === null && username === null) {
-      return { allowed: true, nextVoteAt: null }
+      return null
     }
 
     const threshold = DateTime.now().minus({ minutes: this.COOLDOWN_MINUTES })
@@ -67,12 +101,7 @@ export default class VoteService {
       .orderBy('created_at', 'desc')
       .first()
 
-    if (!lastVote) return { allowed: true, nextVoteAt: null }
-
-    return {
-      allowed: false,
-      nextVoteAt: lastVote.createdAt.plus({ minutes: this.COOLDOWN_MINUTES }),
-    }
+    return lastVote?.createdAt.plus({ minutes: this.COOLDOWN_MINUTES }) ?? null
   }
 
   /**
@@ -83,6 +112,7 @@ export default class VoteService {
     const startOfMonth = DateTime.now().startOf('month')
     const result = await ServerVote.query()
       .where('server_id', serverId)
+      .whereNull('invalidated_at')
       .where('created_at', '>=', startOfMonth.toSQL())
       .count('* as total')
 

@@ -101,6 +101,7 @@ export default class ServerListingService {
               SELECT count(*) FROM server_votes sv
               WHERE sv.server_id = servers.id
                 AND sv.created_at >= ?
+                AND sv.invalidated_at IS NULL
             ) as monthly_vote_count`,
             [monthStart]
           )
