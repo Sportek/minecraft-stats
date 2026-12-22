@@ -1,18 +1,22 @@
 import vine from '@vinejs/vine'
 
+// Autorise le préfixe « . » de Floodgate et les espaces des gamertags Bedrock.
+const username = () =>
+  vine
+    .string()
+    .trim()
+    .regex(/^\.?[\w ]{3,16}$/)
+
 /**
- * Validateur d'un vote de serveur. `username` est un pseudo Minecraft (3-16
- * caractères alphanumériques + underscore) ; `visitorId` est l'UUID anonyme du
+ * Validateur d'un vote de serveur. `username` est un pseudo Minecraft non vérifié
+ * auprès de Mojang (serveurs crack, Bedrock) ; `visitorId` est l'UUID anonyme du
  * visiteur tracké ; `acceptedTerms` doit valoir `true` (le contrôleur le refuse
  * sinon) et vaut consentement RGPD ; `turnstileToken` est vérifié côté serveur
  * quand le captcha est activé.
  */
 export const CreateServerVoteValidator = vine.compile(
   vine.object({
-    username: vine
-      .string()
-      .trim()
-      .regex(/^\w{3,16}$/),
+    username: username(),
     visitorId: vine.string().uuid(),
     acceptedTerms: vine.boolean(),
     turnstileToken: vine.string().optional(),
@@ -27,5 +31,6 @@ export const CreateServerVoteValidator = vine.compile(
 export const ServerVoteStatusValidator = vine.compile(
   vine.object({
     visitorId: vine.string().uuid().optional(),
+    username: username().optional(),
   })
 )
