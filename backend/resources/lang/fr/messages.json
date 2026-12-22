@@ -116,5 +116,9 @@
   },
   "serverCategories": {
     "unauthorized": "Non autorisé"
+  },
+  "voteRewards": {
+    "ownerOnly": "Vérifiez la propriété de ce serveur pour configurer les récompenses de vote.",
+    "tokenRequired": "Le jeton Votifier est requis."
   }
 }

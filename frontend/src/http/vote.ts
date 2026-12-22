@@ -96,3 +96,38 @@ export const moderateVotes = (selection: VoteSelection, invalidated: boolean, to
     token,
     body: { ...selection, invalidated },
   });
+
+/* --- Propriétaire vérifié : récompenses de vote --- */
+
+interface DeliveryStatus {
+  lastSentAt: string | null;
+  lastError: string | null;
+}
+
+export interface VoteRewardSettings {
+  webhook: (DeliveryStatus & { url: string }) | null;
+  votifier: (DeliveryStatus & { host: string; port: number }) | null;
+}
+
+export interface VoteRewardInput {
+  webhookUrl: string | null;
+  votifierHost: string | null;
+  votifierPort: number | null;
+  votifierToken?: string;
+  regenerateSecret?: boolean;
+}
+
+export const getVoteRewards = (serverId: number, token: string) =>
+  apiFetch<VoteRewardSettings>(`/servers/${serverId}/vote-rewards`, { token });
+
+export const updateVoteRewards = (serverId: number, input: VoteRewardInput, token: string) =>
+  apiFetch<VoteRewardSettings & { webhookSecret: string | null }>(
+    `/servers/${serverId}/vote-rewards`,
+    { method: "PUT", token, body: input }
+  );
+
+export const testVoteRewards = (serverId: number, token: string) =>
+  apiFetch<VoteRewardSettings>(`/servers/${serverId}/vote-rewards/test`, {
+    method: "POST",
+    token,
+  });

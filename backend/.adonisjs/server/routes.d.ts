@@ -14,6 +14,9 @@ export type ScannedRoutes = {
     'servers.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.update_visibility': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -125,6 +128,7 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -175,6 +179,7 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -221,6 +226,7 @@ export type ScannedRoutes = {
   POST: {
     'servers.store': { paramsTuple?: []; params?: {} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_reports.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.start_motd': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -266,6 +272,7 @@ export type ScannedRoutes = {
   }
   PUT: {
     'servers.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'categories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

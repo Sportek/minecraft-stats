@@ -3,6 +3,7 @@ import Visitor from '#models/visitor'
 import AnalyticsService from '#services/analytics_service'
 import MinecraftSkinService from '#services/minecraft_skin_service'
 import TurnstileService from '#services/turnstile_service'
+import VoteRewardService from '#services/vote_reward_service'
 import VoteService from '#services/vote_service'
 import { CreateServerVoteValidator, ServerVoteStatusValidator } from '#validators/server_vote'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -94,6 +95,13 @@ export default class ServerVotesController {
         nextVoteAt: result.nextVoteAt?.toISO() ?? null,
       })
     }
+
+    // Sans `await` : le votant n'attend pas le serveur Minecraft.
+    void VoteRewardService.dispatch(server, {
+      id: result.voteId,
+      username: player.username,
+      uuid: player.uuid,
+    })
 
     const [monthlyVoteCount, next] = await Promise.all([
       VoteService.monthlyCount(server.id),

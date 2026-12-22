@@ -22,6 +22,11 @@ export default class ServerPolicy extends BasePolicy {
     return server.userId === user.id && server.ownerVerifiedAt !== null
   }
 
+  // Les votes partent vers les adresses réglées ici : même un admin ne les change pas.
+  async manageVoteRewards(user: User, server: Server): Promise<AuthorizerResponse> {
+    return server.userId === user.id && server.ownerVerifiedAt !== null
+  }
+
   async updateImage(user: User, server: Server): Promise<AuthorizerResponse> {
     if (user.role === 'admin') return true
     return server.userId === user.id && server.ownerVerifiedAt !== null

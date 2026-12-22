@@ -5,6 +5,7 @@ import ServerBoostVerdict from "@/components/admin/server-boost-verdict";
 import EditServerForm from "@/components/form/edit-server-form";
 import Loader from "@/components/loader";
 import ServerEditHero from "@/components/serveur/server-edit-hero";
+import VoteRewardsCard from "@/components/serveur/vote-rewards-card";
 import { useAuth } from "@/contexts/auth";
 import { Category, Server, ServerStat } from "@/types/server";
 import { Icon } from "@iconify/react/dist/iconify.js";
@@ -53,6 +54,10 @@ const ServerEditPage = () => {
           <EditServerForm server={server.server} serverCategories={server.categories} updateServer={mutate} />
         </div>
       </section>
+
+      {user && server.server.user?.id === user.id && server.server.ownerVerifiedAt !== null && (
+        <VoteRewardsCard serverId={server.server.id} />
+      )}
 
       {user?.role === "admin" && <ServerBoostVerdict server={server.server} onSaved={mutate} />}
     </DashboardLayout>

@@ -19,6 +19,7 @@ export const controllers = {
   ServerModeration: () => import('#controllers/server_moderation_controller'),
   ServerOwnership: () => import('#controllers/server_ownership_controller'),
   ServerReports: () => import('#controllers/server_reports_controller'),
+  ServerVoteRewards: () => import('#controllers/server_vote_rewards_controller'),
   ServerVotes: () => import('#controllers/server_votes_controller'),
   Servers: () => import('#controllers/servers_controller'),
   Stats: () => import('#controllers/stats_controller'),
