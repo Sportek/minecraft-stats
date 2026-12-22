@@ -37,6 +37,7 @@
     "duplicate": "Ce serveur semble déjà être référencé sur Minecraft Stats.",
     "notFound": "Serveur introuvable",
     "alreadyVoted": "Vous avez déjà voté pour ce serveur. Revenez plus tard.",
+    "invalidUsername": "Le format du pseudo est invalide.",
     "termsRequired": "Vous devez accepter les conditions d'utilisation pour voter.",
     "captchaFailed": "Échec de la vérification anti-robot. Veuillez réessayer.",
     "hidden": "Ce serveur a choisi de ne pas être référencé sur Minecraft Stats.",

@@ -37,6 +37,7 @@
     "duplicate": "This server appears to already be listed on Minecraft Stats.",
     "notFound": "Server not found",
     "alreadyVoted": "You have already voted for this server. Come back later.",
+    "invalidUsername": "Invalid username format.",
     "termsRequired": "You must accept the terms of use to vote.",
     "captchaFailed": "Anti-bot verification failed. Please try again.",
     "hidden": "This server has chosen not to be listed on Minecraft Stats.",

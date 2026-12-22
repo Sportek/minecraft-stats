@@ -88,6 +88,18 @@ export default class MinecraftSkinService {
    * null` si Mojang ne connaît pas le pseudo (le front affiche alors un repli).
    */
   static async resolveAndCache(username: string): Promise<ResolvedPlayer> {
+    try {
+      return await this.resolveAndStore(username)
+    } catch (error) {
+      logger.warn(
+        { username, err: error instanceof Error ? error.message : String(error) },
+        'MOJANG: failed to cache player'
+      )
+      return { uuid: null, username, headPath: null }
+    }
+  }
+
+  private static async resolveAndStore(username: string): Promise<ResolvedPlayer> {
     const profile = await this.resolveProfile(username)
     if (!profile) return { uuid: null, username, headPath: null }
 

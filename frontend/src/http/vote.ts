@@ -48,7 +48,8 @@ export const submitVote = (serverId: number, input: SubmitVoteInput): Promise<Vo
  * Indique si le visiteur peut voter maintenant pour ce serveur (cooldown), la
  * date du prochain vote possible et le total de votes. Pilote l'état du bouton.
  */
-export const getVoteStatus = (serverId: number, visitorId: string): Promise<VoteStatus> => {
+export const getVoteStatus = (serverId: number, visitorId: string, username?: string): Promise<VoteStatus> => {
   const params = new URLSearchParams({ visitorId });
+  if (username && username.trim().length >= 3) params.set("username", username.trim());
   return apiFetch<VoteStatus>(`/servers/${serverId}/vote-status?${params.toString()}`);
 };

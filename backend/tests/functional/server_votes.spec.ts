@@ -1,5 +1,6 @@
 import Server from '#models/server'
 import ServerVote from '#models/server_vote'
+import Visitor from '#models/visitor'
 import VoteService from '#services/vote_service'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { test } from '@japa/runner'
@@ -152,5 +153,54 @@ test.group('Server votes', (group) => {
       .get(`/api/v1/servers/${server.id}/vote-status`)
       .qs({ visitorId: 'pas-un-uuid' })
     response.assertStatus(422)
+  })
+
+  test('accepte un gamertag avec espaces sur un serveur Bedrock seulement', async ({ client }) => {
+    const bedrock = await createServer()
+    bedrock.type = 'bedrock'
+    await bedrock.save()
+    const java = await createServer()
+    const payload = { username: 'Test Gamer 42', visitorId: randomUUID(), acceptedTerms: true }
+
+    const accepted = await client.post(`/api/v1/servers/${bedrock.id}/vote`).json(payload)
+    accepted.assertStatus(200)
+
+    const refused = await client.post(`/api/v1/servers/${java.id}/vote`).json(payload)
+    refused.assertStatus(422)
+  })
+
+  test('vote-status tient compte du pseudo', async ({ client }) => {
+    const server = await createServer()
+    const username = fakeUsername()
+
+    const vote = await client
+      .post(`/api/v1/servers/${server.id}/vote`)
+      .json({ username, visitorId: randomUUID(), acceptedTerms: true })
+    vote.assertStatus(200)
+
+    const status = await client
+      .get(`/api/v1/servers/${server.id}/vote-status`)
+      .header('CF-Connecting-IP', '198.51.100.7')
+      .qs({ visitorId: randomUUID(), username })
+    status.assertStatus(200)
+    status.assertBodyContains({ canVote: false })
+  })
+
+  test('un vote refusé par le cooldown ne crée pas de visiteur', async ({ client, assert }) => {
+    const server = await createServer()
+    const username = fakeUsername()
+    const blockedVisitorId = randomUUID()
+
+    const first = await client
+      .post(`/api/v1/servers/${server.id}/vote`)
+      .json({ username, visitorId: randomUUID(), acceptedTerms: true })
+    first.assertStatus(200)
+
+    const second = await client
+      .post(`/api/v1/servers/${server.id}/vote`)
+      .json({ username, visitorId: blockedVisitorId, acceptedTerms: true })
+    second.assertStatus(429)
+
+    assert.isNull(await Visitor.findBy('uuid', blockedVisitorId))
   })
 })

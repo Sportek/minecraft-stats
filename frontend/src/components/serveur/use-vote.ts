@@ -54,13 +54,15 @@ export function useVote(serverId: number, initialVoteCount: number) {
   const needsTerms = consent !== "granted";
 
   useEffect(() => {
-    setUsername(localStorage.getItem(USERNAME_KEY) ?? "");
+    const savedUsername = localStorage.getItem(USERNAME_KEY) ?? "";
+    setUsername(savedUsername);
 
     const visitorId = getVisitorId();
     if (!visitorId) return;
 
-    getVoteStatus(serverId, visitorId)
+    getVoteStatus(serverId, visitorId, savedUsername)
       .then((status) => {
+        setNow(Date.now());
         setCanVote(status.canVote);
         setNextVoteAt(status.nextVoteAt);
         setTotal(status.voteCount);
@@ -109,6 +111,7 @@ export function useVote(serverId: number, initialVoteCount: number) {
       if (needsTerms) grant();
       localStorage.setItem(USERNAME_KEY, username);
 
+      setNow(Date.now());
       setResult(voteResult);
       setHeadError(false);
       setTotal(voteResult.voteCount);
@@ -124,8 +127,9 @@ export function useVote(serverId: number, initialVoteCount: number) {
         description: error instanceof Error ? error.message : t("errors.generic"),
       });
       // Un 429 signifie qu'on est désormais en cooldown : on resynchronise l'état.
-      const status = await getVoteStatus(serverId, visitorId).catch(() => null);
+      const status = await getVoteStatus(serverId, visitorId, username).catch(() => null);
       if (status && !status.canVote) {
+        setNow(Date.now());
         setCanVote(false);
         setNextVoteAt(status.nextVoteAt);
       }

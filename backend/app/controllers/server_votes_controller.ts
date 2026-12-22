@@ -36,6 +36,12 @@ export default class ServerVotesController {
       return response.badRequest({ message: i18n.t('messages.servers.termsRequired') })
     }
 
+    if (server.type === 'java' && username.includes(' ')) {
+      return response.unprocessableEntity({
+        errors: [{ field: 'username', message: i18n.t('messages.servers.invalidUsername') }],
+      })
+    }
+
     const ip = AnalyticsService.realIp(request)
 
     if (!(await TurnstileService.verify(turnstileToken, ip ?? undefined))) {
@@ -49,12 +55,14 @@ export default class ServerVotesController {
     const country = AnalyticsService.normalizeCountry(request.header('CF-IPCountry'))
     const userAgent = request.header('user-agent') ?? null
 
-    // Lie le vote au visiteur tracké (upsert de la ligne `visitors`).
-    const visitorPk = await AnalyticsService.ensureVisitor(visitorId, { ip, userAgent, country })
-
     // Pré-check hors transaction : évite l'appel Mojang (jusqu'à 5 s) quand le
     // votant est déjà en cooldown. Le check faisant foi est celui de `record()`.
-    const cooldown = await VoteService.checkCooldown(server.id, { visitorPk, ipHash, username })
+    const knownVisitor = await Visitor.findBy('uuid', visitorId)
+    const cooldown = await VoteService.checkCooldown(server.id, {
+      visitorPk: knownVisitor?.id ?? null,
+      ipHash,
+      username,
+    })
     if (!cooldown.allowed) {
       return response.tooManyRequests({
         message: i18n.t('messages.servers.alreadyVoted'),
@@ -62,7 +70,13 @@ export default class ServerVotesController {
       })
     }
 
-    const player = await MinecraftSkinService.resolveAndCache(username)
+    const visitorPk = await AnalyticsService.ensureVisitor(visitorId, { ip, userAgent, country })
+
+    // Simple enrichissement (casse, tête) : un pseudo inconnu de Mojang vote quand même.
+    const player =
+      server.type === 'java' && /^\w+$/.test(username)
+        ? await MinecraftSkinService.resolveAndCache(username)
+        : { uuid: null, username, headPath: null }
 
     const result = await VoteService.record({
       serverId: server.id,
@@ -97,9 +111,10 @@ export default class ServerVotesController {
    * @operationId serverVoteStatus
    * @tag SERVERS
    * @summary Whether the current visitor can vote for a server
-   * @description Returns whether the visitor (identified by the anonymous `visitorId` and the request IP) is currently allowed to vote for this server, when the next vote will be possible, and the server's total vote count. Used to drive the vote button's cooldown state. Publicly accessible.
+   * @description Returns whether the visitor (identified by the anonymous `visitorId`, the request IP and the optional `username`) is currently allowed to vote for this server, when the next vote will be possible, and the server's total vote count. Used to drive the vote button's cooldown state. Publicly accessible.
    * @paramPath serverId - Server id - @type(number) @example(42) @required
    * @paramQuery visitorId - Anonymous visitor UUID - @type(string) @example(f47ac10b-58cc-4372-a567-0e02b2c3d479)
+   * @paramQuery username - Minecraft username - @type(string) @example(Notch)
    * @responseBody 200 - {"canVote": false, "nextVoteAt": "2026-07-04T13:30:00.000Z", "voteCount": 128, "monthlyVoteCount": 12}
    * @responseBody 404 - {"message": "Server not found"}
    * @responseBody 422 - {"errors": [{"message": "The visitorId field must be a valid UUID", "field": "visitorId", "rule": "uuid"}]}
@@ -113,7 +128,7 @@ export default class ServerVotesController {
       return response.notFound({ message: i18n.t('messages.servers.notFound') })
     }
 
-    const { visitorId } = await request.validateUsing(ServerVoteStatusValidator, {
+    const { visitorId, username } = await request.validateUsing(ServerVoteStatusValidator, {
       data: request.qs(),
     })
     const ipHash = AnalyticsService.hashIp(AnalyticsService.realIp(request))
@@ -123,7 +138,7 @@ export default class ServerVotesController {
       VoteService.checkCooldown(server.id, {
         visitorPk: visitor?.id ?? null,
         ipHash,
-        username: null,
+        username: username ?? null,
       }),
       VoteService.monthlyCount(server.id),
     ])
