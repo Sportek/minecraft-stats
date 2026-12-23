@@ -97,7 +97,7 @@
     "voting": {
       "title": "11. Votes pour les serveurs",
       "intro": "Vous pouvez voter pour un serveur sans créer de compte, en indiquant seulement votre pseudo Minecraft. En votant, vous acceptez ce qui suit :",
-      "item1": "Un vote est limité à une fois toutes les 90 minutes par serveur (contrôle par pseudo, empreinte d'adresse IP et identifiant de visiteur) et à 5 fois par jour par réseau.",
+      "item1": "Un vote est limité à une fois toutes les 90 minutes par serveur (contrôle par pseudo, empreinte d'adresse IP et identifiant de visiteur).",
       "item2": "Les données liées au vote sont conservées : pseudo Minecraft saisi, empreinte non réversible de votre adresse IP, identifiant anonyme de visiteur et code pays. Votre pseudo peut être enrichi via l'API publique Mojang (UUID et rendu de votre tête).",
       "item3": "Votre vote est rattaché à votre identifiant de visiteur anonyme, et à votre compte si vous êtes connecté.",
       "consent": "Cocher la case d'acceptation des conditions lors d'un vote vaut consentement au suivi statistique décrit dans notre <link>Politique de confidentialité</link>. Vous pouvez retirer ce consentement à tout moment via la bannière de consentement."

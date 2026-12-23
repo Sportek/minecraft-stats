@@ -79,9 +79,9 @@ test.group('Vote limits', (group) => {
     otherNetwork.assertStatus(200)
   })
 
-  test('plafonne les votes d’un réseau sur 24 h', async ({ client, assert }) => {
+  test('n’impose aucun plafond quotidien passé le délai', async ({ client }) => {
     const server = await createServer()
-    const votes = await createVotes(server.id, '198.51.100.20', VoteService.DAILY_NETWORK_LIMIT)
+    const votes = await createVotes(server.id, '198.51.100.20', 15)
     const earlier = DateTime.now().minus({ hours: 3 })
     await ServerVote.query()
       .whereIn(
@@ -96,9 +96,7 @@ test.group('Vote limits', (group) => {
       .header('CF-Connecting-IP', '198.51.100.20')
       .json(attempt.payload)
 
-    response.assertStatus(429)
-    const nextVoteAt = DateTime.fromISO(response.body().nextVoteAt)
-    assert.closeTo(nextVoteAt.diff(earlier, 'hours').hours, 24, 0.1)
+    response.assertStatus(200)
   })
 })
 
