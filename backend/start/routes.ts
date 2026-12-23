@@ -57,6 +57,20 @@ router
     router
       .get('servers/:serverId/vote-status', '#controllers/server_votes_controller.status')
       .use([throttleLight('servers.voteStatus', 60), NO_STORE])
+    router
+      .get('servers/:serverId/votes/check', '#controllers/server_votes_controller.check')
+      .use([throttleLight('servers.voteCheck', 120), NO_STORE])
+
+    // Récompenses de vote (webhook signé, Votifier), propriétaire vérifié seulement.
+    router
+      .get('servers/:id/vote-rewards', '#controllers/server_vote_rewards_controller.show')
+      .use([middleware.auth(), throttleLight('servers.voteRewards', 30), NO_STORE])
+    router
+      .put('servers/:id/vote-rewards', '#controllers/server_vote_rewards_controller.update')
+      .use([middleware.auth(), throttleLight('servers.voteRewards.write', 10), NO_STORE])
+    router
+      .post('servers/:id/vote-rewards/test', '#controllers/server_vote_rewards_controller.test')
+      .use([middleware.auth(), throttleLight('servers.voteRewards.test', 5), NO_STORE])
 
     // Masquage d'un serveur par son propriétaire vérifié (ou un admin).
     router
@@ -359,6 +373,17 @@ router
         router
           .post('boost-reports/:id/review', '#controllers/server_boost_controller.review')
           .use([middleware.admin(), throttleLight('admin.boost.review', 20), NO_STORE])
+
+        // Votes : pics quotidiens et invalidation (admin only)
+        router
+          .get('votes', '#controllers/admin_votes_controller.index')
+          .use([middleware.admin(), throttleLight('admin.votes.index', 30), NO_STORE])
+        router
+          .get('votes/:serverId/:day', '#controllers/admin_votes_controller.show')
+          .use([middleware.admin(), throttleLight('admin.votes.show', 60), NO_STORE])
+        router
+          .patch('votes', '#controllers/admin_votes_controller.update')
+          .use([middleware.admin(), throttleLight('admin.votes.update', 30), NO_STORE])
 
         router
           .get('servers/pending', '#controllers/server_moderation_controller.adminIndex')

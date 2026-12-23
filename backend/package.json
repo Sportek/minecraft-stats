@@ -86,6 +86,7 @@
     "adonisjs-scheduler": "^2.6.4",
     "argon2": "^0.45.1",
     "edge.js": "^6.5.0",
+    "ipaddr.js": "^2",
     "jsonwebtoken": "^9.0.2",
     "leb128": "^0.0.5",
     "luxon": "^3.7.2",

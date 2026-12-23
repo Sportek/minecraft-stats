@@ -522,5 +522,29 @@
     "resume": "Resume",
     "delete": "Delete",
     "confirmDelete": "Delete the webhook \"{name}\"?"
+  },
+  "voteReports": {
+    "title": "Suspicious votes",
+    "subtitle": "Votes per server and per day (UTC) over the last 14 days, spikes first.",
+    "badge": "{count, plural, =0 {No spike} one {# spike} other {# spikes}}",
+    "loadingList": "Loading votes…",
+    "loadError": "Could not load the votes.",
+    "empty": "No votes in the last 14 days.",
+    "spike": "Spike",
+    "summary": "{votes, plural, one {# vote} other {# votes}} · {networks, plural, one {# network} other {# networks}} · {top} from the same network · average {average}/day",
+    "invalidatedCount": "{count} invalidated",
+    "details": "Details",
+    "hide": "Hide",
+    "invalidateDay": "Invalidate the whole day",
+    "restoreDay": "Restore the day",
+    "invalidateNetwork": "Invalidate this network",
+    "invalidate": "Invalidate",
+    "restore": "Restore",
+    "invalidated": "Invalidated",
+    "network": "Network {id}",
+    "noNetwork": "Unknown network",
+    "truncated": "Only the {count} most recent votes are shown. Day and network actions cover all of them.",
+    "changed": "{count, plural, =0 {No vote changed} one {# vote updated} other {# votes updated}}",
+    "failed": "Updating the votes failed."
   }
 }

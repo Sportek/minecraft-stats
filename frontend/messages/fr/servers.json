@@ -232,5 +232,34 @@
       "close": "Fermer"
     },
     "error": "Le signalement n'a pas pu être envoyé. Veuillez réessayer."
+  },
+  "voteRewards": {
+    "title": "Récompenses de vote",
+    "subtitle": "Prévenez votre serveur à chaque vote pour récompenser le joueur.",
+    "loading": "Chargement…",
+    "loadError": "Impossible de charger les réglages.",
+    "webhookLabel": "URL du webhook (HTTPS)",
+    "webhookHelp": "Chaque vote est envoyé en POST (JSON). Vérifiez l'en-tête X-MinecraftStats-Signature : « sha256= » suivi du HMAC-SHA256 de « horodatage.corps » avec votre secret, l'horodatage étant l'en-tête X-MinecraftStats-Timestamp.",
+    "secretTitle": "Secret du webhook",
+    "secretOnce": "Copiez-le maintenant : il ne sera plus affiché.",
+    "regenerate": "Générer un nouveau secret",
+    "votifierHost": "Hôte Votifier (NuVotifier v2)",
+    "votifierPort": "Port",
+    "votifierToken": "Jeton",
+    "tokenKept": "Laisser vide pour garder le jeton actuel",
+    "warning": "Les pseudos ne sont pas vérifiés : ne donnez pas de récompense qui déséquilibre votre serveur.",
+    "save": "Enregistrer",
+    "test": "Envoyer un vote de test",
+    "saved": "Réglages enregistrés",
+    "failed": "L'opération a échoué.",
+    "statusOk": "Dernier envoi réussi le {date}",
+    "statusError": "Dernier envoi en échec le {date} : {error}",
+    "errors": {
+      "unreachable": "serveur injoignable",
+      "blocked_address": "adresse interne refusée",
+      "rejected": "vote refusé, vérifiez le jeton",
+      "invalid_greeting": "ce n'est pas un récepteur Votifier v2",
+      "http": "réponse HTTP {status}"
+    }
   }
 }

@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  AdminVotes: () => import('#controllers/admin_votes_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),
   Analytics: () => import('#controllers/analytics_controller'),
   ApiTokens: () => import('#controllers/api_tokens_controller'),
@@ -18,6 +19,7 @@ export const controllers = {
   ServerModeration: () => import('#controllers/server_moderation_controller'),
   ServerOwnership: () => import('#controllers/server_ownership_controller'),
   ServerReports: () => import('#controllers/server_reports_controller'),
+  ServerVoteRewards: () => import('#controllers/server_vote_rewards_controller'),
   ServerVotes: () => import('#controllers/server_votes_controller'),
   Servers: () => import('#controllers/servers_controller'),
   Stats: () => import('#controllers/stats_controller'),

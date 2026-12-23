@@ -2,7 +2,6 @@
 
 import { isTurnstileEnabled } from "@/components/form/turnstile";
 import { useToast } from "@/components/ui/use-toast";
-import { useConsent } from "@/contexts/consent";
 import { getVoteStatus, submitVote, VoteResult } from "@/http/vote";
 import { resolveAssetUrl } from "@/lib/domain";
 import { getVisitorId } from "@/lib/visitor-id";
@@ -10,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 const USERNAME_KEY = "mcstats_vote_username";
+const TERMS_KEY = "mcstats_vote_terms";
 
 /** Formats a remaining duration as "1h 23m" / "23m" / "<1m". */
 function formatCountdown(untilIso: string | null, now: number): string {
@@ -30,7 +30,6 @@ function formatCountdown(untilIso: string | null, now: number): string {
 export function useVote(serverId: number, initialVoteCount: number) {
   const t = useTranslations("Vote");
   const { toast } = useToast();
-  const { consent, grant } = useConsent();
 
   const [open, setOpen] = useState(false);
   const [username, setUsername] = useState("");
@@ -50,17 +49,21 @@ export function useVote(serverId: number, initialVoteCount: number) {
   const [nextVoteAt, setNextVoteAt] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
-  // Consentement déjà donné (via ce vote ou la bannière) ⇒ on ne redemande pas la case.
-  const needsTerms = consent !== "granted";
+  // Les conditions acceptées une fois ne sont pas redemandées. Sans lien avec le
+  // consentement aux statistiques, qui ne se donne que par la bannière.
+  const [needsTerms, setNeedsTerms] = useState(true);
 
   useEffect(() => {
-    setUsername(localStorage.getItem(USERNAME_KEY) ?? "");
+    const savedUsername = localStorage.getItem(USERNAME_KEY) ?? "";
+    setUsername(savedUsername);
+    setNeedsTerms(localStorage.getItem(TERMS_KEY) === null);
 
     const visitorId = getVisitorId();
     if (!visitorId) return;
 
-    getVoteStatus(serverId, visitorId)
+    getVoteStatus(serverId, visitorId, savedUsername)
       .then((status) => {
+        setNow(Date.now());
         setCanVote(status.canVote);
         setNextVoteAt(status.nextVoteAt);
         setTotal(status.voteCount);
@@ -105,10 +108,11 @@ export function useVote(serverId: number, initialVoteCount: number) {
         acceptedTerms,
       });
 
-      // Cocher la case vaut consentement RGPD : on l'active pour de bon.
-      if (needsTerms) grant();
+      localStorage.setItem(TERMS_KEY, "accepted");
+      setNeedsTerms(false);
       localStorage.setItem(USERNAME_KEY, username);
 
+      setNow(Date.now());
       setResult(voteResult);
       setHeadError(false);
       setTotal(voteResult.voteCount);
@@ -124,8 +128,9 @@ export function useVote(serverId: number, initialVoteCount: number) {
         description: error instanceof Error ? error.message : t("errors.generic"),
       });
       // Un 429 signifie qu'on est désormais en cooldown : on resynchronise l'état.
-      const status = await getVoteStatus(serverId, visitorId).catch(() => null);
+      const status = await getVoteStatus(serverId, visitorId, username).catch(() => null);
       if (status && !status.canVote) {
+        setNow(Date.now());
         setCanVote(false);
         setNextVoteAt(status.nextVoteAt);
       }

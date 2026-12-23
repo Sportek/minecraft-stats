@@ -37,6 +37,10 @@ export default class ServerVote extends BaseModel {
   @column()
   declare country: string | null
 
+  // Vote annulé par un admin : sorti des compteurs, mais bloque toujours le cooldown.
+  @column.dateTime({ columnName: 'invalidated_at' })
+  declare invalidatedAt: DateTime | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 

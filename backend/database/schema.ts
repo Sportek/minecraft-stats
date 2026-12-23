@@ -532,8 +532,41 @@ export class ServerStatsHourlySchema extends BaseModel {
   declare serverId: number
 }
 
+export class ServerVoteRewardSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'serverId', 'updatedAt', 'userId', 'votifierHost', 'votifierLastError', 'votifierLastSentAt', 'votifierPort', 'votifierToken', 'webhookLastError', 'webhookLastSentAt', 'webhookSecret', 'webhookUrl'] as const
+  $columns = ServerVoteRewardSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare serverId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+  @column()
+  declare votifierHost: string | null
+  @column()
+  declare votifierLastError: string | null
+  @column.dateTime()
+  declare votifierLastSentAt: DateTime | null
+  @column()
+  declare votifierPort: number | null
+  @column()
+  declare votifierToken: string | null
+  @column()
+  declare webhookLastError: string | null
+  @column.dateTime()
+  declare webhookLastSentAt: DateTime | null
+  @column()
+  declare webhookSecret: string | null
+  @column()
+  declare webhookUrl: string | null
+}
+
 export class ServerVoteSchema extends BaseModel {
-  static $columns = ['country', 'createdAt', 'id', 'ipHash', 'mojangUuid', 'serverId', 'updatedAt', 'userId', 'username', 'visitorId'] as const
+  static $columns = ['country', 'createdAt', 'id', 'invalidatedAt', 'ipHash', 'mojangUuid', 'serverId', 'updatedAt', 'userId', 'username', 'visitorId'] as const
   $columns = ServerVoteSchema.$columns
   @column()
   declare country: string | null
@@ -541,6 +574,8 @@ export class ServerVoteSchema extends BaseModel {
   declare createdAt: DateTime | null
   @column({ isPrimary: true })
   declare id: number
+  @column.dateTime()
+  declare invalidatedAt: DateTime | null
   @column()
   declare ipHash: string | null
   @column()

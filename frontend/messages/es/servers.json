@@ -232,5 +232,34 @@
       "close": "Cerrar"
     },
     "error": "No se pudo enviar el reporte. Inténtalo de nuevo."
+  },
+  "voteRewards": {
+    "title": "Recompensas por voto",
+    "subtitle": "Avisa a tu servidor de cada voto para recompensar al jugador.",
+    "loading": "Cargando…",
+    "loadError": "No se pudieron cargar los ajustes.",
+    "webhookLabel": "URL del webhook (HTTPS)",
+    "webhookHelp": "Cada voto se envía como un POST en JSON. Comprueba la cabecera X-MinecraftStats-Signature: «sha256=» seguido del HMAC-SHA256 de «marca_de_tiempo.cuerpo» con tu secreto; la marca de tiempo es la cabecera X-MinecraftStats-Timestamp.",
+    "secretTitle": "Secreto del webhook",
+    "secretOnce": "Cópialo ahora: no se volverá a mostrar.",
+    "regenerate": "Generar un nuevo secreto",
+    "votifierHost": "Host de Votifier (NuVotifier v2)",
+    "votifierPort": "Puerto",
+    "votifierToken": "Token",
+    "tokenKept": "Déjalo vacío para conservar el token actual",
+    "warning": "Los nombres no se verifican: no des recompensas que desequilibren tu servidor.",
+    "save": "Guardar",
+    "test": "Enviar un voto de prueba",
+    "saved": "Ajustes guardados",
+    "failed": "La operación ha fallado.",
+    "statusOk": "Último envío correcto el {date}",
+    "statusError": "Último envío fallido el {date}: {error}",
+    "errors": {
+      "unreachable": "servidor inaccesible",
+      "blocked_address": "dirección interna rechazada",
+      "rejected": "voto rechazado, revisa el token",
+      "invalid_greeting": "no es un receptor Votifier v2",
+      "http": "respuesta HTTP {status}"
+    }
   }
 }

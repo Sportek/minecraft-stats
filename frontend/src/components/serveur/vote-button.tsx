@@ -132,7 +132,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps)
                     value={vote.username}
                     onChange={(event) => vote.setUsername(event.target.value)}
                     placeholder={t("usernamePlaceholder")}
-                    maxLength={16}
+                    maxLength={17}
                     autoComplete="off"
                   />
                 </div>

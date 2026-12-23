@@ -3,6 +3,7 @@ import { snapshotTrafficDay } from '#services/analytics_counters'
 import BoostDetectionService from '#services/boost_detection_service'
 import ServerPingService, { type ServerStatRow } from '#services/server_ping_service'
 import StatsService from '#services/stat_service'
+import VoteService from '#services/vote_service'
 import logger from '@adonisjs/core/services/logger'
 import Database from '@adonisjs/lucid/services/db'
 import redis from '@adonisjs/redis/services/main'
@@ -399,13 +400,16 @@ scheduler
 
 // Purge de rétention (RGPD / Loi 25) : les pages vues brutes de plus de 90 jours
 // sont supprimées (les agrégats `page_view_daily` sont conservés). On nettoie
-// aussi les visiteurs anonymes orphelins, plus vus depuis 90 jours.
+// aussi les visiteurs anonymes orphelins, plus vus depuis 90 jours, après avoir
+// anonymisé les votes de plus de 90 jours.
 scheduler
   .call(async () => {
     const start = Date.now()
     const views = await Database.from('page_views')
       .where('created_at', '<', DateTime.now().minus({ days: 90 }).toSQL())
       .delete()
+
+    const votes = await VoteService.anonymizeExpired()
 
     const visitors = await Database.from('visitors')
       .where('last_seen_at', '<', DateTime.now().minus({ days: 90 }).toSQL())
@@ -418,7 +422,7 @@ scheduler
       .delete()
 
     logger.info(
-      `SCHEDULER: analytics retention purge in ${Date.now() - start}ms — ${views} page_views, ${visitors} visitors removed`
+      `SCHEDULER: analytics retention purge in ${Date.now() - start}ms — ${views} page_views, ${visitors} visitors removed, ${votes} votes anonymized`
     )
   })
   .dailyAt('03:30')

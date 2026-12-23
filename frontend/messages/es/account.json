@@ -11,6 +11,7 @@
     "advertisements": "Anuncios",
     "ownershipClaims": "Solicitudes de propiedad",
     "boostReports": "Conectados sospechosos",
+    "voteReports": "Votos sospechosos",
     "serversPending": "Moderación de servidores",
     "webhooks": "Webhooks"
   },

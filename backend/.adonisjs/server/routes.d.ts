@@ -14,6 +14,9 @@ export type ScannedRoutes = {
     'servers.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.update_visibility': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -53,6 +56,7 @@ export type ScannedRoutes = {
     'auth.change_password': { paramsTuple?: []; params?: {} }
     'auth.change_username': { paramsTuple?: []; params?: {} }
     'auth.update_avatar': { paramsTuple?: []; params?: {} }
+    'auth.update_locale': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
     'auth.logout_all': { paramsTuple?: []; params?: {} }
     'api_tokens.index': { paramsTuple?: []; params?: {} }
@@ -87,11 +91,19 @@ export type ScannedRoutes = {
     'posts.preview_placeholder': { paramsTuple?: []; params?: {} }
     'analytics.dashboard': { paramsTuple?: []; params?: {} }
     'analytics.users': { paramsTuple?: []; params?: {} }
+    'webhooks.index': { paramsTuple?: []; params?: {} }
+    'webhooks.store': { paramsTuple?: []; params?: {} }
+    'webhooks.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'webhooks.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'webhooks.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.admin_index': { paramsTuple?: []; params?: {} }
     'server_ownership.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_boost.admin_index': { paramsTuple?: []; params?: {} }
     'server_boost.review': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin_votes.index': { paramsTuple?: []; params?: {} }
+    'admin_votes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'serverId': ParamValue,'day': ParamValue} }
+    'admin_votes.update': { paramsTuple?: []; params?: {} }
     'server_moderation.admin_index': { paramsTuple?: []; params?: {} }
     'server_moderation.search': { paramsTuple?: []; params?: {} }
     'server_moderation.review': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -116,6 +128,7 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -145,8 +158,11 @@ export type ScannedRoutes = {
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'analytics.dashboard': { paramsTuple?: []; params?: {} }
     'analytics.users': { paramsTuple?: []; params?: {} }
+    'webhooks.index': { paramsTuple?: []; params?: {} }
     'server_ownership.admin_index': { paramsTuple?: []; params?: {} }
     'server_boost.admin_index': { paramsTuple?: []; params?: {} }
+    'admin_votes.index': { paramsTuple?: []; params?: {} }
+    'admin_votes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'serverId': ParamValue,'day': ParamValue} }
     'server_moderation.admin_index': { paramsTuple?: []; params?: {} }
     'server_moderation.search': { paramsTuple?: []; params?: {} }
     'server_reports.admin_index': { paramsTuple?: []; params?: {} }
@@ -163,6 +179,7 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -192,8 +209,11 @@ export type ScannedRoutes = {
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'analytics.dashboard': { paramsTuple?: []; params?: {} }
     'analytics.users': { paramsTuple?: []; params?: {} }
+    'webhooks.index': { paramsTuple?: []; params?: {} }
     'server_ownership.admin_index': { paramsTuple?: []; params?: {} }
     'server_boost.admin_index': { paramsTuple?: []; params?: {} }
+    'admin_votes.index': { paramsTuple?: []; params?: {} }
+    'admin_votes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'serverId': ParamValue,'day': ParamValue} }
     'server_moderation.admin_index': { paramsTuple?: []; params?: {} }
     'server_moderation.search': { paramsTuple?: []; params?: {} }
     'server_reports.admin_index': { paramsTuple?: []; params?: {} }
@@ -206,6 +226,7 @@ export type ScannedRoutes = {
   POST: {
     'servers.store': { paramsTuple?: []; params?: {} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_reports.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.start_motd': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -239,6 +260,8 @@ export type ScannedRoutes = {
     'posts.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.unpublish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.preview_placeholder': { paramsTuple?: []; params?: {} }
+    'webhooks.store': { paramsTuple?: []; params?: {} }
+    'webhooks.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_boost.review': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -249,6 +272,7 @@ export type ScannedRoutes = {
   }
   PUT: {
     'servers.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_vote_rewards.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'categories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -259,6 +283,9 @@ export type ScannedRoutes = {
     'servers.update_visibility': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'categories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'auth.update_locale': { paramsTuple?: []; params?: {} }
+    'webhooks.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin_votes.update': { paramsTuple?: []; params?: {} }
     'users.update_role': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.update_blacklist': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
@@ -271,6 +298,7 @@ export type ScannedRoutes = {
     'api_tokens.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user_providers.destroy': { paramsTuple: [ParamValue]; params: {'provider': ParamValue} }
     'posts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'webhooks.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'advertisements.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }

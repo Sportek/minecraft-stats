@@ -11,6 +11,7 @@
     "advertisements": "Advertisements",
     "ownershipClaims": "Ownership claims",
     "boostReports": "Suspicious player counts",
+    "voteReports": "Suspicious votes",
     "serversPending": "Server moderation",
     "webhooks": "Webhooks"
   },

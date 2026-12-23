@@ -13,14 +13,30 @@ interface NavItem {
 }
 
 const BASE_ITEMS: NavItem[] = [
-  { href: "/account/settings", key: "profile", icon: "material-symbols:person-outline" },
+  {
+    href: "/account/settings",
+    key: "profile",
+    icon: "material-symbols:person-outline",
+  },
   { href: "/account/my-servers", key: "myServers", icon: "mynaui:servers" },
-  { href: "/account/add-server", key: "addServer", icon: "material-symbols:add-rounded" },
-  { href: "/account/api-tokens", key: "apiTokens", icon: "material-symbols:key-outline" },
+  {
+    href: "/account/add-server",
+    key: "addServer",
+    icon: "material-symbols:add-rounded",
+  },
+  {
+    href: "/account/api-tokens",
+    key: "apiTokens",
+    icon: "material-symbols:key-outline",
+  },
 ];
 
 const WRITER_ITEMS: NavItem[] = [
-  { href: "/admin/posts", key: "articles", icon: "material-symbols:article-outline" },
+  {
+    href: "/admin/posts",
+    key: "articles",
+    icon: "material-symbols:article-outline",
+  },
 ];
 
 const MODERATION_ITEMS: NavItem[] = [
@@ -37,16 +53,37 @@ const MODERATION_ITEMS: NavItem[] = [
 ];
 
 const ADMIN_ITEMS: NavItem[] = [
-  { href: "/admin/analytics", key: "analytics", icon: "material-symbols:bar-chart-4-bars" },
-  { href: "/admin/users", key: "users", icon: "material-symbols:group-outline" },
+  {
+    href: "/admin/analytics",
+    key: "analytics",
+    icon: "material-symbols:bar-chart-4-bars",
+  },
+  {
+    href: "/admin/users",
+    key: "users",
+    icon: "material-symbols:group-outline",
+  },
   {
     href: "/admin/boost-reports",
     key: "boostReports",
     icon: "material-symbols:release-alert-outline",
   },
+  {
+    href: "/admin/vote-reports",
+    key: "voteReports",
+    icon: "material-symbols:how-to-vote-outline",
+  },
   ...MODERATION_ITEMS,
-  { href: "/admin/advertisements", key: "advertisements", icon: "material-symbols:ad-group-outline" },
-  { href: "/admin/webhooks", key: "webhooks", icon: "material-symbols:webhook" },
+  {
+    href: "/admin/advertisements",
+    key: "advertisements",
+    icon: "material-symbols:ad-group-outline",
+  },
+  {
+    href: "/admin/webhooks",
+    key: "webhooks",
+    icon: "material-symbols:webhook",
+  },
 ];
 
 const isActive = (pathname: string | null, href: string) =>
@@ -81,7 +118,7 @@ const DashboardSidebar = () => {
                 "flex h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
                 active
                   ? "border-accent/30 bg-accent/10 font-semibold text-accent"
-                  : "border-border bg-card font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  : "border-border bg-card font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >
               <Icon icon={item.icon} className="h-4 w-4 shrink-0" />
@@ -108,7 +145,7 @@ const DashboardSidebar = () => {
                   "flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors",
                   active
                     ? "bg-accent/10 font-semibold text-accent"
-                    : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
               >
                 <Icon icon={item.icon} className="h-4 w-4 shrink-0" />

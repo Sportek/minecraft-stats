@@ -25,7 +25,8 @@ interface RecordInput extends VoterIdentity {
 }
 
 type RecordResult =
-  { recorded: true; voteCount: number } | { recorded: false; nextVoteAt: DateTime | null }
+  | { recorded: true; voteCount: number; voteId: number }
+  | { recorded: false; nextVoteAt: DateTime | null }
 
 /**
  * Logique métier du vote de serveur : anti-triche par fenêtre glissante (visiteur
@@ -35,21 +36,41 @@ type RecordResult =
 export default class VoteService {
   // Un même votant ne peut voter qu'une fois par serveur toutes les 90 minutes.
   static readonly COOLDOWN_MINUTES = 90
+  static readonly RETENTION_DAYS = 90
 
   /**
-   * Vérifie qu'aucun vote ne bloque le votant pour ce serveur dans les 90 dernières
-   * minutes. Un vote bloque s'il partage le visiteur, l'IP hashée ou le pseudo —
-   * chacun étant contournable seul, mais pas les trois ensemble.
+   * Retire des vieux votes tout ce qui désigne le votant (RGPD / Loi 25). La ligne
+   * reste, avec sa date et son pays, pour les décomptes par serveur.
    */
+  static async anonymizeExpired(): Promise<number> {
+    const [anonymized] = await ServerVote.query()
+      .where('created_at', '<', DateTime.now().minus({ days: this.RETENTION_DAYS }).toSQL())
+      .whereNot('username', '')
+      .update({ username: '', mojang_uuid: null, ip_hash: null, visitor_id: null, user_id: null })
+
+    return Number(anonymized)
+  }
+
+  /** Bloque le votant si un vote des 90 dernières minutes partage son visiteur, son réseau ou son pseudo. */
   static async checkCooldown(
+    serverId: number,
+    voter: VoterIdentity,
+    client?: TransactionClientContract
+  ): Promise<CooldownResult> {
+    const blockedUntil = await this.cooldownEnd(serverId, voter, client)
+
+    return { allowed: blockedUntil === null, nextVoteAt: blockedUntil }
+  }
+
+  private static async cooldownEnd(
     serverId: number,
     { visitorPk, ipHash, username }: VoterIdentity,
     client?: TransactionClientContract
-  ): Promise<CooldownResult> {
+  ): Promise<DateTime | null> {
     // Sans aucun identifiant, il n'y a rien à bloquer (ne peut pas arriver au vote,
     // possible sur `status` avant tout tracking).
     if (visitorPk === null && ipHash === null && username === null) {
-      return { allowed: true, nextVoteAt: null }
+      return null
     }
 
     const threshold = DateTime.now().minus({ minutes: this.COOLDOWN_MINUTES })
@@ -67,12 +88,26 @@ export default class VoteService {
       .orderBy('created_at', 'desc')
       .first()
 
-    if (!lastVote) return { allowed: true, nextVoteAt: null }
+    return lastVote?.createdAt.plus({ minutes: this.COOLDOWN_MINUTES }) ?? null
+  }
 
-    return {
-      allowed: false,
-      nextVoteAt: lastVote.createdAt.plus({ minutes: this.COOLDOWN_MINUTES }),
-    }
+  /** Dernier vote valide de la fenêtre de 90 minutes pour ce pseudo ou ce réseau. */
+  static async findRecentVote(
+    serverId: number,
+    { username, ipHash }: { username: string | null; ipHash: string | null }
+  ): Promise<ServerVote | null> {
+    if (username === null && ipHash === null) return null
+
+    return ServerVote.query()
+      .where('server_id', serverId)
+      .whereNull('invalidated_at')
+      .where('created_at', '>=', DateTime.now().minus({ minutes: this.COOLDOWN_MINUTES }).toSQL())
+      .where((sub) => {
+        if (username !== null) sub.orWhereRaw('LOWER(username) = ?', [username.toLowerCase()])
+        if (ipHash !== null) sub.orWhere('ip_hash', ipHash)
+      })
+      .orderBy('created_at', 'desc')
+      .first()
   }
 
   /**
@@ -83,6 +118,7 @@ export default class VoteService {
     const startOfMonth = DateTime.now().startOf('month')
     const result = await ServerVote.query()
       .where('server_id', serverId)
+      .whereNull('invalidated_at')
       .where('created_at', '>=', startOfMonth.toSQL())
       .count('* as total')
 
@@ -106,7 +142,7 @@ export default class VoteService {
         return { recorded: false as const, nextVoteAt: cooldown.nextVoteAt }
       }
 
-      await ServerVote.create(
+      const vote = await ServerVote.create(
         {
           serverId: input.serverId,
           visitorId: input.visitorPk,
@@ -125,7 +161,7 @@ export default class VoteService {
         .increment('vote_count', 1)
         .returning('vote_count')
 
-      return { recorded: true as const, voteCount: Number(row.vote_count) }
+      return { recorded: true as const, voteCount: Number(row.vote_count), voteId: vote.id }
     })
   }
 }
