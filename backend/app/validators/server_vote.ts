@@ -7,6 +7,13 @@ const username = () =>
     .trim()
     .regex(/^\.?[\w ]{3,16}$/)
 
+export const ServerVoteCheckValidator = vine.compile(
+  vine.object({
+    username: username().optional().requiredIfMissing('ip'),
+    ip: vine.string().trim().ipAddress().optional(),
+  })
+)
+
 /**
  * Validateur d'un vote de serveur. `username` est un pseudo Minecraft non vérifié
  * auprès de Mojang (serveurs crack, Bedrock) ; `visitorId` est l'UUID anonyme du

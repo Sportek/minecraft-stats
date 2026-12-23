@@ -5,7 +5,11 @@ import MinecraftSkinService from '#services/minecraft_skin_service'
 import TurnstileService from '#services/turnstile_service'
 import VoteRewardService from '#services/vote_reward_service'
 import VoteService from '#services/vote_service'
-import { CreateServerVoteValidator, ServerVoteStatusValidator } from '#validators/server_vote'
+import {
+  CreateServerVoteValidator,
+  ServerVoteCheckValidator,
+  ServerVoteStatusValidator,
+} from '#validators/server_vote'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class ServerVotesController {
@@ -114,6 +118,36 @@ export default class ServerVotesController {
       nextVoteAt: next.nextVoteAt?.toISO() ?? null,
       player,
     })
+  }
+
+  /**
+   * @check
+   * @operationId checkServerVote
+   * @tag SERVERS
+   * @summary Whether a player voted for a server in the last 90 minutes
+   * @description Lets a server website (Azuriom, MineWeb or custom) verify a vote before giving a reward. Pass the Minecraft `username`, the voter's `ip`, or both: a match on either counts. Invalidated votes are ignored. Publicly accessible.
+   * @paramPath serverId - Server id - @type(number) @example(42) @required
+   * @paramQuery username - Minecraft username - @type(string) @example(Notch)
+   * @paramQuery ip - IP address of the voter - @type(string) @example(203.0.113.7)
+   * @responseBody 200 - {"voted": true, "votedAt": "2026-07-04T12:00:00.000Z"}
+   * @responseBody 404 - {"message": "Server not found"}
+   * @responseBody 422 - {"errors": [{"message": "The username field must be defined", "field": "username", "rule": "requiredIfMissing"}]}
+   */
+  async check({ params, request, response, i18n }: HttpContext) {
+    const server = await Server.query().where('id', params.serverId).select('id').first()
+    if (!server) {
+      return response.notFound({ message: i18n.t('messages.servers.notFound') })
+    }
+
+    const { username, ip } = await request.validateUsing(ServerVoteCheckValidator, {
+      data: request.qs(),
+    })
+    const vote = await VoteService.findRecentVote(server.id, {
+      username: username ?? null,
+      ipHash: AnalyticsService.hashNetwork(ip ?? null),
+    })
+
+    return response.ok({ voted: vote !== null, votedAt: vote?.createdAt.toISO() ?? null })
   }
 
   /**

@@ -1,3 +1,4 @@
+import AnalyticsService from '#services/analytics_service'
 import Server from '#models/server'
 import ServerVote from '#models/server_vote'
 import Visitor from '#models/visitor'
@@ -196,6 +197,60 @@ test.group('Server votes', (group) => {
     second.assertStatus(429)
 
     assert.isNull(await Visitor.findBy('uuid', blockedVisitorId))
+  })
+})
+
+test.group('Server votes — vérification', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  async function votedServer() {
+    const server = await createServer()
+    const vote = await ServerVote.create({
+      serverId: server.id,
+      username: 'Notch',
+      ipHash: AnalyticsService.hashNetwork('203.0.113.7'),
+    })
+    return { server, vote, url: `/api/v1/servers/${server.id}/votes/check` }
+  }
+
+  test('retrouve un vote récent par pseudo ou par IP', async ({ client }) => {
+    const { url } = await votedServer()
+
+    for (const query of [{ username: 'notch' }, { ip: '203.0.113.7' }]) {
+      const response = await client.get(url).qs(query)
+      response.assertStatus(200)
+      response.assertBodyContains({ voted: true })
+    }
+  })
+
+  test('répond non pour un autre votant', async ({ client }) => {
+    const { url } = await votedServer()
+
+    const response = await client.get(url).qs({ username: 'Herobrine', ip: '198.51.100.1' })
+
+    response.assertStatus(200)
+    response.assertBody({ voted: false, votedAt: null })
+  })
+
+  test('ignore les votes annulés ou de plus de 90 minutes', async ({ client }) => {
+    const { vote, url } = await votedServer()
+
+    for (const update of [
+      { invalidated_at: DateTime.now().toSQL() },
+      { invalidated_at: null, created_at: DateTime.now().minus({ minutes: 91 }).toSQL() },
+    ]) {
+      await ServerVote.query().where('id', vote.id).update(update)
+      const response = await client.get(url).qs({ username: 'Notch' })
+      response.assertBodyContains({ voted: false })
+    }
+  })
+
+  test('exige un pseudo ou une IP (422)', async ({ client }) => {
+    const { url } = await votedServer()
+
+    const response = await client.get(url)
+
+    response.assertStatus(422)
   })
 })
 
