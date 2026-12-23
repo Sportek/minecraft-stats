@@ -97,7 +97,7 @@
     "voting": {
       "title": "11. Votos para servidores",
       "intro": "Puedes votar por un servidor sin crear una cuenta, indicando solo tu nombre de Minecraft. Al votar, aceptas lo siguiente:",
-      "item1": "Un voto está limitado a una vez cada 90 minutos por servidor (control por nombre, huella de dirección IP e identificador de visitante) y a 5 veces al día por red.",
+      "item1": "Un voto está limitado a una vez cada 90 minutos por servidor (control por nombre, huella de dirección IP e identificador de visitante).",
       "item2": "Los datos vinculados al voto se conservan: el nombre de Minecraft que introduces, una huella no reversible de tu dirección IP, un identificador anónimo de visitante y un código de país. Tu nombre puede enriquecerse mediante la API pública de Mojang (UUID y renderizado de tu cabeza).",
       "item3": "Tu voto se vincula a tu identificador anónimo de visitante y a tu cuenta si has iniciado sesión.",
       "consent": "Marcar la casilla de aceptación de las condiciones al votar constituye el consentimiento al seguimiento estadístico descrito en nuestra <link>Política de privacidad</link>. Puedes retirar este consentimiento en cualquier momento mediante el banner de consentimiento."

@@ -36,44 +36,16 @@ type RecordResult =
 export default class VoteService {
   // Un même votant ne peut voter qu'une fois par serveur toutes les 90 minutes.
   static readonly COOLDOWN_MINUTES = 90
-  // Par serveur et par réseau (IPv4, ou /64 IPv6), sur 24 h glissantes.
-  static readonly DAILY_NETWORK_LIMIT = 5
 
-  /**
-   * Bloque le votant si son réseau a atteint le plafond quotidien, ou si un vote des
-   * 90 dernières minutes partage son visiteur, son réseau ou son pseudo.
-   */
+  /** Bloque le votant si un vote des 90 dernières minutes partage son visiteur, son réseau ou son pseudo. */
   static async checkCooldown(
     serverId: number,
     voter: VoterIdentity,
     client?: TransactionClientContract
   ): Promise<CooldownResult> {
-    const blockedUntil = [
-      await this.cooldownEnd(serverId, voter, client),
-      await this.dailyLimitEnd(serverId, voter.ipHash, client),
-    ].filter((date) => date !== null)
+    const blockedUntil = await this.cooldownEnd(serverId, voter, client)
 
-    if (blockedUntil.length === 0) return { allowed: true, nextVoteAt: null }
-
-    return { allowed: false, nextVoteAt: DateTime.max(...blockedUntil) ?? null }
-  }
-
-  private static async dailyLimitEnd(
-    serverId: number,
-    ipHash: string | null,
-    client?: TransactionClientContract
-  ): Promise<DateTime | null> {
-    if (ipHash === null) return null
-
-    const votes = await ServerVote.query({ client })
-      .where('server_id', serverId)
-      .where('ip_hash', ipHash)
-      .where('created_at', '>=', DateTime.now().minus({ hours: 24 }).toSQL())
-      .orderBy('created_at', 'desc')
-      .limit(this.DAILY_NETWORK_LIMIT)
-
-    if (votes.length < this.DAILY_NETWORK_LIMIT) return null
-    return votes[votes.length - 1].createdAt.plus({ hours: 24 })
+    return { allowed: blockedUntil === null, nextVoteAt: blockedUntil }
   }
 
   private static async cooldownEnd(
