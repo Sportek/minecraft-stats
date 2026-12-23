@@ -56,7 +56,7 @@ export default class ServerVoteRewardsController {
    * @operationId testVoteRewards
    * @tag VOTE REWARDS
    * @summary Send a test vote to the configured webhook and Votifier
-   * @description Sends a vote for the username `MinecraftStatsTest` (`voteId` is null) without recording it. Verified owner only.
+   * @description Sends a vote for the username `MCStatsTest` (`voteId` is null) without recording it. Verified owner only.
    * @paramPath id - The server id - @type(number) @required
    * @responseBody 200 - {"webhook": {"url": "https://example.com/vote", "lastError": "http_500"}, "votifier": {"host": "play.example.com", "port": 8192, "lastError": "unreachable"}}
    * @responseBody 404 - {"message": "Server not found"}
@@ -69,7 +69,7 @@ export default class ServerVoteRewardsController {
     if (reward) {
       await VoteRewardService.deliver(reward, {
         id: null,
-        username: 'MinecraftStatsTest',
+        username: 'MCStatsTest',
         uuid: null,
       })
     }
