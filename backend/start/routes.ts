@@ -58,6 +58,17 @@ router
       .get('servers/:serverId/vote-status', '#controllers/server_votes_controller.status')
       .use([throttleLight('servers.voteStatus', 60), NO_STORE])
 
+    // Récompenses de vote (webhook signé, Votifier), propriétaire vérifié seulement.
+    router
+      .get('servers/:id/vote-rewards', '#controllers/server_vote_rewards_controller.show')
+      .use([middleware.auth(), throttleLight('servers.voteRewards', 30), NO_STORE])
+    router
+      .put('servers/:id/vote-rewards', '#controllers/server_vote_rewards_controller.update')
+      .use([middleware.auth(), throttleLight('servers.voteRewards.write', 10), NO_STORE])
+    router
+      .post('servers/:id/vote-rewards/test', '#controllers/server_vote_rewards_controller.test')
+      .use([middleware.auth(), throttleLight('servers.voteRewards.test', 5), NO_STORE])
+
     // Masquage d'un serveur par son propriétaire vérifié (ou un admin).
     router
       .patch('servers/:id/visibility', '#controllers/servers_controller.updateVisibility')

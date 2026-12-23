@@ -25,7 +25,8 @@ interface RecordInput extends VoterIdentity {
 }
 
 type RecordResult =
-  { recorded: true; voteCount: number } | { recorded: false; nextVoteAt: DateTime | null }
+  | { recorded: true; voteCount: number; voteId: number }
+  | { recorded: false; nextVoteAt: DateTime | null }
 
 /**
  * Logique métier du vote de serveur : anti-triche par fenêtre glissante (visiteur
@@ -136,7 +137,7 @@ export default class VoteService {
         return { recorded: false as const, nextVoteAt: cooldown.nextVoteAt }
       }
 
-      await ServerVote.create(
+      const vote = await ServerVote.create(
         {
           serverId: input.serverId,
           visitorId: input.visitorPk,
@@ -155,7 +156,7 @@ export default class VoteService {
         .increment('vote_count', 1)
         .returning('vote_count')
 
-      return { recorded: true as const, voteCount: Number(row.vote_count) }
+      return { recorded: true as const, voteCount: Number(row.vote_count), voteId: vote.id }
     })
   }
 }

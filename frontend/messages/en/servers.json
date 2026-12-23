@@ -232,5 +232,34 @@
       "close": "Close"
     },
     "error": "The report could not be submitted. Please try again."
+  },
+  "voteRewards": {
+    "title": "Vote rewards",
+    "subtitle": "Tell your server about each vote so it can reward the player.",
+    "loading": "Loading…",
+    "loadError": "Could not load the settings.",
+    "webhookLabel": "Webhook URL (HTTPS)",
+    "webhookHelp": "Each vote is sent as a JSON POST. Check the X-MinecraftStats-Signature header: \"sha256=\" followed by the HMAC-SHA256 of \"timestamp.body\" with your secret, where the timestamp is the X-MinecraftStats-Timestamp header.",
+    "secretTitle": "Webhook secret",
+    "secretOnce": "Copy it now: it will not be shown again.",
+    "regenerate": "Generate a new secret",
+    "votifierHost": "Votifier host (NuVotifier v2)",
+    "votifierPort": "Port",
+    "votifierToken": "Token",
+    "tokenKept": "Leave empty to keep the current token",
+    "warning": "Usernames are not verified: do not give rewards that would unbalance your server.",
+    "save": "Save",
+    "test": "Send a test vote",
+    "saved": "Settings saved",
+    "failed": "The operation failed.",
+    "statusOk": "Last delivery succeeded on {date}",
+    "statusError": "Last delivery failed on {date}: {error}",
+    "errors": {
+      "unreachable": "server unreachable",
+      "blocked_address": "internal address refused",
+      "rejected": "vote refused, check the token",
+      "invalid_greeting": "this is not a Votifier v2 receiver",
+      "http": "HTTP {status} response"
+    }
   }
 }
