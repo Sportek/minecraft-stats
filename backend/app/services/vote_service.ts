@@ -91,6 +91,25 @@ export default class VoteService {
     return lastVote?.createdAt.plus({ minutes: this.COOLDOWN_MINUTES }) ?? null
   }
 
+  /** Dernier vote valide de la fenêtre de 90 minutes pour ce pseudo ou ce réseau. */
+  static async findRecentVote(
+    serverId: number,
+    { username, ipHash }: { username: string | null; ipHash: string | null }
+  ): Promise<ServerVote | null> {
+    if (username === null && ipHash === null) return null
+
+    return ServerVote.query()
+      .where('server_id', serverId)
+      .whereNull('invalidated_at')
+      .where('created_at', '>=', DateTime.now().minus({ minutes: this.COOLDOWN_MINUTES }).toSQL())
+      .where((sub) => {
+        if (username !== null) sub.orWhereRaw('LOWER(username) = ?', [username.toLowerCase()])
+        if (ipHash !== null) sub.orWhere('ip_hash', ipHash)
+      })
+      .orderBy('created_at', 'desc')
+      .first()
+  }
+
   /**
    * Nombre de votes reçus par un serveur depuis le début du mois courant (base du
    * classement mensuel). Renvoyé à l'UI pour afficher « X votes ce mois-ci ».

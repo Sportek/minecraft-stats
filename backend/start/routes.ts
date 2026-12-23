@@ -57,6 +57,9 @@ router
     router
       .get('servers/:serverId/vote-status', '#controllers/server_votes_controller.status')
       .use([throttleLight('servers.voteStatus', 60), NO_STORE])
+    router
+      .get('servers/:serverId/votes/check', '#controllers/server_votes_controller.check')
+      .use([throttleLight('servers.voteCheck', 120), NO_STORE])
 
     // Récompenses de vote (webhook signé, Votifier), propriétaire vérifié seulement.
     router
