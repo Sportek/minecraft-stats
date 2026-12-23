@@ -3,6 +3,7 @@ import { getTrafficCounters } from '#services/analytics_counters'
 import env from '#start/env'
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import ipaddr from 'ipaddr.js'
 import { createHmac } from 'node:crypto'
 import { DateTime } from 'luxon'
 
@@ -39,6 +40,15 @@ export default class AnalyticsService {
   static hashIp(ip: string | null): string | null {
     if (!ip) return null
     return createHmac('sha256', env.get('APP_KEY')).update(ip).digest('hex')
+  }
+
+  // Un abonné IPv6 dispose d'au moins un /64 entier : on empreinte le préfixe, pas l'adresse.
+  static hashNetwork(ip: string | null): string | null {
+    if (!ip || !ipaddr.isValid(ip)) return this.hashIp(ip)
+
+    const address = ipaddr.process(ip)
+    if (address.kind() === 'ipv4') return this.hashIp(address.toString())
+    return this.hashIp(ipaddr.IPv6.networkAddressFromCIDR(`${address}/64`).toString())
   }
 
   /**

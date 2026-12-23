@@ -360,6 +360,17 @@ router
           .post('boost-reports/:id/review', '#controllers/server_boost_controller.review')
           .use([middleware.admin(), throttleLight('admin.boost.review', 20), NO_STORE])
 
+        // Votes : pics quotidiens et invalidation (admin only)
+        router
+          .get('votes', '#controllers/admin_votes_controller.index')
+          .use([middleware.admin(), throttleLight('admin.votes.index', 30), NO_STORE])
+        router
+          .get('votes/:serverId/:day', '#controllers/admin_votes_controller.show')
+          .use([middleware.admin(), throttleLight('admin.votes.show', 60), NO_STORE])
+        router
+          .patch('votes', '#controllers/admin_votes_controller.update')
+          .use([middleware.admin(), throttleLight('admin.votes.update', 30), NO_STORE])
+
         router
           .get('servers/pending', '#controllers/server_moderation_controller.adminIndex')
           .use([middleware.moderator(), throttleLight('admin.moderation.index', 30), NO_STORE])

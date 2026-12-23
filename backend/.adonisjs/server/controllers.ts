@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  AdminVotes: () => import('#controllers/admin_votes_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),
   Analytics: () => import('#controllers/analytics_controller'),
   ApiTokens: () => import('#controllers/api_tokens_controller'),

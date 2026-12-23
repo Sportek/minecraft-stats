@@ -53,3 +53,46 @@ export const getVoteStatus = (serverId: number, visitorId: string, username?: st
   if (username && username.trim().length >= 3) params.set("username", username.trim());
   return apiFetch<VoteStatus>(`/servers/${serverId}/vote-status?${params.toString()}`);
 };
+
+/* --- Admin : pics de votes et invalidation --- */
+
+export interface AdminVoteDay {
+  serverId: number;
+  serverName: string;
+  day: string;
+  votes: number;
+  invalidated: number;
+  networks: number;
+  topNetworkVotes: number;
+  average: number;
+  isSpike: boolean;
+}
+
+export interface AdminVote {
+  id: number;
+  username: string;
+  country: string | null;
+  network: string | null;
+  createdAt: string;
+  invalidatedAt: string | null;
+}
+
+export interface VoteSelection {
+  serverId: number;
+  day: string;
+  network?: string;
+  voteIds?: number[];
+}
+
+export const getVoteDays = (token: string) =>
+  apiFetch<AdminVoteDay[]>("/admin/votes", { token });
+
+export const getVotesOfDay = (serverId: number, day: string, token: string) =>
+  apiFetch<AdminVote[]>(`/admin/votes/${serverId}/${day}`, { token });
+
+export const moderateVotes = (selection: VoteSelection, invalidated: boolean, token: string) =>
+  apiFetch<{ changed: number }>("/admin/votes", {
+    method: "PATCH",
+    token,
+    body: { ...selection, invalidated },
+  });

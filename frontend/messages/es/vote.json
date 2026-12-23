@@ -5,7 +5,7 @@
   "alreadyVoted": "Ya votaste",
   "nextVoteIn": "Próximo voto en {time}",
   "dialogTitle": "Votar por {name}",
-  "dialogDescription": "Introduce tu nombre de Minecraft. Puedes votar una vez cada 90 minutos, sin crear una cuenta.",
+  "dialogDescription": "Introduce tu nombre de Minecraft. Puedes votar una vez cada 90 minutos (5 veces al día como máximo por red), sin crear una cuenta.",
   "usernameLabel": "Nombre de Minecraft",
   "usernamePlaceholder": "Ej. Notch",
   "termsLabel": "Acepto las <link>condiciones de uso</link>, lo que habilita el seguimiento estadístico.",

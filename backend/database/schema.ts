@@ -533,7 +533,7 @@ export class ServerStatsHourlySchema extends BaseModel {
 }
 
 export class ServerVoteSchema extends BaseModel {
-  static $columns = ['country', 'createdAt', 'id', 'ipHash', 'mojangUuid', 'serverId', 'updatedAt', 'userId', 'username', 'visitorId'] as const
+  static $columns = ['country', 'createdAt', 'id', 'invalidatedAt', 'ipHash', 'mojangUuid', 'serverId', 'updatedAt', 'userId', 'username', 'visitorId'] as const
   $columns = ServerVoteSchema.$columns
   @column()
   declare country: string | null
@@ -541,6 +541,8 @@ export class ServerVoteSchema extends BaseModel {
   declare createdAt: DateTime | null
   @column({ isPrimary: true })
   declare id: number
+  @column.dateTime()
+  declare invalidatedAt: DateTime | null
   @column()
   declare ipHash: string | null
   @column()

@@ -522,5 +522,29 @@
     "resume": "Reactivar",
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar el webhook «{name}»?"
+  },
+  "voteReports": {
+    "title": "Votos sospechosos",
+    "subtitle": "Votos por servidor y por día (UTC) en los últimos 14 días, con los picos primero.",
+    "badge": "{count, plural, =0 {Sin picos} one {# pico} other {# picos}}",
+    "loadingList": "Cargando los votos…",
+    "loadError": "No se pudieron cargar los votos.",
+    "empty": "No hay votos en los últimos 14 días.",
+    "spike": "Pico",
+    "summary": "{votes, plural, one {# voto} other {# votos}} · {networks, plural, one {# red} other {# redes}} · {top} de la misma red · media {average}/día",
+    "invalidatedCount": "{count, plural, one {# anulado} other {# anulados}}",
+    "details": "Detalles",
+    "hide": "Ocultar",
+    "invalidateDay": "Anular todo el día",
+    "restoreDay": "Restaurar el día",
+    "invalidateNetwork": "Anular esta red",
+    "invalidate": "Anular",
+    "restore": "Restaurar",
+    "invalidated": "Anulado",
+    "network": "Red {id}",
+    "noNetwork": "Red desconocida",
+    "truncated": "Solo se muestran los {count} votos más recientes. Las acciones sobre el día o una red los incluyen todos.",
+    "changed": "{count, plural, =0 {Ningún voto modificado} one {# voto modificado} other {# votos modificados}}",
+    "failed": "No se pudieron actualizar los votos."
   }
 }

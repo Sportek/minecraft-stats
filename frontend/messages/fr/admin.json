@@ -522,5 +522,29 @@
     "resume": "Réactiver",
     "delete": "Supprimer",
     "confirmDelete": "Supprimer le webhook « {name} » ?"
+  },
+  "voteReports": {
+    "title": "Votes suspects",
+    "subtitle": "Votes par serveur et par jour (UTC) sur les 14 derniers jours, pics en premier.",
+    "badge": "{count, plural, =0 {Aucun pic} one {# pic} other {# pics}}",
+    "loadingList": "Chargement des votes…",
+    "loadError": "Impossible de charger les votes.",
+    "empty": "Aucun vote sur les 14 derniers jours.",
+    "spike": "Pic",
+    "summary": "{votes, plural, one {# vote} other {# votes}} · {networks, plural, one {# réseau} other {# réseaux}} · {top} du même réseau · moyenne {average}/jour",
+    "invalidatedCount": "{count, plural, one {# annulé} other {# annulés}}",
+    "details": "Détails",
+    "hide": "Masquer",
+    "invalidateDay": "Annuler toute la journée",
+    "restoreDay": "Rétablir la journée",
+    "invalidateNetwork": "Annuler ce réseau",
+    "invalidate": "Annuler",
+    "restore": "Rétablir",
+    "invalidated": "Annulé",
+    "network": "Réseau {id}",
+    "noNetwork": "Réseau inconnu",
+    "truncated": "Seuls les {count} votes les plus récents sont affichés. Les actions sur la journée ou un réseau les couvrent tous.",
+    "changed": "{count, plural, =0 {Aucun vote modifié} one {# vote modifié} other {# votes modifiés}}",
+    "failed": "La mise à jour des votes a échoué."
   }
 }
