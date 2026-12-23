@@ -36,6 +36,20 @@ type RecordResult =
 export default class VoteService {
   // Un même votant ne peut voter qu'une fois par serveur toutes les 90 minutes.
   static readonly COOLDOWN_MINUTES = 90
+  static readonly RETENTION_DAYS = 90
+
+  /**
+   * Retire des vieux votes tout ce qui désigne le votant (RGPD / Loi 25). La ligne
+   * reste, avec sa date et son pays, pour les décomptes par serveur.
+   */
+  static async anonymizeExpired(): Promise<number> {
+    const [anonymized] = await ServerVote.query()
+      .where('created_at', '<', DateTime.now().minus({ days: this.RETENTION_DAYS }).toSQL())
+      .whereNot('username', '')
+      .update({ username: '', mojang_uuid: null, ip_hash: null, visitor_id: null, user_id: null })
+
+    return Number(anonymized)
+  }
 
   /** Bloque le votant si un vote des 90 dernières minutes partage son visiteur, son réseau ou son pseudo. */
   static async checkCooldown(

@@ -53,7 +53,7 @@
     },
     "eyebrow": "Mentions légales",
     "title": "Conditions d'utilisation",
-    "lastUpdated": "Dernière mise à jour : 2 juin 2024",
+    "lastUpdated": "Dernière mise à jour : 22 décembre 2026",
     "legalInfo": {
       "title": "1. Informations légales",
       "body": "Ce site web est édité par Gabriel Landry. Pour toute question ou réclamation, vous pouvez nous contacter par e-mail à l'adresse : <mail>legal@minecraft-stats.com</mail>."
@@ -98,9 +98,9 @@
       "title": "11. Votes pour les serveurs",
       "intro": "Vous pouvez voter pour un serveur sans créer de compte, en indiquant seulement votre pseudo Minecraft. En votant, vous acceptez ce qui suit :",
       "item1": "Un vote est limité à une fois toutes les 90 minutes par serveur (contrôle par pseudo, empreinte d'adresse IP et identifiant de visiteur).",
-      "item2": "Les données liées au vote sont conservées : pseudo Minecraft saisi, empreinte non réversible de votre adresse IP, identifiant anonyme de visiteur et code pays. Votre pseudo peut être enrichi via l'API publique Mojang (UUID et rendu de votre tête).",
-      "item3": "Votre vote est rattaché à votre identifiant de visiteur anonyme, et à votre compte si vous êtes connecté.",
-      "consent": "Cocher la case d'acceptation des conditions lors d'un vote vaut consentement au suivi statistique décrit dans notre <link>Politique de confidentialité</link>. Vous pouvez retirer ce consentement à tout moment via la bannière de consentement."
+      "item2": "Les données liées au vote sont conservées : pseudo Minecraft saisi, empreinte non réversible de votre adresse IP, identifiant anonyme de visiteur et code pays. Votre pseudo peut être enrichi via l'API publique Mojang (UUID et rendu de votre tête). Après 90 jours, le vote est anonymisé : seuls sa date et le code pays sont gardés.",
+      "item3": "Votre vote est rattaché à votre identifiant de visiteur anonyme, et à votre compte si vous êtes connecté. Si le serveur a activé les récompenses de vote, votre pseudo (et votre UUID s'il est connu) lui est transmis.",
+      "consent": "Voter ne vaut pas consentement au suivi statistique : celui-ci se donne uniquement via la bannière de consentement, comme décrit dans notre <link>Politique de confidentialité</link>."
     },
     "intellectualProperty": {
       "title": "5. Propriété intellectuelle",
@@ -142,7 +142,7 @@
     },
     "eyebrow": "Mentions légales",
     "title": "Politique de confidentialité",
-    "lastUpdated": "Dernière mise à jour : 24 juin 2026",
+    "lastUpdated": "Dernière mise à jour : 22 décembre 2026",
     "overview": {
       "title": "Aperçu",
       "body": "Minecraft Stats est une plateforme gratuite et open source de suivi des statistiques de serveurs Minecraft. Nous nous efforçons de collecter le moins de données personnelles possible et d'être transparents sur ce que nous collectons. Cette politique explique quelles données nous traitons, pourquoi, et les droits dont vous disposez à leur égard. Elle complète nos <link>conditions d'utilisation</link>."
@@ -166,7 +166,7 @@
     },
     "cookies": {
       "title": "Cookies et stockage local",
-      "body": "Nous utilisons le stockage local du navigateur pour vous garder connecté, pour mémoriser votre choix de consentement aux statistiques et — une fois que vous avez consenti — pour stocker l'identifiant de visiteur anonyme utilisé par nos statistiques internes. Nos fournisseurs tiers (statistiques et publicité) peuvent également déposer des cookies ou des identifiants similaires sur votre appareil. Vous pouvez contrôler ou supprimer les cookies et le stockage local via les paramètres de votre navigateur, et vous pouvez gérer vos préférences publicitaires comme décrit ci-dessous. La désactivation de certains de ces éléments peut affecter le fonctionnement de certaines parties du site."
+      "body": "Nous utilisons le stockage local du navigateur pour vous garder connecté, pour mémoriser votre choix de consentement aux statistiques et — une fois que vous avez consenti — pour stocker l'identifiant de visiteur anonyme utilisé par nos statistiques internes. Nos fournisseurs tiers (statistiques et publicité) peuvent également déposer des cookies ou des identifiants similaires sur votre appareil. Vous pouvez contrôler ou supprimer les cookies et le stockage local via les paramètres de votre navigateur, et vous pouvez gérer vos préférences publicitaires comme décrit ci-dessous. La désactivation de certains de ces éléments peut affecter le fonctionnement de certaines parties du site. Si vous votez, l'identifiant de visiteur anonyme est aussi créé, même sans ce consentement, pour limiter les votes abusifs."
     },
     "firstParty": {
       "title": "Statistiques internes",
@@ -181,7 +181,7 @@
       "whatItem3": "Un pays approximatif, déduit de votre connexion.",
       "whatItem4": "Une forme hachée et non réversible de votre adresse IP. Nous ne stockons jamais votre adresse IP en clair ; le hachage nous permet uniquement de regrouper les visites provenant d'une même connexion sans conserver l'adresse elle-même.",
       "consentTitle": "Consentement",
-      "consentBody": "Vous consentez aux statistiques détaillées ci-dessus via la bannière de consentement affichée lors de votre première visite, ou en acceptant les conditions d'utilisation lorsque vous votez pour un serveur (auquel cas votre vote est rattaché à votre identifiant de visiteur anonyme). Si vous refusez, nous n'enregistrons pas ces événements détaillés — seul le décompte agrégé anonyme décrit précédemment se poursuit. Vous pouvez changer d'avis à tout moment en effaçant le stockage local de votre navigateur pour ce site, ce qui réinitialise également votre identifiant de visiteur anonyme.",
+      "consentBody": "Vous consentez aux statistiques détaillées ci-dessus via la bannière de consentement affichée lors de votre première visite. Voter pour un serveur ne vaut pas consentement. Si vous refusez, nous n'enregistrons pas ces événements détaillés — seul le décompte agrégé anonyme décrit précédemment se poursuit. Vous pouvez changer d'avis à tout moment en effaçant le stockage local de votre navigateur pour ce site, ce qui réinitialise également votre identifiant de visiteur anonyme.",
       "linkTitle": "Lien avec votre compte",
       "linkBody": "Si vous êtes connecté, nous pouvons associer vos visites anonymes à votre compte afin de comprendre l'utilisation par les membres connectés. Un même appareil ou une même connexion peut être lié à plusieurs comptes, et un même compte à plusieurs appareils. Vous pouvez demander la suppression de ces données à tout moment (voir Vos droits ci-dessous).",
       "retentionTitle": "Conservation",
@@ -210,7 +210,7 @@
     },
     "retention": {
       "title": "Conservation des données",
-      "body": "Nous conservons vos données personnelles tant que votre compte est actif et que les services sont fournis. Si vous supprimez votre compte ou nous demandez de supprimer vos données, nous les supprimerons, sauf si nous sommes tenus de les conserver pour des raisons légales. Les enregistrements de consultation de page des statistiques internes sont supprimés après 90 jours, comme décrit ci-dessus. Les statistiques agrégées et anonymisées peuvent être conservées indéfiniment."
+      "body": "Nous conservons vos données personnelles tant que votre compte est actif et que les services sont fournis. Si vous supprimez votre compte ou nous demandez de supprimer vos données, nous les supprimerons, sauf si nous sommes tenus de les conserver pour des raisons légales. Les enregistrements de consultation de page des statistiques internes sont supprimés après 90 jours, comme décrit ci-dessus. Les statistiques agrégées et anonymisées peuvent être conservées indéfiniment. Les votes sont anonymisés après 90 jours (pseudo, UUID, empreinte d'adresse IP, identifiant de visiteur et lien avec votre compte sont effacés)."
     },
     "rights": {
       "title": "Vos droits",
