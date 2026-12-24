@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { ServerDetails } from '../src/api.js'
 import { commandData } from '../src/commands/index.js'
-import { LANGUAGES, t } from '../src/i18n.js'
+import { LANGUAGES, t } from '../src/i18n/index.js'
 import { serverMessage, topMessage } from '../src/messages.js'
 
 const config = {

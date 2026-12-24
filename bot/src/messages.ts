@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js'
 import type { RankedServer, ServerDetails, ServerSummary, TopSort } from './api.js'
 import type { Config } from './config.js'
-import { t, type Language, type MessageKey } from './i18n.js'
+import { t, type Language, type MessageKey } from './i18n/index.js'
 
 const ONLINE_COLOR = 0x22c55e
 const OFFLINE_COLOR = 0x6b7280

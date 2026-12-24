@@ -2,7 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { DiscordAPIError, RESTJSONErrorCodes, Routes, type Client } from 'discord.js'
 import { ApiError, type StatsApi } from './api.js'
 import type { Config } from './config.js'
-import { t, type Language } from './i18n.js'
+import { t, type Language } from './i18n/index.js'
 import { serverMessage } from './messages.js'
 import type { Panel, Store } from './store.js'
 

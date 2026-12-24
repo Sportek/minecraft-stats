@@ -1,17 +1,11 @@
 import { SlashCommandBuilder } from 'discord.js'
-import { t } from '../i18n.js'
+import { describe, t } from '../i18n/index.js'
 import { serverMessage } from '../messages.js'
 import { serverOption, targetServer } from './shared.js'
 import type { Command } from './types.js'
 
 export const serverCommand: Command = {
-  data: new SlashCommandBuilder()
-    .setName('server')
-    .setDescription('Show the stats of a Minecraft server')
-    .setDescriptionLocalizations({
-      'fr': 'Afficher les stats d’un serveur Minecraft',
-      'es-ES': 'Ver las estadísticas de un servidor de Minecraft',
-    })
+  data: describe(new SlashCommandBuilder().setName('server'), 'serverCommand')
     .addStringOption(serverOption)
     .toJSON(),
 

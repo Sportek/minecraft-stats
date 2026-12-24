@@ -7,14 +7,12 @@ import {
   SlashCommandBuilder,
   type ChatInputCommandInteraction,
 } from 'discord.js'
-import { LANGUAGES, t, type Language } from '../i18n.js'
+import { describe, LANGUAGES, t, type Language } from '../i18n/index.js'
 import { serverMessage } from '../messages.js'
 import { serverOption, targetServer } from './shared.js'
 import type { Command, CommandContext } from './types.js'
 
 export const MAX_PANELS_PER_GUILD = 5
-
-const LANGUAGE_NAMES: Record<Language, string> = { fr: 'Français', en: 'English', es: 'Español' }
 
 const PANEL_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
@@ -91,55 +89,30 @@ const HANDLERS: Record<string, Handler> = {
 }
 
 export const setupCommand: Command = {
-  data: new SlashCommandBuilder()
-    .setName('setup')
-    .setDescription('Configure Minecraft Stats on this Discord server')
-    .setDescriptionLocalizations({
-      'fr': 'Configurer Minecraft Stats sur ce serveur Discord',
-      'es-ES': 'Configurar Minecraft Stats en este servidor de Discord',
-    })
+  data: describe(new SlashCommandBuilder().setName('setup'), 'setupCommand')
     .setContexts(InteractionContextType.Guild)
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .addSubcommand((subcommand) =>
-      subcommand
-        .setName('server')
-        .setDescription('Choose the default Minecraft server here')
-        .setDescriptionLocalizations({ 'fr': 'Choisir le serveur Minecraft par défaut ici' })
-        .addStringOption((option) => serverOption(option).setRequired(true))
+      describe(subcommand.setName('server'), 'setupServerCommand').addStringOption((option) =>
+        serverOption(option).setRequired(true)
+      )
     )
     .addSubcommand((subcommand) =>
-      subcommand
-        .setName('status')
-        .setDescription('Post a live status message')
-        .setDescriptionLocalizations({ 'fr': 'Publier un statut en direct' })
+      describe(subcommand.setName('status'), 'setupStatusCommand')
         .addChannelOption((option) =>
-          option
-            .setName('channel')
-            .setDescription('Where to post it')
-            .setDescriptionLocalizations({ 'fr': 'Salon de publication' })
+          describe(option.setName('channel'), 'channelOption')
             .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
             .setRequired(true)
         )
         .addStringOption(serverOption)
     )
+    .addSubcommand((subcommand) => describe(subcommand.setName('remove'), 'setupRemoveCommand'))
     .addSubcommand((subcommand) =>
-      subcommand
-        .setName('remove')
-        .setDescription('Stop updating the live statuses')
-        .setDescriptionLocalizations({ 'fr': 'Arrêter les statuts en direct' })
-    )
-    .addSubcommand((subcommand) =>
-      subcommand
-        .setName('language')
-        .setDescription('Language of the live statuses')
-        .setDescriptionLocalizations({ 'fr': 'Langue des statuts en direct' })
-        .addStringOption((option) =>
-          option
-            .setName('language')
-            .setDescription('Language')
-            .setRequired(true)
-            .addChoices(...LANGUAGES.map((value) => ({ name: LANGUAGE_NAMES[value], value })))
-        )
+      describe(subcommand.setName('language'), 'setupLanguageCommand').addStringOption((option) =>
+        describe(option.setName('language'), 'languageOption')
+          .setRequired(true)
+          .addChoices(...LANGUAGES.map((value) => ({ name: t(value, 'languageName'), value })))
+      )
     )
     .toJSON(),
 

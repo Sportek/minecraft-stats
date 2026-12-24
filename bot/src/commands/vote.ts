@@ -1,17 +1,11 @@
 import { escapeMarkdown, SlashCommandBuilder } from 'discord.js'
-import { t } from '../i18n.js'
+import { describe, t } from '../i18n/index.js'
 import { linkRow } from '../messages.js'
 import { serverOption, targetServer } from './shared.js'
 import type { Command } from './types.js'
 
 export const voteCommand: Command = {
-  data: new SlashCommandBuilder()
-    .setName('vote')
-    .setDescription('Vote for a Minecraft server')
-    .setDescriptionLocalizations({
-      'fr': 'Voter pour un serveur Minecraft',
-      'es-ES': 'Votar por un servidor de Minecraft',
-    })
+  data: describe(new SlashCommandBuilder().setName('vote'), 'voteCommand')
     .addStringOption(serverOption)
     .toJSON(),
 

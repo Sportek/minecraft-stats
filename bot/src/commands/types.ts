@@ -5,7 +5,7 @@ import type {
 } from 'discord.js'
 import type { StatsApi } from '../api.js'
 import type { Config } from '../config.js'
-import type { Language } from '../i18n.js'
+import type { Language } from '../i18n/index.js'
 import type { Store } from '../store.js'
 
 export interface CommandContext {

@@ -1,6 +1,6 @@
 import pg from 'pg'
 import type { Config } from './config.js'
-import type { Language } from './i18n.js'
+import type { Language } from './i18n/index.js'
 
 export interface GuildSettings {
   language: Language | null

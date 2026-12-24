@@ -1,16 +1,10 @@
 import type { SlashCommandStringOption } from 'discord.js'
+import { describe } from '../i18n/index.js'
 import { resolveServerId, searchServers } from '../search.js'
 import type { Autocomplete, CommandContext } from './types.js'
 
 export const serverOption = (option: SlashCommandStringOption) =>
-  option
-    .setName('name')
-    .setDescription('Minecraft server name or address')
-    .setDescriptionLocalizations({
-      'fr': 'Nom ou adresse du serveur Minecraft',
-      'es-ES': 'Nombre o dirección del servidor de Minecraft',
-    })
-    .setAutocomplete(true)
+  describe(option.setName('name'), 'serverNameOption').setAutocomplete(true)
 
 export const autocompleteServer: Autocomplete = async (interaction, api) => {
   const matches = searchServers(await api.listServers(), interaction.options.getFocused())

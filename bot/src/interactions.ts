@@ -3,7 +3,7 @@ import type { StatsApi } from './api.js'
 import { commands } from './commands/index.js'
 import { autocompleteServer } from './commands/shared.js'
 import type { CommandContext } from './commands/types.js'
-import { t, toLanguage } from './i18n.js'
+import { t, toLanguage } from './i18n/index.js'
 
 export async function handleInteraction(
   interaction: Interaction,
