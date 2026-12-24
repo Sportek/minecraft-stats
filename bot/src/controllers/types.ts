@@ -4,6 +4,7 @@ import type {
   RESTPostAPIChatInputApplicationCommandsJSONBody,
 } from 'discord.js'
 import type { Language } from '../i18n/index.js'
+import type { CardRenderer } from '../clients/card_renderer.js'
 import type { GuildService } from '../services/guild_service.js'
 import type { PanelService } from '../services/panel_service.js'
 import type { ServerService } from '../services/server_service.js'
@@ -14,6 +15,7 @@ export interface AppContext {
   guilds: GuildService
   servers: ServerService
   panels: PanelService
+  cards: CardRenderer
 }
 
 export interface CommandContext extends AppContext {

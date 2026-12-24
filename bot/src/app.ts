@@ -1,3 +1,4 @@
+import { CardRenderer } from './clients/card_renderer.js'
 import { StatsApi } from './clients/stats_api.js'
 import { loadConfig } from './config.js'
 import { connectDatabase } from './database/database.js'
@@ -17,13 +18,14 @@ export async function start() {
   const panelRepository = new PanelRepository(database)
   const guilds = new GuildService(new GuildSettingsRepository(database), panelRepository)
   const servers = new ServerService(new StatsApi(config.apiUrl))
+  const cards = new CardRenderer(config.renderer)
   const panels = new PanelService(
     panelRepository,
     guilds,
     servers,
-    createPanelPublisher(client, config)
+    createPanelPublisher(client, config, cards)
   )
-  registerEvents(client, { links: config, guilds, servers, panels })
+  registerEvents(client, { links: config, guilds, servers, panels, cards })
 
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.once(signal, () => {

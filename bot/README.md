@@ -61,6 +61,20 @@ message s'affiche sans bannière.
 Scopes `bot` et `applications.commands`. Permissions : Voir les salons, Envoyer des messages,
 Intégrer des liens. Aucun intent privilégié.
 
+## Cartes
+
+`/server`, `/top`, `/vote` et les statuts en direct postent une image. Le site fournit son HTML et
+son CSS (`/api/discord-cards`, composants dans `frontend/src/components/discord/`), et l'API de rendu
+de Kubot en fait un PNG (`POST /render`).
+
+| Variable | Rôle |
+| --- | --- |
+| `CARDS_URL` | Adresse du frontend, fixée par le compose |
+| `RENDER_API_URL` | Adresse de l'API Kubot |
+| `RENDER_API_KEY` | Clé déclarée dans `RENDER_API_KEYS` côté Kubot |
+
+Sans ces variables, ou si le rendu échoue, le bot poste la version texte.
+
 ## Hébergement
 
 Le bot est un service de la stack (`backend/compose.yaml`) et reçoit son environnement comme les

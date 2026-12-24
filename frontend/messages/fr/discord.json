@@ -1,0 +1,17 @@
+{
+  "online": "En ligne",
+  "offline": "Hors ligne",
+  "players": "joueurs en ligne",
+  "lastDay": "Dernières 24 heures",
+  "record": "Record",
+  "weekly": "Sur 7 jours",
+  "monthlyVotes": "Votes ce mois-ci",
+  "votePrompt": "Soutiens ce serveur avec ton vote.",
+  "top": {
+    "players": "Serveurs les plus peuplés",
+    "trending": "Serveurs qui montent",
+    "peak": "Records de joueurs",
+    "newest": "Derniers serveurs ajoutés",
+    "votes": "Serveurs les plus votés ce mois-ci"
+  }
+}

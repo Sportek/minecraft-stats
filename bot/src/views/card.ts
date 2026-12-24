@@ -1,5 +1,6 @@
 import {
   ActionRowBuilder,
+  AttachmentBuilder,
   ButtonBuilder,
   ButtonStyle,
   ContainerBuilder,
@@ -19,9 +20,9 @@ const ACCENT_COLOR = 0x27272b
 
 export const text = (content: string) => new TextDisplayBuilder().setContent(content)
 
-export function card(links: SiteLinks, banner?: Banner) {
+export function card(links?: SiteLinks, banner?: Banner) {
   const container = new ContainerBuilder().setAccentColor(ACCENT_COLOR)
-  const url = banner && bannerUrl(links.websiteUrl, banner)
+  const url = links && banner && bannerUrl(links.websiteUrl, banner)
   if (url) {
     container.addMediaGalleryComponents(
       new MediaGalleryBuilder().addItems((item) => item.setURL(url))
@@ -54,7 +55,16 @@ export function serverButtons(links: SiteLinks, language: Language, serverId: nu
   )
 }
 
-export const cardMessage = (container: ContainerBuilder) => ({
+const IMAGE_NAME = 'card.png'
+
+export function imageCard(image: Buffer) {
+  return card().addMediaGalleryComponents(
+    new MediaGalleryBuilder().addItems((item) => item.setURL(`attachment://${IMAGE_NAME}`))
+  )
+}
+
+export const cardMessage = (container: ContainerBuilder, image?: Buffer | null) => ({
   flags: MessageFlags.IsComponentsV2 as const,
   components: [container],
+  files: image ? [new AttachmentBuilder(image, { name: IMAGE_NAME })] : [],
 })

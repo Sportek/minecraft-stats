@@ -23,11 +23,14 @@ export const topCommand: Command = {
     )
     .toJSON(),
 
-  async run(interaction, { links, servers, language }) {
+  async run(interaction, { links, servers, cards, language }) {
     await interaction.deferReply()
     const sort = (interaction.options.getString('sort') ?? 'players') as TopSort
     const edition = interaction.options.getString('edition') as ServerType | null
     const rows = await servers.ranking(sort, edition)
-    return interaction.editReply(rankingView(links, language, sort, rows))
+    const image = rows.length
+      ? await cards.render({ card: 'top', sort, lang: language, ...(edition && { type: edition }) })
+      : null
+    return interaction.editReply(rankingView(links, language, sort, rows, image))
   },
 }
