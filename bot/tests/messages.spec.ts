@@ -39,7 +39,7 @@ test('shows the live count of a recently pinged server', () => {
   const card = rendered(serverMessage(config, 'en', details(new Date().toISOString()), 12))
 
   assert.ok(card.includes('# 1,200 / 2,000'))
-  assert.ok(card.includes('sky.example.com:25566'))
+  assert.match(card, /```\\nsky\.example\.com:25566\\n```/)
   assert.ok(card.includes('+16 %'))
   assert.ok(card.includes('https://cdn.test/images/servers/7.png'))
 })
