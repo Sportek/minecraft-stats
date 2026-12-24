@@ -24,7 +24,6 @@ export const es: Record<MessageKey, string> = {
   panelCreated: 'Estado en directo publicado en {channel}. Se actualiza cada 10 minutos.',
   panelLimit: 'Este Discord ya tiene {max} estados en directo. Elimina uno primero.',
   panelRemoved: 'Estados en directo eliminados: {count}.',
-  languageSaved: 'Los estados en directo estarán en español. Los comandos responden en el idioma de Discord de cada persona.',
   missingPermissions: 'Necesito Ver canal, Enviar mensajes e Insertar enlaces en {channel}.',
   error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
   online: 'En línea',
@@ -48,4 +47,10 @@ export const es: Record<MessageKey, string> = {
   setupRemoveCommand: 'Detener los estados en directo',
   setupLanguageCommand: 'Idioma de los estados en directo',
   languageOption: 'Idioma',
+  languageSaved: 'Los estados en directo estarán en español.',
+  setupRepliesCommand: 'Idioma de las respuestas a los comandos',
+  repliesOfMember: 'El de cada miembro',
+  repliesOfServer: 'El elegido con /setup language',
+  repliesMember: 'Los comandos responden en el idioma de Discord de cada persona.',
+  repliesServer: 'Los comandos responden en el idioma elegido con `/setup language`.',
 }

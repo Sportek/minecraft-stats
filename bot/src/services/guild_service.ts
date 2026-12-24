@@ -12,6 +12,15 @@ export class GuildService {
     return (await this.settings.find(guildId)).language ?? 'en'
   }
 
+  async replyLanguage(guildId: string, locale: string): Promise<Language> {
+    const { forceLanguage, language } = await this.settings.find(guildId)
+    return forceLanguage ? (language ?? 'en') : toLanguage(locale)
+  }
+
+  setForceLanguage(guildId: string, force: boolean) {
+    return this.settings.saveForceLanguage(guildId, force)
+  }
+
   async defaultServerId(guildId: string) {
     return (await this.settings.find(guildId)).serverId
   }

@@ -7,7 +7,7 @@ import {
   SlashCommandBuilder,
   type ChatInputCommandInteraction,
 } from 'discord.js'
-import { describe, LANGUAGES, t, type Language, type MessageKey } from '../i18n/index.js'
+import { choice, describe, LANGUAGES, t, type Language, type MessageKey } from '../i18n/index.js'
 import { MAX_PANELS_PER_GUILD } from '../services/panel_service.js'
 import { noticeView } from '../views/notice_view.js'
 import { serverView } from '../views/server_view.js'
@@ -82,11 +82,23 @@ const setLanguage: Handler = async (interaction, context) => {
   return reply(interaction, { ...context, language }, 'languageSaved')
 }
 
+const setReplies: Handler = async (interaction, context) => {
+  const force = interaction.options.getString('language', true) === 'server'
+  await context.guilds.setForceLanguage(interaction.guildId, force)
+  const language = await context.guilds.replyLanguage(interaction.guildId, interaction.locale)
+  return reply(
+    interaction,
+    { ...context, language },
+    force ? 'repliesServer' : 'repliesMember'
+  )
+}
+
 const HANDLERS: Record<string, Handler> = {
   server: setServer,
   status: createPanel,
   remove: removePanels,
   language: setLanguage,
+  replies: setReplies,
 }
 
 export const setupCommand: Command = {
@@ -113,6 +125,13 @@ export const setupCommand: Command = {
         describe(option.setName('language'), 'languageOption')
           .setRequired(true)
           .addChoices(...LANGUAGES.map((value) => ({ name: t(value, 'languageName'), value })))
+      )
+    )
+    .addSubcommand((subcommand) =>
+      describe(subcommand.setName('replies'), 'setupRepliesCommand').addStringOption((option) =>
+        describe(option.setName('language'), 'languageOption')
+          .setRequired(true)
+          .addChoices(choice('repliesOfMember', 'member'), choice('repliesOfServer', 'server'))
       )
     )
     .toJSON(),

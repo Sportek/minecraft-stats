@@ -14,9 +14,10 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup remove` | Arrête les statuts en direct |
 | `/setup language` | Langue des statuts (FR, EN, ES) |
+| `/setup replies` | Réponses dans la langue de chaque membre (défaut) ou celle de `/setup language` |
 
-`/setup` demande la permission « Gérer le serveur ». Les réponses aux commandes suivent la langue
-du membre.
+`/setup` demande la permission « Gérer le serveur ». Par défaut, les réponses aux commandes suivent
+la langue du membre.
 
 ## Développement
 
