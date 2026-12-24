@@ -47,6 +47,6 @@ export const fr: Record<MessageKey, string> = {
   setupStatusCommand: 'Publier un statut en direct',
   channelOption: 'Salon de publication',
   setupRemoveCommand: 'Arrêter les statuts en direct',
-  setupLanguageCommand: 'Langue des statuts en direct',
+  setupLanguageCommand: 'Langue du bot sur ce Discord',
   languageOption: 'Langue',
 }

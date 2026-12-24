@@ -46,6 +46,6 @@ export const es: Record<MessageKey, string> = {
   setupStatusCommand: 'Publicar un estado en directo',
   channelOption: 'Dónde publicarlo',
   setupRemoveCommand: 'Detener los estados en directo',
-  setupLanguageCommand: 'Idioma de los estados en directo',
+  setupLanguageCommand: 'Idioma del bot en este Discord',
   languageOption: 'Idioma',
 }

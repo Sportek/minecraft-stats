@@ -44,7 +44,7 @@ export const en = {
   setupStatusCommand: 'Post a live status message',
   channelOption: 'Where to post it',
   setupRemoveCommand: 'Stop updating the live statuses',
-  setupLanguageCommand: 'Language of the live statuses',
+  setupLanguageCommand: 'Bot language on this Discord',
   languageOption: 'Language',
 }
 

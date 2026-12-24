@@ -13,10 +13,10 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup remove` | Arrête les statuts en direct |
-| `/setup language` | Langue des statuts (FR, EN, ES) |
+| `/setup language` | Langue du bot sur ce Discord (FR, EN, ES) |
 
-`/setup` demande la permission « Gérer le serveur ». Les réponses aux commandes suivent la langue
-du membre.
+`/setup` demande la permission « Gérer le serveur ». Les réponses suivent la langue du Discord,
+définie à l'arrivée du bot puis modifiable avec `/setup language`.
 
 ## Développement
 

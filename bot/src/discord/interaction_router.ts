@@ -17,7 +17,10 @@ export async function handleInteraction(interaction: Interaction, context: AppCo
   const command = commands.find(({ data }) => data.name === interaction.commandName)
   if (!command) return
 
-  const language = toLanguage(interaction.locale)
+  // What /setup language chose for this Discord wins over the member's own locale.
+  const language = await context.guilds
+    .language(interaction.guildId)
+    .catch(() => toLanguage(interaction.locale))
   try {
     await command.run(interaction, { ...context, language })
   } catch (error) {
