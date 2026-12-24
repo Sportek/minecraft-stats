@@ -11,7 +11,6 @@
     "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
     "start": "node build/index.js",
-    "setup:guild": "tsx --env-file=.env src/setup_guild.ts",
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "node --import tsx --test tests/*.spec.ts"
   },

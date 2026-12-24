@@ -35,21 +35,9 @@ yarn dev
 Scopes `bot` et `applications.commands`. Permissions : Voir les salons, Envoyer des messages,
 Intégrer des liens. Aucun intent privilégié.
 
-## Préparer le serveur Discord officiel
-
-Crée les rôles et salons manquants, sans modifier ni supprimer l'existant. Active d'abord le mode
-communauté pour obtenir des salons forum, et donne au bot la permission Administrateur le temps du
-script :
-
-```bash
-yarn setup:guild <id du serveur Discord>
-```
-
 ## Hébergement
 
 Le bot est un service de la stack (`backend/compose.yaml`) et reçoit son environnement comme les
 autres. Il suffit de définir `DISCORD_BOT_TOKEN` dans Dokploy. Sans jeton, il reste en veille.
 
 Une seule instance par jeton : staging et production ont besoin de deux applications Discord.
-
-Dans le conteneur, le script du serveur officiel se lance avec `node build/setup_guild.js <id>`.
