@@ -40,7 +40,7 @@ docker compose -f ../compose.dev.yaml exec -T postgres psql -U minecraft_stats <
 ## Images
 
 Les messages affichent une bannière quand le site la sert :
-`frontend/public/discord/server.png`, `rankings.png` et `vote.png` (1600 × 400). Sans image, le
+`frontend/public/discord/server.png`, `rankings.png` et `vote.png` (format 3:1). Sans image, le
 message s'affiche sans bannière.
 
 ## Invitation
