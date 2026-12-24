@@ -1,0 +1,35 @@
+import type {
+  AutocompleteInteraction,
+  ChatInputCommandInteraction,
+  RESTPostAPIChatInputApplicationCommandsJSONBody,
+} from 'discord.js'
+import type { Language } from '../i18n/index.js'
+import type { GuildService } from '../services/guild_service.js'
+import type { PanelService } from '../services/panel_service.js'
+import type { ServerService } from '../services/server_service.js'
+import type { SiteLinks } from '../views/links.js'
+
+export interface AppContext {
+  links: SiteLinks
+  guilds: GuildService
+  servers: ServerService
+  panels: PanelService
+}
+
+export interface CommandContext extends AppContext {
+  /** Language of the member running the command. */
+  language: Language
+}
+
+export interface Command {
+  data: RESTPostAPIChatInputApplicationCommandsJSONBody
+  run: (
+    interaction: ChatInputCommandInteraction<'cached'>,
+    context: CommandContext
+  ) => Promise<unknown>
+}
+
+export type Autocomplete = (
+  interaction: AutocompleteInteraction<'cached'>,
+  context: AppContext
+) => Promise<unknown>
