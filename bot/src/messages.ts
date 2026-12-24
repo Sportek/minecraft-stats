@@ -16,13 +16,11 @@ import { bannerUrl, type Banner } from './banners.js'
 import type { Config } from './config.js'
 import { t, type Language, type MessageKey } from './i18n/index.js'
 
-const ONLINE_COLOR = 0x22c55e
-const OFFLINE_COLOR = 0x6b7280
-const BRAND_COLOR = 0x0099ff
+const ACCENT_COLOR = 0x27272b
 const STALE_AFTER_MS = 30 * 60_000
 const DEFAULT_PORTS = { java: 25565, bedrock: 19132 }
 const EDITIONS = { java: 'Java', bedrock: 'Bedrock' }
-const MEDALS = ['🥇', '🥈', '🥉']
+const PODIUM_SIZE = 3
 
 const TOP_TITLES: Record<TopSort, MessageKey> = {
   players: 'topPlayers',
@@ -55,9 +53,9 @@ const text = (content: string) => new TextDisplayBuilder().setContent(content)
 const linkButton = (label: string, url: string) =>
   new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(label).setURL(url)
 
-function card(config: Config, color: number, banner: Banner | null) {
-  const container = new ContainerBuilder().setAccentColor(color)
-  const url = banner && bannerUrl(config.websiteUrl, banner)
+function card(config: Config, banner: Banner) {
+  const container = new ContainerBuilder().setAccentColor(ACCENT_COLOR)
+  const url = bannerUrl(config.websiteUrl, banner)
   if (url) {
     container.addMediaGalleryComponents(
       new MediaGalleryBuilder().addItems((item) => item.setURL(url))
@@ -81,7 +79,7 @@ const message = (container: ContainerBuilder) => ({
 })
 
 export const noticeMessage = (content: string) =>
-  message(new ContainerBuilder().setAccentColor(OFFLINE_COLOR).addTextDisplayComponents(text(content)))
+  message(new ContainerBuilder().setAccentColor(ACCENT_COLOR).addTextDisplayComponents(text(content)))
 
 export function serverMessage(
   config: Config,
@@ -90,11 +88,11 @@ export function serverMessage(
   monthlyVotes: number
 ) {
   const online = isOnline(server.lastStatsAt)
-  const status = online ? `🟢 ${t(language, 'online')}` : `⚫ ${t(language, 'offline')}`
+  const status = t(language, online ? 'online' : 'offline')
   const edition = [EDITIONS[server.type], server.version && escapeMarkdown(server.version)]
     .filter(Boolean)
     .join(' ')
-  const container = card(config, online ? ONLINE_COLOR : OFFLINE_COLOR, 'server')
+  const container = card(config, 'server')
   addWithIcon(container, config, server, `## ${serverLink(config, server)}\n${status} · ${edition}`)
   container.addSeparatorComponents(new SeparatorBuilder())
 
@@ -137,7 +135,7 @@ function voteRow(config: Config, language: Language, serverId: number) {
 }
 
 export function voteMessage(config: Config, language: Language, server: Server) {
-  const container = card(config, BRAND_COLOR, 'vote')
+  const container = card(config, 'vote')
   addWithIcon(
     container,
     config,
@@ -162,21 +160,21 @@ export function topMessage(
   sort: TopSort,
   rows: RankedServer[]
 ) {
-  const container = card(config, BRAND_COLOR, 'rankings')
+  const container = card(config, 'rankings')
     .addTextDisplayComponents(text(`## ${t(language, TOP_TITLES[sort])}`))
     .addSeparatorComponents(new SeparatorBuilder())
 
-  rows.slice(0, MEDALS.length).forEach((row, index) => {
+  rows.slice(0, PODIUM_SIZE).forEach((row, index) => {
     addWithIcon(
       container,
       config,
       row.server,
-      `### ${MEDALS[index]} ${serverLink(config, row.server)}\n${TOP_VALUES[sort](row, language)}`
+      `### ${index + 1}. ${serverLink(config, row.server)}\n${TOP_VALUES[sort](row, language)}`
     )
   })
 
-  const others = rows.slice(MEDALS.length).map((row, index) => {
-    return `**${index + MEDALS.length + 1}.** ${serverLink(config, row.server)} · ${TOP_VALUES[sort](row, language)}`
+  const others = rows.slice(PODIUM_SIZE).map((row, index) => {
+    return `**${index + PODIUM_SIZE + 1}.** ${serverLink(config, row.server)} · ${TOP_VALUES[sort](row, language)}`
   })
   if (others.length > 0) container.addTextDisplayComponents(text(others.join('\n')))
   if (rows.length === 0) container.addTextDisplayComponents(text(t(language, 'empty')))
