@@ -993,15 +993,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/third-parties@npm:16.4.6":
-  version: 16.4.6
-  resolution: "@next/third-parties@npm:16.4.6"
+"@next/third-parties@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/third-parties@npm:16.5.3"
   dependencies:
     third-party-capital: "npm:1.0.20"
   peerDependencies:
     next: ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
     react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
-  checksum: 10c0/2c34b50e30d47a7338bc517de46601ad50e0ddaa15ada3febc1869806e6e1585e8ce14c0f05dc64a7a581e7a998f70643c04977f85644e2007a5c0eb05c62222
+  checksum: 10c0/32125e39725540982064bcb6875f428cd061d3e0319734d8e2cfd330b3c6cfb68421279bbcf701939f825c3cb112789428007abce76220fa4dba3890adfcd3ce
   languageName: node
   linkType: hard
 
@@ -5377,7 +5377,7 @@ __metadata:
     "@floating-ui/dom": "npm:^1.8.0"
     "@hookform/resolvers": "npm:^7.0.10"
     "@iconify/react": "npm:^6.0.2"
-    "@next/third-parties": "npm:16.4.6"
+    "@next/third-parties": "npm:16.5.3"
     "@radix-ui/react-avatar": "npm:^1.2.6"
     "@radix-ui/react-checkbox": "npm:^1.4.1"
     "@radix-ui/react-dialog": "npm:^1.1.11"
