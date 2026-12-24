@@ -1,7 +1,7 @@
 import { SlashCommandBuilder } from 'discord.js'
-import type { ServerType, TopSort } from '../api.js'
 import { choice, describe } from '../i18n/index.js'
-import { topMessage } from '../messages.js'
+import type { ServerType, TopSort } from '../models/server.js'
+import { rankingView } from '../views/ranking_view.js'
 import type { Command } from './types.js'
 
 export const topCommand: Command = {
@@ -23,12 +23,11 @@ export const topCommand: Command = {
     )
     .toJSON(),
 
-  async run(interaction, { api, config, language }) {
+  async run(interaction, { links, servers, language }) {
     await interaction.deferReply()
     const sort = (interaction.options.getString('sort') ?? 'players') as TopSort
     const edition = interaction.options.getString('edition') as ServerType | null
-    return interaction.editReply(
-      topMessage(config, language, sort, await api.getTop(sort, edition))
-    )
+    const rows = await servers.ranking(sort, edition)
+    return interaction.editReply(rankingView(links, language, sort, rows))
   },
 }

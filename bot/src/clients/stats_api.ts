@@ -1,34 +1,10 @@
-export type ServerType = 'java' | 'bedrock'
-export type TopSort = 'players' | 'trending' | 'peak' | 'newest' | 'votes'
-
-export interface ServerSummary {
-  id: number
-  name: string
-  address: string
-  port: number
-  type: ServerType
-}
-
-export interface Server extends ServerSummary {
-  imageUrl: string | null
-  version: string | null
-  lastPlayerCount: number | null
-  lastMaxCount: number | null
-  lastStatsAt: string | null
-  peakPlayerCount: number | null
-  voteCount: number
-}
-
-export interface ServerDetails {
-  server: Server
-  growthStat: { weeklyGrowth: number | null; monthlyGrowth: number | null } | null
-}
-
-export interface RankedServer {
-  server: Server
-  growthStat: ServerDetails['growthStat']
-  monthlyVoteCount: number
-}
+import type {
+  RankedServer,
+  ServerDetails,
+  ServerSummary,
+  ServerType,
+  TopSort,
+} from '../models/server.js'
 
 export class ApiError extends Error {
   constructor(readonly status: number) {

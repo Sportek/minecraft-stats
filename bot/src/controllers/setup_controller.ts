@@ -7,12 +7,12 @@ import {
   SlashCommandBuilder,
   type ChatInputCommandInteraction,
 } from 'discord.js'
-import { describe, LANGUAGES, t, type Language } from '../i18n/index.js'
-import { serverMessage } from '../messages.js'
-import { serverOption, targetServer } from './shared.js'
+import { describe, LANGUAGES, t, type Language, type MessageKey } from '../i18n/index.js'
+import { MAX_PANELS_PER_GUILD } from '../services/panel_service.js'
+import { noticeView } from '../views/notice_view.js'
+import { serverView } from '../views/server_view.js'
+import { serverOption, targetServer } from './options.js'
 import type { Command, CommandContext } from './types.js'
-
-export const MAX_PANELS_PER_GUILD = 5
 
 const PANEL_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
@@ -25,29 +25,35 @@ type Handler = (
   context: CommandContext
 ) => Promise<unknown>
 
+function reply(
+  interaction: ChatInputCommandInteraction,
+  { links, language }: CommandContext,
+  key: MessageKey,
+  values?: Record<string, string | number>
+) {
+  return interaction.editReply(noticeView(links, t(language, key, values)))
+}
+
 const setServer: Handler = async (interaction, context) => {
   const target = await targetServer(
     interaction.options.getString('name', true),
     interaction.guildId,
     context
   )
-  if ('error' in target) return interaction.editReply(t(context.language, target.error))
+  if ('error' in target) return reply(interaction, context, target.error)
 
-  const { server } = await context.api.getServer(target.serverId)
-  await context.store.setServer(interaction.guildId, server.id)
-  return interaction.editReply(
-    t(context.language, 'serverSaved', { name: escapeMarkdown(server.name) })
-  )
+  const server = await context.servers.find(target.serverId)
+  await context.guilds.setDefaultServer(interaction.guildId, server.id)
+  return reply(interaction, context, 'serverSaved', { name: escapeMarkdown(server.name) })
 }
 
 const createPanel: Handler = async (interaction, context) => {
-  const { api, config, store, language } = context
+  const { links, guilds, servers, panels } = context
   const { guildId } = interaction
   const target = await targetServer(interaction.options.getString('name'), guildId, context)
-  if ('error' in target) return interaction.editReply(t(language, target.error))
-
-  if ((await store.panels(guildId)).length >= MAX_PANELS_PER_GUILD) {
-    return interaction.editReply(t(language, 'panelLimit', { max: MAX_PANELS_PER_GUILD }))
+  if ('error' in target) return reply(interaction, context, target.error)
+  if (await panels.isFull(guildId)) {
+    return reply(interaction, context, 'panelLimit', { max: MAX_PANELS_PER_GUILD })
   }
 
   const channel = interaction.options.getChannel('channel', true, [
@@ -56,29 +62,24 @@ const createPanel: Handler = async (interaction, context) => {
   ])
   const me = await interaction.guild.members.fetchMe()
   if (!channel.permissionsFor(me).has(PANEL_PERMISSIONS)) {
-    return interaction.editReply(t(language, 'missingPermissions', { channel: `${channel}` }))
+    return reply(interaction, context, 'missingPermissions', { channel: `${channel}` })
   }
 
-  const [details, monthlyVotes] = await Promise.all([
-    api.getServer(target.serverId),
-    api.getMonthlyVotes(target.serverId),
-  ])
-  const guildLanguage = (await store.settings(guildId)).language ?? 'en'
-  const message = await channel.send(serverMessage(config, guildLanguage, details, monthlyVotes))
-  await store.addPanel({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
-  return interaction.editReply(t(language, 'panelCreated', { channel: `${channel}` }))
+  const overview = await servers.overview(target.serverId)
+  const message = await channel.send(serverView(links, await guilds.language(guildId), overview))
+  await panels.add({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
+  return reply(interaction, context, 'panelCreated', { channel: `${channel}` })
 }
 
-const removePanels: Handler = async (interaction, { store, language }) => {
-  const panels = await store.panels(interaction.guildId)
-  for (const panel of panels) await store.removePanel(panel.messageId)
-  return interaction.editReply(t(language, 'panelRemoved', { count: panels.length }))
+const removePanels: Handler = async (interaction, context) => {
+  const count = await context.panels.removeAll(interaction.guildId)
+  return reply(interaction, context, 'panelRemoved', { count })
 }
 
-const setLanguage: Handler = async (interaction, { store }) => {
+const setLanguage: Handler = async (interaction, context) => {
   const language = interaction.options.getString('language', true) as Language
-  await store.setLanguage(interaction.guildId, language)
-  return interaction.editReply(t(language, 'languageSaved'))
+  await context.guilds.setLanguage(interaction.guildId, language)
+  return reply(interaction, { ...context, language }, 'languageSaved')
 }
 
 const HANDLERS: Record<string, Handler> = {

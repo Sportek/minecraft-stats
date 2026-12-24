@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ApiError, StatsApi } from '../src/api.js'
+import { ApiError, StatsApi } from '../src/clients/stats_api.js'
 
 test('shares one request between concurrent reads', async () => {
   let calls = 0

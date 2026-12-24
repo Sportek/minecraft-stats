@@ -43,6 +43,19 @@ Les messages affichent une bannière quand le site la sert :
 `frontend/public/discord/server.png`, `rankings.png` et `vote.png` (format 3:1). Sans image, le
 message s'affiche sans bannière.
 
+## Organisation
+
+| Dossier | Rôle |
+| --- | --- |
+| `src/controllers` | Commandes slash |
+| `src/services` | Règles métier, sans dépendance à discord.js |
+| `src/repositories` | Requêtes SQL, et nulle part ailleurs |
+| `src/database` | Connexion et schéma |
+| `src/models` | Types du domaine |
+| `src/views` | Messages Discord |
+| `src/discord`, `src/jobs` | Événements, publication des statuts, tâches périodiques |
+| `src/clients` | API publique du site |
+
 ## Invitation
 
 Scopes `bot` et `applications.commands`. Permissions : Voir les salons, Envoyer des messages,

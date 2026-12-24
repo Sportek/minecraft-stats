@@ -1,7 +1,8 @@
 import { SlashCommandBuilder } from 'discord.js'
 import { describe, t } from '../i18n/index.js'
-import { voteMessage } from '../messages.js'
-import { serverOption, targetServer } from './shared.js'
+import { noticeView } from '../views/notice_view.js'
+import { voteView } from '../views/vote_view.js'
+import { serverOption, targetServer } from './options.js'
 import type { Command } from './types.js'
 
 export const voteCommand: Command = {
@@ -11,15 +12,17 @@ export const voteCommand: Command = {
 
   async run(interaction, context) {
     await interaction.deferReply()
-    const { api, config, language } = context
+    const { links, servers, language } = context
     const target = await targetServer(
       interaction.options.getString('name'),
       interaction.guildId,
       context
     )
-    if ('error' in target) return interaction.editReply(t(language, target.error))
+    if ('error' in target) {
+      return interaction.editReply(noticeView(links, t(language, target.error)))
+    }
 
-    const { server } = await api.getServer(target.serverId)
-    return interaction.editReply(voteMessage(config, language, server))
+    const server = await servers.find(target.serverId)
+    return interaction.editReply(voteView(links, language, server))
   },
 }
