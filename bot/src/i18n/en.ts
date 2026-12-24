@@ -22,7 +22,7 @@ export const en = {
   panelCreated: 'Live status posted in {channel}. It refreshes every 10 minutes.',
   panelLimit: 'This Discord server already has {max} live statuses. Delete one first.',
   panelRemoved: 'Live statuses removed: {count}.',
-  languageSaved: 'Language set to English.',
+  languageSaved: 'Live statuses will be in English. Commands reply in each member’s Discord language.',
   missingPermissions: 'I need View Channel, Send Messages and Embed Links in {channel}.',
   error: 'Something went wrong. Try again in a moment.',
   online: 'Online',
@@ -44,7 +44,7 @@ export const en = {
   setupStatusCommand: 'Post a live status message',
   channelOption: 'Where to post it',
   setupRemoveCommand: 'Stop updating the live statuses',
-  setupLanguageCommand: 'Bot language on this Discord',
+  setupLanguageCommand: 'Language of the live statuses',
   languageOption: 'Language',
 }
 
