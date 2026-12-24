@@ -25,6 +25,8 @@ export const en = {
   languageSaved: 'Language set to English.',
   missingPermissions: 'I need View Channel, Send Messages and Embed Links in {channel}.',
   error: 'Something went wrong. Try again in a moment.',
+  online: 'Online',
+  fullRanking: 'Full ranking',
   languageName: 'English',
   serverCommand: 'Show the stats of a Minecraft server',
   voteCommand: 'Vote for a Minecraft server',

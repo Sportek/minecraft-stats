@@ -1,4 +1,5 @@
 import { Client, Events, GatewayIntentBits, Options } from 'discord.js'
+import { loadBanners } from './banners.js'
 import { StatsApi } from './api.js'
 import { commandData } from './commands/index.js'
 import { loadConfig } from './config.js'
@@ -30,6 +31,7 @@ async function start() {
 
   client.once(Events.ClientReady, async (ready) => {
     await ready.application.commands.set(commandData)
+    await loadBanners(config.websiteUrl)
     startPanelRefresh({ client, config, api, store })
     console.log(`Connected as ${ready.user.tag} on ${ready.guilds.cache.size} guild(s)`)
   })

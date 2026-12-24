@@ -37,6 +37,12 @@ docker compose -f ../compose.dev.yaml exec -T postgres psql -U minecraft_stats <
 `API_URL` pointe vers le backend local (`:9000`). `yarn typecheck && yarn test` avant de pousser
 (les tests demandent Postgres).
 
+## Images
+
+Les messages affichent une bannière quand le site la sert :
+`frontend/public/discord/server.png`, `rankings.png` et `vote.png` (1600 × 400). Sans image, le
+message s'affiche sans bannière.
+
 ## Invitation
 
 Scopes `bot` et `applications.commands`. Permissions : Voir les salons, Envoyer des messages,

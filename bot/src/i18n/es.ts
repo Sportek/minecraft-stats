@@ -27,6 +27,8 @@ export const es: Record<MessageKey, string> = {
   languageSaved: 'Idioma configurado en español.',
   missingPermissions: 'Necesito Ver canal, Enviar mensajes e Insertar enlaces en {channel}.',
   error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
+  online: 'En línea',
+  fullRanking: 'Clasificación completa',
   languageName: 'Español',
   serverCommand: 'Ver las estadísticas de un servidor de Minecraft',
   voteCommand: 'Votar por un servidor de Minecraft',

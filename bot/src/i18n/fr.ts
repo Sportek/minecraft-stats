@@ -28,6 +28,8 @@ export const fr: Record<MessageKey, string> = {
   missingPermissions:
     'Il me faut Voir le salon, Envoyer des messages et Intégrer des liens dans {channel}.',
   error: 'Une erreur est survenue. Réessaie dans un instant.',
+  online: 'En ligne',
+  fullRanking: 'Classement complet',
   languageName: 'Français',
   serverCommand: 'Afficher les stats d’un serveur Minecraft',
   voteCommand: 'Voter pour un serveur Minecraft',

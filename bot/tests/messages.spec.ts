@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { ServerDetails } from '../src/api.js'
+import { loadBanners } from '../src/banners.js'
 import { commandData } from '../src/commands/index.js'
 import { LANGUAGES, t } from '../src/i18n/index.js'
 import { serverMessage, topMessage } from '../src/messages.js'
@@ -31,20 +32,34 @@ const details = (lastStatsAt: string): ServerDetails => ({
   growthStat: { weeklyGrowth: 0.16, monthlyGrowth: null },
 })
 
-test('shows the live count of a recently pinged server', () => {
-  const [embed] = serverMessage(config, 'en', details(new Date().toISOString()), 12).embeds
-  const values = embed.data.fields!.map(({ value }) => value)
+const rendered = (message: { components: { toJSON(): unknown }[] }) =>
+  JSON.stringify(message.components.map((component) => component.toJSON()))
 
-  assert.equal(values[0], '**1,200** / 2,000')
-  assert.ok(values.includes('`sky.example.com:25566`'))
-  assert.ok(values.includes('+16 %'))
-  assert.equal(embed.data.thumbnail?.url, 'https://cdn.test/images/servers/7.png')
+test('shows the live count of a recently pinged server', () => {
+  const card = rendered(serverMessage(config, 'en', details(new Date().toISOString()), 12))
+
+  assert.ok(card.includes('# 1,200 / 2,000'))
+  assert.ok(card.includes('sky.example.com:25566'))
+  assert.ok(card.includes('+16 %'))
+  assert.ok(card.includes('https://cdn.test/images/servers/7.png'))
 })
 
 test('marks a stale server as offline', () => {
-  const [embed] = serverMessage(config, 'fr', details('2020-01-01T00:00:00Z'), 0).embeds
+  const card = rendered(serverMessage(config, 'fr', details('2020-01-01T00:00:00Z'), 0))
 
-  assert.equal(embed.data.fields![0].value, t('fr', 'offline'))
+  assert.ok(card.includes(t('fr', 'offline')))
+  assert.ok(!card.includes('1 200'))
+})
+
+test('links a banner only once the site serves it', async () => {
+  const before = rendered(topMessage(config, 'en', 'players', []))
+  await loadBanners(config.websiteUrl, async () =>
+    new Response(null, { headers: { 'content-type': 'image/png' } })
+  )
+  const after = rendered(topMessage(config, 'en', 'players', []))
+
+  assert.ok(!before.includes('/discord/rankings.png'))
+  assert.ok(after.includes('https://site.test/discord/rankings.png'))
 })
 
 test('builds every command and translation', () => {
@@ -58,7 +73,7 @@ test('builds every command and translation', () => {
 test('keeps a hostile server name inside its ranking link', () => {
   const { server, growthStat } = details(new Date().toISOString())
   const row = { server: { ...server, name: 'a\\](https://evil.test)' }, growthStat, monthlyVoteCount: 0 }
-  const [embed] = topMessage(config, 'en', 'players', [row]).embeds
+  const card = rendered(topMessage(config, 'en', 'players', [row]))
 
-  assert.ok(embed.data.description!.includes('[a\\\\\\]\\(https://evil.test\\)](https://site.test/servers/7)'))
+  assert.ok(card.includes(JSON.stringify('[a\\\\\\]\\(https://evil.test\\)](https://site.test/servers/7)').slice(1, -1)))
 })

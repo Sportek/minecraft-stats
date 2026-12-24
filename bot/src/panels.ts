@@ -3,7 +3,7 @@ import { DiscordAPIError, RESTJSONErrorCodes, Routes, type Client } from 'discor
 import { ApiError, type StatsApi } from './api.js'
 import type { Config } from './config.js'
 import { t, type Language } from './i18n/index.js'
-import { serverMessage } from './messages.js'
+import { noticeMessage, serverMessage } from './messages.js'
 import type { Panel, Store } from './store.js'
 
 export const REFRESH_INTERVAL_MS = 10 * 60_000
@@ -31,7 +31,7 @@ async function panelContent({ config, api }: PanelContext, serverId: number) {
     return (language: Language) => serverMessage(config, language, details, monthlyVotes)
   } catch (error) {
     if (!(error instanceof ApiError && error.isGone)) throw error
-    return (language: Language) => ({ content: t(language, 'gone'), embeds: [], components: [] })
+    return (language: Language) => noticeMessage(t(language, 'gone'))
   }
 }
 
@@ -41,15 +41,15 @@ async function editPanel(
   content: Awaited<ReturnType<typeof panelContent>>
 ) {
   const language = (await store.settings(panel.guildId)).language ?? 'en'
-  const { embeds, components, ...rest } = content(language)
+  const { flags, components } = content(language)
 
   try {
     await client.rest.patch(Routes.channelMessage(panel.channelId, panel.messageId), {
       body: {
-        content: '',
-        ...rest,
-        embeds: embeds.map((embed) => embed.toJSON()),
-        components: components.map((row) => row.toJSON()),
+        content: null,
+        embeds: [],
+        flags,
+        components: components.map((component) => component.toJSON()),
       },
     })
   } catch (error) {
