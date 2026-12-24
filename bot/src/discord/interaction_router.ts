@@ -17,7 +17,9 @@ export async function handleInteraction(interaction: Interaction, context: AppCo
   const command = commands.find(({ data }) => data.name === interaction.commandName)
   if (!command) return
 
-  const language = toLanguage(interaction.locale)
+  const language = await context.guilds
+    .replyLanguage(interaction.guildId, interaction.locale)
+    .catch(() => toLanguage(interaction.locale))
   try {
     await command.run(interaction, { ...context, language })
   } catch (error) {

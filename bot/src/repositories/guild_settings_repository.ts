@@ -7,17 +7,20 @@ export class GuildSettingsRepository {
 
   async find(guildId: string): Promise<GuildSettings> {
     const { rows } = await this.database.query<GuildSettings>(
-      'SELECT language, server_id AS "serverId" FROM discord_bot.guild_settings WHERE guild_id = $1',
+      `SELECT language, server_id AS "serverId", force_language AS "forceLanguage"
+       FROM discord_bot.guild_settings WHERE guild_id = $1`,
       [guildId]
     )
-    return rows[0] ?? { language: null, serverId: null }
+    return rows[0] ?? { language: null, serverId: null, forceLanguage: false }
   }
 
-  async saveLanguage(guildId: string, language: Language) {
+  async saveLanguage(guildId: string, language: Language, force = false) {
     await this.database.query(
-      `INSERT INTO discord_bot.guild_settings (guild_id, language) VALUES ($1, $2)
-       ON CONFLICT (guild_id) DO UPDATE SET language = excluded.language`,
-      [guildId, language]
+      `INSERT INTO discord_bot.guild_settings (guild_id, language, force_language)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (guild_id) DO UPDATE
+       SET language = excluded.language, force_language = excluded.force_language`,
+      [guildId, language, force]
     )
   }
 

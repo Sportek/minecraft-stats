@@ -22,8 +22,7 @@ export const en = {
   panelCreated: 'Live status posted in {channel}. It refreshes every 10 minutes.',
   panelLimit: 'This Discord server already has {max} live statuses. Delete one first.',
   panelRemoved: 'Live statuses removed: {count}.',
-  languageSaved: 'Language set to English.',
-  missingPermissions: 'I need View Channel, Send Messages and Embed Links in {channel}.',
+  missingPermissions: 'I need View Channel, Send Messages, Embed Links and Attach Files in {channel}.',
   error: 'Something went wrong. Try again in a moment.',
   online: 'Online',
   fullRanking: 'Full ranking',
@@ -44,8 +43,11 @@ export const en = {
   setupStatusCommand: 'Post a live status message',
   channelOption: 'Where to post it',
   setupRemoveCommand: 'Stop updating the live statuses',
-  setupLanguageCommand: 'Language of the live statuses',
   languageOption: 'Language',
+  setupLanguageCommand: 'Bot language on this Discord',
+  forceOption: "Use this language for every member's replies",
+  languageSaved: 'Live statuses will be in {language}. Commands reply in each member’s Discord language.',
+  languageForced: 'The bot now replies in {language} for everyone.',
 }
 
 export type MessageKey = keyof typeof en

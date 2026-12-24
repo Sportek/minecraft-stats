@@ -18,6 +18,7 @@ const PANEL_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
   PermissionFlagsBits.SendMessages,
   PermissionFlagsBits.EmbedLinks,
+  PermissionFlagsBits.AttachFiles,
 ]
 
 type Handler = (
@@ -48,7 +49,7 @@ const setServer: Handler = async (interaction, context) => {
 }
 
 const createPanel: Handler = async (interaction, context) => {
-  const { links, guilds, servers, panels } = context
+  const { links, guilds, servers, panels, cards } = context
   const { guildId } = interaction
   const target = await targetServer(interaction.options.getString('name'), guildId, context)
   if ('error' in target) return reply(interaction, context, target.error)
@@ -66,7 +67,9 @@ const createPanel: Handler = async (interaction, context) => {
   }
 
   const overview = await servers.overview(target.serverId)
-  const message = await channel.send(serverView(links, await guilds.language(guildId), overview))
+  const language = await guilds.language(guildId)
+  const image = await cards.render({ card: 'server', id: target.serverId, lang: language })
+  const message = await channel.send(serverView(links, language, overview, image))
   await panels.add({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
   return reply(interaction, context, 'panelCreated', { channel: `${channel}` })
 }
@@ -77,9 +80,17 @@ const removePanels: Handler = async (interaction, context) => {
 }
 
 const setLanguage: Handler = async (interaction, context) => {
-  const language = interaction.options.getString('language', true) as Language
-  await context.guilds.setLanguage(interaction.guildId, language)
-  return reply(interaction, { ...context, language }, 'languageSaved')
+  const { guildId, locale, options } = interaction
+  const language = options.getString('language', true) as Language
+  const force = options.getBoolean('force') ?? false
+  await context.guilds.setLanguage(guildId, language, force)
+  const replyLanguage = await context.guilds.replyLanguage(guildId, locale)
+  return reply(
+    interaction,
+    { ...context, language: replyLanguage },
+    force ? 'languageForced' : 'languageSaved',
+    { language: t(language, 'languageName') }
+  )
 }
 
 const HANDLERS: Record<string, Handler> = {
@@ -109,11 +120,13 @@ export const setupCommand: Command = {
     )
     .addSubcommand((subcommand) => describe(subcommand.setName('remove'), 'setupRemoveCommand'))
     .addSubcommand((subcommand) =>
-      describe(subcommand.setName('language'), 'setupLanguageCommand').addStringOption((option) =>
-        describe(option.setName('language'), 'languageOption')
-          .setRequired(true)
-          .addChoices(...LANGUAGES.map((value) => ({ name: t(value, 'languageName'), value })))
-      )
+      describe(subcommand.setName('language'), 'setupLanguageCommand')
+        .addStringOption((option) =>
+          describe(option.setName('language'), 'languageOption')
+            .setRequired(true)
+            .addChoices(...LANGUAGES.map((value) => ({ name: t(value, 'languageName'), value })))
+        )
+        .addBooleanOption((option) => describe(option.setName('force'), 'forceOption'))
     )
     .toJSON(),
 

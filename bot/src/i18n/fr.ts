@@ -24,9 +24,8 @@ export const fr: Record<MessageKey, string> = {
   panelCreated: 'Statut en direct publié dans {channel}. Il s’actualise toutes les 10 minutes.',
   panelLimit: 'Ce Discord a déjà {max} statuts en direct. Retires-en un d’abord.',
   panelRemoved: 'Statuts en direct retirés : {count}.',
-  languageSaved: 'Langue réglée sur le français.',
   missingPermissions:
-    'Il me faut Voir le salon, Envoyer des messages et Intégrer des liens dans {channel}.',
+    'Il me faut Voir le salon, Envoyer des messages, Intégrer des liens et Joindre des fichiers dans {channel}.',
   error: 'Une erreur est survenue. Réessaie dans un instant.',
   online: 'En ligne',
   fullRanking: 'Classement complet',
@@ -47,6 +46,9 @@ export const fr: Record<MessageKey, string> = {
   setupStatusCommand: 'Publier un statut en direct',
   channelOption: 'Salon de publication',
   setupRemoveCommand: 'Arrêter les statuts en direct',
-  setupLanguageCommand: 'Langue des statuts en direct',
   languageOption: 'Langue',
+  setupLanguageCommand: 'Langue du bot sur ce Discord',
+  forceOption: 'Imposer cette langue aux réponses de tous les membres',
+  languageSaved: 'Langue des statuts en direct : {language}. Les commandes répondent dans la langue Discord de chacun.',
+  languageForced: 'Langue imposée à tout le monde : {language}.',
 }

@@ -18,6 +18,16 @@ after(async () => {
   await database.end()
 })
 
+test('answers in the member language unless the guild forces its own', async () => {
+  await guilds.setLanguage(a, 'es')
+  assert.equal(await guilds.replyLanguage(a, 'fr'), 'fr')
+
+  await guilds.setLanguage(a, 'es', true)
+  assert.equal(await guilds.replyLanguage(a, 'fr'), 'es')
+
+  await guilds.forget(a)
+})
+
 test('keeps settings and panels separate for each guild', async () => {
   await guilds.setDefaultServer(a, 1)
   await guilds.setLanguage(a, 'fr')

@@ -5,6 +5,8 @@ export const SCHEMA = `
     language TEXT,
     server_id INTEGER
   );
+  ALTER TABLE discord_bot.guild_settings
+    ADD COLUMN IF NOT EXISTS force_language BOOLEAN NOT NULL DEFAULT false;
   CREATE TABLE IF NOT EXISTS discord_bot.status_panels (
     message_id TEXT PRIMARY KEY,
     guild_id TEXT NOT NULL,
