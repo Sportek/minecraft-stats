@@ -195,7 +195,7 @@ services:
       start_period: 20s
 
   ##########################################################################
-  # Bot Discord : en veille tant que DISCORD_BOT_TOKEN est vide
+  # Discord bot: stays idle while DISCORD_BOT_TOKEN is empty
   ##########################################################################
   bot:
     container_name: "stats-bot-${APP_NAME}"
