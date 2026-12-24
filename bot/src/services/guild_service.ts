@@ -17,16 +17,12 @@ export class GuildService {
     return forceLanguage ? (language ?? 'en') : toLanguage(locale)
   }
 
-  setForceLanguage(guildId: string, force: boolean) {
-    return this.settings.saveForceLanguage(guildId, force)
-  }
-
   async defaultServerId(guildId: string) {
     return (await this.settings.find(guildId)).serverId
   }
 
-  setLanguage(guildId: string, language: Language) {
-    return this.settings.saveLanguage(guildId, language)
+  setLanguage(guildId: string, language: Language, force = false) {
+    return this.settings.saveLanguage(guildId, language, force)
   }
 
   setDefaultServer(guildId: string, serverId: number) {

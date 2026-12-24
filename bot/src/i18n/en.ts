@@ -43,14 +43,11 @@ export const en = {
   setupStatusCommand: 'Post a live status message',
   channelOption: 'Where to post it',
   setupRemoveCommand: 'Stop updating the live statuses',
-  setupLanguageCommand: 'Language of the live statuses',
   languageOption: 'Language',
-  languageSaved: 'Live statuses will be in English.',
-  setupRepliesCommand: 'Language of command replies',
-  repliesOfMember: "Each member's own",
-  repliesOfServer: 'The one set with /setup language',
-  repliesMember: 'Commands reply in each member’s Discord language.',
-  repliesServer: 'Commands reply in the language set with `/setup language`.',
+  setupLanguageCommand: 'Bot language on this Discord',
+  forceOption: "Use this language for every member's replies",
+  languageSaved: 'Live statuses will be in {language}. Commands reply in each member’s Discord language.',
+  languageForced: 'The bot now replies in {language} for everyone.',
 }
 
 export type MessageKey = keyof typeof en

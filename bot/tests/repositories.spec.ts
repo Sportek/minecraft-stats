@@ -22,7 +22,7 @@ test('answers in the member language unless the guild forces its own', async () 
   await guilds.setLanguage(a, 'es')
   assert.equal(await guilds.replyLanguage(a, 'fr'), 'fr')
 
-  await guilds.setForceLanguage(a, true)
+  await guilds.setLanguage(a, 'es', true)
   assert.equal(await guilds.replyLanguage(a, 'fr'), 'es')
 
   await guilds.forget(a)
