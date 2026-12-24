@@ -163,3 +163,35 @@ jobs:
 
       - name: Build
         run: yarn build
+
+  discord-bot:
+    name: Discord bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ./discord-bot
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.12.1'
+
+      - name: Enable Corepack
+        run: npm install -g corepack@latest && corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Type check
+        run: yarn typecheck
+
+      - name: Test
+        run: yarn test
+
+      - name: Build
+        run: yarn build
