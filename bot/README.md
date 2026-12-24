@@ -47,15 +47,14 @@ Intégrer des liens. Aucun intent privilégié.
 Le bot est un service de la stack (`backend/compose.yaml`) et reçoit son environnement comme les
 autres. Sans `DISCORD_BOT_TOKEN`, il reste en veille.
 
-Avant de définir le jeton, créer sa base une fois sur le Postgres de l'environnement :
+Définir `BOT_DB_PASSWORD` et `DISCORD_BOT_TOKEN` dans Dokploy. Au déploiement, le service
+`bot_database` crée la base et l'utilisateur s'ils n'existent pas. `BOT_DB_USER` et
+`BOT_DB_DATABASE` valent `discord_bot` par défaut ; `BOT_DB_HOST` et `BOT_DB_PORT` reprennent ceux
+du site.
+
+Si l'utilisateur du site n'a pas les droits `CREATEROLE` et `CREATEDB`, les créer à la main :
 
 ```sql
 CREATE ROLE discord_bot LOGIN PASSWORD '...';
 CREATE DATABASE discord_bot OWNER discord_bot;
 ```
-
-Puis définir dans Dokploy `BOT_DB_PASSWORD` et `DISCORD_BOT_TOKEN`. `BOT_DB_USER` et
-`BOT_DB_DATABASE` valent `discord_bot` par défaut ; `BOT_DB_HOST` et `BOT_DB_PORT` reprennent ceux
-du site.
-
-Une seule instance par jeton : staging et production ont besoin de deux applications Discord.
