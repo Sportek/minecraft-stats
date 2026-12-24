@@ -208,8 +208,8 @@ services:
       - PGUSER=${DB_USER}
       - PGPASSWORD=${DB_PASSWORD}
       - PGDATABASE=${DB_DATABASE}
-      - BOT_USER=${BOT_DB_USER:-discord_bot}
-      - BOT_DATABASE=${BOT_DB_DATABASE:-discord_bot}
+      - BOT_USER=${BOT_DB_USER:-discord_bot_${APP_NAME}}
+      - BOT_DATABASE=${BOT_DB_DATABASE:-discord_bot_${APP_NAME}}
       - BOT_PASSWORD=${BOT_DB_PASSWORD:-}
     entrypoint: ["sh", "-c"]
     command:
@@ -247,8 +247,8 @@ services:
       - ASSETS_URL=${S3_CDN_URL}
       - DB_HOST=${BOT_DB_HOST:-${DB_HOST}}
       - DB_PORT=${BOT_DB_PORT:-${DB_PORT}}
-      - DB_USER=${BOT_DB_USER:-discord_bot}
-      - DB_DATABASE=${BOT_DB_DATABASE:-discord_bot}
+      - DB_USER=${BOT_DB_USER:-discord_bot_${APP_NAME}}
+      - DB_DATABASE=${BOT_DB_DATABASE:-discord_bot_${APP_NAME}}
       - DB_PASSWORD=${BOT_DB_PASSWORD:-}
     networks:
       - sail

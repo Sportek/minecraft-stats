@@ -68,12 +68,13 @@ autres. Sans `DISCORD_BOT_TOKEN`, il reste en veille.
 
 Définir `BOT_DB_PASSWORD` et `DISCORD_BOT_TOKEN` dans Dokploy. Au déploiement, le service
 `bot_database` crée la base et l'utilisateur s'ils n'existent pas. `BOT_DB_USER` et
-`BOT_DB_DATABASE` valent `discord_bot` par défaut ; `BOT_DB_HOST` et `BOT_DB_PORT` reprennent ceux
+`BOT_DB_DATABASE` valent `discord_bot_<APP_NAME>` par défaut, pour que staging et production ne se
+partagent rien même sur le même Postgres ; `BOT_DB_HOST` et `BOT_DB_PORT` reprennent ceux
 du site.
 
 Si l'utilisateur du site n'a pas les droits `CREATEROLE` et `CREATEDB`, les créer à la main :
 
 ```sql
-CREATE ROLE discord_bot LOGIN PASSWORD '...';
-CREATE DATABASE discord_bot OWNER discord_bot;
+CREATE ROLE "discord_bot_<APP_NAME>" LOGIN PASSWORD '...';
+CREATE DATABASE "discord_bot_<APP_NAME>" OWNER "discord_bot_<APP_NAME>";
 ```
