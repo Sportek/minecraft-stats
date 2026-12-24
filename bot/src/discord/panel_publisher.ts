@@ -1,4 +1,5 @@
 import { DiscordAPIError, RESTJSONErrorCodes, Routes, type Client } from 'discord.js'
+import type { CardRenderer } from '../clients/card_renderer.js'
 import { t } from '../i18n/index.js'
 import type { PanelPublisher } from '../services/panel_service.js'
 import type { SiteLinks } from '../views/links.js'
@@ -10,10 +11,16 @@ const MISSING_CODES: (number | string)[] = [
   RESTJSONErrorCodes.UnknownMessage,
 ]
 
-export const createPanelPublisher = (client: Client, links: SiteLinks): PanelPublisher => ({
+export const createPanelPublisher = (
+  client: Client,
+  links: SiteLinks,
+  cards: CardRenderer
+): PanelPublisher => ({
   async publish(panel, language, overview) {
-    const { flags, components } = overview
-      ? serverView(links, language, overview)
+    const image =
+      overview && (await cards.render({ card: 'server', id: overview.server.id, lang: language }))
+    const { flags, components, files } = overview
+      ? serverView(links, language, overview, image)
       : noticeView(links, t(language, 'gone'))
 
     try {
@@ -23,7 +30,10 @@ export const createPanelPublisher = (client: Client, links: SiteLinks): PanelPub
           embeds: [],
           flags,
           components: components.map((component) => component.toJSON()),
+          // Replaces the previous image instead of piling new ones onto the message.
+          attachments: files.map(({ name }, id) => ({ id, filename: name })),
         },
+        files: files.map(({ name, attachment }) => ({ name: name!, data: attachment as Buffer })),
       })
     } catch (error) {
       if (error instanceof DiscordAPIError && MISSING_CODES.includes(error.code)) return 'missing'

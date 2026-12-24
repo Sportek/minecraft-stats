@@ -1,7 +1,7 @@
 import { escapeMarkdown, SeparatorBuilder } from 'discord.js'
 import { t, type Language } from '../i18n/index.js'
 import { connectionAddress, isOnline, type ServerOverview } from '../models/server.js'
-import { addWithIcon, card, cardMessage, serverButtons, text } from './card.js'
+import { addWithIcon, card, cardMessage, imageCard, serverButtons, text } from './card.js'
 import { formatGrowth, formatNumber, serverLink } from './format.js'
 import type { SiteLinks } from './links.js'
 
@@ -26,13 +26,12 @@ function statLines(language: Language, { server, growthStat, monthlyVotes }: Ser
   return lines.map(([label, value]) => `${label}: **${value}**`).join('\n')
 }
 
-export function serverView(links: SiteLinks, language: Language, overview: ServerOverview) {
+function textCard(links: SiteLinks, language: Language, overview: ServerOverview) {
   const { server } = overview
   const status = t(language, isOnline(server.lastStatsAt) ? 'online' : 'offline')
   const edition = [EDITIONS[server.type], server.version && escapeMarkdown(server.version)]
     .filter(Boolean)
     .join(' ')
-  const updatedAt = Math.floor(Date.now() / 1000)
 
   const container = card(links, 'server')
   addWithIcon(
@@ -41,15 +40,26 @@ export function serverView(links: SiteLinks, language: Language, overview: Serve
     server,
     `### ${serverLink(links, server)}\n${status} · ${edition}`
   )
-  container
+  return container
     .addSeparatorComponents(new SeparatorBuilder())
-    .addTextDisplayComponents(
-      text(statLines(language, overview)),
-      text(`\`\`\`\n${connectionAddress(server)}\n\`\`\``)
-    )
+    .addTextDisplayComponents(text(statLines(language, overview)))
+}
+
+export function serverView(
+  links: SiteLinks,
+  language: Language,
+  overview: ServerOverview,
+  image?: Buffer | null
+) {
+  const { server } = overview
+  const updatedAt = Math.floor(Date.now() / 1000)
+
+  const container = image ? imageCard(image) : textCard(links, language, overview)
+  container
+    .addTextDisplayComponents(text(`\`\`\`\n${connectionAddress(server)}\n\`\`\``))
     .addSeparatorComponents(new SeparatorBuilder())
     .addActionRowComponents(serverButtons(links, language, server.id))
     .addTextDisplayComponents(text(`-# ${t(language, 'updated')} <t:${updatedAt}:R>`))
 
-  return cardMessage(container)
+  return cardMessage(container, image)
 }

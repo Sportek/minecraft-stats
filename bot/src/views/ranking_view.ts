@@ -1,7 +1,7 @@
 import { ActionRowBuilder, SeparatorBuilder, type ButtonBuilder } from 'discord.js'
 import { t, type Language, type MessageKey } from '../i18n/index.js'
 import { connectionAddress, isOnline, type RankedServer, type TopSort } from '../models/server.js'
-import { addWithIcon, card, cardMessage, linkButton, text } from './card.js'
+import { addWithIcon, card, cardMessage, imageCard, linkButton, text } from './card.js'
 import { formatGrowth, formatNumber, serverLink } from './format.js'
 import type { SiteLinks } from './links.js'
 
@@ -24,12 +24,7 @@ const VALUES: Record<TopSort, (row: RankedServer, language: Language) => string>
   votes: ({ monthlyVoteCount }, language) => formatNumber(language, monthlyVoteCount),
 }
 
-export function rankingView(
-  links: SiteLinks,
-  language: Language,
-  sort: TopSort,
-  rows: RankedServer[]
-) {
+function textCard(links: SiteLinks, language: Language, sort: TopSort, rows: RankedServer[]) {
   const container = card(links, 'rankings')
     .addTextDisplayComponents(text(`### ${t(language, TITLES[sort])}`))
     .addSeparatorComponents(new SeparatorBuilder())
@@ -42,11 +37,22 @@ export function rankingView(
   const others = rows.slice(PODIUM_SIZE).map((row, index) => line(row, index + PODIUM_SIZE, ' · '))
   if (others.length > 0) container.addTextDisplayComponents(text(others.join('\n')))
   if (rows.length === 0) container.addTextDisplayComponents(text(t(language, 'empty')))
+  return container.addSeparatorComponents(new SeparatorBuilder())
+}
 
+export function rankingView(
+  links: SiteLinks,
+  language: Language,
+  sort: TopSort,
+  rows: RankedServer[],
+  image?: Buffer | null
+) {
+  const container = image ? imageCard(image) : textCard(links, language, sort, rows)
   const fullRanking = linkButton(t(language, 'fullRanking'), links.websiteUrl)
   return cardMessage(
-    container
-      .addSeparatorComponents(new SeparatorBuilder())
-      .addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(fullRanking))
+    container.addActionRowComponents(
+      new ActionRowBuilder<ButtonBuilder>().addComponents(fullRanking)
+    ),
+    image
   )
 }

@@ -1,0 +1,17 @@
+{
+  "online": "Online",
+  "offline": "Offline",
+  "players": "players online",
+  "lastDay": "Last 24 hours",
+  "record": "Peak",
+  "weekly": "Last 7 days",
+  "monthlyVotes": "Votes this month",
+  "votePrompt": "Support this server with your vote.",
+  "top": {
+    "players": "Most populated servers",
+    "trending": "Rising servers",
+    "peak": "Player records",
+    "newest": "Newest servers",
+    "votes": "Most voted servers this month"
+  }
+}

@@ -245,6 +245,9 @@ services:
       - API_URL=http://stats-backend-${APP_NAME}:${PORT}/api/v1
       - WEBSITE_URL=${WEBSITE_URL}
       - ASSETS_URL=${S3_CDN_URL}
+      - CARDS_URL=http://stats-frontend-${APP_NAME}:3000
+      - RENDER_API_URL=${RENDER_API_URL:-}
+      - RENDER_API_KEY=${RENDER_API_KEY:-}
       - DB_HOST=${BOT_DB_HOST:-${DB_HOST}}
       - DB_PORT=${BOT_DB_PORT:-${DB_PORT}}
       - DB_USER=${BOT_DB_USER:-discord_bot_${APP_NAME}}

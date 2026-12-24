@@ -12,7 +12,7 @@ export const voteCommand: Command = {
 
   async run(interaction, context) {
     await interaction.deferReply()
-    const { links, servers, language } = context
+    const { links, servers, cards, language } = context
     const target = await targetServer(
       interaction.options.getString('name'),
       interaction.guildId,
@@ -23,6 +23,7 @@ export const voteCommand: Command = {
     }
 
     const server = await servers.find(target.serverId)
-    return interaction.editReply(voteView(links, language, server))
+    const image = await cards.render({ card: 'vote', id: server.id, lang: language })
+    return interaction.editReply(voteView(links, language, server, image))
   },
 }

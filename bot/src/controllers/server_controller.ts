@@ -12,7 +12,7 @@ export const serverCommand: Command = {
 
   async run(interaction, context) {
     await interaction.deferReply()
-    const { links, servers, language } = context
+    const { links, servers, cards, language } = context
     const target = await targetServer(
       interaction.options.getString('name'),
       interaction.guildId,
@@ -23,6 +23,7 @@ export const serverCommand: Command = {
     }
 
     const overview = await servers.overview(target.serverId)
-    return interaction.editReply(serverView(links, language, overview))
+    const image = await cards.render({ card: 'server', id: target.serverId, lang: language })
+    return interaction.editReply(serverView(links, language, overview, image))
   },
 }
