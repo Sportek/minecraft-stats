@@ -16,9 +16,9 @@ export function loadConfig() {
     database: {
       host: env('DB_HOST', 'localhost'),
       port: Number(env('DB_PORT', '5432')),
-      user: env('DB_USER', 'minecraft_stats'),
-      password: env('DB_PASSWORD', 'minecraft_stats'),
-      database: env('DB_DATABASE', 'minecraft_stats'),
+      user: env('DB_USER', 'discord_bot'),
+      password: env('DB_PASSWORD', 'discord_bot'),
+      database: env('DB_DATABASE', 'discord_bot'),
     },
   }
 }

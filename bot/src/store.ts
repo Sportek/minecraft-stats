@@ -14,7 +14,6 @@ export interface Panel {
   serverId: number
 }
 
-// A schema of its own: the backend's migrations and schema generation never see these tables.
 const MIGRATION = `
   CREATE SCHEMA IF NOT EXISTS discord_bot;
   CREATE TABLE IF NOT EXISTS discord_bot.guild_settings (

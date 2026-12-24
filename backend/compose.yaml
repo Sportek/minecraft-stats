@@ -210,11 +210,11 @@ services:
       - API_URL=http://stats-backend-${APP_NAME}:${PORT}/api/v1
       - WEBSITE_URL=${WEBSITE_URL}
       - ASSETS_URL=${S3_CDN_URL}
-      - DB_HOST=${DB_HOST}
-      - DB_PORT=${DB_PORT}
-      - DB_USER=${DB_USER}
-      - DB_DATABASE=${DB_DATABASE}
-      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${BOT_DB_HOST:-${DB_HOST}}
+      - DB_PORT=${BOT_DB_PORT:-${DB_PORT}}
+      - DB_USER=${BOT_DB_USER:-discord_bot}
+      - DB_DATABASE=${BOT_DB_DATABASE:-discord_bot}
+      - DB_PASSWORD=${BOT_DB_PASSWORD:-}
     networks:
       - sail
     logging:

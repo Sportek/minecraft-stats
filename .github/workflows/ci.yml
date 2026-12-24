@@ -176,9 +176,9 @@ jobs:
       postgres:
         image: postgres:18
         env:
-          POSTGRES_USER: minecraft_stats
-          POSTGRES_PASSWORD: minecraft_stats
-          POSTGRES_DB: minecraft_stats
+          POSTGRES_USER: discord_bot
+          POSTGRES_PASSWORD: discord_bot
+          POSTGRES_DB: discord_bot
         ports:
           - 5432:5432
         options: >-
