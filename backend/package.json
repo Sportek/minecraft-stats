@@ -52,7 +52,7 @@
     "@poppinss/ts-exec": "^1.4.4",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/leb128": "^0.0.0",
-    "@types/luxon": "^3.7.1",
+    "@types/luxon": "^3.7.6",
     "@types/mcping-js": "^1.5.4",
     "@types/node": "^26.1.2",
     "adonis-sail": "^1.0.0",

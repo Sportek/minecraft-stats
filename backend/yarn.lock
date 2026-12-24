@@ -2365,10 +2365,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/luxon@npm:^3.7.1":
-  version: 3.7.2
-  resolution: "@types/luxon@npm:3.7.2"
-  checksum: 10c0/c29fd286d0804221b14b3380dd9b290390c188a0df67fa770ced16994e637ab62de89425daf4de82150ea44b9bbbbb9537e4c85677d381d98bec5afcf53f0b5a
+"@types/luxon@npm:^3.7.6":
+  version: 3.7.6
+  resolution: "@types/luxon@npm:3.7.6"
+  checksum: 10c0/135c55910d8f4fb615cbfaa93b173e57e3eed9731da683005acdb84dba5ece5dbbf56cc82330015ccf5247a6e84fefbb2e2ebe255c957636f604f79efacb4214
   languageName: node
   linkType: hard
 
@@ -2919,7 +2919,7 @@ __metadata:
     "@swc/wasm": "npm:^1.5.24"
     "@types/jsonwebtoken": "npm:^9.0.6"
     "@types/leb128": "npm:^0.0.0"
-    "@types/luxon": "npm:^3.7.1"
+    "@types/luxon": "npm:^3.7.6"
     "@types/mcping-js": "npm:^1.5.4"
     "@types/node": "npm:^26.1.2"
     "@vinejs/vine": "npm:^4.3.1"
