@@ -18,6 +18,7 @@ const PANEL_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
   PermissionFlagsBits.SendMessages,
   PermissionFlagsBits.EmbedLinks,
+  PermissionFlagsBits.AttachFiles,
 ]
 
 type Handler = (
@@ -48,7 +49,7 @@ const setServer: Handler = async (interaction, context) => {
 }
 
 const createPanel: Handler = async (interaction, context) => {
-  const { links, guilds, servers, panels } = context
+  const { links, guilds, servers, panels, cards } = context
   const { guildId } = interaction
   const target = await targetServer(interaction.options.getString('name'), guildId, context)
   if ('error' in target) return reply(interaction, context, target.error)
@@ -66,7 +67,9 @@ const createPanel: Handler = async (interaction, context) => {
   }
 
   const overview = await servers.overview(target.serverId)
-  const message = await channel.send(serverView(links, await guilds.language(guildId), overview))
+  const language = await guilds.language(guildId)
+  const image = await cards.render({ card: 'server', id: target.serverId, lang: language })
+  const message = await channel.send(serverView(links, language, overview, image))
   await panels.add({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
   return reply(interaction, context, 'panelCreated', { channel: `${channel}` })
 }

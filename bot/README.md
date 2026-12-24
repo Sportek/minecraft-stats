@@ -59,7 +59,7 @@ message s'affiche sans bannière.
 ## Invitation
 
 Scopes `bot` et `applications.commands`. Permissions : Voir les salons, Envoyer des messages,
-Intégrer des liens. Aucun intent privilégié.
+Intégrer des liens, Joindre des fichiers. Aucun intent privilégié.
 
 ## Cartes
 

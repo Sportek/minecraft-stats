@@ -24,7 +24,7 @@ export const es: Record<MessageKey, string> = {
   panelCreated: 'Estado en directo publicado en {channel}. Se actualiza cada 10 minutos.',
   panelLimit: 'Este Discord ya tiene {max} estados en directo. Elimina uno primero.',
   panelRemoved: 'Estados en directo eliminados: {count}.',
-  missingPermissions: 'Necesito Ver canal, Enviar mensajes e Insertar enlaces en {channel}.',
+  missingPermissions: 'Necesito Ver canal, Enviar mensajes, Insertar enlaces y Adjuntar archivos en {channel}.',
   error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
   online: 'En línea',
   fullRanking: 'Clasificación completa',

@@ -25,7 +25,7 @@ export const fr: Record<MessageKey, string> = {
   panelLimit: 'Ce Discord a déjà {max} statuts en direct. Retires-en un d’abord.',
   panelRemoved: 'Statuts en direct retirés : {count}.',
   missingPermissions:
-    'Il me faut Voir le salon, Envoyer des messages et Intégrer des liens dans {channel}.',
+    'Il me faut Voir le salon, Envoyer des messages, Intégrer des liens et Joindre des fichiers dans {channel}.',
   error: 'Une erreur est survenue. Réessaie dans un instant.',
   online: 'En ligne',
   fullRanking: 'Classement complet',

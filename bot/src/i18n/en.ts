@@ -22,7 +22,7 @@ export const en = {
   panelCreated: 'Live status posted in {channel}. It refreshes every 10 minutes.',
   panelLimit: 'This Discord server already has {max} live statuses. Delete one first.',
   panelRemoved: 'Live statuses removed: {count}.',
-  missingPermissions: 'I need View Channel, Send Messages and Embed Links in {channel}.',
+  missingPermissions: 'I need View Channel, Send Messages, Embed Links and Attach Files in {channel}.',
   error: 'Something went wrong. Try again in a moment.',
   online: 'Online',
   fullRanking: 'Full ranking',
