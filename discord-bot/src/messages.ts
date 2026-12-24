@@ -1,10 +1,4 @@
-import {
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-  EmbedBuilder,
-  escapeMarkdown,
-} from 'discord.js'
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js'
 import type { RankedServer, ServerDetails, ServerSummary, TopSort } from './api.js'
 import type { Config } from './config.js'
 import { t, type Language, type MessageKey } from './i18n.js'
@@ -29,6 +23,8 @@ const address = (server: ServerSummary) =>
 const formatNumber = (language: Language, value: number) => value.toLocaleString(language)
 
 const formatGrowth = (growth: number) => `${growth > 0 ? '+' : ''}${Math.round(growth * 100)} %`
+
+const escapeLinkLabel = (text: string) => text.replace(/[\\`*_~|>[\]()]/g, '\\$&')
 
 const serverUrl = (config: Config, id: number) => `${config.websiteUrl}/servers/${id}`
 
@@ -104,8 +100,7 @@ export function topMessage(
   rows: RankedServer[]
 ) {
   const lines = rows.map((row, index) => {
-    const name = escapeMarkdown(row.server.name).replace(/[[\]]/g, '\\$&')
-    return `**${index + 1}.** [${name}](${serverUrl(config, row.server.id)}) · ${TOP_VALUES[sort](row, language)}`
+    return `**${index + 1}.** [${escapeLinkLabel(row.server.name)}](${serverUrl(config, row.server.id)}) · ${TOP_VALUES[sort](row, language)}`
   })
   const embed = new EmbedBuilder()
     .setColor(BRAND_COLOR)

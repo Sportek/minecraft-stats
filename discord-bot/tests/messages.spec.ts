@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { ServerDetails } from '../src/api.js'
 import { commandData } from '../src/commands/index.js'
 import { LANGUAGES, t } from '../src/i18n.js'
-import { serverMessage } from '../src/messages.js'
+import { serverMessage, topMessage } from '../src/messages.js'
 
 const config = {
   token: 'x',
@@ -53,4 +53,12 @@ test('builds every command and translation', () => {
     ['server', 'top', 'vote', 'setup']
   )
   for (const language of LANGUAGES) assert.ok(t(language, 'error'))
+})
+
+test('keeps a hostile server name inside its ranking link', () => {
+  const { server, growthStat } = details(new Date().toISOString())
+  const row = { server: { ...server, name: 'a\\](https://evil.test)' }, growthStat, monthlyVoteCount: 0 }
+  const [embed] = topMessage(config, 'en', 'players', [row]).embeds
+
+  assert.ok(embed.data.description!.includes('[a\\\\\\]\\(https://evil.test\\)](https://site.test/servers/7)'))
 })
