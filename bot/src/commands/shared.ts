@@ -28,7 +28,7 @@ export async function targetServer(
   { api, store }: CommandContext
 ): Promise<{ serverId: number } | { error: 'noServer' | 'unknownServer' }> {
   if (input === null) {
-    const { serverId } = store.settings(guildId)
+    const { serverId } = await store.settings(guildId)
     return serverId === null ? { error: 'noServer' } : { serverId }
   }
   const serverId = resolveServerId(await api.listServers(), input)

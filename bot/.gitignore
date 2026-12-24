@@ -10,4 +10,3 @@ build/
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
-data/

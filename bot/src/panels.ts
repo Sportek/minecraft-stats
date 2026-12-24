@@ -40,7 +40,7 @@ async function editPanel(
   panel: Panel,
   content: Awaited<ReturnType<typeof panelContent>>
 ) {
-  const language = store.settings(panel.guildId).language ?? 'en'
+  const language = (await store.settings(panel.guildId)).language ?? 'en'
   const { embeds, components, ...rest } = content(language)
 
   try {
@@ -54,7 +54,7 @@ async function editPanel(
     })
   } catch (error) {
     if (error instanceof DiscordAPIError && DEAD_PANEL_CODES.includes(error.code)) {
-      store.removePanel(panel.messageId)
+      await store.removePanel(panel.messageId)
       return
     }
     console.warn(`Panel ${panel.messageId} not updated:`, error)
@@ -62,7 +62,7 @@ async function editPanel(
 }
 
 export async function refreshPanels(context: PanelContext) {
-  const byServer = Map.groupBy(context.store.panels(), (panel) => panel.serverId)
+  const byServer = Map.groupBy(await context.store.panels(), (panel) => panel.serverId)
 
   for (const [serverId, panels] of byServer) {
     try {
@@ -77,7 +77,7 @@ export async function refreshPanels(context: PanelContext) {
 
 export function startPanelRefresh(context: PanelContext) {
   const run = async () => {
-    await refreshPanels(context)
+    await refreshPanels(context).catch((error) => console.warn('Panels not refreshed:', error))
     setTimeout(run, REFRESH_INTERVAL_MS)
   }
   setTimeout(run, REFRESH_INTERVAL_MS)

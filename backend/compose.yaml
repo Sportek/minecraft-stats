@@ -195,6 +195,35 @@ services:
       start_period: 20s
 
   ##########################################################################
+  # Bot Discord : en veille tant que DISCORD_BOT_TOKEN est vide
+  ##########################################################################
+  bot:
+    container_name: "stats-bot-${APP_NAME}"
+    image: "sportek/minecraft-stats-bot:${IMAGE_TAG:-latest}"
+    pull_policy: always
+    restart: "unless-stopped"
+    depends_on:
+      - adonis_app
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
+      - API_URL=http://stats-backend-${APP_NAME}:${PORT}/api/v1
+      - WEBSITE_URL=${WEBSITE_URL}
+      - ASSETS_URL=${S3_CDN_URL}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_PASSWORD=${DB_PASSWORD}
+    networks:
+      - sail
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ##########################################################################
   # Redis
   ##########################################################################
   redis:

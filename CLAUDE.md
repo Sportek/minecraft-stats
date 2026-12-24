@@ -46,8 +46,8 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
 - **MCP server** (`mcp/`): exposes the public read-only API to AI agents over MCP. Tools are
   auto-generated at startup from the backend's live OpenAPI spec (`/swagger`), filtered by a
   public allowlist. See `mcp/README.md`.
-- **Discord bot** (`discord-bot/`): multi-guild discord.js bot. Reads the public API only, keeps its
-  guild settings in SQLite. See `discord-bot/README.md`
+- **Discord bot** (`bot/`): multi-guild discord.js bot. Reads the public API only, keeps its guild
+  settings in the `discord_bot` Postgres schema. See `bot/README.md`
 
 ## Architecture
 

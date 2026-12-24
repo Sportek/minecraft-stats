@@ -1,7 +1,7 @@
 # Bot Discord Minecraft Stats
 
 Bot [discord.js](https://discord.js.org) multi-serveur. Il lit l'API publique du site et garde ses
-réglages dans un fichier SQLite, sans toucher à la base principale.
+réglages dans le schéma `discord_bot` de la base Postgres, qu'il crée au démarrage.
 
 ## Commandes
 
@@ -21,12 +21,14 @@ du membre.
 ## Développement
 
 ```bash
-cp .env.example .env   # DISCORD_TOKEN : portail développeur Discord
+docker compose -f ../compose.dev.yaml up -d postgres
+cp .env.example .env   # DISCORD_BOT_TOKEN : portail développeur Discord
 yarn install
 yarn dev
 ```
 
-`API_URL` pointe vers le backend local (`:9000`). `yarn typecheck && yarn test` avant de pousser.
+`API_URL` pointe vers le backend local (`:9000`). `yarn typecheck && yarn test` avant de pousser
+(les tests demandent Postgres).
 
 ## Invitation
 
@@ -45,5 +47,9 @@ yarn setup:guild <id du serveur Discord>
 
 ## Hébergement
 
-L'image (`Dockerfile`) conserve les réglages dans le volume `/app/data`. Une seule instance par
-jeton.
+Le bot est un service de la stack (`backend/compose.yaml`) et reçoit son environnement comme les
+autres. Il suffit de définir `DISCORD_BOT_TOKEN` dans Dokploy. Sans jeton, il reste en veille.
+
+Une seule instance par jeton : staging et production ont besoin de deux applications Discord.
+
+Dans le conteneur, le script du serveur officiel se lance avec `node build/setup_guild.js <id>`.

@@ -10,7 +10,7 @@ const config = {
   apiUrl: 'http://api',
   websiteUrl: 'https://site.test',
   assetsUrl: 'https://cdn.test',
-  databasePath: ':memory:',
+  database: { host: 'db', port: 5432, user: 'u', password: 'p', database: 'd' },
 }
 
 const details = (lastStatsAt: string): ServerDetails => ({

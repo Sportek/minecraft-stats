@@ -1,5 +1,5 @@
 {
-  "name": "minecraft-stats-discord-bot",
+  "name": "minecraft-stats-bot",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -16,10 +16,12 @@
     "test": "node --import tsx --test tests/*.spec.ts"
   },
   "dependencies": {
-    "discord.js": "^14.27.0"
+    "discord.js": "^14.27.0",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
+    "@types/pg": "^8.16.0",
     "tsx": "^4.20.0",
     "typescript": "^6.0.3"
   }

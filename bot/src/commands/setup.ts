@@ -36,7 +36,7 @@ const setServer: Handler = async (interaction, context) => {
   if ('error' in target) return interaction.editReply(t(context.language, target.error))
 
   const { server } = await context.api.getServer(target.serverId)
-  context.store.setServer(interaction.guildId, server.id)
+  await context.store.setServer(interaction.guildId, server.id)
   return interaction.editReply(
     t(context.language, 'serverSaved', { name: escapeMarkdown(server.name) })
   )
@@ -48,7 +48,7 @@ const createPanel: Handler = async (interaction, context) => {
   const target = await targetServer(interaction.options.getString('name'), guildId, context)
   if ('error' in target) return interaction.editReply(t(language, target.error))
 
-  if (store.panels(guildId).length >= MAX_PANELS_PER_GUILD) {
+  if ((await store.panels(guildId)).length >= MAX_PANELS_PER_GUILD) {
     return interaction.editReply(t(language, 'panelLimit', { max: MAX_PANELS_PER_GUILD }))
   }
 
@@ -65,21 +65,21 @@ const createPanel: Handler = async (interaction, context) => {
     api.getServer(target.serverId),
     api.getMonthlyVotes(target.serverId),
   ])
-  const guildLanguage = store.settings(guildId).language ?? 'en'
+  const guildLanguage = (await store.settings(guildId)).language ?? 'en'
   const message = await channel.send(serverMessage(config, guildLanguage, details, monthlyVotes))
-  store.addPanel({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
+  await store.addPanel({ guildId, channelId: channel.id, messageId: message.id, serverId: target.serverId })
   return interaction.editReply(t(language, 'panelCreated', { channel: `${channel}` }))
 }
 
 const removePanels: Handler = async (interaction, { store, language }) => {
-  const panels = store.panels(interaction.guildId)
-  for (const panel of panels) store.removePanel(panel.messageId)
+  const panels = await store.panels(interaction.guildId)
+  for (const panel of panels) await store.removePanel(panel.messageId)
   return interaction.editReply(t(language, 'panelRemoved', { count: panels.length }))
 }
 
 const setLanguage: Handler = async (interaction, { store }) => {
   const language = interaction.options.getString('language', true) as Language
-  store.setLanguage(interaction.guildId, language)
+  await store.setLanguage(interaction.guildId, language)
   return interaction.editReply(t(language, 'languageSaved'))
 }
 
