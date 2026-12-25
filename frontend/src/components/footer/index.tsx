@@ -41,7 +41,7 @@ const Footer = () => {
                 <Icon icon="mdi:github" className="h-5 w-5" />
               </Link>
               <Link
-                href="https://discord.gg/Ru9fecKwPn"
+                href="https://discord.gg/qVBk3JsPh2"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord"
@@ -100,7 +100,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="https://discord.gg/Ru9fecKwPn"
+                  href="https://discord.gg/qVBk3JsPh2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}

@@ -39,7 +39,7 @@ export const generateMetadata = async ({
 const channels = [
   {
     key: "discord",
-    href: "https://discord.gg/Ru9fecKwPn",
+    href: "https://discord.gg/qVBk3JsPh2",
     icon: "mdi:discord",
     external: true,
   },
