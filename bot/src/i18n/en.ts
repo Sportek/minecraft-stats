@@ -55,6 +55,7 @@ export const en = {
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',
+  compareCommand: 'Compare two Minecraft servers',
 }
 
 export type MessageKey = keyof typeof en

@@ -13,5 +13,12 @@
     "peak": "Récords de jugadores",
     "newest": "Servidores más recientes",
     "votes": "Servidores más votados este mes"
+  },
+  "compare": {
+    "players": "Jugadores en línea",
+    "record": "Récord",
+    "weekly": "En 7 días",
+    "monthlyVotes": "Votos este mes",
+    "period": "Jugadores en 7 días"
   }
 }

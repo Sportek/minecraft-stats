@@ -13,5 +13,12 @@
     "peak": "Records de joueurs",
     "newest": "Derniers serveurs ajoutés",
     "votes": "Serveurs les plus votés ce mois-ci"
+  },
+  "compare": {
+    "players": "Joueurs en ligne",
+    "record": "Record",
+    "weekly": "Sur 7 jours",
+    "monthlyVotes": "Votes ce mois-ci",
+    "period": "Joueurs sur 7 jours"
   }
 }

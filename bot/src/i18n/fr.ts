@@ -58,4 +58,5 @@ export const fr: Record<MessageKey, string> = {
   alertOffline: '🔴 {name} est hors ligne ou injoignable.',
   alertOnline: '🟢 {name} est de retour en ligne.',
   alertRecord: '🏆 {name} bat son record : **{count}** joueurs.',
+  compareCommand: 'Comparer deux serveurs Minecraft',
 }

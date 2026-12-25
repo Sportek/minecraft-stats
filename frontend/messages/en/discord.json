@@ -13,5 +13,12 @@
     "peak": "Player records",
     "newest": "Newest servers",
     "votes": "Most voted servers this month"
+  },
+  "compare": {
+    "players": "Players online",
+    "record": "Record",
+    "weekly": "Past 7 days",
+    "monthlyVotes": "Votes this month",
+    "period": "Players over 7 days"
   }
 }
