@@ -107,3 +107,22 @@ export async function voteCard(id: number, locale: string) {
     />
   );
 }
+
+export async function votersCard(id: number, locale: string) {
+  const [t, { server }, voters, logo] = await Promise.all([
+    getTranslations({ locale, namespace: "Discord" }),
+    getDetails(id),
+    get<{ username: string; votes: number }[]>(`/servers/${id}/votes/top`),
+    loadLogo(),
+  ]);
+  const highest = Math.max(1, ...voters.map((voter) => voter.votes));
+  const rows = voters.map(({ username, votes }, index) => ({
+    id: index,
+    name: username,
+    icon: null,
+    value: votes.toLocaleString(locale),
+    share: votes / highest,
+  }));
+
+  return <RankingCard logo={logo} title={t("voters", { name: server.name })} rows={rows} />;
+}

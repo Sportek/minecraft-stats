@@ -275,4 +275,25 @@ test.group('Server votes — conservation', (group) => {
     assert.include(old, { username: '', ipHash: null, country: 'CA' })
     assert.equal(recent.username, 'Recent')
   })
+
+  test('classe les votants du mois sans compter les votes annulés', async ({ client }) => {
+    const server = await createServer()
+    const vote = (username: string, extra: Partial<ServerVote> = {}) =>
+      ServerVote.create({ serverId: server.id, username, ...extra })
+
+    await vote('Alex')
+    await vote('Steve', { createdAt: DateTime.now().minus({ minutes: 5 }) })
+    await vote('steve')
+    await vote('Cheater', { invalidatedAt: DateTime.now() })
+    await vote('')
+    await vote('Ancient', { createdAt: DateTime.now().minus({ months: 2 }) })
+
+    const response = await client.get(`/api/v1/servers/${server.id}/votes/top`)
+
+    response.assertStatus(200)
+    response.assertBody([
+      { username: 'steve', votes: 2 },
+      { username: 'Alex', votes: 1 },
+    ])
+  })
 })

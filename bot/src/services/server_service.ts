@@ -41,6 +41,14 @@ export class ServerService {
     return { ...details, monthlyVotes }
   }
 
+  lastVote(id: number, username: string) {
+    return this.api.getLastVote(id, username)
+  }
+
+  topVoters(id: number) {
+    return this.api.getTopVoters(id)
+  }
+
   ranking(sort: TopSort, type: ServerType | null) {
     return this.api.getTop(sort, type)
   }

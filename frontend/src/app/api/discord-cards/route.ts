@@ -4,7 +4,7 @@ import { CARD_WIDTH } from "@/components/discord/card-frame";
 import { routing } from "@/i18n/routing";
 import { ApiError } from "@/http/client";
 import { loadCardCss } from "./assets";
-import { serverCard, TOP_SORTS, topCard, voteCard } from "./cards";
+import { serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
 
 function buildCard(params: URLSearchParams, locale: string) {
   const card = params.get("card");
@@ -13,6 +13,7 @@ function buildCard(params: URLSearchParams, locale: string) {
   const type = params.get("type");
 
   if (card === "server" && Number.isInteger(id) && id > 0) return serverCard(id, locale);
+  if (card === "voters" && Number.isInteger(id) && id > 0) return votersCard(id, locale);
   if (card === "vote" && Number.isInteger(id) && id > 0) return voteCard(id, locale);
   if (card === "top" && sort) return topCard(sort, type === "java" || type === "bedrock" ? type : null, locale);
   return null;
