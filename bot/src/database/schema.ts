@@ -30,4 +30,9 @@ export const SCHEMA = `
     voted_at TIMESTAMPTZ,
     PRIMARY KEY (user_id, server_id)
   );
+  CREATE TABLE IF NOT EXISTS discord_bot.weekly_rankings (
+    guild_id TEXT PRIMARY KEY,
+    channel_id TEXT NOT NULL,
+    week TEXT NOT NULL
+  );
 `

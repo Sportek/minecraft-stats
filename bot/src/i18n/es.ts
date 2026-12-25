@@ -49,8 +49,8 @@ export const es: Record<MessageKey, string> = {
   languageSaved: 'Idioma de los estados en directo: {language}. Los comandos responden en el idioma de Discord de cada persona.',
   languageForced: 'Idioma impuesto a todos: {language}.',
   setupAlertsCommand: 'Alertas: desconexión, regreso y récord de jugadores',
-  setupRemoveCommand: 'Detener los estados en directo y las alertas',
-  removed: 'Eliminado: {panels} estado(s) en directo y {alerts} alerta(s).',
+  setupRemoveCommand: 'Detener estados, alertas y la clasificación semanal',
+  removed: 'Publicaciones detenidas, incluidos {panels} estado(s) en directo y {alerts} alerta(s).',
   alertCreated: 'Alertas de **{name}** activadas en {channel}.',
   alertLimit: 'Este Discord ya sigue {max} servidores. Usa `/setup remove` para empezar de nuevo.',
   alertOffline: '🔴 {name} está desconectado o no responde.',
@@ -75,4 +75,6 @@ export const es: Record<MessageKey, string> = {
   periodWeek: '7 días',
   periodMonth: '30 días',
   graphUnavailable: 'La gráfica de {name} no está disponible por ahora.',
+  setupWeeklyCommand: 'Publicar la clasificación cada lunes',
+  weeklyCreated: 'La clasificación se publicará en {channel} cada lunes, a partir del próximo.',
 }

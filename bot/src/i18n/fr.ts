@@ -50,8 +50,8 @@ export const fr: Record<MessageKey, string> = {
   languageSaved: 'Langue des statuts en direct : {language}. Les commandes répondent dans la langue Discord de chacun.',
   languageForced: 'Langue imposée à tout le monde : {language}.',
   setupAlertsCommand: 'Alertes : hors ligne, retour en ligne et record de joueurs',
-  setupRemoveCommand: 'Arrêter les statuts en direct et les alertes',
-  removed: 'Retiré : {panels} statut(s) en direct et {alerts} alerte(s).',
+  setupRemoveCommand: 'Arrêter les statuts, les alertes et le classement hebdo',
+  removed: 'Publications arrêtées, dont {panels} statut(s) en direct et {alerts} alerte(s).',
   alertCreated: 'Alertes de **{name}** activées dans {channel}.',
   alertLimit: 'Ce Discord suit déjà {max} serveurs. Lance `/setup remove` pour recommencer.',
   alertOffline: '🔴 {name} est hors ligne ou injoignable.',
@@ -76,4 +76,6 @@ export const fr: Record<MessageKey, string> = {
   periodWeek: '7 jours',
   periodMonth: '30 jours',
   graphUnavailable: 'Le graphique de {name} n’est pas disponible pour le moment.',
+  setupWeeklyCommand: 'Publier le classement chaque lundi',
+  weeklyCreated: 'Le classement sera publié dans {channel} chaque lundi, à partir du prochain.',
 }

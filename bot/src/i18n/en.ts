@@ -47,8 +47,8 @@ export const en = {
   languageSaved: 'Live statuses will be in {language}. Commands reply in each member’s Discord language.',
   languageForced: 'The bot now replies in {language} for everyone.',
   setupAlertsCommand: 'Alerts: offline, back online and player record',
-  setupRemoveCommand: 'Stop live statuses and alerts',
-  removed: 'Removed: {panels} live status(es) and {alerts} alert(s).',
+  setupRemoveCommand: 'Stop statuses, alerts and the weekly ranking',
+  removed: 'Stopped posting, including {panels} live status(es) and {alerts} alert(s).',
   alertCreated: 'Alerts for **{name}** are on in {channel}.',
   alertLimit: 'This Discord already follows {max} servers. Run `/setup remove` to start over.',
   alertOffline: '🔴 {name} is offline or unreachable.',
@@ -73,6 +73,8 @@ export const en = {
   periodWeek: '7 days',
   periodMonth: '30 days',
   graphUnavailable: 'The graph of {name} is not available right now.',
+  setupWeeklyCommand: 'Post the ranking every Monday',
+  weeklyCreated: 'The ranking will be posted in {channel} every Monday, starting with the next one.',
 }
 
 export type MessageKey = keyof typeof en

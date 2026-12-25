@@ -101,9 +101,24 @@ const createAlert: Handler = async (interaction, context) => {
   })
 }
 
+const createWeekly: Handler = async (interaction, context) => {
+  const channel = interaction.options.getChannel('channel', true, [
+    ChannelType.GuildText,
+    ChannelType.GuildAnnouncement,
+  ])
+  const me = await interaction.guild.members.fetchMe()
+  if (!channel.permissionsFor(me).has(POSTING_PERMISSIONS)) {
+    return reply(interaction, context, 'missingPermissions', { channel: `${channel}` })
+  }
+
+  await context.weekly.subscribe(interaction.guildId, channel.id)
+  return reply(interaction, context, 'weeklyCreated', { channel: `${channel}` })
+}
+
 const removeAll: Handler = async (interaction, context) => {
   const panels = await context.panels.removeAll(interaction.guildId)
   const alerts = await context.alerts.removeAll(interaction.guildId)
+  await context.weekly.remove(interaction.guildId)
   return reply(interaction, context, 'removed', { panels, alerts })
 }
 
@@ -125,6 +140,7 @@ const HANDLERS: Record<string, Handler> = {
   server: setServer,
   status: createPanel,
   alerts: createAlert,
+  weekly: createWeekly,
   remove: removeAll,
   language: setLanguage,
 }
@@ -155,6 +171,13 @@ export const setupCommand: Command = {
             .setRequired(true)
         )
         .addStringOption(serverOption)
+    )
+    .addSubcommand((subcommand) =>
+      describe(subcommand.setName('weekly'), 'setupWeeklyCommand').addChannelOption((option) =>
+        describe(option.setName('channel'), 'channelOption')
+          .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
+          .setRequired(true)
+      )
     )
     .addSubcommand((subcommand) => describe(subcommand.setName('remove'), 'setupRemoveCommand'))
     .addSubcommand((subcommand) =>

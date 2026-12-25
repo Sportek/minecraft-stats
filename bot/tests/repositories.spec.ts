@@ -5,13 +5,14 @@ import { connectDatabase } from '../src/database/database.js'
 import { AlertRepository } from '../src/repositories/alert_repository.js'
 import { GuildSettingsRepository } from '../src/repositories/guild_settings_repository.js'
 import { PanelRepository } from '../src/repositories/panel_repository.js'
+import { WeeklyRepository } from '../src/repositories/weekly_repository.js'
 import { GuildService } from '../src/services/guild_service.js'
 
 process.env.DISCORD_BOT_TOKEN ||= 'test'
 const database = await connectDatabase(loadConfig().database)
 const panels = new PanelRepository(database)
 const alerts = new AlertRepository(database)
-const guilds = new GuildService(new GuildSettingsRepository(database), panels, alerts)
+const guilds = new GuildService(new GuildSettingsRepository(database), panels, alerts, new WeeklyRepository(database))
 const [a, b] = [`test-a-${process.pid}`, `test-b-${process.pid}`]
 
 after(async () => {
