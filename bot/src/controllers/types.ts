@@ -26,6 +26,7 @@ export interface CommandContext extends AppContext {
 }
 
 export interface Command {
+  autocomplete?: Autocomplete
   data: RESTPostAPIChatInputApplicationCommandsJSONBody
   run: (
     interaction: ChatInputCommandInteraction<'cached'>,

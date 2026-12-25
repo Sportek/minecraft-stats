@@ -8,7 +8,10 @@ import { noticeView } from '../views/notice_view.js'
 export async function handleInteraction(interaction: Interaction, context: AppContext) {
   if (!interaction.inCachedGuild()) return
   if (interaction.isAutocomplete()) {
-    return autocompleteServer(interaction, context).catch((error) =>
+    const autocomplete =
+      commands.find(({ data }) => data.name === interaction.commandName)?.autocomplete ??
+      autocompleteServer
+    return autocomplete(interaction, context).catch((error) =>
       console.warn('Autocomplete failed:', error)
     )
   }

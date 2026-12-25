@@ -58,4 +58,10 @@ export const fr: Record<MessageKey, string> = {
   alertOffline: '🔴 {name} est hors ligne ou injoignable.',
   alertOnline: '🟢 {name} est de retour en ligne.',
   alertRecord: '🏆 {name} bat son record : **{count}** joueurs.',
+  searchCommand: 'Chercher un serveur Minecraft',
+  queryOption: 'Nom ou adresse',
+  categoryOption: 'Catégorie',
+  serverLanguageOption: 'Langue du serveur Minecraft',
+  versionOption: 'Version, par exemple 1.21',
+  noResults: 'Aucun serveur ne correspond.',
 }

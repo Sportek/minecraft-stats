@@ -55,6 +55,12 @@ export const en = {
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',
+  searchCommand: 'Search for a Minecraft server',
+  queryOption: 'Name or address',
+  categoryOption: 'Category',
+  serverLanguageOption: 'Language of the Minecraft server',
+  versionOption: 'Version, for example 1.21',
+  noResults: 'No server matches.',
 }
 
 export type MessageKey = keyof typeof en
