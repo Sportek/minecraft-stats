@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Méthodes de connexion",
-    "subtitle": "Liez Google ou Discord (avec {email}) pour vous connecter en un clic. Un e-mail de confirmation vous sera envoyé avant tout ajout.",
+    "subtitle": "Liez Google ou Discord pour vous connecter en un clic.",
     "linkedSince": "Connecté depuis le {date}",
     "notLinked": "Non connecté",
     "link": "Connecter",
@@ -152,6 +152,8 @@
     "usernameUnchanged": "C'est déjà votre nom d'utilisateur.",
     "managePassword": "Gérer le mot de passe",
     "managePasswordSubtitle": "Choisissez un mot de passe fort que vous n'utilisez nulle part ailleurs.",
+    "setPassword": "Définir un mot de passe",
+    "setPasswordSubtitle": "Ajoutez un mot de passe pour pouvoir aussi vous connecter avec votre e-mail.",
     "dangerTitle": "Se déconnecter de tous les appareils",
     "dangerDescription": "Déconnectez-vous de toutes les sessions actives, y compris celle-ci. Utilisez cette option si vous pensez que votre compte a été compromis.",
     "loggingOut": "Déconnexion…",

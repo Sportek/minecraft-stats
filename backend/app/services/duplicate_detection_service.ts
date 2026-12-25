@@ -170,7 +170,7 @@ export default class DuplicateDetectionService {
 
   /**
    * Domaine racine (eTLD+1) de l'adresse — `mc.hypixel.net` -> `hypixel.net`.
-   * Réutilise l'extraction de l'adresse->site web. null pour une IP/localhost.
+   * null pour une IP/localhost.
    */
   static hostDomain(address: string): string | null {
     return deriveServerWebsite(address)

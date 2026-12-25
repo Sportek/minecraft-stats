@@ -104,7 +104,7 @@ const EditServerForm: FC<EditServerFormProps> = ({ server, serverCategories, upd
     try {
       await editServer(
         server.id,
-        { ...credentials, port: Number.parseInt(credentials.port), website: cleanWebsiteHost(credentials.website) || undefined },
+        { ...credentials, port: Number.parseInt(credentials.port), website: cleanWebsiteHost(credentials.website) },
         getToken() ?? ""
       );
       form.reset();

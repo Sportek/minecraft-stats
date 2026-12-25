@@ -26,6 +26,7 @@ import {
 const NAV_LINKS = [
   { href: "/", key: "servers", icon: "material-symbols:list", matchPrefixes: ["/servers"] },
   { href: "/rankings/players", key: "rankings", icon: "material-symbols:trophy-outline", matchPrefixes: ["/rankings"] },
+  { href: "/community", key: "community", icon: "material-symbols:groups-outline", matchPrefixes: ["/community"], isNew: true },
   { href: "/blog", key: "blog", icon: "material-symbols:article-outline", matchPrefixes: ["/blog"] },
 ] as const;
 
@@ -38,6 +39,15 @@ const useIsActive = () => {
   };
 };
 
+const NewBadge = () => {
+  const t = useTranslations("Header");
+  return (
+    <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-accent-foreground">
+      {t("nav.new")}
+    </span>
+  );
+};
+
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
   <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{children}</p>
 );
@@ -48,6 +58,7 @@ const MobileMenuLink = ({
   label,
   external,
   active,
+  isNew,
   onClick,
 }: {
   href: string;
@@ -55,6 +66,7 @@ const MobileMenuLink = ({
   label: string;
   external?: boolean;
   active?: boolean;
+  isNew?: boolean;
   onClick: () => void;
 }) => {
   const className = cn(
@@ -66,6 +78,7 @@ const MobileMenuLink = ({
     <>
       <Icon icon={icon} className="h-5 w-5 shrink-0" />
       <span className="flex-1">{label}</span>
+      {isNew && <NewBadge />}
       {external && <Icon icon="material-symbols:open-in-new" className="h-3.5 w-3.5 opacity-60" />}
     </>
   );
@@ -160,7 +173,7 @@ const Header = () => {
           {/* Left: brand + nav */}
           <div className="flex items-center gap-8">
             <BrandLogo />
-            <nav aria-label={t("a11y.mainNav")} className="hidden md:flex items-center gap-6">
+            <nav aria-label={t("a11y.mainNav")} className="hidden lg:flex items-center gap-6">
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href, [...link.matchPrefixes]);
                 return (
@@ -168,12 +181,13 @@ const Header = () => {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "text-sm font-medium transition-colors",
+                      "inline-flex items-center gap-1.5 text-sm font-medium transition-colors",
                       active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     )}
                     aria-current={active ? "page" : undefined}
                   >
                     {t(`nav.${link.key}`)}
+                    {"isNew" in link && <NewBadge />}
                   </Link>
                 );
               })}
@@ -190,7 +204,7 @@ const Header = () => {
           </div>
 
           {/* Right: actions (desktop) */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <LanguageSwitcher />
             <ModeToggle />
             <div className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
@@ -217,7 +231,7 @@ const Header = () => {
             aria-label={isMobileMenuOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-drawer"
-            className="md:hidden flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-secondary transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-secondary transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           >
             <Icon icon="material-symbols:menu" className="h-6 w-6" />
@@ -228,7 +242,7 @@ const Header = () => {
       {/* Mobile drawer — slide from right */}
       <div
         className={cn(
-          "fixed inset-0 z-60 md:hidden",
+          "fixed inset-0 z-60 lg:hidden",
           isMobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
         )}
         aria-hidden={!isMobileMenuOpen}
@@ -290,6 +304,7 @@ const Header = () => {
                     icon={link.icon}
                     label={t(`nav.${link.key}`)}
                     active={isActive(link.href, [...link.matchPrefixes])}
+                    isNew={"isNew" in link}
                     onClick={closeMobileMenu}
                   />
                 ))}

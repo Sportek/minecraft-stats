@@ -1,0 +1,41 @@
+{
+  "online": "En ligne",
+  "offline": "Hors ligne",
+  "players": "joueurs en ligne",
+  "lastDay": "Dernières 24 heures",
+  "record": "Record",
+  "weekly": "Sur 7 jours",
+  "monthlyVotes": "Votes ce mois-ci",
+  "votePrompt": "Soutiens ce serveur avec ton vote.",
+  "top": {
+    "players": "Serveurs les plus peuplés",
+    "trending": "Serveurs qui montent",
+    "peak": "Records de joueurs",
+    "newest": "Derniers serveurs ajoutés",
+    "votes": "Serveurs les plus votés ce mois-ci"
+  },
+  "voters": "Meilleurs voteurs du mois · {name}",
+  "compare": {
+    "players": "Joueurs en ligne",
+    "record": "Record",
+    "weekly": "Sur 7 jours",
+    "monthlyVotes": "Votes ce mois-ci",
+    "period": "Joueurs sur 7 jours"
+  },
+  "graph": {
+    "minimum": "Minimum",
+    "average": "Moyenne",
+    "maximum": "Maximum",
+    "empty": "Pas encore assez de données.",
+    "periods": {
+      "24h": "Joueurs sur 24 heures",
+      "7d": "Joueurs sur 7 jours",
+      "30d": "Joueurs sur 30 jours"
+    }
+  },
+  "alert": {
+    "offline": "Hors ligne ou injoignable",
+    "online": "De retour en ligne",
+    "record": "Nouveau record de joueurs"
+  }
+}

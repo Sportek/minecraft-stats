@@ -14,6 +14,9 @@ export type ScannedRoutes = {
     'servers.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.check': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.top': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'bot_accounts.show': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_vote_rewards.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -54,6 +57,7 @@ export type ScannedRoutes = {
     'auth.reset_password': { paramsTuple?: []; params?: {} }
     'auth.retrieve_user': { paramsTuple?: []; params?: {} }
     'auth.change_password': { paramsTuple?: []; params?: {} }
+    'auth.set_password': { paramsTuple?: []; params?: {} }
     'auth.change_username': { paramsTuple?: []; params?: {} }
     'auth.update_avatar': { paramsTuple?: []; params?: {} }
     'auth.update_locale': { paramsTuple?: []; params?: {} }
@@ -128,6 +132,9 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.check': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.top': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'bot_accounts.show': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
@@ -179,6 +186,9 @@ export type ScannedRoutes = {
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_votes.status': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.check': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'server_votes.top': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
+    'bot_accounts.show': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
@@ -243,6 +253,7 @@ export type ScannedRoutes = {
     'auth.forgot_password': { paramsTuple?: []; params?: {} }
     'auth.reset_password': { paramsTuple?: []; params?: {} }
     'auth.change_password': { paramsTuple?: []; params?: {} }
+    'auth.set_password': { paramsTuple?: []; params?: {} }
     'auth.change_username': { paramsTuple?: []; params?: {} }
     'auth.update_avatar': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }

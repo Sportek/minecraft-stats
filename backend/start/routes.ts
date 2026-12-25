@@ -60,6 +60,13 @@ router
     router
       .get('servers/:serverId/votes/check', '#controllers/server_votes_controller.check')
       .use([throttleLight('servers.voteCheck', 120), NO_STORE])
+    router
+      .get('servers/:serverId/votes/top', '#controllers/server_votes_controller.top')
+      .use([throttleLight('servers.voteTop', 60), PUBLIC_PAGINATE])
+
+    router
+      .get('bot/accounts/:discordId', '#controllers/bot_accounts_controller.show')
+      .use([middleware.bot(), throttleLight('bot.accounts', 120), NO_STORE])
 
     // Récompenses de vote (webhook signé, Votifier), propriétaire vérifié seulement.
     router
@@ -188,6 +195,10 @@ router
       .post('/change-password', '#controllers/auth_controller.changePassword')
       .use(middleware.auth())
       .use([throttleLight('change-password', 2), NO_STORE])
+    router
+      .post('/set-password', '#controllers/auth_controller.setPassword')
+      .use(middleware.auth())
+      .use([throttleLight('set-password', 3), NO_STORE])
     router
       .post('/change-username', '#controllers/auth_controller.changeUsername')
       .use(middleware.auth())

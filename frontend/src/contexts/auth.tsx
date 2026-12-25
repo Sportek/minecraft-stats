@@ -8,6 +8,7 @@ import {
   logoutAllUser,
   logoutUser,
   registerUser,
+  setUserPassword,
 } from "@/http/auth";
 import { User } from "@/types/auth";
 import { useRouter } from "@/i18n/navigation";
@@ -37,6 +38,7 @@ interface AuthContextProps {
   fetchUser: () => Promise<void>;
   changePassword: (oldPassword: string, newPassword: string) => Promise<void>;
   changeUsername: (username: string) => Promise<void>;
+  setPassword: (password: string) => Promise<void>;
   isLoggedIn: boolean;
   setIsLoggedIn: (isLoggedIn: boolean) => void;
   isAuthLoading: boolean;
@@ -215,6 +217,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     [getToken, setUser]
   );
 
+  const setPassword = useCallback(
+    async (password: string) => {
+      const updated = await setUserPassword({ password }, getToken() ?? "");
+      setUser(updated);
+    },
+    [getToken, setUser]
+  );
+
   const loginWithDiscord = useCallback(() => {
     router.push(`${getBaseUrl()}/login/discord`);
   }, [router]);
@@ -238,6 +248,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       fetchUser,
       changePassword,
       changeUsername,
+      setPassword,
       isLoggedIn,
       setIsLoggedIn,
       isAuthLoading,
@@ -256,6 +267,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     fetchUser,
     changePassword,
     changeUsername,
+    setPassword,
     isLoggedIn,
     setIsLoggedIn,
     isAuthLoading,

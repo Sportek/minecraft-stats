@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Communauté : Discord et bot Minecraft Stats",
+    "description": "Rejoignez le Discord de Minecraft Stats et ajoutez le bot à votre serveur pour suivre les serveurs Minecraft sans quitter la conversation."
+  },
+  "hero": {
+    "title": "La communauté <accent>Minecraft Stats.</accent>",
+    "subtitle": "Rejoignez notre Discord, ou ajoutez le bot au vôtre pour suivre vos serveurs sans quitter la conversation.",
+    "addBot": "Ajouter le bot",
+    "join": "Rejoindre le Discord"
+  },
+  "commands": {
+    "title": "Ce que fait le bot",
+    "server": "Les stats d’un serveur",
+    "top": "Le classement des serveurs",
+    "compare": "Deux serveurs côte à côte",
+    "graph": "La courbe des joueurs",
+    "example": "Les images affichées sont des exemples."
+  },
+  "steps": {
+    "title": "Mise en route",
+    "invite": {
+      "title": "1. Ajoutez le bot",
+      "text": "En quelques clics, sur un Discord que vous gérez."
+    },
+    "server": {
+      "title": "2. Choisissez votre serveur",
+      "text": "Il devient le serveur Minecraft par défaut de votre Discord."
+    },
+    "live": {
+      "title": "3. Activez le direct",
+      "text": "Publiez le statut, les alertes et le classement dans vos salons."
+    }
+  },
+  "help": {
+    "title": "Une question, une idée, un bug ?",
+    "text": "Le Discord officiel : entraide, annonces et partage de serveurs."
+  },
+  "more": {
+    "title": "Et aussi",
+    "search": "Trouve un serveur par nom, catégorie, langue, version ou édition.",
+    "vote": "Vote pour un serveur sans chercher sa page.",
+    "voters": "Les meilleurs voteurs du mois d’un serveur.",
+    "remind": "Un message privé quand vous pouvez revoter.",
+    "account": "Votre compte et les serveurs qui y sont liés.",
+    "status": "Une carte qui s’actualise dans un salon, toutes les 10 minutes.",
+    "alerts": "Serveur hors ligne, de retour en ligne ou record de joueurs.",
+    "weekly": "Le classement publié chaque lundi."
+  }
+}

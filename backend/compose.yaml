@@ -42,6 +42,7 @@ services:
       - S3_CDN_URL=${S3_CDN_URL}
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY}
       - METRICS_TOKEN=${METRICS_TOKEN}
+      - BOT_API_TOKEN=${BOT_API_TOKEN:-}
     networks:
       - sail
     logging:
@@ -193,6 +194,74 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+  ##########################################################################
+  # Creates the bot's database and user, so that the bot never gets the site's
+  # credentials. Always exits 0: a failure must not block the rest of the stack.
+  ##########################################################################
+  bot_database:
+    container_name: "stats-bot-database-${APP_NAME}"
+    image: postgres:18-alpine
+    restart: "no"
+    environment:
+      - PGHOST=${BOT_DB_HOST:-${DB_HOST}}
+      - PGPORT=${BOT_DB_PORT:-${DB_PORT}}
+      - PGUSER=${DB_USER}
+      - PGPASSWORD=${DB_PASSWORD}
+      - PGDATABASE=${DB_DATABASE}
+      - BOT_USER=${BOT_DB_USER:-discord_bot_${APP_NAME}}
+      - BOT_DATABASE=${BOT_DB_DATABASE:-discord_bot_${APP_NAME}}
+      - BOT_PASSWORD=${BOT_DB_PASSWORD:-}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        [ -n "$$BOT_PASSWORD" ] || exit 0
+        psql -v ON_ERROR_STOP=1 -v user="$$BOT_USER" -v password="$$BOT_PASSWORD" -v database="$$BOT_DATABASE" <<'SQL' || echo "Bot database not created: see bot/README.md"
+        SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', :'user', :'password')
+        WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = :'user') \gexec
+        SELECT format('GRANT %I TO CURRENT_USER', :'user')
+        WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = :'database') \gexec
+        SELECT format('CREATE DATABASE %I OWNER %I', :'database', :'user')
+        WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = :'database') \gexec
+        SQL
+    networks:
+      - sail
+
+  ##########################################################################
+  # Discord bot: stays idle while DISCORD_BOT_TOKEN is empty
+  ##########################################################################
+  bot:
+    container_name: "stats-bot-${APP_NAME}"
+    image: "sportek/minecraft-stats-bot:${IMAGE_TAG:-latest}"
+    pull_policy: always
+    restart: "unless-stopped"
+    depends_on:
+      adonis_app:
+        condition: service_started
+      bot_database:
+        condition: service_completed_successfully
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
+      - API_URL=http://stats-backend-${APP_NAME}:${PORT}/api/v1
+      - WEBSITE_URL=${WEBSITE_URL}
+      - ASSETS_URL=${S3_CDN_URL}
+      - CARDS_URL=http://stats-frontend-${APP_NAME}:3000
+      - RENDER_API_URL=${RENDER_API_URL:-}
+      - RENDER_API_KEY=${RENDER_API_KEY:-}
+      - BOT_API_TOKEN=${BOT_API_TOKEN:-}
+      - DB_HOST=${BOT_DB_HOST:-${DB_HOST}}
+      - DB_PORT=${BOT_DB_PORT:-${DB_PORT}}
+      - DB_USER=${BOT_DB_USER:-discord_bot_${APP_NAME}}
+      - DB_DATABASE=${BOT_DB_DATABASE:-discord_bot_${APP_NAME}}
+      - DB_PASSWORD=${BOT_DB_PASSWORD:-}
+    networks:
+      - sail
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   ##########################################################################
   # Redis

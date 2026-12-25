@@ -1,5 +1,6 @@
 "use client";
 
+import { DISCORD_INVITE_URL } from "@/lib/discord";
 import { Icon } from "@iconify/react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -41,7 +42,7 @@ const Footer = () => {
                 <Icon icon="mdi:github" className="h-5 w-5" />
               </Link>
               <Link
-                href="https://discord.gg/Ru9fecKwPn"
+                href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord"
@@ -99,12 +100,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="https://discord.gg/Ru9fecKwPn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
+                <Link href="/community" className={linkClass}>
                   {t("links.community")}
                 </Link>
               </li>

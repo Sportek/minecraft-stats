@@ -727,7 +727,7 @@ export class UserSchema extends BaseModel {
   @column()
   declare locale: string | null
   @column({ serializeAs: null })
-  declare password: string
+  declare password: string | null
   @column()
   declare passwordResetToken: string | null
   @column.dateTime()

@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Métodos de inicio de sesión",
-    "subtitle": "Vincula Google o Discord (con {email}) para iniciar sesión con un clic. Te enviaremos un correo de confirmación antes de añadir nada.",
+    "subtitle": "Vincula Google o Discord para iniciar sesión con un clic.",
     "linkedSince": "Conectado desde el {date}",
     "notLinked": "No conectado",
     "link": "Conectar",
@@ -152,6 +152,8 @@
     "usernameUnchanged": "Ese ya es tu nombre de usuario.",
     "managePassword": "Gestionar contraseña",
     "managePasswordSubtitle": "Elige una contraseña segura que no uses en ningún otro sitio.",
+    "setPassword": "Definir una contraseña",
+    "setPasswordSubtitle": "Añade una contraseña para iniciar sesión también con tu correo.",
     "dangerTitle": "Cerrar sesión en todos los dispositivos",
     "dangerDescription": "Cierra sesión en todas las sesiones activas, incluida esta. Usa esta opción si sospechas que tu cuenta ha sido comprometida.",
     "loggingOut": "Cerrando sesión…",

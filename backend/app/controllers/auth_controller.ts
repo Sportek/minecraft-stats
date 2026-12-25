@@ -5,6 +5,7 @@ import User from '#models/user'
 import UserProvider from '#models/user_provider'
 import BlacklistService from '#services/blacklist_service'
 import ImageStorageService from '#services/image_storage_service'
+import ProviderAccountService from '#services/provider_account_service'
 import TurnstileService from '#services/turnstile_service'
 import env from '#start/env'
 import {
@@ -14,6 +15,7 @@ import {
   ForgotPasswordValidator,
   LoginUserValidator,
   ResetPasswordValidator,
+  SetPasswordValidator,
   UpdateLocaleValidator,
   VerifyEmailValidator,
 } from '#validators/user'
@@ -25,18 +27,19 @@ import { createHash, randomBytes } from 'node:crypto'
 import { readUploadedImage } from '#utils/uploaded_image'
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../constants/locales.js'
 
+const PROVIDER_NAMES = { google: 'Google', discord: 'Discord' } as const
+
 export default class AuthController {
   /**
    * @login
    * @operationId login
    * @tag AUTH
    * @summary Login with email and password
-   * @description Authenticates a user using email and password credentials. Returns the user object and a newly created access token on success. Rejects unverified accounts and accounts that were registered via a third-party OAuth provider.
+   * @description Authenticates a user using email and password credentials. Returns the user object and a newly created access token on success. Rejects unverified accounts and accounts without a password (created via OAuth and never given one).
    * @requestBody <LoginUserValidator>
    * @responseBody 200 - {"user": {"id": 1, "username": "player", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}, "accessToken": {"type": "bearer", "token": "oat_...", "expiresAt": "2026-06-27T12:00:00.000Z"}}
    * @responseBody 400 - {"message": "Captcha verification failed"}
    * @responseBody 400 - {"message": "Email not verified"}
-   * @responseBody 400 - {"message": "You are using a third-party provider"}
    * @responseBody 400 - {"errors": [{"message": "Invalid user credentials"}]}
    * @responseBody 422 - {"errors": [{"message": "The email field must be a valid email address", "rule": "email", "field": "email"}]}
    */
@@ -48,8 +51,6 @@ export default class AuthController {
     const user = await User.verifyCredentials(data.email, data.password)
     if (!user.verified)
       return response.badRequest({ message: i18n.t('messages.auth.emailNotVerified') })
-    if (user.provider)
-      return response.badRequest({ message: i18n.t('messages.auth.usingThirdPartyProvider') })
     if (user.blacklistedAt)
       return response.forbidden({ message: i18n.t('messages.auth.accountBlacklisted') })
     return {
@@ -99,7 +100,7 @@ export default class AuthController {
    * @operationId forgotPassword
    * @tag AUTH
    * @summary Request a password reset email
-   * @description Sends a password reset link to the account matching the given email, when one exists. To prevent account enumeration the endpoint always returns the same 200 response whether or not an account was found. A reset link is only sent for verified, non-OAuth accounts; the emailed token is high-entropy and only its hash is stored server-side, expiring after 1 hour.
+   * @description Sends a password reset link to the account matching the given email, when one exists. To prevent account enumeration the endpoint always returns the same 200 response whether or not an account was found. A reset link is only sent for verified accounts that have a password; the emailed token is high-entropy and only its hash is stored server-side, expiring after 1 hour.
    * @requestBody <ForgotPasswordValidator>
    * @responseBody 200 - {"message": "If an account matches this email, a password reset link has been sent."}
    * @responseBody 400 - {"message": "Captcha verification failed"}
@@ -113,9 +114,8 @@ export default class AuthController {
     const user = await User.findBy('email', email)
 
     // Anti-énumération : la réponse est toujours identique. On n'envoie le mail que
-    // pour un compte local vérifié — les comptes OAuth n'ont pas de mot de passe
-    // utilisable (le login les rejette), un reset ne leur servirait à rien.
-    if (user?.verified && !user.provider) {
+    // pour un compte vérifié qui a un mot de passe.
+    if (user?.verified && user.hasPassword) {
       // Token brut fort envoyé par mail ; seul son hash SHA-256 est persisté, donc
       // une fuite de la table ne permet pas de forger un reset. Valide 1h.
       const rawToken = randomBytes(32).toString('base64url')
@@ -225,7 +225,7 @@ export default class AuthController {
     // in any public response (server.user, post authors, admin user lists…).
     // We re-attach it here only: /me is behind auth middleware and returns the
     // requester's OWN record, so an email can only ever reach its owner.
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -233,7 +233,7 @@ export default class AuthController {
    * @operationId changePassword
    * @tag AUTH
    * @summary Change the authenticated user's password
-   * @description Updates the password of the currently authenticated user after verifying the old password. Requires authentication and a verified email. Not usable for accounts created via a third-party provider that have no usable password.
+   * @description Updates the password of the currently authenticated user after verifying the old password. Requires authentication and a verified email. Accounts without a password must use setPassword instead.
    * @requestBody <ChangePasswordValidator>
    * @responseBody 200 - {"id": 1, "username": "player", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}
    * @responseBody 404 - {"message": "User not found"}
@@ -253,17 +253,50 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.invalidOldPassword') })
     user.password = validatedUserData.newPassword
     await user.save()
+    await this.revokeOtherSessions(user, user.currentAccessToken?.identifier)
 
-    const currentTokenId = user.currentAccessToken?.identifier
+    return response.ok(user)
+  }
+
+  /**
+   * @setPassword
+   * @operationId setPassword
+   * @tag AUTH
+   * @summary Set a first password on an account that has none
+   * @description Gives a password to an account created via OAuth, so it can also sign in with email and password. No old password is asked. Requires a session token (named API tokens are refused), a verified email and an account without a password. Other sessions are revoked.
+   * @requestBody <SetPasswordValidator>
+   * @responseBody 200 - {"user": {"id": 1, "username": "player", "email": "player@example.com", "verified": true, "hasPassword": true, "provider": "google", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}}
+   * @responseBody 400 - {"message": "Email not verified"}
+   * @responseBody 400 - {"message": "This account already has a password"}
+   * @responseBody 401 - {"errors": [{"message": "Unauthorized access"}]}
+   * @responseBody 403 - {"message": "API tokens cannot set a password"}
+   * @responseBody 422 - {"errors": [{"message": "The password field must have at least 8 characters", "rule": "minLength", "field": "password"}]}
+   */
+  async setPassword({ request, response, auth, i18n }: HttpContext) {
+    const user = auth.getUserOrFail()
+    if (user.currentAccessToken.name !== null)
+      return response.forbidden({ message: i18n.t('messages.auth.sessionRequired') })
+    const { password } = await SetPasswordValidator.validate(request.only(['password']))
+    if (!user.verified)
+      return response.badRequest({ message: i18n.t('messages.auth.emailNotVerified') })
+    if (user.hasPassword)
+      return response.badRequest({ message: i18n.t('messages.auth.passwordAlreadySet') })
+
+    user.password = password
+    await user.save()
+    await this.revokeOtherSessions(user, user.currentAccessToken.identifier)
+
+    return response.ok({ user: user.serializeForOwner() })
+  }
+
+  /** Named API tokens (automation) are kept. */
+  private async revokeOtherSessions(user: User, currentTokenId: unknown) {
     const tokens = await User.accessTokens.all(user)
     await Promise.all(
       tokens
-        // Revoke other sessions, but keep named API tokens (e.g. automation tokens).
         .filter((token) => token.identifier !== currentTokenId && token.name === null)
         .map((token) => User.accessTokens.delete(user, token.identifier))
     )
-
-    return response.ok(user)
   }
 
   /**
@@ -285,7 +318,7 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.usernameTaken') })
     user.username = username
     await user.save()
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -304,7 +337,7 @@ export default class AuthController {
     const { locale } = await UpdateLocaleValidator.validate(request.only(['locale']))
     user.locale = locale
     await user.save()
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -345,7 +378,7 @@ export default class AuthController {
       await ImageStorageService.deletePublicAsset(previousAvatar)
     }
 
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -408,8 +441,10 @@ export default class AuthController {
    * @operationId oauthDiscordCallback
    * @tag AUTH
    * @summary OAuth callback endpoint for Discord
-   * @description Handles the redirect from Discord after the user grants or denies access. On success, finds or creates the user (using Discord nickname, avatar and verified-email state), then returns the user along with a freshly issued access token. If an account with the same email already exists but Discord is not linked to it yet, no login happens: a confirmation email is sent to the account owner and a 202 is returned (the link becomes usable once confirmProviderLink is called). Errors during the OAuth handshake (cancellation, state mismatch, generic provider error) are returned as 400 responses.
+   * @description Handles the redirect from Discord after the user grants or denies access. When the request carries a valid bearer token, the Discord account is linked to that user instead of signing in (409 if it already belongs to another account). Otherwise finds the user by linked Discord account, then by email, or creates it (using Discord nickname, avatar and verified-email state), then returns the user along with a freshly issued access token. If an account with the same email already exists but Discord is not linked to it yet, no login happens: a confirmation email is sent to the account owner and a 202 is returned (the link becomes usable once confirmProviderLink is called). Errors during the OAuth handshake (cancellation, state mismatch, generic provider error) are returned as 400 responses.
    * @responseBody 200 - {"user": {"id": 1, "username": "discord_user", "verified": true, "provider": "discord", "role": "user", "avatarUrl": "https://cdn.discordapp.com/avatars/...", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}, "accessToken": {"type": "bearer", "token": "oat_...", "expiresAt": "2026-06-27T12:00:00.000Z"}}
+   * @responseBody 200 - {"status": "linked"}
+   * @responseBody 409 - {"message": "This account is already linked to another Minecraft Stats account"}
    * @responseBody 202 - {"status": "link_email_sent", "message": "We sent you an email to confirm adding this sign-in method to your account."}
    * @responseBody 400 - {"message": "You have cancelled the login process"}
    * @responseBody 400 - {"message": "We are unable to verify the request. Please try again"}
@@ -439,8 +474,10 @@ export default class AuthController {
    * @operationId oauthGoogleCallback
    * @tag AUTH
    * @summary OAuth callback endpoint for Google
-   * @description Handles the redirect from Google after the user grants or denies access. On success, finds or creates the user (Google accounts are treated as verified) and returns the user with a freshly issued access token. If an account with the same email already exists but Google is not linked to it yet, no login happens: a confirmation email is sent to the account owner and a 202 is returned (the link becomes usable once confirmProviderLink is called). Errors during the OAuth handshake (cancellation, state mismatch, generic provider error) are returned as 400 responses.
+   * @description Handles the redirect from Google after the user grants or denies access. When the request carries a valid bearer token, the Google account is linked to that user instead of signing in (409 if it already belongs to another account). Otherwise finds the user by linked Google account, then by email, or creates it (Google accounts are treated as verified) and returns the user with a freshly issued access token. If an account with the same email already exists but Google is not linked to it yet, no login happens: a confirmation email is sent to the account owner and a 202 is returned (the link becomes usable once confirmProviderLink is called). Errors during the OAuth handshake (cancellation, state mismatch, generic provider error) are returned as 400 responses.
    * @responseBody 200 - {"user": {"id": 1, "username": "Google User", "verified": true, "provider": "google", "role": "user", "avatarUrl": "https://lh3.googleusercontent.com/...", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}, "accessToken": {"type": "bearer", "token": "oat_...", "expiresAt": "2026-06-27T12:00:00.000Z"}}
+   * @responseBody 200 - {"status": "linked"}
+   * @responseBody 409 - {"message": "This account is already linked to another Minecraft Stats account"}
    * @responseBody 202 - {"status": "link_email_sent", "message": "We sent you an email to confirm adding this sign-in method to your account."}
    * @responseBody 400 - {"message": "You have cancelled the login process"}
    * @responseBody 400 - {"message": "We are unable to verify the request. Please try again"}
@@ -451,16 +488,18 @@ export default class AuthController {
   }
 
   /**
-   * Handshake OAuth commun aux deux providers. Trois issues possibles :
+   * Handshake OAuth commun aux deux providers. Issues possibles :
+   * - requête authentifiée → l'identité OAuth est liée au compte connecté
+   *   (session + OAuth prouvent les deux côtés, aucun email de confirmation) ;
    * - compte inexistant → création (provider confirmé d'office) + connexion ;
-   * - provider déjà lié (ligne user_providers confirmée) → connexion ;
+   * - identité ou provider déjà lié (ligne user_providers confirmée) → connexion ;
    * - compte existant sans ce provider → AUCUNE connexion : un email identique ne
    *   prouve pas la possession du compte (pre-account takeover). On envoie un
    *   email de confirmation et le lien ne devient utilisable qu'une fois validé
    *   via confirmProviderLink.
    */
   private async handleProviderCallback(
-    { ally, response, i18n, request }: HttpContext,
+    { ally, auth, response, i18n, request }: HttpContext,
     provider: 'google' | 'discord'
   ) {
     const driverInstance = ally.use(provider)
@@ -482,11 +521,31 @@ export default class AuthController {
       })
 
     const oauthUser = await driverInstance.user()
+    const providerUserId = String(oauthUser.id)
+    // Google affirme l'email vérifié ; Discord expose l'état explicitement.
+    const isEmailVerified = provider === 'google' || oauthUser.emailVerificationState === 'verified'
+
+    if (await auth.check()) {
+      const currentUser = auth.getUserOrFail()
+      if (currentUser.blacklistedAt) {
+        return response.forbidden({ message: i18n.t('messages.auth.accountBlacklisted') })
+      }
+
+      const outcome = await ProviderAccountService.link(currentUser, provider, providerUserId)
+      if (outcome !== 'linked') {
+        return response.conflict({
+          message: i18n.t(`messages.auth.${outcome}`, { provider: PROVIDER_NAMES[provider] }),
+        })
+      }
+      return { status: 'linked' }
+    }
 
     // Find-or-create manuel (plutôt que firstOrCreate) : le pseudo fourni peut
     // entrer en collision avec un username existant, donc on en dérive un unique
     // à la création pour ne pas violer l'index unique lower(username).
-    let user = await User.findBy('email', oauthUser.email)
+    let user =
+      (await ProviderAccountService.findOwner(provider, providerUserId, oauthUser.email)) ??
+      (await User.findBy('email', oauthUser.email))
 
     if (user?.blacklistedAt) {
       return response.forbidden({ message: i18n.t('messages.auth.accountBlacklisted') })
@@ -503,9 +562,8 @@ export default class AuthController {
         username: await User.generateUniqueUsername(
           provider === 'discord' ? oauthUser.nickName : oauthUser.name
         ),
-        password: Math.random().toString(36).slice(2),
-        // Google affirme l'email vérifié ; Discord expose l'état explicitement.
-        verified: provider === 'google' || oauthUser.emailVerificationState === 'verified',
+        password: null,
+        verified: isEmailVerified,
         provider,
         avatarUrl: oauthUser.avatarUrl,
         locale: request.language([...SUPPORTED_LOCALES]) as SupportedLocale | null,
@@ -513,7 +571,7 @@ export default class AuthController {
       await UserProvider.create({
         userId: user.id,
         provider,
-        providerUserId: String(oauthUser.id),
+        providerUserId,
         confirmedAt: DateTime.now(),
       })
     }
@@ -530,7 +588,7 @@ export default class AuthController {
       await UserProvider.updateOrCreate(
         { userId: user.id, provider },
         {
-          providerUserId: String(oauthUser.id),
+          providerUserId,
           linkTokenHash: createHash('sha256').update(rawToken).digest('hex'),
           linkTokenExpiresAt: DateTime.now().plus({ hours: 1 }),
         }
@@ -542,6 +600,20 @@ export default class AuthController {
         status: 'link_email_sent',
         message: i18n.t('messages.auth.providerLinkEmailSent'),
       })
+    }
+
+    // Un compte peut porter une identité d'une autre adresse : sans email vérifié,
+    // un compte Discord créé avec l'email de la victime ne doit pas ouvrir sa session.
+    if (link.providerUserId && link.providerUserId !== providerUserId && !isEmailVerified) {
+      return response.conflict({
+        message: i18n.t('messages.auth.anotherIdentityLinked', {
+          provider: PROVIDER_NAMES[provider],
+        }),
+      })
+    }
+    if (!link.providerUserId) {
+      link.providerUserId = providerUserId
+      await link.save()
     }
 
     await this.rehostProviderAvatar(user)

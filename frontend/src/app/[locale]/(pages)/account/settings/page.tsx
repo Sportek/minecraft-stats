@@ -3,6 +3,7 @@
 import ChangeLocaleForm from "@/components/form/change-locale-form";
 import ChangePasswordForm from "@/components/form/change-password-form";
 import ChangeUsernameForm from "@/components/form/change-username-form";
+import SetPasswordForm from "@/components/form/set-password-form";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import DashboardHero from "@/components/account/dashboard-hero";
 import DangerZoneCard from "@/components/account/danger-zone-card";
@@ -54,6 +55,7 @@ const SettingsPage = () => {
     admin: t("settings.roles.admin"),
   };
 
+  const needsPassword = user.hasPassword === false;
   const createdAt = new Date(user.createdAt);
   const memberSince = format.dateTime(createdAt, { month: "long", year: "numeric" });
   const roleLabel = roleLabels[user.role] ?? user.role;
@@ -108,14 +110,16 @@ const SettingsPage = () => {
         <div className="flex items-center gap-2.5 border-b border-border px-6 py-4">
           <KeyRound className="h-5 w-5 shrink-0 text-muted-foreground" />
           <div className="min-w-0">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">{t("settings.managePassword")}</h2>
+            <h2 className="text-base font-semibold tracking-tight text-foreground">
+              {needsPassword ? t("settings.setPassword") : t("settings.managePassword")}
+            </h2>
             <p className="text-sm text-muted-foreground">
-              {t("settings.managePasswordSubtitle")}
+              {needsPassword ? t("settings.setPasswordSubtitle") : t("settings.managePasswordSubtitle")}
             </p>
           </div>
         </div>
         <div className="px-6 py-5">
-          <ChangePasswordForm />
+          {needsPassword ? <SetPasswordForm /> : <ChangePasswordForm />}
         </div>
       </section>
 
