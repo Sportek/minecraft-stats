@@ -1,5 +1,6 @@
 import UmamiScript from "@/components/umami-script";
 import { routing } from "@/i18n/routing";
+import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { cn } from "@/lib/utils";
@@ -126,15 +127,15 @@ export default async function LocaleLayout({
   const gtmId = process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER;
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-env={BRAND_ENV} suppressHydrationWarning>
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <head>
         <link rel="preconnect" href="https://www.clarity.ms" crossOrigin="" />
         <link rel="preconnect" href="https://cloud.umami.is" crossOrigin="" />
         <link rel="dns-prefetch" href="https://scripts.clarity.ms" />
         <UmamiScript />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/images/minecraft-stats/logo.svg" />
+        <link rel="icon" href={BRAND_FAVICON} sizes="any" />
+        <link rel="apple-touch-icon" href={BRAND_LOGO} />
       </head>
       <body className={cn(inter.className, "h-full min-h-screen w-full flex flex-col")}>
         <NextIntlClientProvider messages={messages}>

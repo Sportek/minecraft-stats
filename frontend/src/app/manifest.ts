@@ -1,3 +1,4 @@
+import { BRAND_COLOR, BRAND_LOGO } from "@/lib/brand";
 import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -8,10 +9,10 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#2563EB",
+    theme_color: BRAND_COLOR.light,
     icons: [
       {
-        src: "/images/minecraft-stats/logo.svg",
+        src: BRAND_LOGO,
         sizes: "any",
         type: "image/svg+xml",
         purpose: "maskable",

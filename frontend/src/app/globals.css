@@ -211,6 +211,18 @@
 
     --canvas: 240 12% 4%;
   }
+
+  [data-env="staging"] {
+    --accent: 36 100% 30%;
+    --ring: 36 100% 30%;
+    --canvas: 36 60% 96%;
+  }
+
+  .dark[data-env="staging"] {
+    --accent: 36 100% 55%;
+    --ring: 36 100% 55%;
+    --canvas: 240 12% 4%;
+  }
 }
 
 @layer base {

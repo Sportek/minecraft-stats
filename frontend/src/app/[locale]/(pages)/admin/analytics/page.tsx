@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND_COLOR } from "@/lib/brand";
 import DashboardHero from "@/components/account/dashboard-hero";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import DashboardStatTile from "@/components/account/dashboard-stat-tile";
@@ -107,7 +108,7 @@ const AnalyticsDashboardPage = () => {
 
   const isDark = resolvedTheme === "dark";
   const requestsOptions = useMemo(
-    () => buildLineChart(chartData, "requests", t("analytics.requestsChart"), "#2563EB", isDark),
+    () => buildLineChart(chartData, "requests", t("analytics.requestsChart"), BRAND_COLOR.light, isDark),
     [chartData, isDark, t]
   );
   const visitorsOptions = useMemo(

@@ -1,3 +1,4 @@
+import { BRAND_LOGO } from "@/lib/brand";
 import { getTranslations } from "next-intl/server";
 import { CompareCard } from "@/components/discord/compare-card";
 import { GraphCard } from "@/components/discord/graph-card";
@@ -6,7 +7,6 @@ import { ServerCard } from "@/components/discord/server-card";
 import { formatGrowth } from "@/lib/format";
 import { ScaledCard } from "./scaled-card";
 
-const LOGO = "/images/minecraft-stats/logo.svg";
 const HOUR_MS = 3_600_000;
 const WEEK_HOURS = 168;
 
@@ -37,7 +37,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
   const previews = {
     server: (
       <ServerCard
-        logo={LOGO}
+        logo={BRAND_LOGO}
         icon={null}
         server={{ name: "Nova Survival", type: "java", version: "1.21" }}
         categories={[{ id: 1, name: "Survival", createdAt: new Date(0) }]}
@@ -54,7 +54,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
     compare: (
       <CompareCard
-        logo={LOGO}
+        logo={BRAND_LOGO}
         period={discord("compare.period")}
         locale={locale}
         from={0}
@@ -72,7 +72,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
     top: (
       <RankingCard
-        logo={LOGO}
+        logo={BRAND_LOGO}
         title={discord("top.players")}
         rows={RANKING.map(([name, players], index) => ({
           id: index,
@@ -85,7 +85,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
     graph: (
       <GraphCard
-        logo={LOGO}
+        logo={BRAND_LOGO}
         icon={null}
         name="SkyRealm"
         period={discord("graph.periods.7d")}

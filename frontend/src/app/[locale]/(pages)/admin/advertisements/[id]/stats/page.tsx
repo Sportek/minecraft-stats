@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND_COLOR } from "@/lib/brand";
 import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { AdminFilterTabs } from "@/components/admin/admin-filter-tabs";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
@@ -91,7 +92,7 @@ const AdvertisementStatsPage = () => {
           xKey: "time",
           yKey: "impressions",
           yName: t("ads.stats.impressions"),
-          stroke: "#2563EB",
+          stroke: BRAND_COLOR.light,
           marker: { enabled: false },
         },
         {

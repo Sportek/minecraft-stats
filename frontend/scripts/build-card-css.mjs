@@ -6,7 +6,14 @@ const from = "src/app/globals.css";
 const to = "public/discord/cards.css";
 
 // The cards are dark and theme colours resolve on :root, which the renderer does not let us class.
-const darkRoot = { postcssPlugin: "dark-root", Rule: (rule) => void (rule.selector === ".dark" && (rule.selector = ":root, .dark")) };
+const ROOT_SELECTORS = {
+  ".dark": ":root, .dark",
+  ".dark[data-env=staging]": ":root:has([data-env=staging]), .dark[data-env=staging]",
+};
+const darkRoot = {
+  postcssPlugin: "dark-root",
+  Rule: (rule) => void (rule.selector = ROOT_SELECTORS[rule.selector] ?? rule.selector),
+};
 
 // The Discord cards are rendered outside the site, so they need the stylesheet as a file.
 const result = await postcss([tailwindcss({ optimize: true }), darkRoot]).process(await readFile(from, "utf8"), { from, to });

@@ -1,3 +1,5 @@
+import { BRAND_COLOR } from "@/lib/brand";
+
 interface TooltipData {
   time: Date;
   playerCount: number;
@@ -18,9 +20,9 @@ export const generateTooltipHtml = (
   const { isDarkMode } = options;
   const bgColor = isDarkMode ? '#18181b' : '#ffffff';
   const borderColor = isDarkMode ? '#27272a' : '#e4e4e7';
-  const dotColor = isDarkMode ? '#60A5FA' : '#2563EB';
+  const dotColor = isDarkMode ? BRAND_COLOR.dark : BRAND_COLOR.light;
   const textColor = isDarkMode ? '#a1a1aa' : '#71717a';
-  const accentColor = isDarkMode ? '#60A5FA' : '#2563EB';
+  const accentColor = isDarkMode ? BRAND_COLOR.dark : BRAND_COLOR.light;
   const shadowColor = isDarkMode ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.1)';
 
   // Formatage de la date
