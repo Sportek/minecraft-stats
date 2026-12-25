@@ -14,10 +14,9 @@ Quality over quantity. One excellent, data-backed article beats three generic on
 cannot produce something genuinely useful this run, create the best draft you can and flag your
 concerns in the summary.
 
-**Every run must (a) attempt to generate the cover image and (b) produce the article in every
-supported language.** Always run the cover-image generation in step 5 — if it fails for any reason,
-shrug it off and create the draft without a cover (never abort the run over the image). Likewise,
-always write a translation for every locale in the Languages table below, not just the primary one.
+**Every run must (a) illustrate the article (step 5), (b) have it reviewed by a second agent
+(step 6) and (c) produce it in every supported language.** An image that fails to generate never
+aborts the run: drop it and say so in the report.
 
 ### Languages — generate them all
 
@@ -126,21 +125,37 @@ Original, factual data is what ranks. Via MCP:
 - You may use WebSearch for general Minecraft context, but never invent server names or numbers —
   every concrete figure must come from the API or a live placeholder.
 
-### 4. Write the article in every language (Markdown)
+### 4. Test what you write about
 
-**4a. Write the primary (English) version.**
+Whenever the article explains how to do something technical, **do it first** in this container and
+write from what actually happened.
+
+- Run the real software (for a server guide: the official or Paper server jar, with the Java version
+  it requires, installed in the container if needed). Keep the server local (`server-ip=127.0.0.1`),
+  and stop it when done. The repository owner approves setting `eula=true`
+  (https://aka.ms/MinecraftEULA) for this throwaway local test server.
+- Save the exact commands, config lines and log output. Every code block in the article must come
+  from something you ran or a file the software generated; trim it, never invent it.
+- If something cannot be tested here (in-game views need a paid Minecraft client), say so in the
+  report and do not claim or illustrate it as tested.
+
+### 5. Write the article in every language (Markdown)
+
+**5a. Write the primary (English) version.**
 
 - **Title**: 50–60 chars, includes the primary keyword, compelling.
+  When a title carries a year, use the year the article will be read in: from December on, the
+  next one.
 - **Excerpt**: 140–160 chars — becomes the meta description; must stand alone and entice.
-- **Body**: 700–1500 words of genuinely useful Markdown. Logical H2/H3 structure, short
-  paragraphs, lists/tables where helpful. Natural keyword usage — no stuffing.
+- **Body**: 900–1800 words of genuinely useful Markdown, as long as the topic justifies. Logical
+  H2/H3 structure, short paragraphs, lists/tables where helpful, fenced code blocks (with a language
+  tag) for tested commands and config. Natural keyword usage — no stuffing.
 - **Internal links**: at least 2 to relevant `https://minecraft-stats.com` pages (a server page,
   the blog, a category).
 - **Tone**: helpful, factual, English-native. Not promotional fluff, not obviously AI-generated.
-- Don't set a cover image here — it's produced in step 5 below from a generated image (shared by
-  every translation).
+- Plan the images while writing: note where a reader would understand faster by seeing something.
 
-**4b. Translate into every other supported locale (see the Languages table).**
+**5b. Translate into every other supported locale (see the Languages table).**
 
 - Produce a **native, idiomatic** translation of the title, excerpt and full body — not a literal
   word-for-word one. Keep the same structure, headings, data, tables and reading level. Localize
@@ -153,29 +168,61 @@ Original, factual data is what ranks. Via MCP:
 - **Don't set a slug** — the backend generates a clean, unique slug per locale from each title (so the
   French translation gets a French URL). Only set one if you need a specific slug.
 
-### 5. Generate the cover image (Nano Banana Pro → upload)
+### 6. Illustrate the article
 
-Generate one original cover illustration for the article's topic with kie.ai's Nano Banana Pro,
-then upload it to our own storage and use the returned path as `coverImage`. Never put a raw
-kie.ai URL in `coverImage` — those expire; always re-host via our upload endpoint.
+Aim for **3 to 5 images inside the body**, each placed right after the paragraph it illustrates,
+plus the cover. No filler: an image that teaches nothing is left out. Mix the three kinds:
 
-1. **Write the image prompt** from the article's topic. Every cover must read as part of the
-   Minecraft-Stats brand, so the blog feels like one consistent visual family run after run.
-   Build the prompt from this fixed **brand brief** plus a per-article subject:
-   - **Identity:** Minecraft-Stats is a _data/analytics_ product, not a generic blocky-Minecraft
-     skin. The hero motif is **server statistics**: ascending bar charts, glowing line/growth
-     curves, dashboard panels, leaderboards — visualised with a tasteful Minecraft-world accent
-     (a few voxel/cube elements, a blocky server silhouette), never a full pixel-art scene.
-   - **Palette (use these, don't drift):** deep navy background (`#0b1622` → `#002e4d`), with the
-     "stats-blue" scale for the data and glow — `#0099FF` (hero blue), `#66C2FF` and `#CCEBFF`
-     (light highlights), `#005C99` (dark blue). Cool blues on dark navy is the signature look;
-     keep accents to this blue family rather than rainbow colours.
-   - **Style:** clean, modern, editorial — soft depth, subtle gradients and glow, generous
-     negative space. Cohesive with a dark-mode analytics dashboard. No text, no watermark, no
-     logos, no UI chrome/cursors. 16:9 landscape composition.
-   - **Per-article angle:** specialise the subject to the topic (e.g. a server spotlight → a
-     blocky server lit by a rising bar chart; a growth piece → an upward line graph over a voxel
-     landscape; a ranking piece → a podium of chart bars). Keep the palette and style above fixed.
+1. **Infographics (HTML/CSS)** — comparisons, steps, charts built from real data. Follow the site's
+   look: background `#09090b`, text `#fafafa`, muted `#3f3f46`, accent `#1aa3ff`, Inter. Render with
+   KubotCloud: `POST https://api.kubot.cloud/render` with
+   `Authorization: Bearer ${RENDER_API_KEY:-dummy}` and JSON
+   `{"html": "...", "css": "body{margin:0}...", "width": 1200, "deviceScaleFactor": 2}`; the response is
+   a PNG. If the service refuses or is unreachable, render the same HTML with the container's
+   Playwright Chromium and mention it in the report. Text inside an image is translated, so render
+   one version per locale.
+2. **Screenshots of real things** — public pages of minecraft-stats.com (Playwright, 1280x720), or
+   the output of what you ran in step 4, typeset as a terminal window from the real log. Never
+   capture admin or signed-in pages. Remove IP addresses, tokens, usernames and local paths.
+3. **Illustrations** — the cover, plus at most two in the body, only when a section truly gains
+   from one. Always generated with kie.ai (see below).
+
+#### The cover: a rich illustration, different every time
+
+First look at the covers of the last 10 posts side by side (`getPosts`, then build a contact sheet).
+
+- **Style:** a real illustration of a block-style world telling the article's subject: a place, a
+  moment, characters doing something. Rich detail, bright, warm, lots of colour. References that
+  work: a village opening at sunset, a building site on a floating island with hot-air balloons, a
+  welcome party at night with a portal and fireworks.
+- **Never:** navy-blue backgrounds, bar or line charts, dashboards, flat HTML/SVG drawings, text,
+  watermarks or logos.
+- **Variety:** change the setting, time of day, camera angle and dominant colours. None of these may
+  repeat one of the last 3 covers.
+- Data, logs and screenshots belong in the body, not on the cover.
+
+Never take images from other websites. Look at every image before uploading it and redo any that is
+cropped, unreadable or wrong. Keep them within 1920x1080 (taller images get shrunk).
+
+**Upload** each one (at most 10 per minute):
+
+```
+POST {MCSTATS_API_URL}/uploads/image
+Authorization: Bearer {MCSTATS_TOKEN}
+Content-Type: multipart/form-data   (form field name: image)
+```
+
+The response is `{ "url": "/images/blog/<uuid>.webp" }`. Use that relative `url` as `coverImage`.
+Inside the Markdown body, relative paths do not resolve, so use the absolute form
+`![descriptive alt text](https://minecraft-stats-prod.s3.ca-central-1.amazonaws.com/images/blog/<uuid>.webp)`
+and check that it answers 200.
+
+#### Generating illustrations (kie.ai, Nano Banana Pro)
+
+1. **Write a fresh prompt** for this article: the concrete scene and what happens in it, the camera
+   angle, the time of day and light, two or three dominant colours, "rich detailed illustration of a
+   block-style world, bright and lively, no text, no watermark, no logos, 16:9". Never reuse an
+   earlier prompt.
 2. **Create the task:**
 
    ```
@@ -203,16 +250,32 @@ kie.ai URL in `coverImage` — those expire; always re-host via our upload endpo
    - `success` → parse `data.resultJson` (a JSON **string**) and take `resultUrls[0]`.
    - `fail` → log `data.failMsg`, skip the cover (continue without `coverImage`), and note it in
      the summary. A draft with no cover is fine; a failed run is not.
-4. **Re-host on our storage:** download `resultUrls[0]`, then upload it:
-   ```
-   POST {MCSTATS_API_URL}/uploads/image
-   Authorization: Bearer {MCSTATS_TOKEN}
-   Content-Type: multipart/form-data   (form field name: image)
-   ```
-   The response is `{ "url": "/images/blog/<uuid>.webp" }` (server converts to WebP). Use that
-   relative `url` as `coverImage` in the next step.
+4. Download `resultUrls[0]` and upload it as above. Never link a raw kie.ai URL (they expire).
 
-### 6. Create the draft with all its translations (REST)
+### 7. Review with a second agent
+
+Before creating the draft, launch **one subagent** that did not write the article. Give it the three
+Markdown files, a rendered preview screenshot of each, the raw data and logs, and this checklist:
+
+- every figure matches the API data; every command and code block matches the logs;
+- every link answers and leads to what its text promises;
+- every image loads, is readable, is relevant where it sits and has alt text;
+- **is the cover clearly different from the previous ones?** Put it next to the last 10 covers: if
+  its setting, composition or dominant colour resembles one of the last 3, or it looks dull, flat
+  or generic, redo it;
+- title and excerpt lengths, no duplicate of an existing post, the three translations say the same
+  thing and keep identical placeholders;
+- suggestions for additions **only** when a reader would clearly miss something.
+
+**A cover too close to a previous one blocks the draft**: generate a new one with a different
+setting, time of day and dominant colour, and have it reviewed again (up to 3 tries; if all fail,
+create the draft without a cover and say so). The same goes for body images that look like copies of
+each other or of another article's.
+
+Fix the other findings once. List anything still doubtful in the report. The reviewer only reads: it
+never calls the write API.
+
+### 8. Create the draft with all its translations (REST)
 
 One call creates the post and every translation at once. The text fields (`title`, `slug`,
 `content`, `excerpt`) live **inside each `translations[]` entry**; `coverImage` and `defaultLocale`
@@ -225,7 +288,7 @@ Content-Type: application/json
 
 {
   "defaultLocale": "en",
-  "coverImage": "<url from step 5, omit if generation failed>",
+  "coverImage": "<url from step 6, omit if generation failed>",
   "translations": [
     {
       "locale":  "en",
@@ -256,11 +319,11 @@ Content-Type: application/json
 - A `422` with `"A translation in the primary language is required."` means the `defaultLocale`
   entry is missing from `translations` — add it.
 
-### 7. Report
+### 9. Report
 
 Output a short summary: chosen content type, title, primary keyword, **the languages generated**
-(e.g. `en`, `fr`), word count, whether a cover image was generated (and its stored path, or why it
-was skipped), the draft's id and per-locale slugs, and the review URL
+(e.g. `en`, `fr`), word count, the images (kind and stored path, or why one was skipped), what was tested and what
+was not, the reviewer's findings, the draft's id and per-locale slugs, and the review URL
 `https://minecraft-stats.com/admin/posts`. Flag any quality concerns (including any translation you
 were unsure about).
 

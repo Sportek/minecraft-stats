@@ -16,6 +16,9 @@ topic, written natively in English then translated to French and Spanish.
 - **Writes** (create the draft) → REST `POST /admin/posts` with an **API token**, because the
   MCP cannot publish. One call carries every translation (`translations[]` + `defaultLocale`); the
   shared `coverImage` is reused across languages.
+- **Body images** → HTML/CSS infographics rendered by KubotCloud (network secret
+  `api.kubot.cloud` on the routine's environment, local Chromium otherwise) and real screenshots.
+- **Review** → a second agent checks the article before the draft is created.
 - **Cover image** → generated with kie.ai **Nano Banana Pro** (`KIE_API_KEY`), then re-hosted via
   our own `POST /uploads/image` endpoint; the returned `/images/blog/…webp` path is stored as
   `coverImage`. Best-effort: a draft is still created if generation fails.
