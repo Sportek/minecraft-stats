@@ -122,7 +122,7 @@ test.group('Provider links', (group) => {
   test('refuse de délier la seule méthode de connexion d’un compte OAuth', async ({ client }) => {
     // Compte créé via OAuth : mot de passe aléatoire inutilisable, google est sa
     // seule méthode de connexion.
-    const user = await createUser({ provider: 'google', hasPassword: false })
+    const user = await createUser({ provider: 'google', password: null })
     await createConfirmedLink(user, 'google')
 
     const response = await client

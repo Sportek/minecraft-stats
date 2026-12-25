@@ -40,7 +40,6 @@ export default class AuthController {
    * @responseBody 200 - {"user": {"id": 1, "username": "player", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}, "accessToken": {"type": "bearer", "token": "oat_...", "expiresAt": "2026-06-27T12:00:00.000Z"}}
    * @responseBody 400 - {"message": "Captcha verification failed"}
    * @responseBody 400 - {"message": "Email not verified"}
-   * @responseBody 400 - {"message": "You are using a third-party provider"}
    * @responseBody 400 - {"errors": [{"message": "Invalid user credentials"}]}
    * @responseBody 422 - {"errors": [{"message": "The email field must be a valid email address", "rule": "email", "field": "email"}]}
    */
@@ -52,8 +51,6 @@ export default class AuthController {
     const user = await User.verifyCredentials(data.email, data.password)
     if (!user.verified)
       return response.badRequest({ message: i18n.t('messages.auth.emailNotVerified') })
-    if (!user.hasPassword)
-      return response.badRequest({ message: i18n.t('messages.auth.usingThirdPartyProvider') })
     if (user.blacklistedAt)
       return response.forbidden({ message: i18n.t('messages.auth.accountBlacklisted') })
     return {
@@ -158,7 +155,6 @@ export default class AuthController {
     }
 
     user.password = password
-    user.hasPassword = true
     user.passwordResetToken = null
     user.passwordResetTokenExpires = null
     await user.save()
@@ -287,7 +283,6 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.passwordAlreadySet') })
 
     user.password = password
-    user.hasPassword = true
     await user.save()
     await this.revokeOtherSessions(user, user.currentAccessToken.identifier)
 
@@ -567,8 +562,7 @@ export default class AuthController {
         username: await User.generateUniqueUsername(
           provider === 'discord' ? oauthUser.nickName : oauthUser.name
         ),
-        password: Math.random().toString(36).slice(2),
-        hasPassword: false,
+        password: null,
         verified: isEmailVerified,
         provider,
         avatarUrl: oauthUser.avatarUrl,

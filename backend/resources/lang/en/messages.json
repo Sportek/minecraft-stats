@@ -5,7 +5,6 @@
   "auth": {
     "captchaFailed": "Captcha verification failed",
     "emailNotVerified": "Email not verified",
-    "usingThirdPartyProvider": "You are using a third-party provider",
     "userNotFound": "User not found",
     "emailAlreadyVerified": "Email already verified",
     "invalidVerificationToken": "Invalid verification token",

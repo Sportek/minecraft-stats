@@ -5,7 +5,6 @@
   "auth": {
     "captchaFailed": "Échec de la vérification du captcha",
     "emailNotVerified": "E-mail non vérifié",
-    "usingThirdPartyProvider": "Vous utilisez un fournisseur tiers",
     "userNotFound": "Utilisateur introuvable",
     "emailAlreadyVerified": "E-mail déjà vérifié",
     "invalidVerificationToken": "Jeton de vérification invalide",

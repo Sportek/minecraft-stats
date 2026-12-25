@@ -11,8 +11,7 @@ async function createOAuthUser(fields: Partial<User> = {}) {
   return User.create({
     username: `oauth_${uid()}`,
     email: `${uid()}@example.com`,
-    password: uid(),
-    hasPassword: false,
+    password: null,
     provider: 'google',
     verified: true,
     ...fields,
@@ -30,6 +29,16 @@ test.group('Set password', (group) => {
   test('requires authentication', async ({ client }) => {
     const response = await client.post('/api/v1/set-password').json({ password: 'password123' })
     response.assertStatus(401)
+  })
+
+  test('rejects a login on an account without a password', async ({ client }) => {
+    const user = await createOAuthUser()
+
+    const response = await client
+      .post('/api/v1/login')
+      .json({ email: user.email, password: 'password123' })
+
+    response.assertStatus(400)
   })
 
   test('sets a first password, which then works to log in', async ({ client, assert }) => {
@@ -57,7 +66,7 @@ test.group('Set password', (group) => {
   })
 
   test('refuses an account that already has a password', async ({ client, assert }) => {
-    const user = await createOAuthUser({ hasPassword: true })
+    const user = await createOAuthUser({ password: 'password123' })
 
     const response = await client
       .post('/api/v1/set-password')
