@@ -13,4 +13,13 @@ export const SCHEMA = `
     channel_id TEXT NOT NULL,
     server_id INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS discord_bot.alerts (
+    guild_id TEXT NOT NULL,
+    channel_id TEXT NOT NULL,
+    server_id INTEGER NOT NULL,
+    online BOOLEAN NOT NULL,
+    peak INTEGER NOT NULL,
+    record_alerted_at TIMESTAMPTZ,
+    PRIMARY KEY (guild_id, server_id)
+  );
 `

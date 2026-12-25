@@ -1,15 +1,11 @@
-import { DiscordAPIError, RESTJSONErrorCodes, Routes, type Client } from 'discord.js'
+import { Routes, type Client } from 'discord.js'
 import type { CardRenderer } from '../clients/card_renderer.js'
 import { t } from '../i18n/index.js'
 import type { PanelPublisher } from '../services/panel_service.js'
 import type { SiteLinks } from '../views/links.js'
 import { noticeView } from '../views/notice_view.js'
 import { serverView } from '../views/server_view.js'
-
-const MISSING_CODES: (number | string)[] = [
-  RESTJSONErrorCodes.UnknownChannel,
-  RESTJSONErrorCodes.UnknownMessage,
-]
+import { isMissing } from './errors.js'
 
 export const createPanelPublisher = (
   client: Client,
@@ -36,7 +32,7 @@ export const createPanelPublisher = (
         files: files.map(({ name, attachment }) => ({ name: name!, data: attachment as Buffer })),
       })
     } catch (error) {
-      if (error instanceof DiscordAPIError && MISSING_CODES.includes(error.code)) return 'missing'
+      if (isMissing(error)) return 'missing'
       console.warn(`Panel ${panel.messageId} not updated:`, error)
     }
     return 'published'
