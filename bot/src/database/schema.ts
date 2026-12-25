@@ -22,4 +22,9 @@ export const SCHEMA = `
     record_alerted_at TIMESTAMPTZ,
     PRIMARY KEY (guild_id, server_id)
   );
+  CREATE TABLE IF NOT EXISTS discord_bot.weekly_rankings (
+    guild_id TEXT PRIMARY KEY,
+    channel_id TEXT NOT NULL,
+    week TEXT NOT NULL
+  );
 `
