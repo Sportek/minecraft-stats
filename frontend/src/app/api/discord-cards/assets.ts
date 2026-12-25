@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { BRAND_LOGO } from "@/lib/brand";
 
 const asDataUri = (type: string, content: Buffer) => `data:${type};base64,${content.toString("base64")}`;
 
@@ -7,7 +8,7 @@ const readPublic = (file: string) => fs.readFile(path.join(process.cwd(), "publi
 
 export const loadCardCss = async () => (await readPublic("discord/cards.css")).toString("utf8");
 
-export const loadLogo = async () => asDataUri("image/svg+xml", await readPublic("images/minecraft-stats/logo.svg"));
+export const loadLogo = async () => asDataUri("image/svg+xml", await readPublic(BRAND_LOGO.slice(1)));
 
 // The renderer only loads `data:` images, so server icons travel inside the HTML.
 export async function loadIcon(imageUrl: string | null) {

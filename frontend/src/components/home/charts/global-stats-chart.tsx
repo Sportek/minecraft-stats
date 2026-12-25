@@ -1,3 +1,4 @@
+import { BRAND_COLOR, IS_STAGING } from "@/lib/brand";
 import { ServerStat } from "@/types/server";
 import type { AgAreaSeriesOptions, AgCartesianAxisOptions, AgCartesianChartOptions, AgTimeAxisOptions } from "ag-charts-community";
 import { useTheme } from "next-themes";
@@ -40,11 +41,11 @@ interface GlobalStatsChartProps {
 }
 
 const COLORS = [
-  { light: '#2563EB', dark: '#60A5FA' }, // Blue
+  BRAND_COLOR,
   { light: '#DC2626', dark: '#F87171' }, // Red
   { light: '#059669', dark: '#34D399' }, // Green
   { light: '#7C3AED', dark: '#A78BFA' }, // Purple
-  { light: '#EA580C', dark: '#FB923C' }, // Orange
+  IS_STAGING ? { light: '#2563EB', dark: '#60A5FA' } : { light: '#EA580C', dark: '#FB923C' },
 ];
 
 const BASE_AXES: { x: AgTimeAxisOptions; y: AgCartesianAxisOptions } = {

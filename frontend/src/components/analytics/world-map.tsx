@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_STAGING } from "@/lib/brand";
 import { ALPHA2_TO_NUMERIC } from "@/lib/country-alpha2-to-numeric";
 import { AnalyticsCountry } from "@/types/analytics";
 import { useFormatter, useTranslations } from "next-intl";
@@ -8,6 +9,10 @@ import { useMemo, useState } from "react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 
 const GEO_URL = "/world-countries.json";
+
+const MAP_SCALE = IS_STAGING
+  ? { light: { low: "#ffedd5", high: "#995c00" }, dark: { low: "#3a2410", high: "#ff9900" } }
+  : { light: { low: "#dbeafe", high: "#1d4ed8" }, dark: { low: "#10243f", high: "#3b82f6" } };
 
 interface TooltipState {
   x: number;
@@ -43,14 +48,13 @@ const WorldMap = ({ countries }: { countries: AnalyticsCountry[] }) => {
 
   const max = useMemo(() => countries.reduce((mx, c) => Math.max(mx, c.views), 0), [countries]);
 
-  const lowColor = isDark ? "#10243f" : "#dbeafe";
-  const highColor = isDark ? "#3b82f6" : "#1d4ed8";
+  const scale = MAP_SCALE[isDark ? "dark" : "light"];
   const noDataColor = isDark ? "#1f2937" : "#eef2f6";
   const strokeColor = isDark ? "#0b1220" : "#ffffff";
 
   // Log scale: visit distributions are heavily skewed (a few big countries).
   const fillFor = (views: number) =>
-    views > 0 && max > 0 ? lerpHex(lowColor, highColor, Math.log1p(views) / Math.log1p(max)) : noDataColor;
+    views > 0 && max > 0 ? lerpHex(scale.low, scale.high, Math.log1p(views) / Math.log1p(max)) : noDataColor;
 
   return (
     <div className="relative">
@@ -111,7 +115,7 @@ const WorldMap = ({ countries }: { countries: AnalyticsCountry[] }) => {
         <span>{t("analytics.worldMap.fewer")}</span>
         <span
           className="h-2 w-24 rounded-full"
-          style={{ background: `linear-gradient(to right, ${lowColor}, ${highColor})` }}
+          style={{ background: `linear-gradient(to right, ${scale.low}, ${scale.high})` }}
         />
         <span>{t("analytics.worldMap.more")}</span>
       </div>

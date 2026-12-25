@@ -38,7 +38,7 @@ import ImprovedCard from "@/components/serveur/improved-card";
 import AdSlot from "@/components/ads/ad-slot";
 import { Spinner } from "@/components/ui/spinner";
 import { Icon } from "@iconify/react/dist/iconify.js";
-import MinecraftStatsLogo from "@/images/minecraft-stats/logo.svg";
+import { BRAND_COLOR, BRAND_LOGO } from "@/lib/brand";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -119,7 +119,7 @@ const createAreaSeries = ({
   emphasis,
   secondary,
 }: SeriesConfig): AgAreaSeriesOptions => {
-  const stroke = theme === "dark" ? "#60A5FA" : "#2563EB";
+  const stroke = theme === "dark" ? BRAND_COLOR.dark : BRAND_COLOR.light;
   const isGhost = emphasis === "ghost";
 
   return {
@@ -456,7 +456,7 @@ const ServerPage = () => {
                 bottom: X_AXIS_THICKNESS + WATERMARK_INSET,
               }}
             >
-              <Image src={MinecraftStatsLogo} alt="" width={14} height={14} className="dark:brightness-0 dark:invert" />
+              <Image src={BRAND_LOGO} alt="" width={14} height={14} className="dark:brightness-0 dark:invert" />
               <span className="text-[11px] font-bold tracking-tight text-muted-foreground">Minecraft Stats</span>
             </div>
           </div>

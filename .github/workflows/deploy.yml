@@ -298,7 +298,9 @@ jobs:
         with:
           context: ./frontend
           push: true
-          build-args: ${{ vars.FRONTEND_BUILD_ARGS }}
+          build-args: |
+            ${{ vars.FRONTEND_BUILD_ARGS }}
+            NEXT_PUBLIC_APP_ENV=${{ github.ref_name == 'main' && 'production' || 'staging' }}
           tags: |
             ${{ env.IMAGE_NAME }}:${{ steps.set-tag.outputs.tag }}
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
