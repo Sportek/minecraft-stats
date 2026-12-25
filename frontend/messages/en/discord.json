@@ -13,5 +13,6 @@
     "peak": "Player records",
     "newest": "Newest servers",
     "votes": "Most voted servers this month"
-  }
+  },
+  "voters": "Top voters this month · {name}"
 }

@@ -14,12 +14,12 @@ export const createClient = () =>
   })
 
 export function registerEvents(client: Client, context: AppContext) {
-  const { guilds, panels, alerts } = context
+  const { guilds, panels, alerts, reminders } = context
 
   client.once(Events.ClientReady, async (ready) => {
     await ready.application.commands.set(commandData)
     await loadBanners(context.links.websiteUrl)
-    scheduleJobs(panels, alerts)
+    scheduleJobs(panels, alerts, reminders)
     console.log(`Connected as ${ready.user.tag} on ${ready.guilds.cache.size} guild(s)`)
   })
   client.on(Events.InteractionCreate, (interaction) => {

@@ -125,6 +125,23 @@ export default class VoteService {
     return Number(result[0].$extras.total)
   }
 
+  static async topVoters(serverId: number, limit = 10) {
+    const rows = await ServerVote.query()
+      .where('server_id', serverId)
+      .whereNull('invalidated_at')
+      .whereNot('username', '')
+      .where('created_at', '>=', DateTime.now().startOf('month').toSQL())
+      .select(
+        db.raw('(array_agg(username order by created_at desc))[1] as username'),
+        db.raw('count(*) as total')
+      )
+      .groupByRaw('lower(username)')
+      .orderByRaw('total desc, max(created_at) asc')
+      .limit(limit)
+
+    return rows.map((row) => ({ username: row.username, votes: Number(row.$extras.total) }))
+  }
+
   /**
    * Enregistre le vote et incrémente `servers.vote_count` de façon atomique.
    * Le cooldown est re-vérifié dans la transaction, après un verrou sur la ligne
