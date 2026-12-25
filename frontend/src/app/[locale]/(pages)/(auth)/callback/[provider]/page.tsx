@@ -1,5 +1,5 @@
 "use client";
-import { fetcher, getBaseUrl } from "@/app/_cheatcode";
+import { fetcher, getBaseUrl, HttpError } from "@/app/_cheatcode";
 import AuthCard from "@/components/form/auth-card";
 import Loader from "@/components/loader";
 import { useToast } from "@/components/ui/use-toast";
@@ -14,6 +14,8 @@ import useSWR from "swr";
 
 type CallbackResponse =
   | { user: User; accessToken: AccessToken }
+  // La requête portait déjà une session : le provider a été lié à ce compte.
+  | { status: "linked" }
   // Un compte existe avec cet email mais ce provider n'y est pas encore lié :
   // le backend a envoyé un email de confirmation au lieu de connecter.
   | { status: "link_email_sent"; message: string };
@@ -24,17 +26,24 @@ const CallbackPage = () => {
   const callbackQuery = useSearchParams().toString();
   const providerName = provider === "google" ? "Google" : "Discord";
 
-  const { data, isLoading } = useSWR<CallbackResponse>(
+  const { setUser, saveToken, setIsLoggedIn, getToken } = useAuth();
+  const { data, error, isLoading } = useSWR<CallbackResponse>(
     `${getBaseUrl()}/callback/${provider}?${callbackQuery}`,
-    (url: string) => fetcher(url, { credentials: "include" }),
-    { shouldRetryOnError: false },
+    (url: string) => {
+      const token = getToken();
+      return fetcher(url, {
+        credentials: "include",
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+    },
+    // Le code OAuth est à usage unique : ne jamais rejouer la requête.
+    { shouldRetryOnError: false, revalidateOnFocus: false, revalidateOnReconnect: false },
   );
-  const { setUser, saveToken, setIsLoggedIn } = useAuth();
 
   const router = useRouter();
   const { toast } = useToast();
 
-  const isLinkEmailSent = data !== undefined && "status" in data;
+  const isLinkEmailSent = data !== undefined && "status" in data && data.status === "link_email_sent";
 
   useEffect(() => {
     if (isLoading || isLinkEmailSent) return;
@@ -43,15 +52,27 @@ const CallbackPage = () => {
       saveToken(data.accessToken.token);
       setIsLoggedIn(true);
       router.push("/");
-    } else {
-      router.push("/login");
-      setIsLoggedIn(false);
-      toast({
-        title: t("callback.errorTitle", { provider: String(provider) }),
-        description: t("callback.errorDescription"),
-      });
+      return;
     }
-  }, [data, router, setUser, saveToken, setIsLoggedIn, toast, provider, isLoading, isLinkEmailSent, t]);
+    if (data && "status" in data) {
+      router.push("/account/settings");
+      toast({
+        title: t("callback.linkedTitle"),
+        description: t("callback.linkedDescription", { provider: providerName }),
+        variant: "success",
+      });
+      return;
+    }
+
+    const isSignedIn = getToken() !== null;
+    router.push(isSignedIn ? "/account/settings" : "/login");
+    if (!isSignedIn) setIsLoggedIn(false);
+    toast({
+      title: t("callback.errorTitle", { provider: providerName }),
+      description: error instanceof HttpError ? error.message : t("callback.errorDescription"),
+      variant: "error",
+    });
+  }, [data, error, router, setUser, saveToken, setIsLoggedIn, getToken, toast, providerName, isLoading, isLinkEmailSent, t]);
 
   if (isLinkEmailSent) {
     return (
