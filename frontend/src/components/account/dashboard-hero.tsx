@@ -26,7 +26,7 @@ export const HERO_TILE_CLASSES =
  */
 const DashboardHero = ({ title, subtitle, badge, action, avatar, tile }: DashboardHeroProps) => (
   <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-    <div className="relative h-20 bg-[linear-gradient(110deg,hsl(204_100%_32%),hsl(214_90%_22%))]">
+    <div className="relative h-20 bg-[linear-gradient(110deg,hsl(var(--hero-from)),hsl(var(--hero-to)))]">
       <div className="absolute inset-0 bg-[radial-gradient(120%_140%_at_100%_0%,rgba(255,255,255,0.18),transparent_60%)]" />
     </div>
     <div className="relative z-10 px-6 pb-5">

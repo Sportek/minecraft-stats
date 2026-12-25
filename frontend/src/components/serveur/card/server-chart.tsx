@@ -1,4 +1,5 @@
 import { ServerStat } from "@/types/server";
+import { SPARKLINE_COLOR } from "@/lib/brand";
 import type { AgCartesianAxisOptions, AgCartesianChartOptions, AgTimeAxisOptions } from "ag-charts-community";
 import { useTheme } from "next-themes";
 import { useMemo } from "react";
@@ -86,12 +87,12 @@ const ServerChart = ({ stats }: ServerChartProps) => {
           yName: "Online players",
           // Brand accent (hsl(204 100% 38%) light / 55% dark) to tie the sparkline
           // to the visual identity.
-          stroke: resolvedTheme === "dark" ? "#1a9fff" : "#0077c2",
+          stroke: resolvedTheme === "dark" ? SPARKLINE_COLOR.dark : SPARKLINE_COLOR.light,
           strokeWidth: 1.6,
           marker: { enabled: false },
           tooltip: { enabled: false },
           fillOpacity: 0.14,
-          fill: resolvedTheme === "dark" ? "#1a9fff" : "#0077c2",
+          fill: resolvedTheme === "dark" ? SPARKLINE_COLOR.dark : SPARKLINE_COLOR.light,
           strokeOpacity: 1,
           interpolation: { type: "smooth" },
         },
