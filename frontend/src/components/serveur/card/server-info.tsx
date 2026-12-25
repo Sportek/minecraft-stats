@@ -3,7 +3,7 @@
 import { Check, Copy, ExternalLink, Gamepad2, Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { cleanWebsiteHost, deriveServerWebsite, toWebsiteHref } from "@/utils/server-website";
+import { cleanWebsiteHost, toWebsiteHref } from "@/utils/server-website";
 import { Language } from "@/types/server";
 import ServerLanguages from "./server-languages";
 
@@ -18,10 +18,7 @@ interface ServerInfoProps {
 const ServerInfo = ({ name, address, website, languages, nameAddon }: ServerInfoProps) => {
   const t = useTranslations("Servers");
   const [copied, setCopied] = useState(false);
-  // Persisted value (derived server-side), falling back to the client-side
-  // derivation for servers not backfilled yet. Normalised so a stored scheme
-  // (or a malformed one like `https//host`) never doubles up when we open it.
-  const resolvedWebsite = cleanWebsiteHost(website) || deriveServerWebsite(address);
+  const websiteHost = cleanWebsiteHost(website);
 
   const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -41,7 +38,7 @@ const ServerInfo = ({ name, address, website, languages, nameAddon }: ServerInfo
     // or nesting an anchor inside an anchor.
     e.preventDefault();
     e.stopPropagation();
-    if (resolvedWebsite) window.open(toWebsiteHref(resolvedWebsite), "_blank", "noopener,noreferrer");
+    if (websiteHost) window.open(toWebsiteHref(websiteHost), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -68,16 +65,16 @@ const ServerInfo = ({ name, address, website, languages, nameAddon }: ServerInfo
           )}
         </button>
       ) : null}
-      {resolvedWebsite ? (
+      {websiteHost ? (
         <button
           type="button"
           onClick={openWebsite}
-          aria-label={t("card.website.visit", { host: resolvedWebsite })}
-          title={t("card.website.visit", { host: resolvedWebsite })}
+          aria-label={t("card.website.visit", { host: websiteHost })}
+          title={t("card.website.visit", { host: websiteHost })}
           className="group/web inline-flex min-h-[24px] max-w-full items-center gap-1.5 self-start text-xs text-muted-foreground hover:text-accent transition-colors"
         >
           <Globe className="h-3.5 w-3.5 shrink-0 opacity-70" />
-          <span className="truncate">{resolvedWebsite}</span>
+          <span className="truncate">{websiteHost}</span>
           <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60 transition-opacity md:opacity-0 md:group-hover/web:opacity-100" />
         </button>
       ) : null}

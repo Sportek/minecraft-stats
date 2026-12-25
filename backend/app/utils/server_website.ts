@@ -20,7 +20,7 @@ const MULTIPART_TLDS = new Set([
 const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/
 
 /**
- * Infers a server's likely website from its address by stripping gaming
+ * Extracts the root domain of a server address by stripping gaming
  * subdomains: `play.hypixel.net` -> `hypixel.net`.
  *
  * Returns `null` when we can't be sure (IP address, localhost, hostname without
