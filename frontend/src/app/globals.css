@@ -172,6 +172,9 @@
     /* Canvas — tinted page background (cards float above it) */
     --canvas: 210 60% 96%;
 
+    --hero-from: 204 100% 32%;
+    --hero-to: 214 90% 22%;
+
     --radius: 0.5rem;
   }
 
@@ -216,6 +219,8 @@
     --accent: 36 100% 30%;
     --ring: 36 100% 30%;
     --canvas: 36 60% 96%;
+    --hero-from: 36 100% 30%;
+    --hero-to: 24 90% 18%;
   }
 
   .dark[data-env="staging"] {
