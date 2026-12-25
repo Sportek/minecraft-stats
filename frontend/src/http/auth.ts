@@ -56,6 +56,16 @@ export const changeUserPassword = (
     headers: localeHeaders(),
   });
 
+export const setUserPassword = async (credentials: { password: string }, token: string) => {
+  const body = await apiFetch<{ user: User }>("/set-password", {
+    method: "POST",
+    token,
+    body: credentials,
+    headers: localeHeaders(),
+  });
+  return body.user;
+};
+
 export const changeUsername = async (credentials: { username: string }, token: string) => {
   const body = await apiFetch<{ user: User }>("/change-username", {
     method: "POST",

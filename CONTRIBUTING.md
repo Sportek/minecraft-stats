@@ -3,7 +3,7 @@
 Merci de ton intérêt ! Ce guide explique comment lancer le projet en local et
 comment proposer une modification.
 
-- Une question, une idée ? Le [Discord](https://discord.gg/dGEqqPEaXP) ou une
+- Une question, une idée ? Le [Discord](https://discord.gg/qVBk3JsPh2) ou une
   [issue](https://github.com/Sportek/minecraft-stats/issues).
 - Avant un gros changement (nouvelle page, refonte, nouvelle dépendance), ouvre
   d'abord une issue pour en discuter : ça évite de travailler pour rien.

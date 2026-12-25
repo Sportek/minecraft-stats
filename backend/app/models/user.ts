@@ -53,7 +53,7 @@ export default class User extends compose(BaseModel, AuthFinder) {
   declare passwordResetTokenExpires: DateTime | null
 
   @column({ serializeAs: null })
-  declare password: string
+  declare password: string | null
 
   @column.dateTime()
   declare blacklistedAt: DateTime | null
@@ -84,10 +84,24 @@ export default class User extends compose(BaseModel, AuthFinder) {
     tokenSecretLength: 40,
   })
 
+  // `verifyCredentials` throws a 500 on a user without a password, so never return one.
+  static findForAuth(_uids: string[], email: string): any {
+    return this.query().where('email', email).whereNotNull('password').first()
+  }
+
   @beforeCreate()
   static async createVerificationToken(user: User) {
     user.verificationToken = randomBytes(4).toString('hex')
     user.verificationTokenExpires = DateTime.now().plus({ days: 7 })
+  }
+
+  /** `email` and `hasPassword` are private: only send this to the account owner. */
+  serializeForOwner() {
+    return { ...this.serialize(), email: this.email, hasPassword: this.hasPassword }
+  }
+
+  get hasPassword(): boolean {
+    return Boolean(this.password)
   }
 
   get isModerator(): boolean {

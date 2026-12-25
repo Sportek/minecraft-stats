@@ -12,6 +12,8 @@ export type User = {
   email: string;
   role: 'user' | 'writer' | 'admin' | 'support';
   provider: RegistrationProvider;
+  /** Only returned to the account owner. */
+  hasPassword?: boolean;
   verificationTokenExpires: Date;
   avatarUrl: string | null;
   locale: Locale | null;

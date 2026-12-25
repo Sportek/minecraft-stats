@@ -76,7 +76,7 @@ export default class UserProvidersController {
    * @operationId unlinkProvider
    * @tag AUTH
    * @summary Unlink an OAuth provider from the authenticated account
-   * @description Removes a confirmed OAuth sign-in method from the current user. Refused when it is the account's last usable sign-in method (accounts created via OAuth have no usable password). Requires authentication.
+   * @description Removes a confirmed OAuth sign-in method from the current user. Refused when it is the account's last usable sign-in method (no password and no other provider). Requires authentication.
    * @paramPath provider - The OAuth provider to unlink - @type(string) @enum(google,discord) @required
    * @responseBody 200 - {"message": "Sign-in method removed"}
    * @responseBody 400 - {"message": "You cannot remove your only sign-in method"}
@@ -91,11 +91,8 @@ export default class UserProvidersController {
     const link = links.find((candidate) => candidate.provider === provider)
     if (!link) return response.notFound({ message: i18n.t('messages.auth.providerNotLinked') })
 
-    // Garde-fou : ne jamais laisser un compte sans méthode de connexion. Les
-    // comptes créés via OAuth (users.provider non nul) ont un mot de passe
-    // aléatoire inutilisable — il leur faut au moins un autre provider confirmé.
-    const hasPassword = user.provider === null
-    if (!hasPassword && links.length <= 1)
+    // Garde-fou : ne jamais laisser un compte sans méthode de connexion.
+    if (!user.hasPassword && links.length <= 1)
       return response.badRequest({ message: i18n.t('messages.auth.cannotUnlinkLastMethod') })
 
     await link.delete()

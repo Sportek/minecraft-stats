@@ -5,7 +5,6 @@
   "auth": {
     "captchaFailed": "Captcha verification failed",
     "emailNotVerified": "Email not verified",
-    "usingThirdPartyProvider": "You are using a third-party provider",
     "userNotFound": "User not found",
     "emailAlreadyVerified": "Email already verified",
     "invalidVerificationToken": "Invalid verification token",
@@ -13,6 +12,8 @@
     "emailAlreadyRegistered": "Email already registered",
     "usernameTaken": "This username is already taken",
     "invalidOldPassword": "Invalid old password",
+    "passwordAlreadySet": "This account already has a password",
+    "sessionRequired": "Sign in on the website to set a password",
     "passwordResetSent": "If an account matches this email, a password reset link has been sent.",
     "passwordResetSuccess": "Your password has been reset. You can now sign in.",
     "invalidResetToken": "This password reset link is invalid or has expired.",

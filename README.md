@@ -4,7 +4,7 @@
 
 [![Live](https://img.shields.io/badge/Live-minecraft--stats.com-1F8B4C?style=for-the-badge)](https://minecraft-stats.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Sportek%2Fminecraft--stats-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sportek/minecraft-stats)
-[![Discord](https://img.shields.io/badge/Discord-Communauté-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/dGEqqPEaXP)
+[![Discord](https://img.shields.io/badge/Discord-Communauté-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qVBk3JsPh2)
 [![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg?style=for-the-badge)](LICENSE)
 
 > Plateforme web qui suit en continu le nombre de joueurs sur les serveurs Minecraft référencés, et publie leurs courbes historiques.
