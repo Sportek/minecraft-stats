@@ -19,6 +19,24 @@ export interface Server extends ServerSummary {
   voteCount: number
 }
 
+export interface Voter {
+  username: string
+  votes: number
+}
+
+export interface NamedOption {
+  id: number
+  name: string
+}
+
+export interface SearchFilters {
+  query?: string
+  version?: string
+  categoryId?: number
+  languageId?: number
+  type?: ServerType
+}
+
 export interface Account {
   username: string
   servers: { id: number; name: string; verified: boolean }[]

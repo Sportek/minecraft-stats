@@ -2,12 +2,14 @@ import { toLanguage, type Language } from '../i18n/index.js'
 import type { AlertRepository } from '../repositories/alert_repository.js'
 import type { GuildSettingsRepository } from '../repositories/guild_settings_repository.js'
 import type { PanelRepository } from '../repositories/panel_repository.js'
+import type { WeeklyRepository } from '../repositories/weekly_repository.js'
 
 export class GuildService {
   constructor(
     private readonly settings: GuildSettingsRepository,
     private readonly panels: PanelRepository,
-    private readonly alerts: AlertRepository
+    private readonly alerts: AlertRepository,
+    private readonly weekly: WeeklyRepository
   ) {}
 
   async language(guildId: string): Promise<Language> {
@@ -40,6 +42,7 @@ export class GuildService {
   async forget(guildId: string) {
     await this.panels.deleteByGuild(guildId)
     await this.alerts.deleteByGuild(guildId)
+    await this.weekly.deleteByGuild(guildId)
     await this.settings.delete(guildId)
   }
 }

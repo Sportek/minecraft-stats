@@ -10,11 +10,17 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/server [name]` | Fiche d'un serveur Minecraft |
 | `/top [sort] [edition]` | Classements |
 | `/vote [name]` | Lien pour voter |
+| `/voters [name]` | Meilleurs voteurs du mois |
+| `/remind on`, `/remind off` | Rappel en privé quand on peut revoter |
+| `/compare first second` | Deux serveurs côte à côte |
+| `/graph [name] [period]` | Courbe des joueurs sur 24 h, 7 j ou 30 j (image) |
+| `/search` | Recherche par nom, catégorie, langue, version ou édition |
 | `/account` | Ton compte du site lié à ce Discord : serveurs, vérification, votes |
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup alerts` | Alertes dans un salon : hors ligne, retour en ligne, record de joueurs |
-| `/setup remove` | Arrête les statuts en direct et les alertes |
+| `/setup weekly` | Classement publié dans un salon chaque lundi à 16 h UTC |
+| `/setup remove` | Arrête les statuts, les alertes et le classement hebdo |
 | `/setup language` | Langue des statuts (FR, EN, ES) ; avec `force`, aussi celle de toutes les réponses |
 
 `/setup` demande la permission « Gérer le serveur ». Par défaut, les réponses aux commandes suivent

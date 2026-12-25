@@ -1,10 +1,13 @@
 import type {
+  NamedOption,
   Account,
   RankedServer,
+  SearchFilters,
   ServerDetails,
   ServerSummary,
   ServerType,
   TopSort,
+  Voter,
 } from '../models/server.js'
 
 export class ApiError extends Error {
@@ -46,6 +49,42 @@ export class StatsApi {
       DETAILS_TTL_MS
     )
     return status.monthlyVoteCount
+  }
+
+  async getLastVote(id: number, username: string) {
+    const query = new URLSearchParams({ username })
+    const { votedAt } = await this.request<{ votedAt: string | null }>(
+      `/servers/${id}/votes/check?${query}`
+    )
+    return votedAt ? new Date(votedAt) : null
+  }
+
+  getTopVoters(id: number) {
+    return this.get<Voter[]>(`/servers/${id}/votes/top`, DETAILS_TTL_MS)
+  }
+
+  getCategories() {
+    return this.get<NamedOption[]>('/categories', LIST_TTL_MS)
+  }
+
+  getLanguages() {
+    return this.get<NamedOption[]>('/languages', LIST_TTL_MS)
+  }
+
+  async search({ query, version, categoryId, languageId, type }: SearchFilters) {
+    const params = new URLSearchParams({
+      limit: '10',
+      ...(query && { search: query }),
+      ...(version && { version }),
+      ...(categoryId && { categoryIds: String(categoryId) }),
+      ...(languageId && { languageIds: String(languageId) }),
+      ...(type && { type }),
+    })
+    const page = await this.get<{ data: RankedServer[] }>(
+      `/servers/paginate?${params}`,
+      DETAILS_TTL_MS
+    )
+    return page.data
   }
 
   async getTop(sort: TopSort, type: ServerType | null) {

@@ -31,11 +31,12 @@ export default class ServerListingService {
     categoryIds?: string
     languageIds?: string
     search: string
+    version?: string
     type?: 'java' | 'bedrock'
     sort?: 'players' | 'trending' | 'peak' | 'newest' | 'votes'
     ids: number[]
   }) {
-    const { page, limit, categoryIds, languageIds, search, type, ids } = opts
+    const { page, limit, categoryIds, languageIds, search, version, type, ids } = opts
     const sort = opts.sort ?? 'players'
 
     // Ordering : on ne classe par `last_player_count` que si le dernier ping
@@ -128,6 +129,10 @@ export default class ServerListingService {
       query = query.where((builder) => {
         builder.whereILike('name', `%${search}%`).orWhereILike('address', `%${search}%`)
       })
+    }
+
+    if (version) {
+      query = query.whereILike('version', `%${version}%`)
     }
 
     if (type) {
