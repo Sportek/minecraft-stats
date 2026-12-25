@@ -101,7 +101,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
   };
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div data-nosnippet className="grid gap-4 md:grid-cols-2">
       {(["server", "graph", "compare", "top"] as const).map((command) => (
         <figure key={command} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
           <div className="dark flex-1 bg-background">

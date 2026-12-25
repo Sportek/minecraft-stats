@@ -13,10 +13,13 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
   const title = t("meta.title");
   const description = t("meta.description");
 
+  const images = ["/images/minecraft-stats/og-image.webp"];
+
   return {
     title,
     description,
-    openGraph: { title, description, type: "website", url: alternates.canonical },
+    openGraph: { title, description, images, type: "website", siteName: "Minecraft Stats", url: alternates.canonical },
+    twitter: { card: "summary_large_image", title, description, images },
     alternates,
   };
 };
