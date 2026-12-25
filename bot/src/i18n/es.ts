@@ -77,4 +77,10 @@ export const es: Record<MessageKey, string> = {
   graphUnavailable: 'La gráfica de {name} no está disponible por ahora.',
   setupWeeklyCommand: 'Publicar la clasificación cada lunes',
   weeklyCreated: 'La clasificación se publicará en {channel} cada lunes, a partir del próximo.',
+  searchCommand: 'Buscar un servidor de Minecraft',
+  queryOption: 'Nombre o dirección',
+  categoryOption: 'Categoría',
+  serverLanguageOption: 'Idioma del servidor de Minecraft',
+  versionOption: 'Versión, por ejemplo 1.21',
+  noResults: 'Ningún servidor coincide.',
 }

@@ -24,6 +24,19 @@ export interface Voter {
   votes: number
 }
 
+export interface NamedOption {
+  id: number
+  name: string
+}
+
+export interface SearchFilters {
+  query?: string
+  version?: string
+  categoryId?: number
+  languageId?: number
+  type?: ServerType
+}
+
 export interface ServerDetails {
   server: Server
   growthStat: { weeklyGrowth: number | null; monthlyGrowth: number | null } | null

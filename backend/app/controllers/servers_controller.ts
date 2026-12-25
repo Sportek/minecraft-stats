@@ -329,6 +329,7 @@ export default class ServersController {
    * @paramQuery categoryIds - CSV of category ids to filter on (e.g. "1,2,3") - @type(string) @example(1,3,5)
    * @paramQuery languageIds - CSV of language ids to filter on (e.g. "1,2,3") - @type(string) @example(1,2)
    * @paramQuery search - Case-insensitive substring matched against name and address - @type(string) @example(hypixel)
+   * @paramQuery version - Case-insensitive substring of the server version - @type(string) @example(1.21)
    * @paramQuery type - Filter by server edition. Any other value is ignored. - @type(string) @enum(java, bedrock)
    * @paramQuery sort - Ranking order. "players" (default) = most current players online (stale servers demoted); "trending" = highest weekly player growth; "peak" = highest all-time peak player count; "newest" = most recently added; "votes" = most votes in the current month. Any other value falls back to "players". Powers the /rankings leaderboards. - @type(string) @enum(players, trending, peak, newest, votes)
    * @paramQuery ids - Restrict to specific server ids. Accepts CSV ("1,2,3") OR repeated param ("ids=1&ids=2"). Positive integers only, deduplicated, max 20 ids (extras dropped). Used for the favorites section. - @type(string) @example(12,34,56)
@@ -342,6 +343,7 @@ export default class ServersController {
     const categoryIds = request.input('categoryIds')
     const languageIds = request.input('languageIds')
     const search = request.input('search', '')
+    const version = String(request.input('version', '')).slice(0, 32)
     const idsParam = request.input('ids')
     // Édition (java/bedrock). Toute autre valeur est ignorée (pas de filtre).
     const typeParam = request.input('type')
@@ -374,6 +376,7 @@ export default class ServersController {
       categoryIds,
       languageIds,
       search,
+      version,
       type,
       sort,
       ids: ids.join(','),
@@ -395,6 +398,7 @@ export default class ServersController {
           categoryIds,
           languageIds,
           search,
+          version,
           type,
           sort,
           ids,

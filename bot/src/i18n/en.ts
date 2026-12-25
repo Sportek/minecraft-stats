@@ -75,6 +75,12 @@ export const en = {
   graphUnavailable: 'The graph of {name} is not available right now.',
   setupWeeklyCommand: 'Post the ranking every Monday',
   weeklyCreated: 'The ranking will be posted in {channel} every Monday, starting with the next one.',
+  searchCommand: 'Search for a Minecraft server',
+  queryOption: 'Name or address',
+  categoryOption: 'Category',
+  serverLanguageOption: 'Language of the Minecraft server',
+  versionOption: 'Version, for example 1.21',
+  noResults: 'No server matches.',
 }
 
 export type MessageKey = keyof typeof en
