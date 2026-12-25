@@ -267,7 +267,12 @@ Markdown files, a rendered preview screenshot of each, the raw data and logs, an
   thing and keep identical placeholders;
 - suggestions for additions **only** when a reader would clearly miss something.
 
-Fix what it finds, once. List anything still doubtful in the report. The reviewer only reads: it
+**A cover too close to a previous one blocks the draft**: generate a new one with a different
+setting, time of day and dominant colour, and have it reviewed again (up to 3 tries; if all fail,
+create the draft without a cover and say so). The same goes for body images that look like copies of
+each other or of another article's.
+
+Fix the other findings once. List anything still doubtful in the report. The reviewer only reads: it
 never calls the write API.
 
 ### 8. Create the draft with all its translations (REST)
