@@ -13,5 +13,29 @@
     "peak": "Player records",
     "newest": "Newest servers",
     "votes": "Most voted servers this month"
+  },
+  "voters": "Top voters this month · {name}",
+  "compare": {
+    "players": "Players online",
+    "record": "Record",
+    "weekly": "Past 7 days",
+    "monthlyVotes": "Votes this month",
+    "period": "Players over 7 days"
+  },
+  "graph": {
+    "minimum": "Minimum",
+    "average": "Average",
+    "maximum": "Maximum",
+    "empty": "Not enough data yet.",
+    "periods": {
+      "24h": "Players over 24 hours",
+      "7d": "Players over 7 days",
+      "30d": "Players over 30 days"
+    }
+  },
+  "alert": {
+    "offline": "Offline or unreachable",
+    "online": "Back online",
+    "record": "New player record"
   }
 }

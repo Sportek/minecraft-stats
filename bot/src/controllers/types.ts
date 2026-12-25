@@ -6,6 +6,7 @@ import type {
 import type { Language } from '../i18n/index.js'
 import type { CardRenderer } from '../clients/card_renderer.js'
 import type { AlertService } from '../services/alert_service.js'
+import type { ReminderService } from '../services/reminder_service.js'
 import type { WeeklyService } from '../services/weekly_service.js'
 import type { GuildService } from '../services/guild_service.js'
 import type { PanelService } from '../services/panel_service.js'
@@ -18,6 +19,7 @@ export interface AppContext {
   servers: ServerService
   panels: PanelService
   alerts: AlertService
+  reminders: ReminderService
   weekly: WeeklyService
   cards: CardRenderer
 }

@@ -4,11 +4,14 @@ import { loadConfig } from './config.js'
 import { connectDatabase } from './database/database.js'
 import { createAlertPublisher } from './discord/alert_publisher.js'
 import { createClient, registerEvents } from './discord/client.js'
+import { createReminderPublisher } from './discord/reminder_publisher.js'
 import { createWeeklyPublisher } from './discord/weekly_publisher.js'
 import { createPanelPublisher } from './discord/panel_publisher.js'
 import { AlertRepository } from './repositories/alert_repository.js'
 import { GuildSettingsRepository } from './repositories/guild_settings_repository.js'
 import { PanelRepository } from './repositories/panel_repository.js'
+import { ReminderRepository } from './repositories/reminder_repository.js'
+import { ReminderService } from './services/reminder_service.js'
 import { WeeklyRepository } from './repositories/weekly_repository.js'
 import { WeeklyService } from './services/weekly_service.js'
 import { AlertService } from './services/alert_service.js'
@@ -42,14 +45,19 @@ export async function start() {
     alertRepository,
     guilds,
     servers,
-    createAlertPublisher(client, config)
+    createAlertPublisher(client, config, cards)
+  )
+  const reminders = new ReminderService(
+    new ReminderRepository(database),
+    servers,
+    createReminderPublisher(client, config)
   )
   const weekly = new WeeklyService(
     weeklyRepository,
     guilds,
     createWeeklyPublisher(client, config, servers, cards)
   )
-  registerEvents(client, { links: config, guilds, servers, panels, alerts, weekly, cards })
+  registerEvents(client, { links: config, guilds, servers, panels, alerts, reminders, weekly, cards })
 
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.once(signal, () => {

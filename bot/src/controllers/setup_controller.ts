@@ -15,12 +15,12 @@ import { serverView } from '../views/server_view.js'
 import { serverOption, targetServer } from './options.js'
 import type { Command, CommandContext } from './types.js'
 
-const ALERT_PERMISSIONS = [
+const POSTING_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
   PermissionFlagsBits.SendMessages,
   PermissionFlagsBits.EmbedLinks,
+  PermissionFlagsBits.AttachFiles,
 ]
-const PANEL_PERMISSIONS = [...ALERT_PERMISSIONS, PermissionFlagsBits.AttachFiles]
 
 type Handler = (
   interaction: ChatInputCommandInteraction<'cached'>,
@@ -63,7 +63,7 @@ const createPanel: Handler = async (interaction, context) => {
     ChannelType.GuildAnnouncement,
   ])
   const me = await interaction.guild.members.fetchMe()
-  if (!channel.permissionsFor(me).has(PANEL_PERMISSIONS)) {
+  if (!channel.permissionsFor(me).has(POSTING_PERMISSIONS)) {
     return reply(interaction, context, 'missingPermissions', { channel: `${channel}` })
   }
 
@@ -89,8 +89,8 @@ const createAlert: Handler = async (interaction, context) => {
     ChannelType.GuildAnnouncement,
   ])
   const me = await interaction.guild.members.fetchMe()
-  if (!channel.permissionsFor(me).has(ALERT_PERMISSIONS)) {
-    return reply(interaction, context, 'missingAlertPermissions', { channel: `${channel}` })
+  if (!channel.permissionsFor(me).has(POSTING_PERMISSIONS)) {
+    return reply(interaction, context, 'missingPermissions', { channel: `${channel}` })
   }
 
   const server = await servers.find(target.serverId)
@@ -107,7 +107,7 @@ const createWeekly: Handler = async (interaction, context) => {
     ChannelType.GuildAnnouncement,
   ])
   const me = await interaction.guild.members.fetchMe()
-  if (!channel.permissionsFor(me).has(PANEL_PERMISSIONS)) {
+  if (!channel.permissionsFor(me).has(POSTING_PERMISSIONS)) {
     return reply(interaction, context, 'missingPermissions', { channel: `${channel}` })
   }
 
