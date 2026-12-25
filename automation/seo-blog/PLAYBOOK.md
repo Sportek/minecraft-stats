@@ -184,28 +184,22 @@ plus the cover. No filler: an image that teaches nothing is left out. Mix the th
 2. **Screenshots of real things** — public pages of minecraft-stats.com (Playwright, 1280x720), or
    the output of what you ran in step 4, typeset as a terminal window from the real log. Never
    capture admin or signed-in pages. Remove IP addresses, tokens, usernames and local paths.
-3. **Illustrations** — at most two in the body, only when a section truly gains from one, drawn in
-   HTML/SVG or generated with kie.ai from a prompt written for that section.
+3. **Illustrations** — the cover, plus at most two in the body, only when a section truly gains
+   from one. Always generated with kie.ai (see below).
 
-#### The cover: a different one every time
+#### The cover: a rich illustration, different every time
 
 First look at the covers of the last 10 posts side by side (`getPosts`, then build a contact sheet).
-The new cover must not use the composition **or** the dominant colour of any of the last 3.
 
-Pick one family, then design it around this article:
-
-| Family | What it shows | Good for |
-| --- | --- | --- |
-| **Scene** | A bright, original block-world scene staging the subject (place, time of day, action) | guides, server types |
-| **Live data** | Large real curves, podium or comparison from the API, with server names and numbers | rankings, growth, trends |
-| **Capture** | A tilted window with a real file, log or site page from this article, on a bold gradient | how-to, technical |
-| **Big figure** | One huge real number or before/after, with simple shapes | data stories |
-
-- **Colour:** lively. Vary the background from run to run (sky blue, sunset orange, violet, green,
-  coral, light). The site blue `#1aa3ff` may appear as an accent, never as the default navy-on-blue look.
-- **No sentences in the cover:** one image serves every language. Names, numbers and code are fine.
-- Data and captures are real. 16:9, rendered at 1600x900 (HTML/CSS) or 2K (kie.ai).
-- Never copy game textures, logos of other products or other sites' art.
+- **Style:** a real illustration of a block-style world telling the article's subject: a place, a
+  moment, characters doing something. Rich detail, bright, warm, lots of colour. References that
+  work: a village opening at sunset, a building site on a floating island with hot-air balloons, a
+  welcome party at night with a portal and fireworks.
+- **Never:** navy-blue backgrounds, bar or line charts, dashboards, flat HTML/SVG drawings, text,
+  watermarks or logos.
+- **Variety:** change the setting, time of day, camera angle and dominant colours. None of these may
+  repeat one of the last 3 covers.
+- Data, logs and screenshots belong in the body, not on the cover.
 
 Never take images from other websites. Look at every image before uploading it and redo any that is
 cropped, unreadable or wrong. Keep them within 1920x1080 (taller images get shrunk).
@@ -225,9 +219,10 @@ and check that it answers 200.
 
 #### Generating illustrations (kie.ai, Nano Banana Pro)
 
-1. **Write a fresh prompt** for this article: name the concrete subject and setting, the camera angle,
-   the light and two or three dominant colours, and say "no text, no watermark, no logos, 16:9".
-   Do not reuse a previous prompt, and do not default to bar charts on a dark background.
+1. **Write a fresh prompt** for this article: the concrete scene and what happens in it, the camera
+   angle, the time of day and light, two or three dominant colours, "rich detailed illustration of a
+   block-style world, bright and lively, no text, no watermark, no logos, 16:9". Never reuse an
+   earlier prompt.
 2. **Create the task:**
 
    ```
@@ -266,7 +261,8 @@ Markdown files, a rendered preview screenshot of each, the raw data and logs, an
 - every link answers and leads to what its text promises;
 - every image loads, is readable, is relevant where it sits and has alt text;
 - **is the cover clearly different from the previous ones?** Put it next to the last 10 covers: if
-  its composition or dominant colour resembles one of the last 3, or it looks dull or generic, redo it;
+  its setting, composition or dominant colour resembles one of the last 3, or it looks dull, flat
+  or generic, redo it;
 - title and excerpt lengths, no duplicate of an existing post, the three translations say the same
   thing and keep identical placeholders;
 - suggestions for additions **only** when a reader would clearly miss something.
