@@ -2927,7 +2927,7 @@ __metadata:
     adonis-sail: "npm:^1.0.0"
     adonisjs-scheduler: "npm:^2.6.4"
     argon2: "npm:^0.45.1"
-    edge.js: "npm:^6.5.0"
+    edge.js: "npm:^6.5.3"
     eslint: "npm:^10.5.0"
     hot-hook: "npm:^1.0.0"
     ipaddr.js: "npm:^2"
@@ -4006,9 +4006,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"edge.js@npm:^6.5.0":
-  version: 6.5.1
-  resolution: "edge.js@npm:6.5.1"
+"edge.js@npm:^6.5.3":
+  version: 6.5.3
+  resolution: "edge.js@npm:6.5.3"
   dependencies:
     "@poppinss/inspect": "npm:^1.0.1"
     "@poppinss/macroable": "npm:^1.1.2"
@@ -4019,7 +4019,7 @@ __metadata:
     he: "npm:^1.2.0"
     property-information: "npm:^7.1.0"
     stringify-attributes: "npm:^4.0.0"
-  checksum: 10c0/3c894c51e0961058010e26d03db2637260ee24b833c561c5f525ad5f3a5f50e1e42e473fbac2a8373ddee3fc72a8ae0545383e4f8b5c2e8b20077c3082e21102
+  checksum: 10c0/7d89100d8d85d8985122e6b62a15ba7fb49bc48f78d616d891e1870cc695367301531bcefda69b45147c5c955df3839e049ff13ec318b8c51f63d0fc7fd99540
   languageName: node
   linkType: hard
 
