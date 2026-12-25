@@ -8,18 +8,19 @@ import {
   type ChatInputCommandInteraction,
 } from 'discord.js'
 import { describe, LANGUAGES, t, type Language, type MessageKey } from '../i18n/index.js'
+import { MAX_ALERTS_PER_GUILD } from '../services/alert_service.js'
 import { MAX_PANELS_PER_GUILD } from '../services/panel_service.js'
 import { noticeView } from '../views/notice_view.js'
 import { serverView } from '../views/server_view.js'
 import { serverOption, targetServer } from './options.js'
 import type { Command, CommandContext } from './types.js'
 
-const PANEL_PERMISSIONS = [
+const ALERT_PERMISSIONS = [
   PermissionFlagsBits.ViewChannel,
   PermissionFlagsBits.SendMessages,
   PermissionFlagsBits.EmbedLinks,
-  PermissionFlagsBits.AttachFiles,
 ]
+const PANEL_PERMISSIONS = [...ALERT_PERMISSIONS, PermissionFlagsBits.AttachFiles]
 
 type Handler = (
   interaction: ChatInputCommandInteraction<'cached'>,
@@ -74,9 +75,36 @@ const createPanel: Handler = async (interaction, context) => {
   return reply(interaction, context, 'panelCreated', { channel: `${channel}` })
 }
 
-const removePanels: Handler = async (interaction, context) => {
-  const count = await context.panels.removeAll(interaction.guildId)
-  return reply(interaction, context, 'panelRemoved', { count })
+const createAlert: Handler = async (interaction, context) => {
+  const { guilds, servers, alerts } = context
+  const { guildId } = interaction
+  const target = await targetServer(interaction.options.getString('name'), guildId, context)
+  if ('error' in target) return reply(interaction, context, target.error)
+  if (await alerts.isFull(guildId, target.serverId)) {
+    return reply(interaction, context, 'alertLimit', { max: MAX_ALERTS_PER_GUILD })
+  }
+
+  const channel = interaction.options.getChannel('channel', true, [
+    ChannelType.GuildText,
+    ChannelType.GuildAnnouncement,
+  ])
+  const me = await interaction.guild.members.fetchMe()
+  if (!channel.permissionsFor(me).has(ALERT_PERMISSIONS)) {
+    return reply(interaction, context, 'missingAlertPermissions', { channel: `${channel}` })
+  }
+
+  const server = await servers.find(target.serverId)
+  await alerts.subscribe(guildId, channel.id, server)
+  return reply(interaction, context, 'alertCreated', {
+    name: escapeMarkdown(server.name),
+    channel: `${channel}`,
+  })
+}
+
+const removeAll: Handler = async (interaction, context) => {
+  const panels = await context.panels.removeAll(interaction.guildId)
+  const alerts = await context.alerts.removeAll(interaction.guildId)
+  return reply(interaction, context, 'removed', { panels, alerts })
 }
 
 const setLanguage: Handler = async (interaction, context) => {
@@ -96,7 +124,8 @@ const setLanguage: Handler = async (interaction, context) => {
 const HANDLERS: Record<string, Handler> = {
   server: setServer,
   status: createPanel,
-  remove: removePanels,
+  alerts: createAlert,
+  remove: removeAll,
   language: setLanguage,
 }
 
@@ -111,6 +140,15 @@ export const setupCommand: Command = {
     )
     .addSubcommand((subcommand) =>
       describe(subcommand.setName('status'), 'setupStatusCommand')
+        .addChannelOption((option) =>
+          describe(option.setName('channel'), 'channelOption')
+            .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
+            .setRequired(true)
+        )
+        .addStringOption(serverOption)
+    )
+    .addSubcommand((subcommand) =>
+      describe(subcommand.setName('alerts'), 'setupAlertsCommand')
         .addChannelOption((option) =>
           describe(option.setName('channel'), 'channelOption')
             .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)

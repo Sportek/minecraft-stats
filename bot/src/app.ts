@@ -2,10 +2,13 @@ import { CardRenderer } from './clients/card_renderer.js'
 import { StatsApi } from './clients/stats_api.js'
 import { loadConfig } from './config.js'
 import { connectDatabase } from './database/database.js'
+import { createAlertPublisher } from './discord/alert_publisher.js'
 import { createClient, registerEvents } from './discord/client.js'
 import { createPanelPublisher } from './discord/panel_publisher.js'
+import { AlertRepository } from './repositories/alert_repository.js'
 import { GuildSettingsRepository } from './repositories/guild_settings_repository.js'
 import { PanelRepository } from './repositories/panel_repository.js'
+import { AlertService } from './services/alert_service.js'
 import { GuildService } from './services/guild_service.js'
 import { PanelService } from './services/panel_service.js'
 import { ServerService } from './services/server_service.js'
@@ -16,7 +19,12 @@ export async function start() {
   const client = createClient()
 
   const panelRepository = new PanelRepository(database)
-  const guilds = new GuildService(new GuildSettingsRepository(database), panelRepository)
+  const alertRepository = new AlertRepository(database)
+  const guilds = new GuildService(
+    new GuildSettingsRepository(database),
+    panelRepository,
+    alertRepository
+  )
   const servers = new ServerService(new StatsApi(config.apiUrl))
   const cards = new CardRenderer(config.renderer)
   const panels = new PanelService(
@@ -25,7 +33,13 @@ export async function start() {
     servers,
     createPanelPublisher(client, config, cards)
   )
-  registerEvents(client, { links: config, guilds, servers, panels, cards })
+  const alerts = new AlertService(
+    alertRepository,
+    guilds,
+    servers,
+    createAlertPublisher(client, config)
+  )
+  registerEvents(client, { links: config, guilds, servers, panels, alerts, cards })
 
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.once(signal, () => {

@@ -1,7 +1,7 @@
 import { Client, Events, GatewayIntentBits, Options } from 'discord.js'
 import { commandData } from '../controllers/index.js'
 import type { AppContext } from '../controllers/types.js'
-import { schedulePanelRefresh } from '../jobs/refresh_panels.js'
+import { scheduleJobs } from '../jobs/scheduler.js'
 import { loadBanners } from '../views/banners.js'
 import { handleInteraction } from './interaction_router.js'
 
@@ -14,12 +14,12 @@ export const createClient = () =>
   })
 
 export function registerEvents(client: Client, context: AppContext) {
-  const { guilds, panels } = context
+  const { guilds, panels, alerts } = context
 
   client.once(Events.ClientReady, async (ready) => {
     await ready.application.commands.set(commandData)
     await loadBanners(context.links.websiteUrl)
-    schedulePanelRefresh(panels)
+    scheduleJobs(panels, alerts)
     console.log(`Connected as ${ready.user.tag} on ${ready.guilds.cache.size} guild(s)`)
   })
   client.on(Events.InteractionCreate, (interaction) => {

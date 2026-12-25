@@ -12,7 +12,8 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/vote [name]` | Lien pour voter |
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
-| `/setup remove` | Arrête les statuts en direct |
+| `/setup alerts` | Alertes dans un salon : hors ligne, retour en ligne, record de joueurs |
+| `/setup remove` | Arrête les statuts en direct et les alertes |
 | `/setup language` | Langue des statuts (FR, EN, ES) ; avec `force`, aussi celle de toutes les réponses |
 
 `/setup` demande la permission « Gérer le serveur ». Par défaut, les réponses aux commandes suivent
