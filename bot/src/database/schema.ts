@@ -22,4 +22,12 @@ export const SCHEMA = `
     record_alerted_at TIMESTAMPTZ,
     PRIMARY KEY (guild_id, server_id)
   );
+  CREATE TABLE IF NOT EXISTS discord_bot.vote_reminders (
+    user_id TEXT NOT NULL,
+    server_id INTEGER NOT NULL,
+    username TEXT NOT NULL,
+    language TEXT NOT NULL,
+    voted_at TIMESTAMPTZ,
+    PRIMARY KEY (user_id, server_id)
+  );
 `

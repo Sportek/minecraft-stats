@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { CompareCard } from "@/components/discord/compare-card";
 import { GraphCard } from "@/components/discord/graph-card";
 import { RankingCard } from "@/components/discord/ranking-card";
 import { ServerCard } from "@/components/discord/server-card";
@@ -105,6 +106,87 @@ export async function voteCard(id: number, locale: string) {
       prompt={t("votePrompt")}
       count={monthlyVotes.toLocaleString(locale)}
       countLabel={t("monthlyVotes")}
+    />
+  );
+}
+
+export async function votersCard(id: number, locale: string) {
+  const [t, { server }, voters, logo] = await Promise.all([
+    getTranslations({ locale, namespace: "Discord" }),
+    getDetails(id),
+    get<{ username: string; votes: number }[]>(`/servers/${id}/votes/top`),
+    loadLogo(),
+  ]);
+  const highest = Math.max(1, ...voters.map((voter) => voter.votes));
+  const rows = voters.map(({ username, votes }, index) => ({
+    id: index,
+    name: username,
+    icon: null,
+    value: votes.toLocaleString(locale),
+    share: votes / highest,
+  }));
+
+  return <RankingCard logo={logo} title={t("voters", { name: server.name })} rows={rows} />;
+}
+
+async function comparedServer(id: number, from: number, to: number) {
+  const query = new URLSearchParams({ fromDate: String(from), toDate: String(to), interval: "1 hour" });
+  const [{ server, growthStat }, monthlyVotes, history] = await Promise.all([
+    getDetails(id),
+    getMonthlyVotes(id),
+    get<ServerStat[]>(`/servers/${id}/stats?${query}`),
+  ]);
+  const online = isOnline(server);
+  return {
+    name: server.name,
+    online,
+    icon: await loadIcon(server.imageUrl),
+    points: history.flatMap(({ createdAt, playerCount }) =>
+      playerCount == null ? [] : [{ time: new Date(createdAt).getTime(), players: playerCount }]
+    ),
+    values: {
+      players: online ? server.lastPlayerCount : null,
+      record: server.peakPlayerCount,
+      weekly: growthStat?.weeklyGrowth ?? null,
+      monthlyVotes,
+    },
+  };
+}
+
+export async function compareCard(ids: [number, number], locale: string) {
+  const to = Date.now();
+  const from = to - 7 * DAY_MS;
+  const [t, servers, logo] = await Promise.all([
+    getTranslations({ locale, namespace: "Discord" }),
+    Promise.all(ids.map((id) => comparedServer(id, from, to))),
+    loadLogo(),
+  ]);
+  const keys = ["players", "record", "weekly", "monthlyVotes"] as const;
+
+  const rows = keys.map((key) => ({
+    label: t(`compare.${key}`),
+    values: servers.map(({ values }, index) => {
+      const value = values[key];
+      const other = servers[1 - index].values[key];
+      const text = key === "weekly" && value != null ? formatGrowth(value) : value?.toLocaleString(locale);
+      return { text: text ?? "—", best: value != null && value > (other ?? -Infinity) };
+    }),
+  }));
+
+  return (
+    <CompareCard
+      logo={logo}
+      period={t("compare.period")}
+      locale={locale}
+      from={from}
+      to={to}
+      servers={servers.map(({ name, icon, online, points }) => ({
+        name,
+        icon,
+        points,
+        status: t(online ? "online" : "offline"),
+      }))}
+      rows={rows}
     />
   );
 }

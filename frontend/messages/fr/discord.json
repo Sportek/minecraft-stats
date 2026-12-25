@@ -14,6 +14,14 @@
     "newest": "Derniers serveurs ajoutés",
     "votes": "Serveurs les plus votés ce mois-ci"
   },
+  "voters": "Meilleurs voteurs du mois · {name}",
+  "compare": {
+    "players": "Joueurs en ligne",
+    "record": "Record",
+    "weekly": "Sur 7 jours",
+    "monthlyVotes": "Votes ce mois-ci",
+    "period": "Joueurs sur 7 jours"
+  },
   "graph": {
     "minimum": "Minimum",
     "average": "Moyenne",

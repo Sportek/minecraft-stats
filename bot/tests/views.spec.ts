@@ -61,7 +61,7 @@ test('links a banner only once the site serves it', async () => {
 test('builds every command and translation', () => {
   assert.deepEqual(
     commandData.map(({ name }) => name),
-    ['server', 'top', 'vote', 'graph', 'setup']
+    ['server', 'top', 'vote', 'voters', 'remind', 'compare', 'graph', 'setup']
   )
   for (const language of LANGUAGES) assert.ok(t(language, 'error'))
 })
