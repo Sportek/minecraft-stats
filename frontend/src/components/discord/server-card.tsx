@@ -8,7 +8,7 @@ import { Sparkline } from "./sparkline";
 export interface ServerCardProps {
   logo: string;
   icon: string | null;
-  server: Server;
+  server: Pick<Server, "name" | "version" | "type">;
   categories: Category[];
   online: boolean;
   history: number[];

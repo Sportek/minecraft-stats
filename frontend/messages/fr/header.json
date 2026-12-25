@@ -2,6 +2,8 @@
   "nav": {
     "servers": "Serveurs",
     "rankings": "Classements",
+    "community": "Communauté",
+    "new": "NEW",
     "blog": "Blog",
     "api": "API"
   },
