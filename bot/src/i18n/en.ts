@@ -68,6 +68,12 @@ export const en = {
   remindersRemoved: 'Reminders removed: {count}.',
   voteReminder: '⏰ You can vote for {name} again.',
   compareCommand: 'Compare two Minecraft servers',
+  graphCommand: 'Player graph of a Minecraft server',
+  periodOption: 'Period',
+  periodDay: '24 hours',
+  periodWeek: '7 days',
+  periodMonth: '30 days',
+  graphUnavailable: 'The graph of {name} is not available right now.',
 }
 
 export type MessageKey = keyof typeof en

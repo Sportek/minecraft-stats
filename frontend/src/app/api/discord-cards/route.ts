@@ -4,7 +4,7 @@ import { CARD_WIDTH } from "@/components/discord/card-frame";
 import { routing } from "@/i18n/routing";
 import { ApiError } from "@/http/client";
 import { loadCardCss } from "./assets";
-import { compareCard, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
+import { compareCard, GRAPH_PERIODS, graphCard, type GraphPeriod, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
 
 const isId = (value: number) => Number.isInteger(value) && value > 0;
 
@@ -18,6 +18,8 @@ function buildCard(params: URLSearchParams, locale: string) {
 
   if (card === "server" && isId(id)) return serverCard(id, locale);
   if (card === "compare" && isId(id) && isId(other)) return compareCard([id, other], locale);
+  const period = params.get("period") ?? "";
+  if (card === "graph" && isId(id) && period in GRAPH_PERIODS) return graphCard(id, period as GraphPeriod, locale);
   if (card === "voters" && isId(id)) return votersCard(id, locale);
   if (card === "vote" && isId(id)) return voteCard(id, locale);
   if (card === "top" && sort) return topCard(sort, type === "java" || type === "bedrock" ? type : null, locale);

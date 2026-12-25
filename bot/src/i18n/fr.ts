@@ -71,4 +71,10 @@ export const fr: Record<MessageKey, string> = {
   remindersRemoved: 'Rappels retirés : {count}.',
   voteReminder: '⏰ Tu peux revoter pour {name}.',
   compareCommand: 'Comparer deux serveurs Minecraft',
+  graphCommand: 'Courbe des joueurs d’un serveur Minecraft',
+  periodOption: 'Période',
+  periodDay: '24 heures',
+  periodWeek: '7 jours',
+  periodMonth: '30 jours',
+  graphUnavailable: 'Le graphique de {name} n’est pas disponible pour le moment.',
 }

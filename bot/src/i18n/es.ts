@@ -70,4 +70,10 @@ export const es: Record<MessageKey, string> = {
   remindersRemoved: 'Recordatorios eliminados: {count}.',
   voteReminder: '⏰ Ya puedes volver a votar por {name}.',
   compareCommand: 'Comparar dos servidores de Minecraft',
+  graphCommand: 'Gráfica de jugadores de un servidor de Minecraft',
+  periodOption: 'Periodo',
+  periodDay: '24 horas',
+  periodWeek: '7 días',
+  periodMonth: '30 días',
+  graphUnavailable: 'La gráfica de {name} no está disponible por ahora.',
 }
