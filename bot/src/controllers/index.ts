@@ -3,6 +3,7 @@ import { remindCommand } from './remind_controller.js'
 import { compareCommand } from './compare_controller.js'
 import { graphCommand } from './graph_controller.js'
 import { searchCommand } from './search_controller.js'
+import { accountCommand } from './account_controller.js'
 import { serverCommand } from './server_controller.js'
 import { setupCommand } from './setup_controller.js'
 import { topCommand } from './top_controller.js'
@@ -19,6 +20,7 @@ export const commands: Command[] = [
   compareCommand,
   graphCommand,
   searchCommand,
+  accountCommand,
   setupCommand,
 ]
 

@@ -15,6 +15,7 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/compare first second` | Deux serveurs côte à côte |
 | `/graph [name] [period]` | Courbe des joueurs sur 24 h, 7 j ou 30 j (image) |
 | `/search` | Recherche par nom, catégorie, langue, version ou édition |
+| `/account` | Ton compte du site lié à ce Discord : serveurs, vérification, votes |
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup alerts` | Alertes dans un salon : hors ligne, retour en ligne, record de joueurs |

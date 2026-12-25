@@ -37,6 +37,12 @@ export interface SearchFilters {
   type?: ServerType
 }
 
+export interface Account {
+  username: string
+  servers: { id: number; name: string; verified: boolean }[]
+  monthlyVotes: number
+}
+
 export interface ServerDetails {
   server: Server
   growthStat: { weeklyGrowth: number | null; monthlyGrowth: number | null } | null

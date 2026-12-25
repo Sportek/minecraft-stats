@@ -33,7 +33,7 @@ export async function start() {
     alertRepository,
     weeklyRepository
   )
-  const servers = new ServerService(new StatsApi(config.apiUrl))
+  const servers = new ServerService(new StatsApi(config.apiUrl, fetch, config.apiToken))
   const cards = new CardRenderer(config.renderer)
   const panels = new PanelService(
     panelRepository,

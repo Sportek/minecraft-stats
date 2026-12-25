@@ -84,4 +84,9 @@ export const fr: Record<MessageKey, string> = {
   serverLanguageOption: 'Langue du serveur Minecraft',
   versionOption: 'Version, par exemple 1.21',
   noResults: 'Aucun serveur ne correspond.',
+  accountCommand: 'Voir ton compte Minecraft Stats',
+  verified: 'propriétaire vérifié',
+  noOwnedServer: 'Aucun serveur sur ton compte.',
+  notLinked: 'Aucun compte Minecraft Stats n’est lié à ton Discord. Sur le site, connecte-toi avec Discord ou ajoute-le dans les paramètres de ton compte.',
+  accountSettings: 'Paramètres du compte',
 }

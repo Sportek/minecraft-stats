@@ -81,6 +81,11 @@ export const en = {
   serverLanguageOption: 'Language of the Minecraft server',
   versionOption: 'Version, for example 1.21',
   noResults: 'No server matches.',
+  accountCommand: 'See your Minecraft Stats account',
+  verified: 'verified owner',
+  noOwnedServer: 'No server on your account.',
+  notLinked: 'No Minecraft Stats account is linked to your Discord. On the website, sign in with Discord or add it in your account settings.',
+  accountSettings: 'Account settings',
 }
 
 export type MessageKey = keyof typeof en

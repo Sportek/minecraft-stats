@@ -25,6 +25,7 @@ export function loadConfig() {
     websiteUrl,
     assetsUrl: withoutTrailingSlash(env('ASSETS_URL', websiteUrl)),
     renderer: rendererConfig(),
+    apiToken: process.env.BOT_API_TOKEN || null,
     database: {
       host: env('DB_HOST', 'localhost'),
       port: Number(env('DB_PORT', '5432')),

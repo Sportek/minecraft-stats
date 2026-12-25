@@ -53,4 +53,5 @@ export const middleware = router.named({
   silentAuth: () => import('#middleware/silent_auth_middleware'),
   admin: () => import('#middleware/admin_middleware'),
   moderator: () => import('#middleware/moderator_middleware'),
+  bot: () => import('#middleware/bot_auth_middleware'),
 })

@@ -9,6 +9,7 @@ export const controllers = {
   Analytics: () => import('#controllers/analytics_controller'),
   ApiTokens: () => import('#controllers/api_tokens_controller'),
   Auth: () => import('#controllers/auth_controller'),
+  BotAccounts: () => import('#controllers/bot_accounts_controller'),
   Categories: () => import('#controllers/categories_controller'),
   Entitlements: () => import('#controllers/entitlements_controller'),
   Languages: () => import('#controllers/languages_controller'),

@@ -1,5 +1,6 @@
 import type {
   NamedOption,
+  Account,
   RankedServer,
   SearchFilters,
   ServerDetails,
@@ -29,7 +30,8 @@ export class StatsApi {
 
   constructor(
     private readonly baseUrl: string,
-    private readonly fetcher: typeof fetch = fetch
+    private readonly fetcher: typeof fetch = fetch,
+    private readonly token: string | null = null
   ) {}
 
   async listServers(): Promise<ServerSummary[]> {
@@ -104,8 +106,21 @@ export class StatsApi {
     return value
   }
 
-  private async request<T>(path: string): Promise<T> {
+  async getAccount(discordId: string) {
+    if (!this.token) return null
+    try {
+      return await this.request<Account>(`/bot/accounts/${discordId}`, {
+        authorization: `Bearer ${this.token}`,
+      })
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return null
+      throw error
+    }
+  }
+
+  private async request<T>(path: string, headers?: Record<string, string>): Promise<T> {
     const response = await this.fetcher(`${this.baseUrl}${path}`, {
+      headers,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     if (!response.ok) throw new ApiError(response.status)
