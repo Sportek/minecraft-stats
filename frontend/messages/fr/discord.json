@@ -32,5 +32,10 @@
       "7d": "Joueurs sur 7 jours",
       "30d": "Joueurs sur 30 jours"
     }
+  },
+  "alert": {
+    "offline": "Hors ligne ou injoignable",
+    "online": "De retour en ligne",
+    "record": "Nouveau record de joueurs"
   }
 }

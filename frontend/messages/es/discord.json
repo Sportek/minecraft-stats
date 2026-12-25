@@ -32,5 +32,10 @@
       "7d": "Jugadores en 7 días",
       "30d": "Jugadores en 30 días"
     }
+  },
+  "alert": {
+    "offline": "Desconectado o sin respuesta",
+    "online": "De nuevo en línea",
+    "record": "Nuevo récord de jugadores"
   }
 }

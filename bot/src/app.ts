@@ -40,7 +40,7 @@ export async function start() {
     alertRepository,
     guilds,
     servers,
-    createAlertPublisher(client, config)
+    createAlertPublisher(client, config, cards)
   )
   const reminders = new ReminderService(
     new ReminderRepository(database),

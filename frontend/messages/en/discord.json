@@ -32,5 +32,10 @@
       "7d": "Players over 7 days",
       "30d": "Players over 30 days"
     }
+  },
+  "alert": {
+    "offline": "Offline or unreachable",
+    "online": "Back online",
+    "record": "New player record"
   }
 }

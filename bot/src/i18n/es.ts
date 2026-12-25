@@ -53,7 +53,6 @@ export const es: Record<MessageKey, string> = {
   removed: 'Eliminado: {panels} estado(s) en directo y {alerts} alerta(s).',
   alertCreated: 'Alertas de **{name}** activadas en {channel}.',
   alertLimit: 'Este Discord ya sigue {max} servidores. Usa `/setup remove` para empezar de nuevo.',
-  missingAlertPermissions: 'Necesito Ver canal, Enviar mensajes e Insertar enlaces en {channel}.',
   alertOffline: '🔴 {name} está desconectado o no responde.',
   alertOnline: '🟢 {name} vuelve a estar en línea.',
   alertRecord: '🏆 {name} bate su récord: **{count}** jugadores.',

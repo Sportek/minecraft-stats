@@ -4,7 +4,7 @@ import { CARD_WIDTH } from "@/components/discord/card-frame";
 import { routing } from "@/i18n/routing";
 import { ApiError } from "@/http/client";
 import { loadCardCss } from "./assets";
-import { compareCard, GRAPH_PERIODS, graphCard, type GraphPeriod, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
+import { ALERT_KINDS, alertCard, compareCard, GRAPH_PERIODS, graphCard, type GraphPeriod, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
 
 const isId = (value: number) => Number.isInteger(value) && value > 0;
 
@@ -17,6 +17,8 @@ function buildCard(params: URLSearchParams, locale: string) {
   const other = Number(params.get("other"));
 
   if (card === "server" && isId(id)) return serverCard(id, locale);
+  const kind = ALERT_KINDS.find((value) => value === params.get("event"));
+  if (card === "alert" && isId(id) && kind) return alertCard(id, kind, locale);
   if (card === "compare" && isId(id) && isId(other)) return compareCard([id, other], locale);
   const period = params.get("period") ?? "";
   if (card === "graph" && isId(id) && period in GRAPH_PERIODS) return graphCard(id, period as GraphPeriod, locale);
