@@ -19,6 +19,11 @@ export interface Server extends ServerSummary {
   voteCount: number
 }
 
+export interface Voter {
+  username: string
+  votes: number
+}
+
 export interface ServerDetails {
   server: Server
   growthStat: { weeklyGrowth: number | null; monthlyGrowth: number | null } | null

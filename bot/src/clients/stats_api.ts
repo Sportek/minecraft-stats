@@ -4,6 +4,7 @@ import type {
   ServerSummary,
   ServerType,
   TopSort,
+  Voter,
 } from '../models/server.js'
 
 export class ApiError extends Error {
@@ -44,6 +45,18 @@ export class StatsApi {
       DETAILS_TTL_MS
     )
     return status.monthlyVoteCount
+  }
+
+  async getLastVote(id: number, username: string) {
+    const query = new URLSearchParams({ username })
+    const { votedAt } = await this.request<{ votedAt: string | null }>(
+      `/servers/${id}/votes/check?${query}`
+    )
+    return votedAt ? new Date(votedAt) : null
+  }
+
+  getTopVoters(id: number) {
+    return this.get<Voter[]>(`/servers/${id}/votes/top`, DETAILS_TTL_MS)
   }
 
   async getTop(sort: TopSort, type: ServerType | null) {
