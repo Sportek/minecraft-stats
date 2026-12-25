@@ -13,5 +13,10 @@
     "peak": "Player records",
     "newest": "Newest servers",
     "votes": "Most voted servers this month"
+  },
+  "alert": {
+    "offline": "Offline or unreachable",
+    "online": "Back online",
+    "record": "New player record"
   }
 }

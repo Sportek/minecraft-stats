@@ -51,7 +51,6 @@ export const en = {
   removed: 'Removed: {panels} live status(es) and {alerts} alert(s).',
   alertCreated: 'Alerts for **{name}** are on in {channel}.',
   alertLimit: 'This Discord already follows {max} servers. Run `/setup remove` to start over.',
-  missingAlertPermissions: 'I need View Channel, Send Messages and Embed Links in {channel}.',
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',

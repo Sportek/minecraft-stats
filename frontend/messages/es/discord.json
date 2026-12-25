@@ -13,5 +13,10 @@
     "peak": "Récords de jugadores",
     "newest": "Servidores más recientes",
     "votes": "Servidores más votados este mes"
+  },
+  "alert": {
+    "offline": "Desconectado o sin respuesta",
+    "online": "De nuevo en línea",
+    "record": "Nuevo récord de jugadores"
   }
 }

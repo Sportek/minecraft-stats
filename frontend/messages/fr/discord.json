@@ -13,5 +13,10 @@
     "peak": "Records de joueurs",
     "newest": "Derniers serveurs ajoutés",
     "votes": "Serveurs les plus votés ce mois-ci"
+  },
+  "alert": {
+    "offline": "Hors ligne ou injoignable",
+    "online": "De retour en ligne",
+    "record": "Nouveau record de joueurs"
   }
 }

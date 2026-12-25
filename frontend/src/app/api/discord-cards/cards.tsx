@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AlertCard, type AlertKind } from "@/components/discord/alert-card";
 import { RankingCard } from "@/components/discord/ranking-card";
 import { ServerCard } from "@/components/discord/server-card";
 import { VoteCard } from "@/components/discord/vote-card";
@@ -104,6 +105,29 @@ export async function voteCard(id: number, locale: string) {
       prompt={t("votePrompt")}
       count={monthlyVotes.toLocaleString(locale)}
       countLabel={t("monthlyVotes")}
+    />
+  );
+}
+
+export const ALERT_KINDS: AlertKind[] = ["offline", "online", "record"];
+
+export async function alertCard(id: number, kind: AlertKind, locale: string) {
+  const [t, { server }, logo] = await Promise.all([
+    getTranslations({ locale, namespace: "Discord" }),
+    getDetails(id),
+    loadLogo(),
+  ]);
+  const players = { offline: null, online: server.lastPlayerCount, record: server.peakPlayerCount }[kind];
+
+  return (
+    <AlertCard
+      logo={logo}
+      icon={await loadIcon(server.imageUrl)}
+      name={server.name}
+      kind={kind}
+      headline={t(`alert.${kind}`)}
+      value={players?.toLocaleString(locale) ?? null}
+      valueLabel={t(kind === "record" ? "record" : "players")}
     />
   );
 }
