@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Sign-in methods",
-    "subtitle": "Link Google or Discord to sign in with one click. Their email address does not have to match {email}.",
+    "subtitle": "Link Google or Discord to sign in with one click.",
     "linkedSince": "Connected since {date}",
     "notLinked": "Not connected",
     "link": "Connect",
