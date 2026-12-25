@@ -76,7 +76,7 @@ const LinkedProviders = () => {
             {t("signInMethods.title")}
           </h2>
           <p className="text-sm text-muted-foreground">
-            {t("signInMethods.subtitle", { email: user?.email ?? "" })}
+            {t("signInMethods.subtitle")}
           </p>
         </div>
       </div>

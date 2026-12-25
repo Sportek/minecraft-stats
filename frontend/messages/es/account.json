@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Métodos de inicio de sesión",
-    "subtitle": "Vincula Google o Discord para iniciar sesión con un clic. Su correo no tiene que coincidir con {email}.",
+    "subtitle": "Vincula Google o Discord para iniciar sesión con un clic.",
     "linkedSince": "Conectado desde el {date}",
     "notLinked": "No conectado",
     "link": "Conectar",

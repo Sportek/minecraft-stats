@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Méthodes de connexion",
-    "subtitle": "Liez Google ou Discord pour vous connecter en un clic. Leur adresse e-mail peut être différente de {email}.",
+    "subtitle": "Liez Google ou Discord pour vous connecter en un clic.",
     "linkedSince": "Connecté depuis le {date}",
     "notLinked": "Non connecté",
     "link": "Connecter",
