@@ -18,7 +18,7 @@ const PROVIDERS: { id: OAuthProvider; name: string; glyph: React.ReactNode }[] =
 
 /**
  * Section "méthodes de connexion" du compte : liste Google/Discord avec leur état,
- * permet d'en lier (via le flow OAuth + email de confirmation) ou d'en délier.
+ * permet d'en lier (via le flow OAuth, sur le compte connecté) ou d'en délier.
  */
 const LinkedProviders = () => {
   const t = useTranslations("Account");

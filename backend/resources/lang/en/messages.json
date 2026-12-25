@@ -26,6 +26,8 @@
     "oauthError": "An error occurred while logging in. Please try again",
     "providerLinkEmailSent": "We sent you an email to confirm adding this sign-in method to your account.",
     "invalidProviderLinkToken": "This confirmation link is invalid or has expired.",
+    "linkedToAnotherUser": "This {provider} account is already linked to another Minecraft Stats account",
+    "anotherIdentityLinked": "Another {provider} account is already linked to this Minecraft Stats account",
     "providerNotLinked": "This provider is not linked to your account",
     "cannotUnlinkLastMethod": "You cannot remove your only sign-in method",
     "providerUnlinked": "Sign-in method removed",

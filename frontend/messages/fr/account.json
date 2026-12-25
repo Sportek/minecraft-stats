@@ -109,7 +109,7 @@
   },
   "signInMethods": {
     "title": "Méthodes de connexion",
-    "subtitle": "Liez Google ou Discord (avec {email}) pour vous connecter en un clic. Un e-mail de confirmation vous sera envoyé avant tout ajout.",
+    "subtitle": "Liez Google ou Discord pour vous connecter en un clic. Leur adresse e-mail peut être différente de {email}.",
     "linkedSince": "Connecté depuis le {date}",
     "notLinked": "Non connecté",
     "link": "Connecter",

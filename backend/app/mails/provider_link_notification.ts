@@ -36,10 +36,10 @@ export default class ProviderLinkNotification extends BaseMail {
       greeting: this.t.t('emails.providerLink.greeting', { username: this.user.username }),
       intro: this.t.t('emails.providerLink.intro', { provider }),
       cta: this.t.t('emails.providerLink.cta', { provider }),
-      expiry: this.t.t('emails.providerLink.expiry'),
-      ignore: this.t.t('emails.providerLink.ignore'),
-      footerReason: this.t.t('emails.providerLink.footerReason'),
-      copyright: this.t.t('emails.providerLink.copyright'),
+      expiry: this.t.t('emails.providerLink.expiry', { provider }),
+      ignore: this.t.t('emails.providerLink.ignore', { provider }),
+      footerReason: this.t.t('emails.providerLink.footerReason', { provider }),
+      copyright: this.t.t('emails.providerLink.copyright', { provider }),
     })
   }
 }

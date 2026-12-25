@@ -26,6 +26,8 @@
     "oauthError": "Une erreur est survenue lors de la connexion. Veuillez réessayer",
     "providerLinkEmailSent": "Nous vous avons envoyé un e-mail pour confirmer l'ajout de cette méthode de connexion à votre compte.",
     "invalidProviderLinkToken": "Ce lien de confirmation est invalide ou a expiré.",
+    "linkedToAnotherUser": "Ce compte {provider} est déjà lié à un autre compte Minecraft Stats",
+    "anotherIdentityLinked": "Un autre compte {provider} est déjà lié à ce compte Minecraft Stats",
     "providerNotLinked": "Ce fournisseur n'est pas lié à votre compte",
     "cannotUnlinkLastMethod": "Vous ne pouvez pas supprimer votre seule méthode de connexion",
     "providerUnlinked": "Méthode de connexion supprimée",
