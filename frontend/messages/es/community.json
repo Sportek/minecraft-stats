@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Comunidad: Discord y bot de Minecraft Stats",
+    "description": "Únete al Discord de Minecraft Stats y añade el bot a tu servidor para seguir servidores de Minecraft sin salir del chat."
+  },
+  "hero": {
+    "title": "La comunidad <accent>Minecraft Stats.</accent>",
+    "subtitle": "Únete a nuestro Discord, o añade el bot al tuyo para seguir tus servidores sin salir del chat.",
+    "addBot": "Añadir el bot",
+    "join": "Unirse al Discord"
+  },
+  "commands": {
+    "title": "Qué hace el bot",
+    "server": "Las estadísticas de un servidor",
+    "top": "La clasificación de servidores",
+    "compare": "Dos servidores lado a lado",
+    "graph": "La curva de jugadores",
+    "example": "Las imágenes mostradas son ejemplos."
+  },
+  "steps": {
+    "invite": {
+      "title": "1. Añade el bot",
+      "text": "En unos clics, en un Discord que administres."
+    },
+    "server": {
+      "title": "2. Elige tu servidor",
+      "text": "Pasa a ser el servidor de Minecraft predeterminado de tu Discord."
+    },
+    "live": {
+      "title": "3. Activa el directo",
+      "text": "Estado actualizado, alertas y clasificación cada lunes."
+    }
+  },
+  "help": {
+    "title": "¿Una pregunta, una idea, un error?",
+    "text": "El Discord oficial: ayuda, anuncios y servidores compartidos."
+  }
+}

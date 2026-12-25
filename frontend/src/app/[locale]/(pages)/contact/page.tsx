@@ -1,3 +1,4 @@
+import { DISCORD_INVITE_URL } from "@/lib/discord";
 import { Card } from "@/components/ui/card";
 import { buildAlternates } from "@/lib/domain-server";
 import { Icon } from "@iconify/react";
@@ -39,7 +40,7 @@ export const generateMetadata = async ({
 const channels = [
   {
     key: "discord",
-    href: "https://discord.gg/qVBk3JsPh2",
+    href: DISCORD_INVITE_URL,
     icon: "mdi:discord",
     external: true,
   },

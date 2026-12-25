@@ -122,6 +122,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: buildAlternates(domainLocale, "/blog").languages },
     },
     {
+      url: `${baseUrl}/community`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      alternates: { languages: buildAlternates(domainLocale, "/community").languages },
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
