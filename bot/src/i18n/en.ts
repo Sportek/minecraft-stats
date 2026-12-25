@@ -67,6 +67,7 @@ export const en = {
   reminderSaved: 'I will message you when **{username}** can vote for **{name}** again. Keep your direct messages open.',
   remindersRemoved: 'Reminders removed: {count}.',
   voteReminder: '⏰ You can vote for {name} again.',
+  compareCommand: 'Compare two Minecraft servers',
 }
 
 export type MessageKey = keyof typeof en

@@ -4,7 +4,9 @@ import { CARD_WIDTH } from "@/components/discord/card-frame";
 import { routing } from "@/i18n/routing";
 import { ApiError } from "@/http/client";
 import { loadCardCss } from "./assets";
-import { serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
+import { compareCard, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
+
+const isId = (value: number) => Number.isInteger(value) && value > 0;
 
 function buildCard(params: URLSearchParams, locale: string) {
   const card = params.get("card");
@@ -12,9 +14,12 @@ function buildCard(params: URLSearchParams, locale: string) {
   const sort = TOP_SORTS.find((value) => value === params.get("sort"));
   const type = params.get("type");
 
-  if (card === "server" && Number.isInteger(id) && id > 0) return serverCard(id, locale);
-  if (card === "voters" && Number.isInteger(id) && id > 0) return votersCard(id, locale);
-  if (card === "vote" && Number.isInteger(id) && id > 0) return voteCard(id, locale);
+  const other = Number(params.get("other"));
+
+  if (card === "server" && isId(id)) return serverCard(id, locale);
+  if (card === "compare" && isId(id) && isId(other)) return compareCard([id, other], locale);
+  if (card === "voters" && isId(id)) return votersCard(id, locale);
+  if (card === "vote" && isId(id)) return voteCard(id, locale);
   if (card === "top" && sort) return topCard(sort, type === "java" || type === "bedrock" ? type : null, locale);
   return null;
 }

@@ -69,4 +69,5 @@ export const es: Record<MessageKey, string> = {
   reminderSaved: 'Te escribiré cuando **{username}** pueda volver a votar por **{name}**. Deja abiertos tus mensajes privados.',
   remindersRemoved: 'Recordatorios eliminados: {count}.',
   voteReminder: '⏰ Ya puedes volver a votar por {name}.',
+  compareCommand: 'Comparar dos servidores de Minecraft',
 }

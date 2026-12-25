@@ -70,4 +70,5 @@ export const fr: Record<MessageKey, string> = {
   reminderSaved: 'Je t’écrirai en privé quand **{username}** pourra revoter pour **{name}**. Garde tes messages privés ouverts.',
   remindersRemoved: 'Rappels retirés : {count}.',
   voteReminder: '⏰ Tu peux revoter pour {name}.',
+  compareCommand: 'Comparer deux serveurs Minecraft',
 }

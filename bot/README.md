@@ -12,6 +12,7 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/vote [name]` | Lien pour voter |
 | `/voters [name]` | Meilleurs voteurs du mois |
 | `/remind on`, `/remind off` | Rappel en privé quand on peut revoter |
+| `/compare first second` | Deux serveurs côte à côte |
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup alerts` | Alertes dans un salon : hors ligne, retour en ligne, record de joueurs |
