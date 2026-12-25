@@ -1,5 +1,11 @@
 import type { StatsApi } from '../clients/stats_api.js'
-import type { SearchFilters, ServerOverview, ServerSummary, ServerType, TopSort } from '../models/server.js'
+import type {
+  SearchFilters,
+  ServerOverview,
+  ServerSummary,
+  ServerType,
+  TopSort,
+} from '../models/server.js'
 
 const MAX_MATCHES = 25
 
@@ -39,6 +45,14 @@ export class ServerService {
       this.api.getMonthlyVotes(id),
     ])
     return { ...details, monthlyVotes }
+  }
+
+  lastVote(id: number, username: string) {
+    return this.api.getLastVote(id, username)
+  }
+
+  topVoters(id: number) {
+    return this.api.getTopVoters(id)
   }
 
   categories() {
