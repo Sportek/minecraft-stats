@@ -18,6 +18,7 @@
     "example": "Las imágenes mostradas son ejemplos."
   },
   "steps": {
+    "title": "Primeros pasos",
     "invite": {
       "title": "1. Añade el bot",
       "text": "En unos clics, en un Discord que administres."
@@ -28,11 +29,22 @@
     },
     "live": {
       "title": "3. Activa el directo",
-      "text": "Estado actualizado, alertas y clasificación cada lunes."
+      "text": "Publica el estado, las alertas y la clasificación en tus canales."
     }
   },
   "help": {
     "title": "¿Una pregunta, una idea, un error?",
     "text": "El Discord oficial: ayuda, anuncios y servidores compartidos."
+  },
+  "more": {
+    "title": "Y además",
+    "search": "Encuentra un servidor por nombre, categoría, idioma, versión o edición.",
+    "vote": "Vota por un servidor sin buscar su página.",
+    "voters": "Los mejores votantes del mes de un servidor.",
+    "remind": "Un mensaje privado cuando puedas volver a votar.",
+    "account": "Tu cuenta y los servidores vinculados.",
+    "status": "Una tarjeta que se actualiza en un canal cada 10 minutos.",
+    "alerts": "Servidor caído, de vuelta en línea o récord de jugadores.",
+    "weekly": "La clasificación publicada cada lunes."
   }
 }

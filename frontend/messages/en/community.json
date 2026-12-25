@@ -18,6 +18,7 @@
     "example": "The images shown are examples."
   },
   "steps": {
+    "title": "Getting started",
     "invite": {
       "title": "1. Add the bot",
       "text": "A few clicks, on a Discord you manage."
@@ -28,11 +29,22 @@
     },
     "live": {
       "title": "3. Go live",
-      "text": "Live status, alerts and a leaderboard every Monday."
+      "text": "Post the status, alerts and leaderboard in your channels."
     }
   },
   "help": {
     "title": "A question, an idea, a bug?",
     "text": "The official Discord: help, announcements and server sharing."
+  },
+  "more": {
+    "title": "Also",
+    "search": "Find a server by name, category, language, version or edition.",
+    "vote": "Vote for a server without looking for its page.",
+    "voters": "A server’s top voters of the month.",
+    "remind": "A private message when you can vote again.",
+    "account": "Your account and the servers linked to it.",
+    "status": "A card refreshed in a channel every 10 minutes.",
+    "alerts": "Server offline, back online or new player record.",
+    "weekly": "The leaderboard posted every Monday."
   }
 }

@@ -27,6 +27,17 @@ const STEPS = [
   { key: "live", commands: "/setup status · alerts · weekly" },
 ] as const;
 
+const MORE_COMMANDS = [
+  { key: "search", command: "/search" },
+  { key: "vote", command: "/vote" },
+  { key: "voters", command: "/voters" },
+  { key: "remind", command: "/remind" },
+  { key: "account", command: "/account" },
+  { key: "status", command: "/setup status" },
+  { key: "alerts", command: "/setup alerts" },
+  { key: "weekly", command: "/setup weekly" },
+] as const;
+
 const Community = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -67,15 +78,31 @@ const Community = async ({ params }: { params: Promise<{ locale: string }> }) =>
         <BotPreviews locale={locale} />
       </section>
 
-      <ol className="grid divide-y divide-border rounded-xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
-        {STEPS.map(({ key, commands }) => (
-          <li key={key} className="px-6 py-5">
-            <h2 className="text-sm font-semibold text-foreground">{t(`steps.${key}.title`)}</h2>
-            <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${key}.text`)}</p>
-            {commands && <code className="mt-3 block text-xs font-semibold text-accent">{commands}</code>}
-          </li>
-        ))}
-      </ol>
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("more.title")}</h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {MORE_COMMANDS.map(({ key, command }) => (
+            <li key={key} className="rounded-xl border border-border bg-card p-4">
+              <code className="text-sm font-semibold text-accent">{command}</code>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(`more.${key}`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("steps.title")}</h2>
+
+        <ol className="grid divide-y divide-border rounded-xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+          {STEPS.map(({ key, commands }) => (
+            <li key={key} className="px-6 py-5">
+              <h3 className="text-sm font-semibold text-foreground">{t(`steps.${key}.title`)}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${key}.text`)}</p>
+              {commands && <code className="mt-3 block text-xs font-semibold text-accent">{commands}</code>}
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className="flex flex-col gap-4 rounded-xl border border-border bg-card px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
         <div>

@@ -25,6 +25,9 @@ const RANKING = [
   ["BlockHaven", 2470],
   ["PixelForge", 1620],
   ["EmberCraft", 980],
+  ["CrystalMC", 740],
+  ["Redstone City", 515],
+  ["LunarCraft", 330],
 ] as const;
 
 export const BotPreviews = async ({ locale }: { locale: string }) => {
@@ -98,10 +101,12 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
   };
 
   return (
-    <div className="gap-4 md:columns-2">
-      {(["server", "compare", "top", "graph"] as const).map((command) => (
-        <figure key={command} className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-border bg-card">
-          <ScaledCard>{previews[command]}</ScaledCard>
+    <div className="grid gap-4 md:grid-cols-2">
+      {(["server", "graph", "compare", "top"] as const).map((command) => (
+        <figure key={command} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+          <div className="dark flex-1 bg-background">
+            <ScaledCard>{previews[command]}</ScaledCard>
+          </div>
           <figcaption className="flex items-center gap-3 border-t border-border px-4 py-3 text-sm text-muted-foreground">
             <code className="font-semibold text-accent">/{command}</code>
             {t(`commands.${command}`)}
