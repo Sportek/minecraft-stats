@@ -144,6 +144,8 @@ write from what actually happened.
 **5a. Write the primary (English) version.**
 
 - **Title**: 50–60 chars, includes the primary keyword, compelling.
+  When a title carries a year, use the year the article will be read in: from December on, the
+  next one.
 - **Excerpt**: 140–160 chars — becomes the meta description; must stand alone and entice.
 - **Body**: 900–1800 words of genuinely useful Markdown, as long as the topic justifies. Logical
   H2/H3 structure, short paragraphs, lists/tables where helpful, fenced code blocks (with a language
