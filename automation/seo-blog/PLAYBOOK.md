@@ -182,8 +182,28 @@ plus the cover. No filler: an image that teaches nothing is left out. Mix the th
 2. **Screenshots of real things** — public pages of minecraft-stats.com (Playwright, 1280x720), or
    the output of what you ran in step 4, typeset as a terminal window from the real log. Never
    capture admin or signed-in pages. Remove IP addresses, tokens, usernames and local paths.
-3. **Illustrations** — the cover, plus at most two more when a section truly gains from one,
-   generated with kie.ai from a prompt written for that section (see the brand brief below).
+3. **Illustrations** — at most two in the body, only when a section truly gains from one, drawn in
+   HTML/SVG or generated with kie.ai from a prompt written for that section.
+
+#### The cover: a different one every time
+
+First look at the covers of the last 10 posts side by side (`getPosts`, then build a contact sheet).
+The new cover must not use the composition **or** the dominant colour of any of the last 3.
+
+Pick one family, then design it around this article:
+
+| Family | What it shows | Good for |
+| --- | --- | --- |
+| **Scene** | A bright, original block-world scene staging the subject (place, time of day, action) | guides, server types |
+| **Live data** | Large real curves, podium or comparison from the API, with server names and numbers | rankings, growth, trends |
+| **Capture** | A tilted window with a real file, log or site page from this article, on a bold gradient | how-to, technical |
+| **Big figure** | One huge real number or before/after, with simple shapes | data stories |
+
+- **Colour:** lively. Vary the background from run to run (sky blue, sunset orange, violet, green,
+  coral, light). The site blue `#1aa3ff` may appear as an accent, never as the default navy-on-blue look.
+- **No sentences in the cover:** one image serves every language. Names, numbers and code are fine.
+- Data and captures are real. 16:9, rendered at 1600x900 (HTML/CSS) or 2K (kie.ai).
+- Never copy game textures, logos of other products or other sites' art.
 
 Never take images from other websites. Look at every image before uploading it and redo any that is
 cropped, unreadable or wrong. Keep them within 1920x1080 (taller images get shrunk).
@@ -203,23 +223,9 @@ and check that it answers 200.
 
 #### Generating illustrations (kie.ai, Nano Banana Pro)
 
-1. **Write the image prompt** from the article's topic. Every cover must read as part of the
-   Minecraft-Stats brand, so the blog feels like one consistent visual family run after run.
-   Build the prompt from this fixed **brand brief** plus a per-article subject:
-   - **Identity:** Minecraft-Stats is a _data/analytics_ product, not a generic blocky-Minecraft
-     skin. The hero motif is **server statistics**: ascending bar charts, glowing line/growth
-     curves, dashboard panels, leaderboards — visualised with a tasteful Minecraft-world accent
-     (a few voxel/cube elements, a blocky server silhouette), never a full pixel-art scene.
-   - **Palette (use these, don't drift):** deep navy background (`#0b1622` → `#002e4d`), with the
-     "stats-blue" scale for the data and glow — `#0099FF` (hero blue), `#66C2FF` and `#CCEBFF`
-     (light highlights), `#005C99` (dark blue). Cool blues on dark navy is the signature look;
-     keep accents to this blue family rather than rainbow colours.
-   - **Style:** clean, modern, editorial — soft depth, subtle gradients and glow, generous
-     negative space. Cohesive with a dark-mode analytics dashboard. No text, no watermark, no
-     logos, no UI chrome/cursors. 16:9 landscape composition.
-   - **Per-article angle:** specialise the subject to the topic (e.g. a server spotlight → a
-     blocky server lit by a rising bar chart; a growth piece → an upward line graph over a voxel
-     landscape; a ranking piece → a podium of chart bars). Keep the palette and style above fixed.
+1. **Write a fresh prompt** for this article: name the concrete subject and setting, the camera angle,
+   the light and two or three dominant colours, and say "no text, no watermark, no logos, 16:9".
+   Do not reuse a previous prompt, and do not default to bar charts on a dark background.
 2. **Create the task:**
 
    ```
@@ -257,6 +263,8 @@ Markdown files, a rendered preview screenshot of each, the raw data and logs, an
 - every figure matches the API data; every command and code block matches the logs;
 - every link answers and leads to what its text promises;
 - every image loads, is readable, is relevant where it sits and has alt text;
+- **is the cover clearly different from the previous ones?** Put it next to the last 10 covers: if
+  its composition or dominant colour resembles one of the last 3, or it looks dull or generic, redo it;
 - title and excerpt lengths, no duplicate of an existing post, the three translations say the same
   thing and keep identical placeholders;
 - suggestions for additions **only** when a reader would clearly miss something.
