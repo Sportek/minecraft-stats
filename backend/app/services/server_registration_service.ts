@@ -3,7 +3,6 @@ import type User from '#models/user'
 import ServerPingService from '#services/server_ping_service'
 import DuplicateDetectionService from '#services/duplicate_detection_service'
 import { type CreateServerValidator, type UpdateServerValidator } from '#validators/server'
-import { deriveServerWebsite } from '#utils/server_website'
 import {
   INTERACTIVE_PING_TIMEOUT,
   isPingPossible,
@@ -71,13 +70,9 @@ export default class ServerRegistrationService {
 
     const { categories, languages, ...dataToCreate } = data
 
-    // Website : fourni par le propriétaire, sinon dérivé de l'adresse.
-    const website = dataToCreate.website ?? deriveServerWebsite(data.address)
-
     const server = await Server.create({
       ...dataToCreate,
       type,
-      website,
       version: fingerprint.version,
       faviconHash: fingerprint.faviconHash,
       resolvedEndpoint: fingerprint.resolvedEndpoint,
@@ -102,12 +97,6 @@ export default class ServerRegistrationService {
 
   static async update(server: Server, data: UpdateServerData): Promise<ServerUpdateResult> {
     const { categories, languages, ...dataToUpdate } = data
-
-    // Si l'adresse change sans website explicite, on le re-dérive.
-    if (dataToUpdate.website === undefined && data.address) {
-      const derived = deriveServerWebsite(data.address)
-      if (derived) dataToUpdate.website = derived
-    }
 
     const successPing = await isPingPossible(
       data.type ?? server.type,

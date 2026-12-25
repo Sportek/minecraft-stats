@@ -63,8 +63,7 @@ export default class Server extends BaseModel {
   @column()
   declare version: string | null
 
-  // Server website, derived from the address (play.test.com -> test.com) on
-  // create/update, or provided by the owner. NULL when it can't be determined.
+  // Only ever set by the owner, never inferred from the address.
   @column()
   declare website: string | null
 
@@ -202,8 +201,7 @@ export default class Server extends BaseModel {
   }
 
   // Keep `host_domain` in sync with the address on every write path (create,
-  // owner edit, scheduler ping). Derived from the address — the same eTLD+1
-  // extraction used for the website. Existing rows self-heal on their next save.
+  // owner edit, scheduler ping). Derived from the address (eTLD+1). Existing rows self-heal on their next save.
   @beforeSave()
   static deriveHostDomainColumn(server: Server) {
     if (server.$dirty.address !== undefined || server.hostDomain === null) {
