@@ -13,5 +13,16 @@
     "peak": "Records de joueurs",
     "newest": "Derniers serveurs ajoutés",
     "votes": "Serveurs les plus votés ce mois-ci"
+  },
+  "graph": {
+    "minimum": "Minimum",
+    "average": "Moyenne",
+    "maximum": "Maximum",
+    "empty": "Pas encore assez de données.",
+    "periods": {
+      "24h": "Joueurs sur 24 heures",
+      "7d": "Joueurs sur 7 jours",
+      "30d": "Joueurs sur 30 jours"
+    }
   }
 }

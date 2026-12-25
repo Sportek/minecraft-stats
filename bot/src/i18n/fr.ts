@@ -58,4 +58,10 @@ export const fr: Record<MessageKey, string> = {
   alertOffline: '🔴 {name} est hors ligne ou injoignable.',
   alertOnline: '🟢 {name} est de retour en ligne.',
   alertRecord: '🏆 {name} bat son record : **{count}** joueurs.',
+  graphCommand: 'Courbe des joueurs d’un serveur Minecraft',
+  periodOption: 'Période',
+  periodDay: '24 heures',
+  periodWeek: '7 jours',
+  periodMonth: '30 jours',
+  graphUnavailable: 'Le graphique de {name} n’est pas disponible pour le moment.',
 }

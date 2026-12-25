@@ -10,6 +10,7 @@ réglages dans sa propre base Postgres (`discord_bot`), avec son propre utilisat
 | `/server [name]` | Fiche d'un serveur Minecraft |
 | `/top [sort] [edition]` | Classements |
 | `/vote [name]` | Lien pour voter |
+| `/graph [name] [period]` | Courbe des joueurs sur 24 h, 7 j ou 30 j (image) |
 | `/setup server` | Serveur Minecraft par défaut du Discord |
 | `/setup status` | Message de statut actualisé toutes les 10 minutes |
 | `/setup alerts` | Alertes dans un salon : hors ligne, retour en ligne, record de joueurs |

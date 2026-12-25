@@ -55,6 +55,12 @@ export const en = {
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',
+  graphCommand: 'Player graph of a Minecraft server',
+  periodOption: 'Period',
+  periodDay: '24 hours',
+  periodWeek: '7 days',
+  periodMonth: '30 days',
+  graphUnavailable: 'The graph of {name} is not available right now.',
 }
 
 export type MessageKey = keyof typeof en
