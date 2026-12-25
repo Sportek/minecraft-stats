@@ -37,6 +37,12 @@ export const ChangePasswordValidator = vine.compile(
   })
 )
 
+export const SetPasswordValidator = vine.compile(
+  vine.object({
+    password: vine.string().maxLength(72).minLength(8),
+  })
+)
+
 export const ChangeUsernameValidator = vine.compile(
   vine.object({
     username: vine.string().trim().minLength(3).maxLength(254),

@@ -93,6 +93,7 @@ export default class UsersController {
     const user = await User.find(params.id)
     if (!user) return response.notFound({ message: i18n.t('messages.users.notFound') })
     await user.merge(validatedUserData)
+    if (validatedUserData.password) user.hasPassword = true
     await user.save()
     return response.ok(user)
   }

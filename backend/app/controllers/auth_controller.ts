@@ -15,6 +15,7 @@ import {
   ForgotPasswordValidator,
   LoginUserValidator,
   ResetPasswordValidator,
+  SetPasswordValidator,
   UpdateLocaleValidator,
   VerifyEmailValidator,
 } from '#validators/user'
@@ -34,7 +35,7 @@ export default class AuthController {
    * @operationId login
    * @tag AUTH
    * @summary Login with email and password
-   * @description Authenticates a user using email and password credentials. Returns the user object and a newly created access token on success. Rejects unverified accounts and accounts that were registered via a third-party OAuth provider.
+   * @description Authenticates a user using email and password credentials. Returns the user object and a newly created access token on success. Rejects unverified accounts and accounts without a password (created via OAuth and never given one).
    * @requestBody <LoginUserValidator>
    * @responseBody 200 - {"user": {"id": 1, "username": "player", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}, "accessToken": {"type": "bearer", "token": "oat_...", "expiresAt": "2026-06-27T12:00:00.000Z"}}
    * @responseBody 400 - {"message": "Captcha verification failed"}
@@ -51,7 +52,7 @@ export default class AuthController {
     const user = await User.verifyCredentials(data.email, data.password)
     if (!user.verified)
       return response.badRequest({ message: i18n.t('messages.auth.emailNotVerified') })
-    if (user.provider)
+    if (!user.hasPassword)
       return response.badRequest({ message: i18n.t('messages.auth.usingThirdPartyProvider') })
     if (user.blacklistedAt)
       return response.forbidden({ message: i18n.t('messages.auth.accountBlacklisted') })
@@ -102,7 +103,7 @@ export default class AuthController {
    * @operationId forgotPassword
    * @tag AUTH
    * @summary Request a password reset email
-   * @description Sends a password reset link to the account matching the given email, when one exists. To prevent account enumeration the endpoint always returns the same 200 response whether or not an account was found. A reset link is only sent for verified, non-OAuth accounts; the emailed token is high-entropy and only its hash is stored server-side, expiring after 1 hour.
+   * @description Sends a password reset link to the account matching the given email, when one exists. To prevent account enumeration the endpoint always returns the same 200 response whether or not an account was found. A reset link is only sent for verified accounts that have a password; the emailed token is high-entropy and only its hash is stored server-side, expiring after 1 hour.
    * @requestBody <ForgotPasswordValidator>
    * @responseBody 200 - {"message": "If an account matches this email, a password reset link has been sent."}
    * @responseBody 400 - {"message": "Captcha verification failed"}
@@ -116,9 +117,8 @@ export default class AuthController {
     const user = await User.findBy('email', email)
 
     // Anti-énumération : la réponse est toujours identique. On n'envoie le mail que
-    // pour un compte local vérifié — les comptes OAuth n'ont pas de mot de passe
-    // utilisable (le login les rejette), un reset ne leur servirait à rien.
-    if (user?.verified && !user.provider) {
+    // pour un compte vérifié qui a un mot de passe.
+    if (user?.verified && user.hasPassword) {
       // Token brut fort envoyé par mail ; seul son hash SHA-256 est persisté, donc
       // une fuite de la table ne permet pas de forger un reset. Valide 1h.
       const rawToken = randomBytes(32).toString('base64url')
@@ -158,6 +158,7 @@ export default class AuthController {
     }
 
     user.password = password
+    user.hasPassword = true
     user.passwordResetToken = null
     user.passwordResetTokenExpires = null
     await user.save()
@@ -228,7 +229,7 @@ export default class AuthController {
     // in any public response (server.user, post authors, admin user lists…).
     // We re-attach it here only: /me is behind auth middleware and returns the
     // requester's OWN record, so an email can only ever reach its owner.
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -236,7 +237,7 @@ export default class AuthController {
    * @operationId changePassword
    * @tag AUTH
    * @summary Change the authenticated user's password
-   * @description Updates the password of the currently authenticated user after verifying the old password. Requires authentication and a verified email. Not usable for accounts created via a third-party provider that have no usable password.
+   * @description Updates the password of the currently authenticated user after verifying the old password. Requires authentication and a verified email. Accounts without a password must use setPassword instead.
    * @requestBody <ChangePasswordValidator>
    * @responseBody 200 - {"id": 1, "username": "player", "verified": true, "provider": "", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}
    * @responseBody 404 - {"message": "User not found"}
@@ -256,17 +257,51 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.invalidOldPassword') })
     user.password = validatedUserData.newPassword
     await user.save()
+    await this.revokeOtherSessions(user, user.currentAccessToken?.identifier)
 
-    const currentTokenId = user.currentAccessToken?.identifier
+    return response.ok(user)
+  }
+
+  /**
+   * @setPassword
+   * @operationId setPassword
+   * @tag AUTH
+   * @summary Set a first password on an account that has none
+   * @description Gives a password to an account created via OAuth, so it can also sign in with email and password. No old password is asked. Requires a session token (named API tokens are refused), a verified email and an account without a password. Other sessions are revoked.
+   * @requestBody <SetPasswordValidator>
+   * @responseBody 200 - {"user": {"id": 1, "username": "player", "email": "player@example.com", "verified": true, "hasPassword": true, "provider": "google", "role": "user", "avatarUrl": "", "createdAt": "2026-05-28T12:00:00.000Z", "updatedAt": "2026-05-28T12:00:00.000Z"}}
+   * @responseBody 400 - {"message": "Email not verified"}
+   * @responseBody 400 - {"message": "This account already has a password"}
+   * @responseBody 401 - {"errors": [{"message": "Unauthorized access"}]}
+   * @responseBody 403 - {"message": "API tokens cannot set a password"}
+   * @responseBody 422 - {"errors": [{"message": "The password field must have at least 8 characters", "rule": "minLength", "field": "password"}]}
+   */
+  async setPassword({ request, response, auth, i18n }: HttpContext) {
+    const user = auth.getUserOrFail()
+    if (user.currentAccessToken.name !== null)
+      return response.forbidden({ message: i18n.t('messages.auth.sessionRequired') })
+    const { password } = await SetPasswordValidator.validate(request.only(['password']))
+    if (!user.verified)
+      return response.badRequest({ message: i18n.t('messages.auth.emailNotVerified') })
+    if (user.hasPassword)
+      return response.badRequest({ message: i18n.t('messages.auth.passwordAlreadySet') })
+
+    user.password = password
+    user.hasPassword = true
+    await user.save()
+    await this.revokeOtherSessions(user, user.currentAccessToken.identifier)
+
+    return response.ok({ user: user.serializeForOwner() })
+  }
+
+  /** Named API tokens (automation) are kept. */
+  private async revokeOtherSessions(user: User, currentTokenId: unknown) {
     const tokens = await User.accessTokens.all(user)
     await Promise.all(
       tokens
-        // Revoke other sessions, but keep named API tokens (e.g. automation tokens).
         .filter((token) => token.identifier !== currentTokenId && token.name === null)
         .map((token) => User.accessTokens.delete(user, token.identifier))
     )
-
-    return response.ok(user)
   }
 
   /**
@@ -288,7 +323,7 @@ export default class AuthController {
       return response.badRequest({ message: i18n.t('messages.auth.usernameTaken') })
     user.username = username
     await user.save()
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -307,7 +342,7 @@ export default class AuthController {
     const { locale } = await UpdateLocaleValidator.validate(request.only(['locale']))
     user.locale = locale
     await user.save()
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -348,7 +383,7 @@ export default class AuthController {
       await ImageStorageService.deletePublicAsset(previousAvatar)
     }
 
-    return response.ok({ user: { ...user.serialize(), email: user.email } })
+    return response.ok({ user: user.serializeForOwner() })
   }
 
   /**
@@ -533,6 +568,7 @@ export default class AuthController {
           provider === 'discord' ? oauthUser.nickName : oauthUser.name
         ),
         password: Math.random().toString(36).slice(2),
+        hasPassword: false,
         verified: isEmailVerified,
         provider,
         avatarUrl: oauthUser.avatarUrl,

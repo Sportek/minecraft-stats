@@ -33,11 +33,9 @@ const LinkedProviders = () => {
     ([, accessToken]) => getLinkedProviders(accessToken)
   );
 
-  // Un compte créé par email/mot de passe garde toujours ce moyen de connexion ;
-  // un compte créé via OAuth doit conserver au moins un provider lié. Le backend
+  // Sans mot de passe, il faut conserver au moins un provider lié. Le backend
   // applique la même règle — ceci évite juste un aller-retour voué à l'échec.
-  const hasPassword = user?.provider === null;
-  const canUnlink = hasPassword || (linked?.length ?? 0) >= 2;
+  const canUnlink = user?.hasPassword || (linked?.length ?? 0) >= 2;
 
   const connect: Record<OAuthProvider, () => void> = {
     discord: loginWithDiscord,

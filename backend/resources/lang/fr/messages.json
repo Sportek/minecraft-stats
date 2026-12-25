@@ -13,6 +13,8 @@
     "emailAlreadyRegistered": "E-mail déjà enregistré",
     "usernameTaken": "Ce nom d'utilisateur est déjà pris",
     "invalidOldPassword": "Ancien mot de passe incorrect",
+    "passwordAlreadySet": "Ce compte a déjà un mot de passe",
+    "sessionRequired": "Connectez-vous sur le site pour définir un mot de passe",
     "passwordResetSent": "Si un compte correspond à cet e-mail, un lien de réinitialisation a été envoyé.",
     "passwordResetSuccess": "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.",
     "invalidResetToken": "Ce lien de réinitialisation est invalide ou a expiré.",

@@ -55,6 +55,9 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column({ serializeAs: null })
   declare password: string
 
+  @column({ serializeAs: null })
+  declare hasPassword: boolean
+
   @column.dateTime()
   declare blacklistedAt: DateTime | null
 
@@ -88,6 +91,11 @@ export default class User extends compose(BaseModel, AuthFinder) {
   static async createVerificationToken(user: User) {
     user.verificationToken = randomBytes(4).toString('hex')
     user.verificationTokenExpires = DateTime.now().plus({ days: 7 })
+  }
+
+  /** `email` and `hasPassword` are private: only send this to the account owner. */
+  serializeForOwner() {
+    return { ...this.serialize(), email: this.email, hasPassword: this.hasPassword }
   }
 
   get isModerator(): boolean {

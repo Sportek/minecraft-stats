@@ -152,6 +152,8 @@
     "usernameUnchanged": "This is already your username.",
     "managePassword": "Manage password",
     "managePasswordSubtitle": "Choose a strong password you don't use anywhere else.",
+    "setPassword": "Set a password",
+    "setPasswordSubtitle": "Add a password so you can also sign in with your email.",
     "dangerTitle": "Log out of all devices",
     "dangerDescription": "Sign out of every active session, including this one. Use this if you suspect your account has been compromised.",
     "loggingOut": "Logging out…",

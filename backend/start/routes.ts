@@ -196,6 +196,10 @@ router
       .use(middleware.auth())
       .use([throttleLight('change-password', 2), NO_STORE])
     router
+      .post('/set-password', '#controllers/auth_controller.setPassword')
+      .use(middleware.auth())
+      .use([throttleLight('set-password', 3), NO_STORE])
+    router
       .post('/change-username', '#controllers/auth_controller.changeUsername')
       .use(middleware.auth())
       .use([throttleLight('change-username', 5), NO_STORE])
