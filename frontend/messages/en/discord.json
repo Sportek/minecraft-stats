@@ -14,6 +14,7 @@
     "newest": "Newest servers",
     "votes": "Most voted servers this month"
   },
+  "voters": "Top voters this month · {name}",
   "compare": {
     "players": "Players online",
     "record": "Record",

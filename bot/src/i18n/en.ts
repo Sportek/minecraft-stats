@@ -55,6 +55,18 @@ export const en = {
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',
+  votersCommand: 'Top voters of the month for a Minecraft server',
+  topVoters: 'Top voters this month · {name}',
+  noVoters: 'No votes this month.',
+  remindCommand: 'Vote reminders by direct message',
+  remindOnCommand: 'Remind me when I can vote again',
+  remindOffCommand: 'Stop my vote reminders',
+  usernameOption: 'The Minecraft username you vote with',
+  invalidUsername: 'That is not a valid Minecraft username.',
+  reminderLimit: 'You already have {max} reminders. Run `/remind off` to start over.',
+  reminderSaved: 'I will message you when **{username}** can vote for **{name}** again. Keep your direct messages open.',
+  remindersRemoved: 'Reminders removed: {count}.',
+  voteReminder: '⏰ You can vote for {name} again.',
   compareCommand: 'Compare two Minecraft servers',
 }
 

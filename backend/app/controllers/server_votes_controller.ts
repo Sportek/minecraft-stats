@@ -151,6 +151,25 @@ export default class ServerVotesController {
   }
 
   /**
+   * @top
+   * @operationId topServerVoters
+   * @tag SERVERS
+   * @summary Top voters of a server this month
+   * @description Minecraft usernames with the most valid votes for this server since the start of the month. Publicly accessible.
+   * @paramPath serverId - Server id - @type(number) @example(42) @required
+   * @responseBody 200 - [{"username": "Notch", "votes": 12}]
+   * @responseBody 404 - {"message": "Server not found"}
+   */
+  async top({ params, response, i18n }: HttpContext) {
+    const server = await Server.query().where('id', params.serverId).select('id').first()
+    if (!server) {
+      return response.notFound({ message: i18n.t('messages.servers.notFound') })
+    }
+
+    return response.ok(await VoteService.topVoters(server.id))
+  }
+
+  /**
    * @status
    * @operationId serverVoteStatus
    * @tag SERVERS

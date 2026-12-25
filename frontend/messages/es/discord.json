@@ -14,6 +14,7 @@
     "newest": "Servidores más recientes",
     "votes": "Servidores más votados este mes"
   },
+  "voters": "Mejores votantes del mes · {name}",
   "compare": {
     "players": "Jugadores en línea",
     "record": "Récord",
