@@ -57,4 +57,9 @@ export const es: Record<MessageKey, string> = {
   alertOffline: '🔴 {name} está desconectado o no responde.',
   alertOnline: '🟢 {name} vuelve a estar en línea.',
   alertRecord: '🏆 {name} bate su récord: **{count}** jugadores.',
+  accountCommand: 'Ver tu cuenta de Minecraft Stats',
+  verified: 'propietario verificado',
+  noOwnedServer: 'Ningún servidor en tu cuenta.',
+  notLinked: 'No hay ninguna cuenta de Minecraft Stats vinculada a tu Discord. En el sitio, inicia sesión con Discord o añádelo en los ajustes de tu cuenta.',
+  accountSettings: 'Ajustes de la cuenta',
 }

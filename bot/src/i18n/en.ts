@@ -55,6 +55,11 @@ export const en = {
   alertOffline: '🔴 {name} is offline or unreachable.',
   alertOnline: '🟢 {name} is back online.',
   alertRecord: '🏆 {name} set a new record: **{count}** players.',
+  accountCommand: 'See your Minecraft Stats account',
+  verified: 'verified owner',
+  noOwnedServer: 'No server on your account.',
+  notLinked: 'No Minecraft Stats account is linked to your Discord. On the website, sign in with Discord or add it in your account settings.',
+  accountSettings: 'Account settings',
 }
 
 export type MessageKey = keyof typeof en

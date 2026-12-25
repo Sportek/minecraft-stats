@@ -61,6 +61,10 @@ router
       .get('servers/:serverId/votes/check', '#controllers/server_votes_controller.check')
       .use([throttleLight('servers.voteCheck', 120), NO_STORE])
 
+    router
+      .get('bot/accounts/:discordId', '#controllers/bot_accounts_controller.show')
+      .use([middleware.bot(), throttleLight('bot.accounts', 120), NO_STORE])
+
     // Récompenses de vote (webhook signé, Votifier), propriétaire vérifié seulement.
     router
       .get('servers/:id/vote-rewards', '#controllers/server_vote_rewards_controller.show')

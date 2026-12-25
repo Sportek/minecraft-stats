@@ -41,6 +41,10 @@ export class ServerService {
     return { ...details, monthlyVotes }
   }
 
+  account(discordId: string) {
+    return this.api.getAccount(discordId)
+  }
+
   ranking(sort: TopSort, type: ServerType | null) {
     return this.api.getTop(sort, type)
   }
