@@ -91,6 +91,23 @@ const nextConfig = {
     optimizeCss: true,
     optimizePackageImports: ["@iconify/react"],
   },
+  // Public link pages: `/@name` is served by the `link-page/[handle]` route (a `@` folder is a slot).
+  async redirects() {
+    return ["", "/:locale(fr|en|es)"].map((prefix) => ({
+      source: `${prefix}/link-page/:handle`,
+      destination: `${prefix}/@:handle`,
+      permanent: true,
+    }));
+  },
+  async rewrites() {
+    return {
+      // Runs after the next-intl proxy, which has already added the locale prefix.
+      beforeFiles: ["@", "%40"].map((at) => ({
+        source: `/:locale(fr|en|es)/${at}:handle`,
+        destination: "/:locale/link-page/:handle",
+      })),
+    };
+  },
   async headers() {
     return [
       {

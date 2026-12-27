@@ -49,6 +49,8 @@
     "react-easy-crop": "^6.2.5",
     "react-hook-form": "^7.51.5",
     "react-simple-maps": "^3",
+    "sharp": "^0.35.5",
+    "simple-icons": "^16.41.0",
     "swr": "^2.3.3",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",

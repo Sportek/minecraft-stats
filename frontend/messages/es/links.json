@@ -1,0 +1,18 @@
+{
+  "share": "Compartir la página",
+  "copyAddress": "Copiar la dirección",
+  "copied": "¡Copiada!",
+  "online": "En línea",
+  "offline": "Desconectado",
+  "playersOnline": "jugadores en línea",
+  "vote": "Votar",
+  "chartLabel": "Jugadores en las últimas 24 horas",
+  "createYours": "Crea tu página en Minecraft Stats",
+  "privacy": "Privacidad",
+  "metaDescription": "Todos los enlaces de {name} en un solo lugar.",
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Esta página no existe o ya no está disponible.",
+    "backHome": "Ir a Minecraft Stats"
+  }
+}

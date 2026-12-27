@@ -8,7 +8,7 @@ import Script from "next/script";
  * `</script>` (ex. un nom de serveur attaquant-contrôlé) pourrait fermer la
  * balise et injecter du HTML/JS. On neutralise `<`, `>` et `&`.
  */
-function toJsonLd(data: unknown): string {
+export function toJsonLd(data: unknown): string {
   return JSON.stringify(data)
     .replaceAll("<", String.raw`\u003c`)
     .replaceAll(">", String.raw`\u003e`)
