@@ -155,6 +155,125 @@ export class LanguageSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class LinkBlockSchema extends BaseModel {
+  static $columns = ['archivedAt', 'badge', 'description', 'highlighted', 'id', 'imageUrl', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
+  $columns = LinkBlockSchema.$columns
+  @column.dateTime()
+  declare archivedAt: DateTime | null
+  @column()
+  declare badge: string | null
+  @column()
+  declare description: string | null
+  @column()
+  declare highlighted: boolean
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imageUrl: string | null
+  @column()
+  declare linkPageId: number
+  @column()
+  declare position: number
+  @column()
+  declare serverId: number | null
+  @column()
+  declare title: string | null
+  @column()
+  declare type: string
+  @column()
+  declare visible: boolean
+}
+
+export class LinkHandleSchema extends BaseModel {
+  static $columns = ['createdAt', 'handle', 'isCurrent', 'linkPageId'] as const
+  $columns = LinkHandleSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare handle: string
+  @column()
+  declare isCurrent: boolean
+  @column()
+  declare linkPageId: number
+}
+
+export class LinkItemSchema extends BaseModel {
+  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url'] as const
+  $columns = LinkItemSchema.$columns
+  @column.dateTime()
+  declare archivedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare label: string | null
+  @column()
+  declare linkBlockId: number
+  @column()
+  declare linkPlatformId: number | null
+  @column()
+  declare position: number
+  @column()
+  declare url: string
+}
+
+export class LinkPageSchema extends BaseModel {
+  static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
+  $columns = LinkPageSchema.$columns
+  @column()
+  declare accentColor: string | null
+  @column()
+  declare avatarUrl: string | null
+  @column()
+  declare bio: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare displayName: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare listedInDirectory: boolean
+  @column()
+  declare locale: string
+  @column.dateTime()
+  declare publishedAt: DateTime | null
+  @column.dateTime()
+  declare suspendedAt: DateTime | null
+  @column()
+  declare theme: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare userId: number
+}
+
+export class LinkPlatformSchema extends BaseModel {
+  static $columns = ['color', 'createdAt', 'domains', 'enabled', 'group', 'iconUrl', 'id', 'name', 'position', 'updatedAt', 'urlExample'] as const
+  $columns = LinkPlatformSchema.$columns
+  @column()
+  declare color: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare domains: any
+  @column()
+  declare enabled: boolean
+  @column()
+  declare group: string
+  @column()
+  declare iconUrl: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column()
+  declare position: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare urlExample: string | null
+}
+
 export class MinecraftPlayerSchema extends BaseModel {
   static $columns = ['createdAt', 'headPath', 'id', 'resolvedAt', 'textureHash', 'updatedAt', 'username', 'uuid'] as const
   $columns = MinecraftPlayerSchema.$columns

@@ -123,5 +123,34 @@
   "voteRewards": {
     "ownerOnly": "Vérifiez la propriété de ce serveur pour configurer les récompenses de vote.",
     "tokenRequired": "Le jeton Votifier est requis."
+  },
+  "linkPages": {
+    "notFound": "Page introuvable",
+    "gone": "Cette page n'est plus disponible",
+    "emailNotVerified": "Vérifie d'abord ton adresse courriel",
+    "alreadyExists": "Tu as déjà une page",
+    "suspended": "Cette page est suspendue",
+    "handle": {
+      "invalid": "Utilise 3 à 30 lettres, chiffres, - ou _, en commençant par une lettre ou un chiffre",
+      "reserved": "Ce nom est réservé",
+      "taken": "Ce nom est déjà pris",
+      "limit": "Une page ne peut pas avoir plus de 3 noms"
+    },
+    "url": {
+      "invalid": "Cette adresse n'est pas valide",
+      "protocol": "Seuls les liens https et mailto sont acceptés",
+      "host": "L'adresse doit pointer vers un nom de domaine public",
+      "shortener": "Les raccourcisseurs de liens ne sont pas acceptés",
+      "platform": "Cette adresse ne correspond pas au type de lien"
+    },
+    "unknownBlock": "Bloc inconnu",
+    "unknownItem": "Lien inconnu",
+    "unknownPlatform": "Ce type de lien n'est pas disponible",
+    "unknownServer": "Serveur introuvable",
+    "unknownImage": "Image inconnue",
+    "itemCount": "Mauvais nombre de liens pour ce bloc",
+    "titleRequired": "Un titre est requis",
+    "platformInUse": "Des liens utilisent ce type : désactive-le plutôt",
+    "platformNameTaken": "Un type de lien porte déjà ce nom"
   }
 }

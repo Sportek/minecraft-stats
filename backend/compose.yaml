@@ -43,6 +43,7 @@ services:
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY}
       - METRICS_TOKEN=${METRICS_TOKEN}
       - BOT_API_TOKEN=${BOT_API_TOKEN:-}
+      - LINK_PAGES_ENABLED=${LINK_PAGES_ENABLED:-false}
     networks:
       - sail
     logging:

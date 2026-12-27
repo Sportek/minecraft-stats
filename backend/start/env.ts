@@ -67,6 +67,9 @@ export default await Env.create(new URL('../', import.meta.url), {
   // Bearer token of the Discord bot. When unset, /bot routes answer 401.
   BOT_API_TOKEN: Env.schema.string.optional(),
 
+  // Link pages stay closed in production until this is `true`.
+  LINK_PAGES_ENABLED: Env.schema.boolean.optional(),
+
   /*
   |----------------------------------------------------------
   | Variables for configuring the limiter package

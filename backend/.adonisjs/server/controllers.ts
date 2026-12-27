@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  AccountLinkPages: () => import('#controllers/account_link_pages_controller'),
   AdminVotes: () => import('#controllers/admin_votes_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),
   Analytics: () => import('#controllers/analytics_controller'),
@@ -13,6 +14,8 @@ export const controllers = {
   Categories: () => import('#controllers/categories_controller'),
   Entitlements: () => import('#controllers/entitlements_controller'),
   Languages: () => import('#controllers/languages_controller'),
+  LinkPages: () => import('#controllers/link_pages_controller'),
+  LinkPlatforms: () => import('#controllers/link_platforms_controller'),
   Posts: () => import('#controllers/posts_controller'),
   ServerBoost: () => import('#controllers/server_boost_controller'),
   ServerCategories: () => import('#controllers/server_categories_controller'),
