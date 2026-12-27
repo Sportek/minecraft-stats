@@ -30,8 +30,9 @@ async function loadMessages(locale: string) {
   return Object.fromEntries(namespaces);
 }
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
+export default getRequestConfig(async ({ locale: explicit, requestLocale }) => {
+  // Reading `requestLocale` outside `setRequestLocale` falls back to headers(), which breaks ISR.
+  const requested = explicit ?? (await requestLocale);
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
   return {

@@ -1,0 +1,51 @@
+import type { ServerType } from "./server";
+
+export interface LinkPlatform {
+  id: number;
+  name: string;
+  iconUrl: string | null;
+  color: string;
+}
+
+export interface LinkItem {
+  id: number;
+  label: string | null;
+  url: string;
+  platform: LinkPlatform | null;
+}
+
+export interface LinkServer {
+  id: number;
+  name: string;
+  address: string;
+  port: number;
+  type: ServerType;
+  imageUrl: string | null;
+  lastPlayerCount: number | null;
+  lastStatsAt: string | null;
+}
+
+export interface LinkBlock {
+  id: number;
+  type: "section" | "link" | "card" | "server" | "icons";
+  title: string | null;
+  description: string | null;
+  imageUrl: string | null;
+  server: LinkServer | null;
+  highlighted: boolean;
+  badge: string | null;
+  items: LinkItem[];
+}
+
+export interface LinkPage {
+  handle: string;
+  displayName: string;
+  bio: string | null;
+  avatarUrl: string | null;
+  locale: string;
+  theme: "auto" | "light" | "dark";
+  accentColor: string | null;
+  createdAt: string;
+  updatedAt: string;
+  blocks: LinkBlock[];
+}

@@ -1,7 +1,20 @@
 import createMiddleware from "next-intl/middleware";
+import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
-export default createMiddleware(routing);
+const handleI18n = createMiddleware(routing);
+
+const UPPERCASE_LINK_PAGE = /^((?:\/(?:fr|en|es))?\/(?:@|%40))([^/]*[A-Z][^/]*)$/;
+
+export default function proxy(request: NextRequest) {
+  const linkPage = UPPERCASE_LINK_PAGE.exec(request.nextUrl.pathname);
+  if (linkPage) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${linkPage[1]}${linkPage[2].toLowerCase()}`;
+    return NextResponse.redirect(url, 308);
+  }
+  return handleI18n(request);
+}
 
 export const config = {
   // Skip API routes, Next internals, and real asset files. We exclude only known

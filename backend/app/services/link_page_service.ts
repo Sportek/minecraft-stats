@@ -6,6 +6,7 @@ import LinkPage from '#models/link_page'
 import LinkPlatform from '#models/link_platform'
 import Server from '#models/server'
 import type User from '#models/user'
+import FrontendCacheService from '#services/frontend_cache_service'
 import ImageStorageService from '#services/image_storage_service'
 import { checkLinkUrl } from '#utils/link_url'
 import type { LinkBlockInput } from '#validators/link_page'
@@ -73,6 +74,7 @@ export default class LinkPageService {
         { client: trx }
       )
     })
+    await FrontendCacheService.revalidateLinkPages([data.handle])
   }
 
   static async update(page: LinkPage, { handle, published, ...fields }: PageFields) {
@@ -85,6 +87,7 @@ export default class LinkPageService {
       page.publishedAt = published ? (page.publishedAt ?? DateTime.now()) : null
     }
     await page.save()
+    await this.revalidate(page)
 
     if (previousAvatar && previousAvatar !== page.avatarUrl) {
       await this.deleteUnusedImages(page, [previousAvatar])
@@ -97,7 +100,9 @@ export default class LinkPageService {
 
     const blocks = await LinkBlock.query().where('link_page_id', page.id)
     const images = [page.avatarUrl, ...blocks.map((block) => block.imageUrl)]
+    const handles = await this.handlesOf(page)
     await page.delete()
+    await FrontendCacheService.revalidateLinkPages(handles)
     await Promise.all(
       images.filter((url) => url !== null).map((url) => ImageStorageService.deletePublicAsset(url))
     )
@@ -137,6 +142,7 @@ export default class LinkPageService {
       page.updatedAt = DateTime.now()
       await page.save()
     })
+    await this.revalidate(page)
 
     await this.deleteUnusedImages(page, previousImages)
   }
@@ -198,7 +204,7 @@ export default class LinkPageService {
             type: block.server.type,
             imageUrl: block.server.imageUrl,
             lastPlayerCount: block.server.lastPlayerCount,
-            lastOnlineAt: block.server.lastOnlineAt,
+            lastStatsAt: block.server.lastStatsAt,
           }
         : null,
       visible: block.visible,
@@ -230,6 +236,15 @@ export default class LinkPageService {
           items.whereNull('archived_at').orderBy('position').preload('platform')
         )
     )
+  }
+
+  private static async handlesOf(page: LinkPage): Promise<string[]> {
+    const handles = await LinkHandle.query().where('link_page_id', page.id)
+    return handles.map((owned) => owned.handle)
+  }
+
+  private static async revalidate(page: LinkPage) {
+    await FrontendCacheService.revalidateLinkPages(await this.handlesOf(page))
   }
 
   private static async assertHandleAvailable(handle: string, pageId?: number) {

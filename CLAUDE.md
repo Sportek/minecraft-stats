@@ -106,7 +106,9 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   (`link_items`), all writes going through `LinkPageService`. Blocks and items are archived, never
   deleted, so their ids keep their click history. Link types (`link_platforms`) are admin data, not
   code. Every user-supplied URL goes through `checkLinkUrl`. Closed in production unless
-  `LINK_PAGES_ENABLED=true`.
+  `LINK_PAGES_ENABLED=true`. Frontend: `app/[locale]/(links)/`, outside the site chrome and
+  trackers of `(pages)/`; `/@handle` is a rewrite in `next.config.mjs`. Keep its `not-found.tsx` a
+  client component (a server `getTranslations` there turns the ISR page into a 500).
 - **Response cache (Redis)**: `GET /servers/:id` (60 s) and `GET /servers` (5 min) are cached;
   `Server` model hooks (`afterSave`/`afterCreate`/`afterDelete`) purge them, so any write path is
   covered. `server_stats` has a composite PK `(server_id, created_at)` and no `id` column.
