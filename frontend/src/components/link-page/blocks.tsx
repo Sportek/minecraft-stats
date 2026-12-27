@@ -1,10 +1,9 @@
 import { PlatformIcon } from "@/components/link-page/platform-icon";
-import { ServerBlock } from "@/components/link-page/server-block";
 import { buttonVariants } from "@/components/ui/button";
 import { resolveAssetUrl } from "@/lib/domain";
 import { itemName } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
-import type { LinkBlock, LinkItem } from "@/types/link-page";
+import type { LinkBlock, LinkItem, LinkServer } from "@/types/link-page";
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -109,7 +108,12 @@ function IconsBlock({ block }: Readonly<{ block: LinkBlock }>) {
   );
 }
 
-export function Block({ block }: Readonly<{ block: LinkBlock }>) {
+type ServerRenderer = React.ComponentType<{ block: LinkBlock; server: LinkServer }>;
+
+export function Block({
+  block,
+  serverBlock: ServerBlock,
+}: Readonly<{ block: LinkBlock; serverBlock: ServerRenderer }>) {
   if (block.type === "section") return <SectionBlock block={block} />;
   if (block.type === "card") return <CardBlock block={block} />;
   if (block.type === "icons") return <IconsBlock block={block} />;

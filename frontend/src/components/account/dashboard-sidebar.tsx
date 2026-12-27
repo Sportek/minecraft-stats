@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { getLinkPlatforms } from "@/http/link-editor";
+import useSWR from "swr";
 
 interface NavItem {
   href: string;
@@ -23,6 +25,11 @@ const BASE_ITEMS: NavItem[] = [
     href: "/account/add-server",
     key: "addServer",
     icon: "material-symbols:add-rounded",
+  },
+  {
+    href: "/account/links",
+    key: "linkPage",
+    icon: "material-symbols:link-rounded",
   },
   {
     href: "/account/api-tokens",
@@ -80,6 +87,11 @@ const ADMIN_ITEMS: NavItem[] = [
     icon: "material-symbols:ad-group-outline",
   },
   {
+    href: "/admin/link-platforms",
+    key: "linkPlatforms",
+    icon: "material-symbols:category-outline",
+  },
+  {
     href: "/admin/webhooks",
     key: "webhooks",
     icon: "material-symbols:webhook",
@@ -100,7 +112,9 @@ const DashboardSidebar = () => {
   const t = useTranslations("Account");
   const pathname = usePathname();
   const { user } = useAuth();
-  const items = buildItems(user?.role);
+  // The API answers 404 while link pages are closed (production, until launch).
+  const { data: platforms } = useSWR("link-platforms", getLinkPlatforms, { shouldRetryOnError: false });
+  const items = buildItems(user?.role).filter((item) => item.href !== "/account/links" || platforms);
 
   return (
     <>

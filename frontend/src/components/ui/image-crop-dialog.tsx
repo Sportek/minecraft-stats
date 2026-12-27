@@ -23,6 +23,7 @@ interface ImageCropDialogProps {
   file: File | null;
   title: string;
   description?: string;
+  aspect?: number;
   onCancel: () => void;
   onConfirm: (cropped: File) => Promise<void>;
 }
@@ -34,6 +35,7 @@ const ImageCropContent = ({
   file,
   title,
   description,
+  aspect = 1,
   onCancel,
   onConfirm,
 }: Omit<ImageCropDialogProps, "file"> & { file: File }) => {
@@ -75,7 +77,7 @@ const ImageCropContent = ({
             zoom={zoom}
             minZoom={MIN_ZOOM}
             maxZoom={MAX_ZOOM}
-            aspect={1}
+            aspect={aspect}
             restrictPosition={false}
             showGrid={false}
             onCropChange={setCrop}

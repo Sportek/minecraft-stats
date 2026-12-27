@@ -323,11 +323,7 @@ router
       ])
     router
       .get('link-platforms', '#controllers/link_platforms_controller.index')
-      .use([
-        middleware.linkPagesEnabled(),
-        throttleLight('linkPlatforms.index', 60),
-        PUBLIC_PAGINATE,
-      ])
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPlatforms.index', 60), NO_STORE])
 
     router
       .group(() => {

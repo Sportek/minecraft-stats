@@ -37,6 +37,28 @@ export interface LinkBlock {
   items: LinkItem[];
 }
 
+export interface LinkPlatformType extends LinkPlatform {
+  group: "video" | "social" | "other";
+  domains: string[];
+  urlExample: string | null;
+  position: number;
+  enabled: boolean;
+}
+
+export interface OwnedLinkBlock extends LinkBlock {
+  visible: boolean;
+  serverId: number | null;
+}
+
+export interface OwnedLinkPage extends Omit<LinkPage, "blocks"> {
+  id: number;
+  previousHandles: string[];
+  listedInDirectory: boolean;
+  publishedAt: string | null;
+  suspendedAt: string | null;
+  blocks: OwnedLinkBlock[];
+}
+
 export interface LinkPage {
   handle: string;
   displayName: string;
