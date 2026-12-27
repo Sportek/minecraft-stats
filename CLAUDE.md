@@ -102,6 +102,11 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   every `Server` model read (find/query/count/paginate/relation preloads) via hooks on the model;
   owner/admin/duplicate-detection reads opt in with `.apply((scopes) => scopes.withHidden())`.
   Raw SQL (`db.from('servers')`) bypasses the hooks — filter `hidden_at IS NULL` yourself.
+- **Link pages** (`/@handle`): a page is a list of blocks (`link_blocks`) holding items
+  (`link_items`), all writes going through `LinkPageService`. Blocks and items are archived, never
+  deleted, so their ids keep their click history. Link types (`link_platforms`) are admin data, not
+  code. Every user-supplied URL goes through `checkLinkUrl`. Closed in production unless
+  `LINK_PAGES_ENABLED=true`.
 - **Response cache (Redis)**: `GET /servers/:id` (60 s) and `GET /servers` (5 min) are cached;
   `Server` model hooks (`afterSave`/`afterCreate`/`afterDelete`) purge them, so any write path is
   covered. `server_stats` has a composite PK `(server_id, created_at)` and no `id` column.
