@@ -3,7 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useEffect } from "react";
 
-// An HTTP redirect from the cached page would drop `?src=`, which links under old videos rely on.
+// Client-side redirect: the cached page can't see `?src=`, and a renamed page must keep it.
 export function CanonicalHandleRedirect({ handle }: Readonly<{ handle: string }>) {
   const router = useRouter();
 
