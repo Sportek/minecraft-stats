@@ -18,6 +18,10 @@ export type LinkPlatformGroup = (typeof LINK_PLATFORM_GROUPS)[number]
 export const MAX_BLOCKS_PER_PAGE = 50
 export const MAX_HANDLES_PER_PAGE = 3
 
+// Below this a page stays out of search results and the directory: empty pages would hurt the site.
+export const INDEXABLE_MIN_AGE_DAYS = 7
+export const INDEXABLE_MIN_LINKS = 3
+
 export const HANDLE_PATTERN = /^[a-z0-9][a-z0-9_-]{2,29}$/
 
 // Compared without `-` and `_`, so `mine_craft` is reserved too.

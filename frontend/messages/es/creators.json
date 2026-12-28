@@ -1,0 +1,58 @@
+{
+  "directory": {
+    "metaTitle": "Creadores de Minecraft",
+    "metaDescription": "Descubre creadores de Minecraft: sus canales, sus comunidades y los servidores en los que juegan.",
+    "title": "Creadores de Minecraft",
+    "intro": "Las páginas de enlaces de los creadores de la comunidad.",
+    "createYours": "Crea tu página",
+    "allPlatforms": "Todas las plataformas",
+    "allLanguages": "Todos los idiomas",
+    "empty": "Todavía no hay creadores que mostrar."
+  },
+  "links": {
+    "metaTitle": "Linktree de Minecraft gratis",
+    "metaDescription": "Crea tu página de enlaces de Minecraft gratis: YouTube, Twitch, Discord, tu servidor con jugadores en directo y estadísticas de clics.",
+    "title": "Tu página de enlaces de Minecraft",
+    "intro": "Todos tus enlaces en un solo sitio, con tu servidor en directo. Gratis y abierto a todos.",
+    "claimLabel": "Elige tu dirección",
+    "claim": "Crear mi página",
+    "examples": "Páginas de creadores",
+    "allCreators": "Ver todos los creadores",
+    "faqTitle": "Preguntas frecuentes",
+    "features": {
+      "blocks": {
+        "title": "Bloques a tu gusto",
+        "text": "Secciones, enlaces, tarjetas con imagen e iconos sociales, en el orden que quieras."
+      },
+      "server": {
+        "title": "Tu servidor en directo",
+        "text": "Jugadores conectados, copiar la dirección y votar, en tu propia página."
+      },
+      "stats": {
+        "title": "Tus estadísticas",
+        "text": "Añade ?src= a tu enlace para saber de dónde vienen las visitas y los clics."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "¿Es gratis?",
+        "answer": "Sí. La página es gratuita y sin anuncios."
+      },
+      "who": {
+        "question": "¿Quién puede crear una?",
+        "answer": "Cualquier cuenta con el correo verificado, seas creador, jugador o servidor."
+      },
+      "tracking": {
+        "question": "¿Se rastrea a mis visitantes?",
+        "answer": "No. Solo se guardan contadores diarios, sin cookies ni direcciones IP."
+      },
+      "indexing": {
+        "question": "¿Cuándo aparece mi página en Google?",
+        "answer": "Cuando tiene avatar, biografía, al menos 3 enlaces y 7 días de antigüedad."
+      }
+    }
+  },
+  "server": {
+    "title": "Creadores que destacan este servidor"
+  }
+}

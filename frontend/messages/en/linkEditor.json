@@ -109,7 +109,7 @@
     "published": "Page published",
     "publishedHint": "When off, nobody can see it.",
     "listed": "Show in the directory",
-    "listedHint": "The public list of creators, coming soon.",
+    "listedHint": "The public creator directory. It takes an avatar, a bio, 3 links and a page at least 7 days old.",
     "delete": "Delete my page",
     "deleteHint": "Deletes the page and its images, and frees its addresses.",
     "deleteConfirm": "Permanently delete your link page?"

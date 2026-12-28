@@ -109,7 +109,7 @@
     "published": "Página publicada",
     "publishedHint": "Si está desactivada, nadie puede verla.",
     "listed": "Aparecer en el directorio",
-    "listedHint": "La lista pública de creadores, próximamente.",
+    "listedHint": "El directorio público de creadores. Hace falta un avatar, una biografía, 3 enlaces y 7 días de antigüedad.",
     "delete": "Eliminar mi página",
     "deleteHint": "Elimina la página y sus imágenes, y libera sus direcciones.",
     "deleteConfirm": "¿Eliminar definitivamente tu página de enlaces?"

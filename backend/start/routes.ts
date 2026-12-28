@@ -311,6 +311,9 @@ router
 
     // Link pages (public page, owner editor, link types)
     router
+      .get('link-pages', '#controllers/link_pages_controller.index')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.index', 300), NO_STORE])
+    router
       .get('link-pages/:handle', '#controllers/link_pages_controller.show')
       .use([middleware.linkPagesEnabled(), throttleLight('linkPages.show', 300), NO_STORE])
     router

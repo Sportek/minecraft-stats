@@ -1,4 +1,5 @@
 import UmamiScript from "@/components/umami-script";
+import { areLinkPagesOpen } from "@/http/link-page";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { setRequestLocale } from "next-intl/server";
 import ClientLayout from "../client-layout";
@@ -24,7 +25,7 @@ export default async function PagesLayout({
       <link rel="preconnect" href="https://cloud.umami.is" crossOrigin="" />
       <link rel="dns-prefetch" href="https://scripts.clarity.ms" />
       <UmamiScript />
-      <ClientLayout>{children}</ClientLayout>
+      <ClientLayout linkPages={await areLinkPagesOpen()}>{children}</ClientLayout>
     </>
   );
 }

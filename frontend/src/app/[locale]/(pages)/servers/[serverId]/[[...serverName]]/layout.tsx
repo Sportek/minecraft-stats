@@ -1,4 +1,5 @@
 import { HttpError } from "@/app/_cheatcode";
+import { ServerCreators } from "@/components/creators/server-creators";
 import { getServer } from "@/http/server";
 import { getLastStat } from "@/utils/stats";
 import { Metadata } from "next";
@@ -166,7 +167,12 @@ const Layout = async ({
     }
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {canonicalPath && <ServerCreators serverId={Number(serverId)} />}
+    </>
+  );
 };
 
 export default Layout;

@@ -18,8 +18,10 @@ import { ZodLocaleConfig } from "@/components/zod-locale-config";
 
 export default function ClientLayout({
   children,
+  linkPages,
 }: Readonly<{
   children: React.ReactNode;
+  linkPages: boolean;
 }>) {
   return (
     <SWRConfig
@@ -42,7 +44,7 @@ export default function ClientLayout({
                   <RestrictedWidthLayout className="flex-1 flex flex-col">{children}</RestrictedWidthLayout>
                   <Metrics />
                 </div>
-                <Footer />
+                <Footer linkPages={linkPages} />
                 <AnalyticsTracker />
                 <ConsentBanner />
               </FavoriteProvider>

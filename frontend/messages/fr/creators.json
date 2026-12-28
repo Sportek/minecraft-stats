@@ -1,0 +1,58 @@
+{
+  "directory": {
+    "metaTitle": "Créateurs Minecraft",
+    "metaDescription": "Découvre les créateurs Minecraft : leurs chaînes, leurs communautés et les serveurs où ils jouent.",
+    "title": "Créateurs Minecraft",
+    "intro": "Les pages de liens des créateurs de la communauté.",
+    "createYours": "Crée ta page",
+    "allPlatforms": "Toutes les plateformes",
+    "allLanguages": "Toutes les langues",
+    "empty": "Aucun créateur à afficher pour l’instant."
+  },
+  "links": {
+    "metaTitle": "Linktree Minecraft gratuit",
+    "metaDescription": "Crée ta page de liens Minecraft gratuite : YouTube, Twitch, Discord, ton serveur avec les joueurs en direct et les statistiques de clics.",
+    "title": "Ta page de liens Minecraft",
+    "intro": "Tous tes liens au même endroit, avec ton serveur en direct. Gratuit et ouvert à tout le monde.",
+    "claimLabel": "Choisis ton adresse",
+    "claim": "Créer ma page",
+    "examples": "Des pages de créateurs",
+    "allCreators": "Voir tous les créateurs",
+    "faqTitle": "Questions fréquentes",
+    "features": {
+      "blocks": {
+        "title": "Des blocs au choix",
+        "text": "Catégories, liens, cartes avec image et icônes sociales, dans l’ordre que tu veux."
+      },
+      "server": {
+        "title": "Ton serveur en direct",
+        "text": "Joueurs en ligne, copie de l’adresse et vote, directement sur ta page."
+      },
+      "stats": {
+        "title": "Tes statistiques",
+        "text": "Ajoute ?src= à ton lien pour savoir d’où viennent tes visites et tes clics."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "C’est gratuit ?",
+        "answer": "Oui. La page est gratuite, sans publicité."
+      },
+      "who": {
+        "question": "Qui peut en créer une ?",
+        "answer": "Tout compte avec une adresse courriel vérifiée, que tu sois créateur, joueur ou serveur."
+      },
+      "tracking": {
+        "question": "Est-ce que mes visiteurs sont suivis ?",
+        "answer": "Non. Seuls des compteurs par jour sont gardés, sans témoin ni adresse IP."
+      },
+      "indexing": {
+        "question": "Quand ma page apparaît sur Google ?",
+        "answer": "Quand elle a un avatar, une bio, au moins 3 liens et 7 jours d’existence."
+      }
+    }
+  },
+  "server": {
+    "title": "Créateurs qui mettent ce serveur de l’avant"
+  }
+}
