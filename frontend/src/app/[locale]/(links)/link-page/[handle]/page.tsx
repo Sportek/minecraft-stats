@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/dark-mode/provider";
 import { Block } from "@/components/link-page/blocks";
 import { CanonicalHandleRedirect } from "@/components/link-page/canonical-handle-redirect";
 import { LinkTracker } from "@/components/link-page/link-tracker";
+import { ReportButton } from "@/components/link-page/report-button";
 import { ShareButton } from "@/components/link-page/share-button";
 import { PageHeader } from "@/components/link-page/page-header";
 import { ServerBlock } from "@/components/link-page/server-block";
@@ -98,9 +99,12 @@ export default async function LinkPagePage({ params }: Props) {
               <Image src={BRAND_LOGO} alt="" width={16} height={16} />
               {t("createYours")}
             </Link>
-            <Link href="/privacy" className="hover:underline">
-              {t("privacy")}
-            </Link>
+            <div className="flex gap-4">
+              <Link href="/privacy" className="hover:underline">
+                {t("privacy")}
+              </Link>
+              <ReportButton handle={page.handle} />
+            </div>
           </footer>
         </main>
       </div>

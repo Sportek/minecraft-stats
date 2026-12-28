@@ -1,9 +1,12 @@
+import type LinkPage from '#models/link_page'
+import type LinkPageReport from '#models/link_page_report'
 import type Server from '#models/server'
 import type ServerOwnershipClaim from '#models/server_ownership_claim'
 import type ServerReport from '#models/server_report'
 import type User from '#models/user'
 import type Webhook from '#models/webhook'
 import env from '#start/env'
+import type { LinkReportReason } from '../constants/link_report.js'
 import type { ReportReason } from '../constants/server_report.js'
 import type { WebhookEvent } from '../constants/webhook.js'
 
@@ -33,10 +36,19 @@ const REPORT_REASON_LABELS: Record<ReportReason, string> = {
   other: 'Autre',
 }
 
+const LINK_REPORT_REASON_LABELS: Record<LinkReportReason, string> = {
+  phishing: 'Hameçonnage ou arnaque',
+  impersonation: 'Usurpation d’identité',
+  inappropriate_content: 'Contenu inapproprié',
+  other: 'Autre',
+  unsafe_link: 'Lien dangereux détecté, page suspendue',
+}
+
 const EVENT_LABELS: Record<WebhookEvent, string> = {
   'ownership_claim.created': 'Demandes de propriété',
   'server.submitted': 'Serveurs à modérer',
   'server_report.created': 'Signalements',
+  'link_page_report.created': 'Signalements de pages de liens',
 }
 
 const DEFAULT_PORT = 25565
@@ -152,6 +164,21 @@ export function serverReportMessage(
       },
     ],
     thumbnail: serverThumbnail(server),
+    footer: footer('Signalements'),
+  }
+}
+
+export function linkPageReportMessage(report: LinkPageReport, page: LinkPage): DiscordEmbed {
+  const adminLink = siteUrl('/admin/link-pages')
+  return {
+    title: truncate(`🚩 Page de liens · ${page.displayName}`, 256),
+    url: adminLink,
+    color: COLORS.report,
+    description: lines(
+      `**${LINK_REPORT_REASON_LABELS[report.reason]}**`,
+      report.details && `\n${quote(report.details)}`,
+      adminLink && `\n${link('Traiter le signalement', adminLink)}`
+    ),
     footer: footer('Signalements'),
   }
 }

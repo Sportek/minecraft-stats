@@ -69,6 +69,8 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   // Link pages stay closed in production until this is `true`.
   LINK_PAGES_ENABLED: Env.schema.boolean.optional(),
+  // Without it, links are saved without being checked against Google Web Risk.
+  WEB_RISK_API_KEY: Env.schema.string.optional(),
   // Both set: saving a page purges it from the frontend cache right away.
   FRONTEND_INTERNAL_URL: Env.schema.string.optional(),
   REVALIDATE_TOKEN: Env.schema.string.optional(),

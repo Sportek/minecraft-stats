@@ -114,6 +114,8 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   Views and clicks are daily counters only (`link_page_daily`, `link_click_daily`), written by `LinkStatsService`:
   no cookie, no row per visitor, IP never stored. `LinkTracker` finds buttons through the `data-block` /
   `data-item` attributes, so keep them on any new block.
+  Moderation: `LinkModerationService` handles visitor reports, suspension and the nightly Web Risk recheck;
+  `WebRiskService` does nothing without `WEB_RISK_API_KEY`.
 - **Response cache (Redis)**: `GET /servers/:id` (60 s) and `GET /servers` (5 min) are cached;
   `Server` model hooks (`afterSave`/`afterCreate`/`afterDelete`) purge them, so any write path is
   covered. `server_stats` has a composite PK `(server_id, created_at)` and no `id` column.

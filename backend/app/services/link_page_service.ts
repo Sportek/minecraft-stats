@@ -8,6 +8,7 @@ import Server from '#models/server'
 import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
 import ImageStorageService from '#services/image_storage_service'
+import WebRiskService from '#services/web_risk_service'
 import { checkLinkUrl } from '#utils/link_url'
 import type { LinkBlockInput } from '#validators/link_page'
 import db from '@adonisjs/lucid/services/db'
@@ -119,6 +120,7 @@ export default class LinkPageService {
       .preload('items', (items) => items.whereNull('archived_at'))
     const blocksById = new Map(existing.map((block) => [block.id, block]))
     const prepared = await this.prepareBlocks(page, inputs, blocksById)
+    await this.assertSafeUrls(prepared)
     const previousImages = existing.map((block) => block.imageUrl)
 
     await db.transaction(async (trx) => {
@@ -366,6 +368,22 @@ export default class LinkPageService {
     }
 
     return prepared
+  }
+
+  // Only what changed: the links already on the page are checked again every night.
+  private static async assertSafeUrls(
+    prepared: { items: { item: LinkItem; attributes: { url: string } }[] }[]
+  ) {
+    const changed = prepared.flatMap(({ items }, index) =>
+      items.flatMap(({ item, attributes }, itemIndex) =>
+        item.url === attributes.url
+          ? []
+          : [{ url: attributes.url, field: `blocks.${index}.items.${itemIndex}.url` }]
+      )
+    )
+    const unsafe = await WebRiskService.unsafeAmong(changed.map((link) => link.url))
+    const rejected = changed.find((link) => unsafe.has(link.url))
+    if (rejected) throw new LinkPageException(422, 'url.unsafe', rejected.field)
   }
 
   private static async saveItems(

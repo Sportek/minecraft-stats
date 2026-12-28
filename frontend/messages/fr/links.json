@@ -14,5 +14,22 @@
     "title": "Page introuvable",
     "description": "Cette page n'existe pas ou n'est plus disponible.",
     "backHome": "Aller à Minecraft Stats"
+  },
+  "report": {
+    "button": "Signaler",
+    "title": "Signaler cette page",
+    "description": "Le signalement part à l’équipe de Minecraft Stats, pas à la personne qui a créé la page.",
+    "reasonLabel": "Motif",
+    "reasons": {
+      "phishing": "Arnaque ou hameçonnage",
+      "impersonation": "Usurpation d’identité",
+      "inappropriate_content": "Contenu inapproprié",
+      "other": "Autre"
+    },
+    "detailsLabel": "Détails (facultatif)",
+    "submit": "Envoyer",
+    "sentTitle": "Signalement envoyé",
+    "sentBody": "Merci, l’équipe va regarder ça.",
+    "error": "Le signalement n’a pas pu être envoyé."
   }
 }

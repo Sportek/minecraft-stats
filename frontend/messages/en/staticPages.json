@@ -119,6 +119,10 @@
       "title": "8. Jurisdiction and Governing Law",
       "body": "These Terms are governed by the laws of Quebec. In the event of a dispute, and after an attempt at amicable resolution, the courts of Montreal (Quebec) shall have sole jurisdiction."
     },
+    "linkPages": {
+      "title": "12. Link pages",
+      "body": "Link pages must not lead to illegal, deceptive or dangerous content (phishing, malware, impersonation). We may suspend a page that breaks these rules without notice, and anyone can report it."
+    },
     "amendments": {
       "title": "9. Amendments to the Terms",
       "body": "Gabriel Landry reserves the right to modify these Terms at any time. Users will be informed of any change through a notification on the website. Continued use of the website after notification of the changes constitutes acceptance of the new Terms."
@@ -142,7 +146,7 @@
     },
     "eyebrow": "Legal",
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: December 22, 2026",
+    "lastUpdated": "Last updated: December 28, 2026",
     "overview": {
       "title": "Overview",
       "body": "Minecraft Stats is a free, open-source platform for tracking Minecraft server statistics. We try to collect as little personal data as possible and to be transparent about what we do collect. This policy explains what data we process, why, and the rights you have over it. It complements our <link>Terms of Service</link>."
@@ -188,12 +192,14 @@
       "retentionBody": "Individual page-view records are automatically deleted after 90 days. Only aggregated, anonymized statistics (such as daily page counts) are kept beyond that period."
     },
     "linkPages": {
-      "title": "Link pages",
+      "title": "12. Link pages",
       "intro": "Public link pages (minecraft-stats.com/@name) measure their views and clicks, so that the person who created the page knows where visitors come from.",
       "countedTitle": "What is counted",
       "countedBody": "A view when the page stays visible for one second, and a click when a button is used. With each count: the word placed after ?src= in the address, the country provided by our network host (Cloudflare) and the type of device (mobile, tablet or computer).",
       "identityTitle": "What is not kept",
       "identityBody": "No cookie, no identifier on your device and no row per visitor. Your IP address and browser are used to compute an encrypted fingerprint, kept for 30 minutes so the same action is not counted twice, then erased. The IP address is never stored.",
+      "safetyTitle": "Safety",
+      "safetyBody": "Addresses placed on a page are checked with the Google Web Risk service, when saved and then every night: only the addresses are sent to Google. A report stores the reason and the text entered, without an account or IP address; Cloudflare Turnstile checks that it does not come from a robot.",
       "sharingTitle": "Who sees the figures",
       "sharingBody": "The person who created the page only sees daily totals. These totals are kept as long as the page exists and are deleted with it."
     },

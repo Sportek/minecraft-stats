@@ -1,6 +1,7 @@
 import Server from '#models/server'
 import { snapshotTrafficDay } from '#services/analytics_counters'
 import BoostDetectionService from '#services/boost_detection_service'
+import LinkModerationService from '#services/link_moderation_service'
 import ServerPingService, { type ServerStatRow } from '#services/server_ping_service'
 import StatsService from '#services/stat_service'
 import VoteService from '#services/vote_service'
@@ -426,3 +427,10 @@ scheduler
     )
   })
   .dailyAt('03:30')
+
+scheduler
+  .call(async () => {
+    const suspended = await LinkModerationService.recheckLinks()
+    logger.info(`SCHEDULER: link pages checked against Web Risk, ${suspended} suspended`)
+  })
+  .dailyAt('04:15')

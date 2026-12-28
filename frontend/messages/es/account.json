@@ -9,13 +9,14 @@
     "analytics": "Estadísticas de tráfico",
     "users": "Usuarios",
     "advertisements": "Anuncios",
-    "ownershipClaims": "Solicitudes de propiedad",
+    "ownershipClaims": "Reclamaciones",
     "boostReports": "Conectados sospechosos",
     "voteReports": "Votos sospechosos",
-    "serversPending": "Moderación de servidores",
+    "serversPending": "Moderación",
     "webhooks": "Webhooks",
     "linkPage": "Mi página de enlaces",
-    "linkStats": "Estadísticas de enlaces",
+    "linkPages": "Páginas reportadas",
+    "linkStats": "Datos de enlaces",
     "linkPlatforms": "Tipos de enlace"
   },
   "common": {
