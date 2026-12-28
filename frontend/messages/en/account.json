@@ -10,14 +10,22 @@
     "users": "Users",
     "advertisements": "Advertisements",
     "ownershipClaims": "Ownership claims",
-    "boostReports": "Suspicious player counts",
+    "boostReports": "Suspected boosts",
     "voteReports": "Suspicious votes",
     "serversPending": "Server moderation",
     "webhooks": "Webhooks",
     "linkPage": "My link page",
     "linkPages": "Reported pages",
     "linkStats": "Link statistics",
-    "linkPlatforms": "Link types"
+    "linkPlatforms": "Link types",
+    "groups": {
+      "account": "My account",
+      "servers": "My servers",
+      "links": "My links",
+      "moderation": "Moderation",
+      "content": "Content",
+      "administration": "Administration"
+    }
   },
   "common": {
     "loading": "Loading...",

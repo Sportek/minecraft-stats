@@ -17,7 +17,15 @@
     "linkPage": "Ma page de liens",
     "linkPages": "Pages signalées",
     "linkStats": "Stats des liens",
-    "linkPlatforms": "Types de liens"
+    "linkPlatforms": "Types de liens",
+    "groups": {
+      "account": "Mon compte",
+      "servers": "Mes serveurs",
+      "links": "Mes liens",
+      "moderation": "Modération",
+      "content": "Contenu",
+      "administration": "Administration"
+    }
   },
   "common": {
     "loading": "Chargement…",

@@ -10,14 +10,22 @@
     "users": "Usuarios",
     "advertisements": "Anuncios",
     "ownershipClaims": "Reclamaciones",
-    "boostReports": "Conectados sospechosos",
+    "boostReports": "Boost sospechoso",
     "voteReports": "Votos sospechosos",
     "serversPending": "Moderación",
     "webhooks": "Webhooks",
     "linkPage": "Mi página de enlaces",
     "linkPages": "Páginas reportadas",
     "linkStats": "Datos de enlaces",
-    "linkPlatforms": "Tipos de enlace"
+    "linkPlatforms": "Tipos de enlace",
+    "groups": {
+      "account": "Mi cuenta",
+      "servers": "Mis servidores",
+      "links": "Mis enlaces",
+      "moderation": "Moderación",
+      "content": "Contenido",
+      "administration": "Administración"
+    }
   },
   "common": {
     "loading": "Cargando…",
