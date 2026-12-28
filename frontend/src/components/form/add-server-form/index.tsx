@@ -4,6 +4,7 @@ import Loader from "@/components/loader";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { LanguageFlag } from "@/components/ui/language-flag";
 import { FancyMultiSelect } from "@/components/ui/multi-select";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
@@ -290,7 +291,8 @@ const AddServerForm: FC<AddServerFormProps> = ({ className, ...props }) => {
                       title={t("serverForm.selectLanguages")}
                       elements={languages.map((language) => ({
                         value: language.code,
-                        label: `${language.flag} ${language.name}`
+                        label: language.name,
+                        icon: <LanguageFlag code={language.code} />
                       }))}
                       onSelectionChange={handleLanguageSelectionChange}
                       className="border border-input bg-background"

@@ -5,6 +5,7 @@ import ServerCard from "@/components/serveur/card";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { LanguageFlag } from "@/components/ui/language-flag";
 import { FancyMultiSelect } from "@/components/ui/fancy-multi-select";
 import { Pagination } from "@/components/ui/pagination";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -62,7 +63,10 @@ const ServerCardsSection = () => {
             />
             <FancyMultiSelect
               compact
-              options={f.languages?.map((lang) => ({ id: lang.id, name: lang.name, flag: lang.flag })) ?? []}
+              options={
+                f.languages?.map((lang) => ({ id: lang.id, name: lang.name, icon: <LanguageFlag code={lang.code} /> })) ??
+                []
+              }
               selectedIds={f.selectedLanguages}
               onChange={f.updateLanguages}
               placeholder={t("browse.languages")}
