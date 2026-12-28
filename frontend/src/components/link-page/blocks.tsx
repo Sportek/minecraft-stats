@@ -32,6 +32,7 @@ function SingleLinkBlock({ block, item }: Readonly<{ block: LinkBlock; item: Lin
     <a
       href={item.url}
       rel={EXTERNAL_REL}
+      data-item={item.id}
       className={cn(frame(block), "flex items-center gap-3.5 px-3.5 py-3 transition-colors hover:border-accent")}
     >
       {block.imageUrl ? (
@@ -84,6 +85,7 @@ function CardBlock({ block }: Readonly<{ block: LinkBlock }>) {
                 key={item.id}
                 href={item.url}
                 rel={EXTERNAL_REL}
+                data-item={item.id}
                 className={buttonVariants({ variant: index === 0 ? "secondary" : "outline", size: "lg" })}
               >
                 {itemName(item)}
@@ -100,7 +102,13 @@ function IconsBlock({ block }: Readonly<{ block: LinkBlock }>) {
   return (
     <div className="flex flex-wrap justify-center gap-2.5">
       {block.items.map((item) => (
-        <a key={item.id} href={item.url} rel={EXTERNAL_REL} aria-label={itemName(item)}>
+        <a
+          key={item.id}
+          href={item.url}
+          rel={EXTERNAL_REL}
+          data-item={item.id}
+          aria-label={itemName(item)}
+        >
           <PlatformIcon item={item} className="size-11" />
         </a>
       ))}
@@ -110,7 +118,7 @@ function IconsBlock({ block }: Readonly<{ block: LinkBlock }>) {
 
 type ServerRenderer = React.ComponentType<{ block: LinkBlock; server: LinkServer }>;
 
-export function Block({
+function BlockContent({
   block,
   serverBlock: ServerBlock,
 }: Readonly<{ block: LinkBlock; serverBlock: ServerRenderer }>) {
@@ -121,4 +129,13 @@ export function Block({
     return block.server && <ServerBlock block={block} server={block.server} />;
   }
   return <SingleLinkBlock block={block} item={block.items[0]} />;
+}
+
+export function Block(props: Readonly<{ block: LinkBlock; serverBlock: ServerRenderer }>) {
+  if (props.block.type === "server" && !props.block.server) return null;
+  return (
+    <div data-block={props.block.id}>
+      <BlockContent {...props} />
+    </div>
+  );
 }

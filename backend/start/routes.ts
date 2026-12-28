@@ -314,6 +314,9 @@ router
       .get('link-pages/:handle', '#controllers/link_pages_controller.show')
       .use([middleware.linkPagesEnabled(), throttleLight('linkPages.show', 300), NO_STORE])
     router
+      .post('link-pages/:handle/events', '#controllers/link_pages_controller.recordEvent')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.events', 120), NO_STORE])
+    router
       .get('link-handles/:handle', '#controllers/link_pages_controller.checkHandle')
       .use([
         middleware.linkPagesEnabled(),
@@ -330,6 +333,9 @@ router
         router
           .get('/', '#controllers/account_link_pages_controller.show')
           .use(throttleLight('account.linkPage.show', 60))
+        router
+          .get('stats', '#controllers/account_link_pages_controller.stats')
+          .use(throttleLight('account.linkPage.stats', 60))
         router
           .post('/', '#controllers/account_link_pages_controller.store')
           .use(throttleLight('account.linkPage.store', 5))

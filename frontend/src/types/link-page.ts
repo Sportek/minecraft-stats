@@ -71,3 +71,18 @@ export interface LinkPage {
   updatedAt: string;
   blocks: LinkBlock[];
 }
+
+export interface LinkCounts {
+  views: number;
+  clicks: number;
+}
+
+export interface LinkStats {
+  totals: LinkCounts;
+  previous: LinkCounts | null;
+  series: (LinkCounts & { date: string })[];
+  sources: (LinkCounts & { value: string })[];
+  countries: (LinkCounts & { value: string })[];
+  devices: (LinkCounts & { value: string })[];
+  links: { blockId: number; itemId: number | null; label: string; context: string | null; clicks: number }[];
+}

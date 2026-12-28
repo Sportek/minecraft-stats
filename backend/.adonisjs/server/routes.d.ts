@@ -85,9 +85,11 @@ export type ScannedRoutes = {
     'analytics.pageview': { paramsTuple?: []; params?: {} }
     'analytics.identify': { paramsTuple?: []; params?: {} }
     'link_pages.show': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
+    'link_pages.record_event': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_pages.check_handle': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_platforms.index': { paramsTuple?: []; params?: {} }
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
+    'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'account_link_pages.store': { paramsTuple?: []; params?: {} }
     'account_link_pages.update': { paramsTuple?: []; params?: {} }
     'account_link_pages.destroy': { paramsTuple?: []; params?: {} }
@@ -178,6 +180,7 @@ export type ScannedRoutes = {
     'link_pages.check_handle': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_platforms.index': { paramsTuple?: []; params?: {} }
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
+    'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'posts.admin_index': { paramsTuple?: []; params?: {} }
     'posts.admin_stats': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -237,6 +240,7 @@ export type ScannedRoutes = {
     'link_pages.check_handle': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_platforms.index': { paramsTuple?: []; params?: {} }
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
+    'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'posts.admin_index': { paramsTuple?: []; params?: {} }
     'posts.admin_stats': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -291,6 +295,7 @@ export type ScannedRoutes = {
     'analytics.hit': { paramsTuple?: []; params?: {} }
     'analytics.pageview': { paramsTuple?: []; params?: {} }
     'analytics.identify': { paramsTuple?: []; params?: {} }
+    'link_pages.record_event': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'account_link_pages.store': { paramsTuple?: []; params?: {} }
     'account_link_pages.upload_image': { paramsTuple?: []; params?: {} }
     'posts.store': { paramsTuple?: []; params?: {} }

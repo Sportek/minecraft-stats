@@ -32,6 +32,11 @@ const BASE_ITEMS: NavItem[] = [
     icon: "material-symbols:link-rounded",
   },
   {
+    href: "/account/links/stats",
+    key: "linkStats",
+    icon: "material-symbols:monitoring",
+  },
+  {
     href: "/account/api-tokens",
     key: "apiTokens",
     icon: "material-symbols:key-outline",
@@ -98,8 +103,15 @@ const ADMIN_ITEMS: NavItem[] = [
   },
 ];
 
-const isActive = (pathname: string | null, href: string) =>
+const matches = (pathname: string | null, href: string) =>
   pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
+
+// Only the most specific entry lights up when one path is nested under another.
+const activeHref = (pathname: string | null, items: NavItem[]) =>
+  items
+    .filter((item) => matches(pathname, item.href))
+    .sort((a, b) => b.href.length - a.href.length)
+    .at(0)?.href;
 
 const buildItems = (role: string | undefined): NavItem[] => {
   if (role === "admin") return [...BASE_ITEMS, ...WRITER_ITEMS, ...ADMIN_ITEMS];
@@ -114,7 +126,8 @@ const DashboardSidebar = () => {
   const { user } = useAuth();
   // The API answers 404 while link pages are closed (production, until launch).
   const { data: platforms } = useSWR("link-platforms", getLinkPlatforms, { shouldRetryOnError: false });
-  const items = buildItems(user?.role).filter((item) => item.href !== "/account/links" || platforms);
+  const items = buildItems(user?.role).filter((item) => !item.href.startsWith("/account/links") || platforms);
+  const active = activeHref(pathname, items);
 
   return (
     <>
@@ -122,15 +135,15 @@ const DashboardSidebar = () => {
           dashboard passe par cette barre d'onglets horizontale scrollable. */}
       <nav className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item) => {
-          const active = isActive(pathname, item.href);
+          const current = item.href === active;
           return (
             <Link
               key={item.href}
               href={item.href}
-              aria-current={active ? "page" : undefined}
+              aria-current={current ? "page" : undefined}
               className={cn(
                 "flex h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
-                active
+                current
                   ? "border-accent/30 bg-accent/10 font-semibold text-accent"
                   : "border-border bg-card font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
@@ -149,15 +162,15 @@ const DashboardSidebar = () => {
             {t("nav.dashboard")}
           </p>
           {items.map((item) => {
-            const active = isActive(pathname, item.href);
+            const current = item.href === active;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={active ? "page" : undefined}
+                aria-current={current ? "page" : undefined}
                 className={cn(
                   "flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors",
-                  active
+                  current
                     ? "bg-accent/10 font-semibold text-accent"
                     : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
