@@ -17,7 +17,7 @@ export function generateStaticParams() {
   return [];
 }
 
-const PERKS = ["free", "noAds", "open"] as const;
+const PERKS = ["free", "stats", "open"] as const;
 const FEATURES = [
   { key: "blocks", Icon: Blocks },
   { key: "server", Icon: Radio },
