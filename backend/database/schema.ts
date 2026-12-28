@@ -184,6 +184,21 @@ export class LinkBlockSchema extends BaseModel {
   declare visible: boolean
 }
 
+export class LinkClickDailySchema extends BaseModel {
+  static $columns = ['clicks', 'date', 'linkBlockId', 'linkItemId', 'source'] as const
+  $columns = LinkClickDailySchema.$columns
+  @column()
+  declare clicks: number
+  @column.date()
+  declare date: DateTime
+  @column({ isPrimary: true })
+  declare linkBlockId: number
+  @column()
+  declare linkItemId: number
+  @column()
+  declare source: string
+}
+
 export class LinkHandleSchema extends BaseModel {
   static $columns = ['createdAt', 'handle', 'isCurrent', 'linkPageId'] as const
   $columns = LinkHandleSchema.$columns
@@ -214,6 +229,23 @@ export class LinkItemSchema extends BaseModel {
   declare position: number
   @column()
   declare url: string
+}
+
+export class LinkPageDailySchema extends BaseModel {
+  static $columns = ['clicks', 'date', 'dimension', 'linkPageId', 'value', 'views'] as const
+  $columns = LinkPageDailySchema.$columns
+  @column()
+  declare clicks: number
+  @column.date()
+  declare date: DateTime
+  @column()
+  declare dimension: string
+  @column({ isPrimary: true })
+  declare linkPageId: number
+  @column()
+  declare value: string
+  @column()
+  declare views: number
 }
 
 export class LinkPageSchema extends BaseModel {

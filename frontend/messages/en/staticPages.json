@@ -53,7 +53,7 @@
     },
     "eyebrow": "Legal",
     "title": "Terms of Service",
-    "lastUpdated": "Last updated: December 22, 2026",
+    "lastUpdated": "Last updated: December 28, 2026",
     "legalInfo": {
       "title": "1. Legal Information",
       "body": "This website is published by Gabriel Landry. For any question or complaint, you can contact us by email at: <mail>legal@minecraft-stats.com</mail>."
@@ -186,6 +186,16 @@
       "linkBody": "If you are signed in, we may associate your anonymous visits with your account so we can understand usage by logged-in members. A single device or connection can be linked to more than one account, and a single account to several devices. You can request deletion of this data at any time (see Your Rights below).",
       "retentionTitle": "Retention",
       "retentionBody": "Individual page-view records are automatically deleted after 90 days. Only aggregated, anonymized statistics (such as daily page counts) are kept beyond that period."
+    },
+    "linkPages": {
+      "title": "Link pages",
+      "intro": "Public link pages (minecraft-stats.com/@name) measure their views and clicks, so that the person who created the page knows where visitors come from.",
+      "countedTitle": "What is counted",
+      "countedBody": "A view when the page stays visible for one second, and a click when a button is used. With each count: the word placed after ?src= in the address, the country provided by our network host (Cloudflare) and the type of device (mobile, tablet or computer).",
+      "identityTitle": "What is not kept",
+      "identityBody": "No cookie, no identifier on your device and no row per visitor. Your IP address and browser are used to compute an encrypted fingerprint, kept for 30 minutes so the same action is not counted twice, then erased. The IP address is never stored.",
+      "sharingTitle": "Who sees the figures",
+      "sharingBody": "The person who created the page only sees daily totals. These totals are kept as long as the page exists and are deleted with it."
     },
     "thirdParty": {
       "title": "Third-Party Services",

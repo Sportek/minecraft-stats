@@ -1,4 +1,4 @@
-import type { LinkPlatformType, OwnedLinkPage } from "@/types/link-page";
+import type { LinkPlatformType, LinkStats, OwnedLinkPage } from "@/types/link-page";
 import type { BlockPayload } from "@/lib/link-editor";
 import { apiFetch, ApiError } from "./client";
 import type { RankingResponse } from "./rankings";
@@ -31,6 +31,9 @@ export const getMyLinkPage = (token: string) =>
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   });
+
+export const getMyLinkStats = (days: number, token: string) =>
+  apiFetch<LinkStats>(`/account/link-page/stats?days=${days}`, { token, cache: "no-store" });
 
 export const createMyLinkPage = (
   data: { handle: string; displayName: string; locale: string },

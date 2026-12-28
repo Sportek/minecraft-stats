@@ -1,5 +1,7 @@
 import LinkPageException from '#exceptions/link_page_exception'
 import LinkPageService from '#services/link_page_service'
+import LinkStatsService from '#services/link_stats_service'
+import { LinkStatsValidator } from '#validators/link_stats'
 import ImageStorageService from '#services/image_storage_service'
 import { readUploadedImage } from '#utils/uploaded_image'
 import {
@@ -125,6 +127,21 @@ export default class AccountLinkPagesController {
     return response.created({
       url: await ImageStorageService.storeLinkImage(page.id, upload.buffer),
     })
+  }
+
+  /**
+   * @stats
+   * @operationId getMyLinkPageStats
+   * @tag LINK PAGES
+   * @summary Views and clicks of the authenticated user's link page
+   * @paramQuery days - Number of days up to today, 0 for everything. Defaults to 30. - @type(number) @example(30)
+   * @responseBody 200 - {"totals": {"views": 120, "clicks": 48}, "previous": {"views": 90, "clicks": 30}, "series": [{"date": "2026-12-01", "views": 12, "clicks": 5}], "sources": [{"value": "youtube", "views": 60, "clicks": 30}], "countries": [{"value": "FR", "views": 70, "clicks": 25}], "devices": [{"value": "mobile", "views": 90, "clicks": 40}], "links": [{"blockId": 1, "itemId": 1, "label": "YouTube channel", "context": "", "clicks": 30}]}
+   * @responseBody 404 - {"errors": [{"message": "Page not found"}]}
+   */
+  async stats({ auth, request }: HttpContext) {
+    const page = await this.ownPage(auth.getUserOrFail().id)
+    const { days } = await request.validateUsing(LinkStatsValidator)
+    return LinkStatsService.summary(page, days ?? 30)
   }
 
   private async ownPage(userId: number) {

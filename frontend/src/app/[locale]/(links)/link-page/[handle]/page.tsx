@@ -2,6 +2,7 @@ import BrandLogo from "@/components/brand-logo";
 import { ThemeProvider } from "@/components/dark-mode/provider";
 import { Block } from "@/components/link-page/blocks";
 import { CanonicalHandleRedirect } from "@/components/link-page/canonical-handle-redirect";
+import { LinkTracker } from "@/components/link-page/link-tracker";
 import { ShareButton } from "@/components/link-page/share-button";
 import { PageHeader } from "@/components/link-page/page-header";
 import { ServerBlock } from "@/components/link-page/server-block";
@@ -70,7 +71,11 @@ export default async function LinkPagePage({ params }: Props) {
       forcedTheme={page.theme === "auto" ? undefined : page.theme}
       disableTransitionOnChange
     >
-      {handle !== page.handle && <CanonicalHandleRedirect handle={page.handle} />}
+      {handle === page.handle ? (
+        <LinkTracker handle={page.handle} />
+      ) : (
+        <CanonicalHandleRedirect handle={page.handle} />
+      )}
       <LinkPageStructuredData page={page} />
       <div className="flex flex-1 flex-col bg-canvas text-foreground" style={accentStyle(page.accentColor)}>
         <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-2.5 p-5">

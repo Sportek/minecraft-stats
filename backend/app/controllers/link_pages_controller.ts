@@ -1,4 +1,8 @@
 import LinkPageService from '#services/link_page_service'
+import AnalyticsService from '#services/analytics_service'
+import LinkStatsService from '#services/link_stats_service'
+import { isRobot, normalizeSource } from '#utils/link_visitor'
+import { LinkEventValidator } from '#validators/link_stats'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class LinkPagesController {
@@ -38,5 +42,32 @@ export default class LinkPagesController {
     const page = await LinkPageService.findByUser(auth.getUserOrFail().id)
     const reason = await LinkPageService.handleProblem(handle, page?.id)
     return { handle, available: reason === null, reason }
+  }
+
+  /**
+   * @recordEvent
+   * @operationId recordLinkPageEvent
+   * @tag LINK PAGES
+   * @summary Count a view or a click on a link page
+   * @description Daily counters only: no cookie and no row per visitor. The same visitor counts once per 30 minutes and per button. Always answers 204, even when the event is ignored.
+   * @paramPath handle - The page handle - @type(string) @example(novabuilds) @required
+   * @requestBody <LinkEventValidator>
+   * @responseBody 204 - {}
+   * @responseBody 422 - {"errors": [{"message": "Validation failed", "field": "type"}]}
+   */
+  async recordEvent({ params, request, response }: HttpContext) {
+    const { src, ...event } = await request.validateUsing(LinkEventValidator)
+    const userAgent = request.header('user-agent') ?? ''
+    const page = await LinkPageService.findByHandle(params.handle.toLowerCase())
+    if (page?.publishedAt && !page.suspendedAt && !isRobot(userAgent)) {
+      await LinkStatsService.record(page, {
+        ...event,
+        source: normalizeSource(src),
+        ip: AnalyticsService.realIp(request),
+        userAgent,
+        country: AnalyticsService.normalizeCountry(request.header('CF-IPCountry')),
+      })
+    }
+    return response.noContent()
   }
 }
