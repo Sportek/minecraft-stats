@@ -1,0 +1,100 @@
+"use client";
+
+import { BLOCK_KINDS, KindIcon, type BlockKind } from "@/components/link-editor/block-kind";
+import { PlatformIcon } from "@/components/link-page/platform-icon";
+import { Input } from "@/components/ui/input";
+import { detectPlatform, newBlock, newItem, normalizeUrl, type DraftBlock } from "@/lib/link-editor";
+import type { LinkPlatformType } from "@/types/link-page";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+const GROUPS = ["video", "social", "other"] as const;
+
+const OPTION =
+  "flex min-h-14 items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 py-2 text-left text-[13px] font-semibold hover:border-accent";
+
+const draftFor = (kind: BlockKind): DraftBlock => {
+  if (kind === "contact") return newBlock("link", [newItem(null, "mailto:")]);
+  if (kind === "link" || kind === "icons") return newBlock(kind, [newItem()]);
+  return newBlock(kind);
+};
+
+export function BlockPicker({
+  platforms,
+  onPick,
+}: Readonly<{ platforms: LinkPlatformType[]; onPick: (draft: DraftBlock) => void }>) {
+  const t = useTranslations("LinkEditor");
+  const [query, setQuery] = useState("");
+  const search = query.trim().toLowerCase();
+  const pastedUrl = search.includes(".") ? normalizeUrl(query) : null;
+  const detected = pastedUrl ? detectPlatform(pastedUrl, platforms) : null;
+
+  const matching = platforms.filter((platform) => platform.enabled && platform.name.toLowerCase().includes(search));
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Input
+        aria-label={t("picker.search")}
+        placeholder={t("picker.search")}
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+
+      {pastedUrl ? (
+        <button
+          type="button"
+          className={OPTION}
+          onClick={() => onPick(newBlock("link", [newItem(detected?.id ?? null, pastedUrl)]))}
+        >
+          <PlatformIcon item={{ id: 0, label: null, url: pastedUrl, platform: detected }} className="size-[34px]" />
+          <span className="min-w-0 truncate">
+            {t("picker.addLink", { type: detected?.name ?? t("kinds.link") })}
+          </span>
+        </button>
+      ) : (
+        <>
+          {!search && (
+            <section className="flex flex-col gap-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                {t("picker.blocks")}
+              </h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {BLOCK_KINDS.map((kind) => (
+                  <button key={kind} type="button" className={OPTION} onClick={() => onPick(draftFor(kind))}>
+                    <KindIcon kind={kind} />
+                    {t(`kinds.${kind}`)}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          {GROUPS.map((group) => {
+            const options = matching.filter((platform) => platform.group === group);
+            if (options.length === 0) return null;
+            return (
+              <section key={group} className="flex flex-col gap-2">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  {t(`groups.${group}`)}
+                </h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {options.map((platform) => (
+                    <button
+                      key={platform.id}
+                      type="button"
+                      className={OPTION}
+                      onClick={() => onPick(newBlock("link", [newItem(platform.id)]))}
+                    >
+                      <PlatformIcon item={{ id: 0, label: null, url: "", platform }} className="size-[34px]" />
+                      {platform.name}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </>
+      )}
+      <p className="text-[13px] text-muted-foreground">{t("picker.hint")}</p>
+    </div>
+  );
+}

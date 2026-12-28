@@ -546,5 +546,27 @@
     "truncated": "Only the {count} most recent votes are shown. Day and network actions cover all of them.",
     "changed": "{count, plural, =0 {No vote changed} one {# vote updated} other {# votes updated}}",
     "failed": "Updating the votes failed."
+  },
+  "linkPlatforms": {
+    "title": "Link types",
+    "subtitle": "What creators can pick when adding a link.",
+    "new": "New type",
+    "editTitle": "Edit type",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}",
+    "deleteConfirm": "Delete the {name} type?",
+    "enabledLabel": "Enable {name}",
+    "anyDomain": "any domain",
+    "name": "Name",
+    "icon": "Icon",
+    "iconHint": "SVG, PNG or WebP, 512 KB maximum.",
+    "color": "Colour",
+    "group": "Group",
+    "position": "Order",
+    "domains": "Accepted domains",
+    "domainsHint": "Comma separated. Empty: any domain.",
+    "urlExample": "Example address",
+    "save": "Save",
+    "failed": "Something went wrong"
   }
 }

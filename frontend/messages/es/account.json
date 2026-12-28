@@ -13,7 +13,9 @@
     "boostReports": "Conectados sospechosos",
     "voteReports": "Votos sospechosos",
     "serversPending": "Moderación de servidores",
-    "webhooks": "Webhooks"
+    "webhooks": "Webhooks",
+    "linkPage": "Mi página de enlaces",
+    "linkPlatforms": "Tipos de enlace"
   },
   "common": {
     "loading": "Cargando…",

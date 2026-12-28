@@ -1,0 +1,131 @@
+{
+  "title": "My link page",
+  "subtitle": "Drag blocks to reorder them. Changes go live when you save.",
+  "unsaved": "You have unsaved changes.",
+  "save": "Save",
+  "saving": "Saving…",
+  "saved": "Page saved",
+  "failed": "Something went wrong",
+  "loading": "Loading…",
+  "unavailable": "Link pages are not available right now.",
+  "suspended": "This page is suspended and no longer visible.",
+  "copy": "Copy",
+  "copied": "Address copied",
+  "view": "View page",
+  "preview": "Live preview",
+  "addBlock": "Add a block",
+  "addSection": "Add a category",
+  "add": "Add",
+  "apply": "Apply",
+  "empty": "Your page is empty. Add your first block.",
+  "tabs": {
+    "content": "Content",
+    "appearance": "Appearance",
+    "share": "Sharing"
+  },
+  "kinds": {
+    "card": "Free card",
+    "server": "Minecraft server",
+    "section": "Category",
+    "icons": "Icon row",
+    "link": "Simple link",
+    "contact": "Contact"
+  },
+  "groups": {
+    "video": "Video and live",
+    "social": "Social and community",
+    "other": "Other"
+  },
+  "picker": {
+    "search": "Paste a link or search a type…",
+    "addLink": "Add this link ({type})",
+    "blocks": "Blocks",
+    "hint": "Paste an address and its type, icon and colour are picked for you."
+  },
+  "list": {
+    "move": "Move {name}",
+    "show": "Show {name}",
+    "edit": "Edit {name}",
+    "remove": "Remove {name}"
+  },
+  "hidden": "Hidden for now",
+  "form": {
+    "image": "Image",
+    "title": {
+      "section": "Category name",
+      "link": "Title (optional)",
+      "card": "Name",
+      "server": "Title (optional)",
+      "icons": "Title"
+    },
+    "description": "Description",
+    "links": "Links (up to {max})",
+    "addLink": "Add a link",
+    "linkType": "Type of link {number}",
+    "anyType": "Other",
+    "buttonText": "Text of button {number}",
+    "buttonTextPlaceholder": "Button text",
+    "linkAddress": "Address of link {number}",
+    "removeLink": "Remove link {number}",
+    "badge": "Badge (optional)",
+    "badgePlaceholder": "New",
+    "highlight": "Highlight",
+    "server": "Server",
+    "serverSearch": "Server name or address",
+    "noServer": "No server found",
+    "missing": {
+      "title": "Give this block a name.",
+      "server": "Pick a server.",
+      "url": "Add at least one link."
+    },
+    "cancel": "Cancel"
+  },
+  "image": {
+    "choose": "Choose an image",
+    "remove": "Remove",
+    "cropTitle": "Crop the image",
+    "tooLarge": "The maximum size is 5 MB.",
+    "uploadFailed": "Upload failed"
+  },
+  "appearance": {
+    "avatar": "Profile picture",
+    "displayName": "Display name",
+    "bio": "Bio",
+    "theme": "Theme",
+    "themes": {
+      "auto": "Visitor’s choice",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Page language",
+    "accent": "Accent colour",
+    "resetAccent": "Default colour"
+  },
+  "share": {
+    "handle": "Page address",
+    "rename": "Change address",
+    "renameHint": "The old address redirects to the new one. Changes left: {count}.",
+    "previous": "Previous addresses: {handles}",
+    "published": "Page published",
+    "publishedHint": "When off, nobody can see it.",
+    "listed": "Show in the directory",
+    "listedHint": "The public list of creators, coming soon.",
+    "delete": "Delete my page",
+    "deleteHint": "Deletes the page and its images, and frees its addresses.",
+    "deleteConfirm": "Permanently delete your link page?"
+  },
+  "create": {
+    "title": "Create your link page",
+    "subtitle": "All your links in one place, ready to put under your videos.",
+    "handle": "Page address",
+    "displayName": "Display name",
+    "submit": "Create my page",
+    "failed": "The page could not be created"
+  },
+  "handle": {
+    "available": "Available",
+    "taken": "Already taken",
+    "reserved": "Reserved name",
+    "invalid": "3 to 30 letters, digits, - or _"
+  }
+}

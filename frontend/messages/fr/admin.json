@@ -546,5 +546,27 @@
     "truncated": "Seuls les {count} votes les plus récents sont affichés. Les actions sur la journée ou un réseau les couvrent tous.",
     "changed": "{count, plural, =0 {Aucun vote modifié} one {# vote modifié} other {# votes modifiés}}",
     "failed": "La mise à jour des votes a échoué."
+  },
+  "linkPlatforms": {
+    "title": "Types de liens",
+    "subtitle": "Ce que les créateurs peuvent choisir en ajoutant un lien.",
+    "new": "Nouveau type",
+    "editTitle": "Modifier le type",
+    "edit": "Modifier {name}",
+    "delete": "Supprimer {name}",
+    "deleteConfirm": "Supprimer le type {name} ?",
+    "enabledLabel": "Activer {name}",
+    "anyDomain": "tous les domaines",
+    "name": "Nom",
+    "icon": "Icône",
+    "iconHint": "SVG, PNG ou WebP, 512 Ko maximum.",
+    "color": "Couleur",
+    "group": "Groupe",
+    "position": "Ordre",
+    "domains": "Domaines acceptés",
+    "domainsHint": "Séparés par des virgules. Vide : n’importe quel domaine.",
+    "urlExample": "Exemple d’adresse",
+    "save": "Enregistrer",
+    "failed": "Une erreur est survenue"
   }
 }

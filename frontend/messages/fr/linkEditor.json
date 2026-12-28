@@ -1,0 +1,131 @@
+{
+  "title": "Ma page de liens",
+  "subtitle": "Glisse les blocs pour changer l’ordre. Les changements sont publiés quand tu enregistres.",
+  "unsaved": "Tu as des changements non enregistrés.",
+  "save": "Enregistrer",
+  "saving": "Enregistrement…",
+  "saved": "Page enregistrée",
+  "failed": "Une erreur est survenue",
+  "loading": "Chargement…",
+  "unavailable": "Les pages de liens ne sont pas disponibles pour le moment.",
+  "suspended": "Cette page est suspendue : elle n’est plus visible.",
+  "copy": "Copier",
+  "copied": "Adresse copiée",
+  "view": "Voir la page",
+  "preview": "Aperçu en direct",
+  "addBlock": "Ajouter un bloc",
+  "addSection": "Ajouter une catégorie",
+  "add": "Ajouter",
+  "apply": "Valider",
+  "empty": "Ta page est vide. Ajoute ton premier bloc.",
+  "tabs": {
+    "content": "Contenu",
+    "appearance": "Apparence",
+    "share": "Partage"
+  },
+  "kinds": {
+    "card": "Carte libre",
+    "server": "Serveur Minecraft",
+    "section": "Catégorie",
+    "icons": "Rangée d’icônes",
+    "link": "Lien simple",
+    "contact": "Contact"
+  },
+  "groups": {
+    "video": "Vidéo et live",
+    "social": "Réseaux et communauté",
+    "other": "Autres"
+  },
+  "picker": {
+    "search": "Colle un lien ou cherche un type…",
+    "addLink": "Ajouter ce lien ({type})",
+    "blocks": "Blocs",
+    "hint": "Quand on colle une adresse, le type, l’icône et la couleur se choisissent tout seuls."
+  },
+  "list": {
+    "move": "Déplacer {name}",
+    "show": "Afficher {name}",
+    "edit": "Modifier {name}",
+    "remove": "Retirer {name}"
+  },
+  "hidden": "Masqué pour l’instant",
+  "form": {
+    "image": "Image",
+    "title": {
+      "section": "Nom de la catégorie",
+      "link": "Titre (facultatif)",
+      "card": "Nom",
+      "server": "Titre (facultatif)",
+      "icons": "Titre"
+    },
+    "description": "Description",
+    "links": "Liens (jusqu’à {max})",
+    "addLink": "Ajouter un lien",
+    "linkType": "Type du lien {number}",
+    "anyType": "Autre",
+    "buttonText": "Texte du bouton {number}",
+    "buttonTextPlaceholder": "Texte du bouton",
+    "linkAddress": "Adresse du lien {number}",
+    "removeLink": "Retirer le lien {number}",
+    "badge": "Étiquette (facultatif)",
+    "badgePlaceholder": "Nouveau",
+    "highlight": "Mettre en avant",
+    "server": "Serveur",
+    "serverSearch": "Nom ou adresse du serveur",
+    "noServer": "Aucun serveur trouvé",
+    "missing": {
+      "title": "Donne un nom à ce bloc.",
+      "server": "Choisis un serveur.",
+      "url": "Ajoute au moins un lien."
+    },
+    "cancel": "Annuler"
+  },
+  "image": {
+    "choose": "Choisir une image",
+    "remove": "Retirer",
+    "cropTitle": "Recadrer l’image",
+    "tooLarge": "La taille maximale est de 5 Mo.",
+    "uploadFailed": "Échec de l’envoi"
+  },
+  "appearance": {
+    "avatar": "Photo de profil",
+    "displayName": "Nom affiché",
+    "bio": "Bio",
+    "theme": "Thème",
+    "themes": {
+      "auto": "Selon le visiteur",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": "Langue de la page",
+    "accent": "Couleur d’accent",
+    "resetAccent": "Couleur par défaut"
+  },
+  "share": {
+    "handle": "Adresse de la page",
+    "rename": "Changer l’adresse",
+    "renameHint": "L’ancienne adresse redirige vers la nouvelle. Changements restants : {count}.",
+    "previous": "Anciennes adresses : {handles}",
+    "published": "Page publiée",
+    "publishedHint": "Hors ligne, personne ne peut la voir.",
+    "listed": "Apparaître dans l’annuaire",
+    "listedHint": "La liste publique des créateurs, à venir.",
+    "delete": "Supprimer ma page",
+    "deleteHint": "Supprime la page, ses images et libère ses adresses.",
+    "deleteConfirm": "Supprimer définitivement ta page de liens ?"
+  },
+  "create": {
+    "title": "Crée ta page de liens",
+    "subtitle": "Tous tes liens au même endroit, à mettre sous tes vidéos.",
+    "handle": "Adresse de la page",
+    "displayName": "Nom affiché",
+    "submit": "Créer ma page",
+    "failed": "Impossible de créer la page"
+  },
+  "handle": {
+    "available": "Disponible",
+    "taken": "Déjà pris",
+    "reserved": "Nom réservé",
+    "invalid": "De 3 à 30 lettres, chiffres, - ou _"
+  }
+}

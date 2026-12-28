@@ -546,5 +546,27 @@
     "truncated": "Solo se muestran los {count} votos más recientes. Las acciones sobre el día o una red los incluyen todos.",
     "changed": "{count, plural, =0 {Ningún voto modificado} one {# voto modificado} other {# votos modificados}}",
     "failed": "No se pudieron actualizar los votos."
+  },
+  "linkPlatforms": {
+    "title": "Tipos de enlace",
+    "subtitle": "Lo que los creadores pueden elegir al añadir un enlace.",
+    "new": "Nuevo tipo",
+    "editTitle": "Editar tipo",
+    "edit": "Editar {name}",
+    "delete": "Eliminar {name}",
+    "deleteConfirm": "¿Eliminar el tipo {name}?",
+    "enabledLabel": "Activar {name}",
+    "anyDomain": "cualquier dominio",
+    "name": "Nombre",
+    "icon": "Icono",
+    "iconHint": "SVG, PNG o WebP, 512 KB como máximo.",
+    "color": "Color",
+    "group": "Grupo",
+    "position": "Orden",
+    "domains": "Dominios aceptados",
+    "domainsHint": "Separados por comas. Vacío: cualquier dominio.",
+    "urlExample": "Dirección de ejemplo",
+    "save": "Guardar",
+    "failed": "Algo salió mal"
   }
 }

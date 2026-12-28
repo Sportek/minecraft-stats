@@ -1,4 +1,4 @@
-import { localeHome } from "@/lib/domain-server";
+import { localeHome } from "@/lib/locale-home";
 import type { LinkItem, LinkPage, LinkServer } from "@/types/link-page";
 
 // `lastStatsAt` only advances when a ping succeeds.
@@ -10,6 +10,14 @@ export function isOnline(server: LinkServer): boolean {
 
 export function linkPageUrl(page: Pick<LinkPage, "handle" | "locale">): string {
   return `${localeHome(page.locale)}/@${page.handle}`;
+}
+
+export function accentStyle(accentColor: string | null): React.CSSProperties | undefined {
+  if (!accentColor) return undefined;
+  return {
+    "--color-accent": accentColor,
+    "--color-accent-foreground": readableOn(accentColor),
+  } as React.CSSProperties;
 }
 
 export function itemName(item: LinkItem): string {

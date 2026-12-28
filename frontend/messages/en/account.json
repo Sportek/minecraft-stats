@@ -13,7 +13,9 @@
     "boostReports": "Suspicious player counts",
     "voteReports": "Suspicious votes",
     "serversPending": "Server moderation",
-    "webhooks": "Webhooks"
+    "webhooks": "Webhooks",
+    "linkPage": "My link page",
+    "linkPlatforms": "Link types"
   },
   "common": {
     "loading": "Loading...",
