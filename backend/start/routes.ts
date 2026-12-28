@@ -492,6 +492,31 @@ router
           ])
 
         router
+          .get('link-approvals', '#controllers/admin_link_approvals_controller.index')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.linkApprovals.index', 30),
+            NO_STORE,
+          ])
+        router
+          .post('link-approvals', '#controllers/admin_link_approvals_controller.store')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.linkApprovals.write', 20),
+            NO_STORE,
+          ])
+        router
+          .delete('link-approvals/:id', '#controllers/admin_link_approvals_controller.destroy')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.linkApprovals.write', 20),
+            NO_STORE,
+          ])
+
+        router
           .get('servers/reports', '#controllers/server_reports_controller.adminIndex')
           .use([middleware.moderator(), throttleLight('admin.reports.index', 30), NO_STORE])
         router

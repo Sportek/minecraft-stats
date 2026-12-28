@@ -5,6 +5,7 @@
 
 export const controllers = {
   AccountLinkPages: () => import('#controllers/account_link_pages_controller'),
+  AdminLinkApprovals: () => import('#controllers/admin_link_approvals_controller'),
   AdminLinkPages: () => import('#controllers/admin_link_pages_controller'),
   AdminVotes: () => import('#controllers/admin_votes_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),

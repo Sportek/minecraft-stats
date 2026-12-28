@@ -9,6 +9,7 @@ import testUtils from '@adonisjs/core/services/test_utils'
 import redis from '@adonisjs/redis/services/main'
 import type { ApiClient } from '@japa/api-client'
 import { test } from '@japa/runner'
+import { DateTime } from 'luxon'
 import { randomUUID } from 'node:crypto'
 
 const uid = () => randomUUID().replace(/-/g, '').slice(0, 10)
@@ -151,5 +152,64 @@ test.group('Link page moderation', (group) => {
 
     await page.refresh()
     assert.isNull(page.suspendedAt)
+  })
+})
+
+test.group('Link approvals', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(async () => {
+    const keys = await redis.keys('mcstats:webrisk:*')
+    if (keys.length) await redis.del(...keys)
+  })
+
+  const approve = (client: ApiClient, token: string, url: string) =>
+    client.post('/api/v1/admin/link-approvals').bearerToken(token).json({ url })
+
+  test('lets an owner save an address an admin approved', async ({ client, assert, cleanup }) => {
+    const { token } = await createPage(client)
+    const { token: admin } = await createUser('admin')
+    cleanup(fakeWebRisk())
+
+    for (const url of [BAD_URL, 'https://bit.ly/abc']) {
+      const refused = await saveLink(client, token, url)
+      refused.assertStatus(422)
+      const approval = await approve(client, admin, url)
+      approval.assertStatus(204)
+      const saved = await saveLink(client, token, url)
+      saved.assertStatus(200)
+    }
+
+    const listed = await client.get('/api/v1/admin/link-approvals').bearerToken(admin)
+    assert.lengthOf(listed.body(), 2)
+    const revoked = await client
+      .delete(`/api/v1/admin/link-approvals/${listed.body()[0].id}`)
+      .bearerToken(admin)
+    revoked.assertStatus(204)
+  })
+
+  test('keeps the night run away from approved addresses', async ({ client, assert, cleanup }) => {
+    const { token, id } = await createPage(client)
+    const { token: admin } = await createUser('admin')
+    const saved = await saveLink(client, token, BAD_URL)
+    saved.assertStatus(200)
+    const page = await LinkPage.findOrFail(id)
+    await page.merge({ publishedAt: DateTime.now() }).save()
+    const approval = await approve(client, admin, BAD_URL)
+    approval.assertStatus(204)
+    cleanup(fakeWebRisk())
+
+    assert.equal(await LinkModerationService.recheckLinks(), 0)
+    await page.refresh()
+    assert.isNull(page.suspendedAt)
+  })
+
+  test('still refuses unsafe schemes, and anyone but an admin', async ({ client }) => {
+    const { token: admin } = await createUser('admin')
+    const { token: support } = await createUser('support')
+
+    const insecure = await approve(client, admin, 'http://example.com/')
+    insecure.assertStatus(422)
+    const forbidden = await approve(client, support, BAD_URL)
+    forbidden.assertStatus(403)
   })
 })

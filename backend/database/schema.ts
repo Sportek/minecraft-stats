@@ -329,6 +329,21 @@ export class LinkPlatformSchema extends BaseModel {
   declare urlExample: string | null
 }
 
+export class LinkUrlApprovalSchema extends BaseModel {
+  static $columns = ['approvedBy', 'createdAt', 'id', 'updatedAt', 'url'] as const
+  $columns = LinkUrlApprovalSchema.$columns
+  @column()
+  declare approvedBy: number | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare url: string
+}
+
 export class MinecraftPlayerSchema extends BaseModel {
   static $columns = ['createdAt', 'headPath', 'id', 'resolvedAt', 'textureHash', 'updatedAt', 'username', 'uuid'] as const
   $columns = MinecraftPlayerSchema.$columns

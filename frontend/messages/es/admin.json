@@ -595,6 +595,16 @@
       "inappropriate_content": "Contenido inapropiado",
       "other": "Otro",
       "unsafe_link": "Enlace peligroso detectado"
+    },
+    "approvals": {
+      "title": "Enlaces autorizados",
+      "subtitle": "Fuerza una dirección rechazada por error. Ya no se comprueba al guardar ni por la noche. Una página ya suspendida todavía debe restaurarse.",
+      "url": "Dirección del enlace",
+      "approve": "Autorizar",
+      "revoke": "Retirar",
+      "approved": "Enlace autorizado",
+      "revoked": "Autorización retirada",
+      "failed": "Se ha producido un error"
     }
   }
 }

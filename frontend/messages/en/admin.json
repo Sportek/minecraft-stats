@@ -595,6 +595,16 @@
       "inappropriate_content": "Inappropriate content",
       "other": "Other",
       "unsafe_link": "Dangerous link detected"
+    },
+    "approvals": {
+      "title": "Approved links",
+      "subtitle": "Force through an address that was refused by mistake. It is no longer checked on save or at night. A page already suspended still has to be restored.",
+      "url": "Link address",
+      "approve": "Approve",
+      "revoke": "Revoke",
+      "approved": "Link approved",
+      "revoked": "Approval revoked",
+      "failed": "Something went wrong"
     }
   }
 }

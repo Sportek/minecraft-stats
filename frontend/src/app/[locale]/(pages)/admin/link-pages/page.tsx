@@ -3,6 +3,7 @@
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
+import { LinkApprovals } from "@/components/admin/link-approvals";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
@@ -42,6 +43,7 @@ const AdminLinkPagesPage = () => {
   return (
     <DashboardLayout>
       <AdminPageHeader title={t("title")} description={t("subtitle")} />
+      {user.role === "admin" && <LinkApprovals token={getToken() ?? ""} />}
       {queue.error && <p className="text-sm text-muted-foreground">{t("failed")}</p>}
       {queue.data?.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
       {queue.data?.map((page) => (

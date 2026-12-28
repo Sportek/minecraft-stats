@@ -8,6 +8,7 @@ import Server from '#models/server'
 import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
 import ImageStorageService from '#services/image_storage_service'
+import LinkApprovalService from '#services/link_approval_service'
 import WebRiskService from '#services/web_risk_service'
 import { checkLinkUrl } from '#utils/link_url'
 import type { LinkBlockInput } from '#validators/link_page'
@@ -119,8 +120,9 @@ export default class LinkPageService {
       .whereNull('archived_at')
       .preload('items', (items) => items.whereNull('archived_at'))
     const blocksById = new Map(existing.map((block) => [block.id, block]))
-    const prepared = await this.prepareBlocks(page, inputs, blocksById)
-    await this.assertSafeUrls(prepared)
+    const approvedUrls = await LinkApprovalService.approvedUrls()
+    const prepared = await this.prepareBlocks(page, inputs, blocksById, approvedUrls)
+    await this.assertSafeUrls(prepared, approvedUrls)
     const previousImages = existing.map((block) => block.imageUrl)
 
     await db.transaction(async (trx) => {
@@ -293,7 +295,8 @@ export default class LinkPageService {
   private static async prepareBlocks(
     page: LinkPage,
     inputs: LinkBlockInput[],
-    blocksById: Map<number, LinkBlock>
+    blocksById: Map<number, LinkBlock>,
+    approvedUrls: Set<string>
   ) {
     const allPlatforms = await LinkPlatform.all()
     const platforms = new Map(allPlatforms.map((platform) => [platform.id, platform]))
@@ -354,7 +357,7 @@ export default class LinkPageService {
             throw new LinkPageException(422, 'unknownPlatform', `${itemField}.platformId`)
           }
 
-          const check = checkLinkUrl(item.url, platform?.domains)
+          const check = checkLinkUrl(item.url, platform?.domains, approvedUrls)
           if (!check.ok) {
             throw new LinkPageException(422, `url.${check.problem}`, `${itemField}.url`)
           }
@@ -372,11 +375,12 @@ export default class LinkPageService {
 
   // Only what changed: the links already on the page are checked again every night.
   private static async assertSafeUrls(
-    prepared: { items: { item: LinkItem; attributes: { url: string } }[] }[]
+    prepared: { items: { item: LinkItem; attributes: { url: string } }[] }[],
+    approvedUrls: Set<string>
   ) {
     const changed = prepared.flatMap(({ items }, index) =>
       items.flatMap(({ item, attributes }, itemIndex) =>
-        item.url === attributes.url
+        item.url === attributes.url || approvedUrls.has(attributes.url)
           ? []
           : [{ url: attributes.url, field: `blocks.${index}.items.${itemIndex}.url` }]
       )
