@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, ChevronsUpDown, X, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 export interface SelectOption {
   id: number;
   name: string;
-  flag?: string;
+  icon?: ReactNode;
 }
 
 interface FancyMultiSelectProps {
@@ -120,7 +120,7 @@ export const FancyMultiSelect = ({
                 <Check
                   className={cn("mr-2 h-4 w-4", selectedIds.includes(option.id) ? "opacity-100" : "opacity-0")}
                 />
-                {option.flag && <span className="mr-1">{option.flag}</span>}
+                {option.icon && <span className="mr-1 inline-flex">{option.icon}</span>}
                 {option.name}
               </CommandItem>
             ))}
@@ -189,7 +189,7 @@ export const FancyMultiSelect = ({
               )}
               onClick={() => handleToggle(id)}
             >
-              {option.flag && <span className="mr-1">{option.flag}</span>}
+              {option.icon && <span className="mr-1 inline-flex">{option.icon}</span>}
               {option.name}
               <span className="inline-flex ml-1 w-3">
                 <X className="h-3 w-3" />

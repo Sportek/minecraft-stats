@@ -1,3 +1,4 @@
+import { LanguageFlag } from "@/components/ui/language-flag"
 import { Language } from "@/types/server"
 
 interface ServerLanguagesProps {  
@@ -15,15 +16,13 @@ const ServerLanguages = ({ languages, className }: ServerLanguagesProps) => {
     <div className={className}>
       <div className="relative group/languages inline-block">
         <div className="flex flex-row items-center cursor-pointer">
-          <div className="flex -space-x-2">
-            {displayedFlags.map((language, index) => (
+          <div className="flex gap-0.5">
+            {displayedFlags.map((language) => (
               <span 
                 key={language.id} 
-                className="text-lg relative hover:z-20 hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
-                style={{ zIndex: 10 - index }}
-                title={language.name}
+                className="flex hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
               >
-                {language.flag}
+                <LanguageFlag code={language.code} label={language.name} className="h-3 w-[1.125rem]" />
               </span>
             ))}
           </div>
@@ -42,7 +41,7 @@ const ServerLanguages = ({ languages, className }: ServerLanguagesProps) => {
                   key={language.id}
                   className="flex items-center gap-3 hover:bg-secondary px-3 py-1.5 rounded transition-colors"
                 >
-                  <span className="text-lg">{language.flag}</span>
+                  <LanguageFlag code={language.code} />
                   <span className="text-sm whitespace-nowrap">
                     {language.name}
                   </span>

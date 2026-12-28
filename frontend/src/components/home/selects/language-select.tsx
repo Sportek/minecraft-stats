@@ -1,4 +1,5 @@
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
+import { LanguageFlag } from "@/components/ui/language-flag";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Language } from "@/types/server";
 import useSWRImmutable from "swr/immutable";
@@ -29,7 +30,8 @@ export const LanguageSelect = ({ value, onChange, disabled }: LanguageSelectProp
         <SelectItem value={ALL_VALUE}>{t("languageSelect.all")}</SelectItem>
         {languages?.map((language) => (
           <SelectItem key={language.id} value={String(language.id)}>
-            {language.flag} {language.name}
+            <LanguageFlag code={language.code} className="mr-2 align-[-2px]" />
+            {language.name}
           </SelectItem>
         ))}
       </SelectContent>

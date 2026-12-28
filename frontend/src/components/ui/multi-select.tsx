@@ -15,6 +15,7 @@ interface MultiSelectProps {
   readonly elements: readonly {
     readonly value: string;
     readonly label: string;
+    readonly icon?: React.ReactNode;
   }[];
   readonly title: string;
   readonly onSelectionChange?: (selected: string[]) => void;
@@ -31,7 +32,8 @@ export function FancyMultiSelect({ elements, title, onSelectionChange, className
 
   // Libellés relus dans `elements` à chaque rendu : la liste peut arriver après le premier rendu.
   const selected = selectedValues.map(
-    (value) => elements.find((element) => element.value === value) ?? { value, label: value }
+    (value): MultiSelectProps["elements"][number] =>
+      elements.find((element) => element.value === value) ?? { value, label: value }
   );
 
   const updateSelection = (next: readonly string[]) => {
@@ -72,6 +74,7 @@ export function FancyMultiSelect({ elements, title, onSelectionChange, className
               {selected.map((element) => {
                 return (
                   <Badge key={element.value} variant="secondary">
+                    {element.icon && <span className="mr-1 inline-flex">{element.icon}</span>}
                     {element.label}
                     <button
                       className="rounded-full outline-hidden"
@@ -126,6 +129,7 @@ export function FancyMultiSelect({ elements, title, onSelectionChange, className
                     }}
                     className={"cursor-pointer"}
                   >
+                    {element.icon && <span className="mr-2 inline-flex">{element.icon}</span>}
                     {element.label}
                   </CommandItem>
                 );
