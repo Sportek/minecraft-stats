@@ -22,8 +22,7 @@ export async function getCreators(serverId?: number): Promise<Creator[] | null> 
   const response = await fetch(`${getBaseUrl()}/link-pages${query}`, { next: { revalidate: 300 } }).catch(() => null);
   if (response?.status === 404) return null;
   if (response?.ok) return response.json();
-  // The image build has no API to call; afterwards, throwing keeps the last good page in the ISR cache.
-  if (process.env.NEXT_PHASE === "phase-production-build") return [];
+  // Throwing keeps the last good page in the ISR cache.
   throw new HttpError("Creator directory unavailable", response?.status ?? 503);
 }
 
