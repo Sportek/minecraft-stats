@@ -84,6 +84,7 @@ export type ScannedRoutes = {
     'analytics.hit': { paramsTuple?: []; params?: {} }
     'analytics.pageview': { paramsTuple?: []; params?: {} }
     'analytics.identify': { paramsTuple?: []; params?: {} }
+    'link_pages.index': { paramsTuple?: []; params?: {} }
     'link_pages.show': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_pages.record_event': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_page_reports.store': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
@@ -181,6 +182,7 @@ export type ScannedRoutes = {
     'posts.get_placeholders': { paramsTuple?: []; params?: {} }
     'advertisements.index': { paramsTuple?: []; params?: {} }
     'advertisements.click': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'link_pages.index': { paramsTuple?: []; params?: {} }
     'link_pages.show': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_pages.check_handle': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_platforms.index': { paramsTuple?: []; params?: {} }
@@ -242,6 +244,7 @@ export type ScannedRoutes = {
     'posts.get_placeholders': { paramsTuple?: []; params?: {} }
     'advertisements.index': { paramsTuple?: []; params?: {} }
     'advertisements.click': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'link_pages.index': { paramsTuple?: []; params?: {} }
     'link_pages.show': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_pages.check_handle': { paramsTuple: [ParamValue]; params: {'handle': ParamValue} }
     'link_platforms.index': { paramsTuple?: []; params?: {} }

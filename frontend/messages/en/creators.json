@@ -1,0 +1,58 @@
+{
+  "directory": {
+    "metaTitle": "Minecraft creators",
+    "metaDescription": "Discover Minecraft creators: their channels, their communities and the servers they play on.",
+    "title": "Minecraft creators",
+    "intro": "Link pages from creators in the community.",
+    "createYours": "Create your page",
+    "allPlatforms": "All platforms",
+    "allLanguages": "All languages",
+    "empty": "No creator to show yet."
+  },
+  "links": {
+    "metaTitle": "Free Minecraft linktree",
+    "metaDescription": "Create your free Minecraft link page: YouTube, Twitch, Discord, your server with live players and click statistics.",
+    "title": "Your Minecraft link page",
+    "intro": "All your links in one place, with your server live. Free and open to everyone.",
+    "claimLabel": "Pick your address",
+    "claim": "Create my page",
+    "examples": "Creator pages",
+    "allCreators": "See all creators",
+    "faqTitle": "Frequently asked questions",
+    "features": {
+      "blocks": {
+        "title": "Blocks your way",
+        "text": "Sections, links, image cards and social icons, in any order."
+      },
+      "server": {
+        "title": "Your server, live",
+        "text": "Players online, address copy and voting, right on your page."
+      },
+      "stats": {
+        "title": "Your statistics",
+        "text": "Add ?src= to your link to see where views and clicks come from."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "Is it free?",
+        "answer": "Yes. The page is free and has no ads."
+      },
+      "who": {
+        "question": "Who can create one?",
+        "answer": "Any account with a verified email, whether you are a creator, a player or a server."
+      },
+      "tracking": {
+        "question": "Are my visitors tracked?",
+        "answer": "No. Only daily counters are kept, with no cookie and no IP address."
+      },
+      "indexing": {
+        "question": "When does my page show up on Google?",
+        "answer": "Once it has an avatar, a bio, at least 3 links and is 7 days old."
+      }
+    }
+  },
+  "server": {
+    "title": "Creators featuring this server"
+  }
+}

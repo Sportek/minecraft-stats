@@ -2,6 +2,9 @@ import { MetadataRoute } from 'next';
 import { buildAlternates, buildAlternatesForSlugs, getDomainConfig } from '@/lib/domain-server';
 import { RANKING_SORTS } from '@/http/rankings';
 import { isServerIndexable, serverPath } from '@/lib/server-url';
+import { getCreators } from '@/http/link-page';
+import { linkPageUrl } from '@/lib/link-page';
+import { localeOrigin } from '@/lib/domain-server';
 
 interface Server {
   id: number;
@@ -90,9 +93,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { baseUrl, apiUrl } = await getDomainConfig();
   // Per-domain sitemap: .fr lists French URLs, .com English ones.
   const domainLocale = baseUrl.includes('minecraft-stats.fr') ? 'fr' : 'en';
-  const [servers, posts] = await Promise.all([
+  const [servers, posts, creators] = await Promise.all([
     getAllServers(apiUrl),
     getAllPosts(apiUrl, domainLocale),
+    getCreators().catch(() => null),
   ]);
 
   // Static routes (path is locale-free; alternates point at each locale's home
@@ -185,5 +189,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-  return [...routes, ...postRoutes, ...serverRoutes];
+  const linkRoutes: MetadataRoute.Sitemap = creators
+    ? [
+        ...['/links', '/creators'].map((path) => ({
+          url: `${baseUrl}${path}`,
+          changeFrequency: 'daily' as const,
+          priority: 0.6,
+          alternates: { languages: buildAlternates(domainLocale, path).languages },
+        })),
+        // A link page has a single address, on the domain of its own language.
+        ...creators
+          .filter((creator) => localeOrigin(creator.locale) === localeOrigin(domainLocale))
+          .map((creator) => ({
+            url: linkPageUrl(creator),
+            lastModified: new Date(creator.updatedAt),
+            changeFrequency: 'weekly' as const,
+            priority: 0.5,
+          })),
+      ]
+    : [];
+
+  return [...routes, ...postRoutes, ...serverRoutes, ...linkRoutes];
 }

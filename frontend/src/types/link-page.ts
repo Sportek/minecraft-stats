@@ -67,9 +67,21 @@ export interface LinkPage {
   locale: string;
   theme: "auto" | "light" | "dark";
   accentColor: string | null;
+  indexable?: boolean;
   createdAt: string;
   updatedAt: string;
   blocks: LinkBlock[];
+}
+
+export interface Creator {
+  handle: string;
+  displayName: string;
+  bio: string;
+  avatarUrl: string;
+  locale: string;
+  listed: boolean;
+  updatedAt: string;
+  platforms: LinkPlatform[];
 }
 
 export interface LinkCounts {

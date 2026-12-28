@@ -68,3 +68,7 @@ export const SaveLinkBlocksValidator = vine.compile(
 export type LinkBlockInput = Awaited<
   ReturnType<typeof SaveLinkBlocksValidator.validate>
 >['blocks'][number]
+
+export const LinkDirectoryValidator = vine.create({
+  serverId: vine.number().positive().withoutDecimals().optional(),
+})

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { createMyLinkPage } from "@/http/link-editor";
+import { WANTED_HANDLE_KEY } from "@/lib/wanted-handle";
 import type { OwnedLinkPage } from "@/types/link-page";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,7 +16,7 @@ export function CreatePageForm({ onCreated }: Readonly<{ onCreated: (page: Owned
   const t = useTranslations("LinkEditor.create");
   const locale = useLocale();
   const { user, getToken } = useAuth();
-  const [handle, setHandle] = useState("");
+  const [handle, setHandle] = useState(() => localStorage.getItem(WANTED_HANDLE_KEY) ?? "");
   const [displayName, setDisplayName] = useState(user?.username ?? "");
   const [isCreating, setIsCreating] = useState(false);
 
@@ -23,7 +24,9 @@ export function CreatePageForm({ onCreated }: Readonly<{ onCreated: (page: Owned
     event.preventDefault();
     setIsCreating(true);
     try {
-      onCreated(await createMyLinkPage({ handle, displayName, locale }, getToken() ?? ""));
+      const page = await createMyLinkPage({ handle, displayName, locale }, getToken() ?? "");
+      localStorage.removeItem(WANTED_HANDLE_KEY);
+      onCreated(page);
     } catch (error) {
       toast({ title: error instanceof Error ? error.message : t("failed"), variant: "error" });
       setIsCreating(false);

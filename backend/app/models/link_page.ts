@@ -3,6 +3,7 @@ import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
 import LinkBlock from '#models/link_block'
 import LinkHandle from '#models/link_handle'
+import LinkPageReport from '#models/link_page_report'
 import User from '#models/user'
 import type { LinkPageTheme } from '../constants/link_page.js'
 import type { SupportedLocale } from '../constants/locales.js'
@@ -55,4 +56,7 @@ export default class LinkPage extends BaseModel {
 
   @hasMany(() => LinkBlock)
   declare blocks: HasMany<typeof LinkBlock>
+
+  @hasMany(() => LinkPageReport)
+  declare reports: HasMany<typeof LinkPageReport>
 }

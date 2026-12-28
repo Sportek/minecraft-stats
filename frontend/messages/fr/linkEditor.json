@@ -109,7 +109,7 @@
     "published": "Page publiée",
     "publishedHint": "Hors ligne, personne ne peut la voir.",
     "listed": "Apparaître dans l’annuaire",
-    "listedHint": "La liste publique des créateurs, à venir.",
+    "listedHint": "L’annuaire public des créateurs. Il faut un avatar, une bio, 3 liens et 7 jours d’existence.",
     "delete": "Supprimer ma page",
     "deleteHint": "Supprime la page, ses images et libère ses adresses.",
     "deleteConfirm": "Supprimer définitivement ta page de liens ?"

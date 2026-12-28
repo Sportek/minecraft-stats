@@ -1,5 +1,5 @@
 import { getBaseUrl, HttpError } from "@/app/_cheatcode";
-import type { LinkPage } from "@/types/link-page";
+import type { Creator, LinkPage } from "@/types/link-page";
 import type { ServerStat } from "@/types/server";
 import { cache } from "react";
 
@@ -15,6 +15,22 @@ export const getLinkPage = cache(async (handle: string): Promise<LinkPage | null
   if (!response.ok) throw new HttpError("Link page unavailable", response.status);
   return response.json();
 });
+
+// `null` when link pages are closed on this environment.
+export async function getCreators(serverId?: number): Promise<Creator[] | null> {
+  const query = serverId ? `?serverId=${serverId}` : "";
+  const response = await fetch(`${getBaseUrl()}/link-pages${query}`, { next: { revalidate: 300 } }).catch(() => null);
+  if (response?.status === 404) return null;
+  if (response?.ok) return response.json();
+  // The image build has no API to call; afterwards, throwing keeps the last good page in the ISR cache.
+  if (process.env.NEXT_PHASE === "phase-production-build") return [];
+  throw new HttpError("Creator directory unavailable", response?.status ?? 503);
+}
+
+export async function areLinkPagesOpen(): Promise<boolean> {
+  const response = await fetch(`${getBaseUrl()}/link-platforms`, { next: { revalidate: 3600 } }).catch(() => null);
+  return response?.ok ?? false;
+}
 
 export async function getDayOfPlayerCounts(serverId: number): Promise<number[]> {
   // Snapped to a grid so the URL, hence the cache key, stays stable for a few minutes.

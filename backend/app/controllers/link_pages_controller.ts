@@ -1,11 +1,27 @@
 import LinkPageService from '#services/link_page_service'
+import LinkDirectoryService from '#services/link_directory_service'
 import AnalyticsService from '#services/analytics_service'
 import LinkStatsService from '#services/link_stats_service'
 import { isRobot, normalizeSource } from '#utils/link_visitor'
+import { LinkDirectoryValidator } from '#validators/link_page'
 import { LinkEventValidator } from '#validators/link_stats'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class LinkPagesController {
+  /**
+   * @index
+   * @operationId listLinkPages
+   * @tag LINK PAGES
+   * @summary List the link pages search engines may index
+   * @description A page qualifies with an avatar, a bio, 3 links, 7 days of age and no open report. `listed` says whether its owner wants it in the creator directory. With `serverId`, only listed pages showing that server.
+   * @paramQuery serverId - Only pages with a block for this server - @type(number)
+   * @responseBody 200 - [{"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "listed": true, "updatedAt": "", "platforms": [{"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}]}]
+   */
+  async index({ request }: HttpContext) {
+    const { serverId } = await request.validateUsing(LinkDirectoryValidator)
+    return LinkDirectoryService.list(serverId)
+  }
+
   /**
    * @show
    * @operationId getLinkPage
@@ -13,7 +29,7 @@ export default class LinkPagesController {
    * @summary Get a public link page
    * @description Returns the published page behind a handle, with its visible blocks. An old handle returns the page too: `handle` is then the current one, which clients should redirect to.
    * @paramPath handle - The page handle - @type(string) @example(novabuilds) @required
-   * @responseBody 200 - {"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "theme": "auto", "accentColor": "#22c55e", "blocks": [{"id": 1, "type": "link", "title": "YouTube channel", "description": "", "imageUrl": "", "highlighted": false, "badge": "", "server": {}, "items": [{"id": 1, "label": "", "url": "https://youtube.com/@novabuilds", "platform": {"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}}]}]}
+   * @responseBody 200 - {"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "theme": "auto", "accentColor": "#22c55e", "indexable": true, "blocks": [{"id": 1, "type": "link", "title": "YouTube channel", "description": "", "imageUrl": "", "highlighted": false, "badge": "", "server": {}, "items": [{"id": 1, "label": "", "url": "https://youtube.com/@novabuilds", "platform": {"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}}]}]}
    * @responseBody 404 - {"errors": [{"message": "Page not found"}]}
    * @responseBody 410 - {"errors": [{"message": "This page is no longer available"}]}
    */
@@ -25,7 +41,10 @@ export default class LinkPagesController {
     if (page.suspendedAt || page.user.blacklistedAt) {
       return response.gone({ errors: [{ message: i18n.t('messages.linkPages.gone') }] })
     }
-    return LinkPageService.serializeForPublic(page)
+    return {
+      ...LinkPageService.serializeForPublic(page),
+      indexable: await LinkDirectoryService.isIndexable(page),
+    }
   }
 
   /**
