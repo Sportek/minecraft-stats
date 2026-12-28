@@ -23,10 +23,14 @@ export function ClaimHandleForm() {
   return (
     <form onSubmit={claim} className="flex max-w-xl flex-col gap-2">
       <Label htmlFor="wanted-handle">{t("claimLabel")}</Label>
-      <HandleInput id="wanted-handle" locale={locale} value={handle} onChange={setHandle} />
-      <Button type="submit" variant="accent" className="self-start">
-        {t("claim")}
-      </Button>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        <div className="min-w-0 flex-1">
+          <HandleInput id="wanted-handle" locale={locale} value={handle} onChange={setHandle} />
+        </div>
+        <Button type="submit" variant="accent" className="h-[42px] shrink-0 px-5 font-semibold">
+          {t("claim")}
+        </Button>
+      </div>
     </form>
   );
 }
