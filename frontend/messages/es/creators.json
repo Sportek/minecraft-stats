@@ -39,7 +39,7 @@
     "faq": {
       "free": {
         "question": "¿Es gratis?",
-        "answer": "Sí. La página es gratuita y sin anuncios."
+        "answer": "Sí. La página es gratuita."
       },
       "who": {
         "question": "¿Quién puede crear una?",
@@ -56,7 +56,7 @@
     },
     "perks": {
       "free": "Gratis",
-      "noAds": "Sin anuncios",
+      "stats": "Estadísticas incluidas",
       "open": "Abierto a todos"
     },
     "stepsTitle": "En tres pasos",
