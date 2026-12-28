@@ -9,7 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth";
 import { getMyLinkPage, getMyLinkStats } from "@/http/link-editor";
 import { Link } from "@/i18n/navigation";
-import { linkPageUrl } from "@/lib/link-page";
+import { linkPageShareUrl } from "@/lib/link-page";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import useSWR from "swr";
@@ -47,7 +47,7 @@ const LinkStatsPage = () => {
         <Dashboard stats={stats.data} />
         <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
           <h2 className="mb-3 text-base font-bold">{t("trackedTitle")}</h2>
-          <TrackedLink pageUrl={linkPageUrl(page.data)} />
+          <TrackedLink pageUrl={linkPageShareUrl(page.data)} />
         </section>
       </>
     );

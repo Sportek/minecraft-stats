@@ -34,7 +34,7 @@ export function ShareTab({
     <div className="flex flex-col gap-4">
       <form onSubmit={rename} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
         <Label htmlFor="handle">{t("handle")}</Label>
-        <HandleInput id="handle" value={handle} current={page.handle} onChange={setHandle} />
+        <HandleInput id="handle" locale={page.locale} value={handle} current={page.handle} onChange={setHandle} />
         <p className="text-xs text-muted-foreground">{t("renameHint", { count: Math.max(0, remaining) })}</p>
         {page.previousHandles.length > 0 && (
           <p className="text-xs text-muted-foreground">

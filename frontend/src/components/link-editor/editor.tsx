@@ -26,7 +26,7 @@ import {
   toPayload,
   type DraftBlock,
 } from "@/lib/link-editor";
-import { linkPageUrl } from "@/lib/link-page";
+import { linkPageShareUrl } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
 import type { LinkPlatformType, OwnedLinkPage } from "@/types/link-page";
 import { Copy, ExternalLink, Plus } from "lucide-react";
@@ -128,7 +128,7 @@ export function Editor({
   };
 
   const copy = async () => {
-    await navigator.clipboard.writeText(linkPageUrl(page));
+    await navigator.clipboard.writeText(linkPageShareUrl(page));
     toast({ title: t("copied"), variant: "success" });
   };
 
@@ -164,7 +164,8 @@ export function Editor({
 
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card px-3 py-2">
           <span className="w-full min-w-0 truncate text-sm text-muted-foreground sm:w-auto sm:flex-1">
-            minecraft-stats.com/@<span className="font-bold text-foreground">{page.handle}</span>
+            {linkPageShareUrl({ ...page, handle: "" }).replace("https://", "")}
+            <span className="font-bold text-foreground">{page.handle}</span>
           </span>
           <Button variant="outline" size="sm" onClick={copy}>
             <Copy className="mr-2 size-4" />

@@ -1,3 +1,4 @@
+import { IS_STAGING } from "@/lib/brand";
 import { localeHome } from "@/lib/locale-home";
 import type { LinkItem, LinkPage, LinkServer } from "@/types/link-page";
 
@@ -10,6 +11,12 @@ export function isOnline(server: LinkServer): boolean {
 
 export function linkPageUrl(page: Pick<LinkPage, "handle" | "locale">): string {
   return `${localeHome(page.locale)}/@${page.handle}`;
+}
+
+// The address people copy follows the environment; canonical URLs stay on production.
+export function linkPageShareUrl(page: Pick<LinkPage, "handle" | "locale">): string {
+  const url = linkPageUrl(page);
+  return IS_STAGING ? url.replace("https://", "https://staging.") : url;
 }
 
 export function accentStyle(accentColor: string | null): React.CSSProperties | undefined {

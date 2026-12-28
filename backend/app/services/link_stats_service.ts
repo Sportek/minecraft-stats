@@ -33,7 +33,8 @@ export default class LinkStatsService {
     const isClick = event.type === 'click'
     if (isClick && !(await this.isOnPage(page, event.blockId, event.itemId))) return
 
-    const target = isClick ? `${event.blockId}:${event.itemId ?? 0}` : 'view'
+    // A view counts once per source: coming back through another `?src=` is a new one.
+    const target = isClick ? `${event.blockId}:${event.itemId ?? 0}` : `view:${event.source}`
     if (await this.isRepeat(page, event, target)) return
 
     const date = DateTime.utc().toISODate()

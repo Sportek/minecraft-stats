@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { BRAND_LOGO } from "@/lib/brand";
 import { resolveAssetUrl } from "@/lib/domain";
 import { getOpenGraphLocales } from "@/lib/domain-server";
-import { accentStyle, linkPageUrl } from "@/lib/link-page";
+import { accentStyle, linkPageShareUrl, linkPageUrl } from "@/lib/link-page";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
@@ -82,7 +82,7 @@ export default async function LinkPagePage({ params }: Props) {
         <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-2.5 p-5">
           <div className="flex items-center justify-between">
             <BrandLogo size={20} />
-            <ShareButton url={linkPageUrl(page)} title={page.displayName} />
+            <ShareButton url={linkPageShareUrl(page)} title={page.displayName} />
           </div>
 
           <PageHeader page={page} />

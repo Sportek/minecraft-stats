@@ -49,7 +49,7 @@ export default class LinkPagesController {
    * @operationId recordLinkPageEvent
    * @tag LINK PAGES
    * @summary Count a view or a click on a link page
-   * @description Daily counters only: no cookie and no row per visitor. The same visitor counts once per 30 minutes and per button. Always answers 204, even when the event is ignored.
+   * @description Daily counters only: no cookie and no row per visitor. The same visitor counts once per 30 minutes and per button for clicks, per source for views. Always answers 204, even when the event is ignored.
    * @paramPath handle - The page handle - @type(string) @example(novabuilds) @required
    * @requestBody <LinkEventValidator>
    * @responseBody 204 - {}

@@ -31,6 +31,16 @@ export function BlockPicker({
 
   const matching = platforms.filter((platform) => platform.enabled && platform.name.toLowerCase().includes(search));
 
+  const pickUrl = (url: string) => onPick(newBlock("link", [newItem(detected?.id ?? null, url)]));
+  const pickPlatform = (platformId: number) => onPick(newBlock("link", [newItem(platformId)]));
+
+  const pickOnEnter = (event: React.KeyboardEvent) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    if (pastedUrl) pickUrl(pastedUrl);
+    else if (search && matching.length === 1) pickPlatform(matching[0].id);
+  };
+
   return (
     <div className="flex flex-col gap-3">
       <Input
@@ -38,13 +48,14 @@ export function BlockPicker({
         placeholder={t("picker.search")}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={pickOnEnter}
       />
 
       {pastedUrl ? (
         <button
           type="button"
           className={OPTION}
-          onClick={() => onPick(newBlock("link", [newItem(detected?.id ?? null, pastedUrl)]))}
+          onClick={() => pickUrl(pastedUrl)}
         >
           <PlatformIcon item={{ id: 0, label: null, url: pastedUrl, platform: detected }} className="size-[34px]" />
           <span className="min-w-0 truncate">
@@ -82,7 +93,7 @@ export function BlockPicker({
                       key={platform.id}
                       type="button"
                       className={OPTION}
-                      onClick={() => onPick(newBlock("link", [newItem(platform.id)]))}
+                      onClick={() => pickPlatform(platform.id)}
                     >
                       <PlatformIcon item={{ id: 0, label: null, url: "", platform }} className="size-[34px]" />
                       {platform.name}

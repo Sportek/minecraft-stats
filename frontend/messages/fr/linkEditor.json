@@ -123,6 +123,7 @@
     "failed": "Impossible de créer la page"
   },
   "handle": {
+    "placeholder": "tonpseudo",
     "available": "Disponible",
     "taken": "Déjà pris",
     "reserved": "Nom réservé",
