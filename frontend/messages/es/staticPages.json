@@ -199,7 +199,7 @@
       "identityTitle": "Qué no se conserva",
       "identityBody": "Ninguna cookie, ningún identificador en tu dispositivo y ninguna fila por visitante. Tu dirección IP y tu navegador sirven para calcular una huella cifrada, guardada 30 minutos para no contar dos veces la misma acción y luego borrada. La dirección IP nunca se registra.",
       "safetyTitle": "Seguridad",
-      "safetyBody": "Las direcciones de una página se comprueban con el servicio Google Web Risk, al guardarlas y luego cada noche: a Google solo se le envían las direcciones. Un reporte guarda el motivo y el texto escrito, sin cuenta ni dirección IP; Cloudflare Turnstile comprueba que no venga de un robot.",
+      "safetyBody": "Las direcciones de una página se comprueban con el servicio Google Web Risk, al guardarlas y después aproximadamente una vez por semana: a Google solo se le envían las direcciones. Un reporte guarda el motivo y el texto escrito, sin cuenta ni dirección IP; Cloudflare Turnstile comprueba que no venga de un robot.",
       "sharingTitle": "Quién ve las cifras",
       "sharingBody": "La persona que creó la página solo ve totales diarios. Esos totales se conservan mientras exista la página y se eliminan con ella."
     },

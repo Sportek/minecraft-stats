@@ -4,8 +4,12 @@ import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
 import WebhookService from '#services/webhook_service'
 import WebRiskService from '#services/web_risk_service'
+import env from '#start/env'
 import { DateTime } from 'luxon'
 import type { LinkReportReason } from '../constants/link_report.js'
+
+// About 77,000 calls a month, which leaves room for saves under Google's free 100,000.
+const DEFAULT_NIGHTLY_LIMIT = 2500
 
 export default class LinkModerationService {
   static async report(page: LinkPage, reason: LinkReportReason, details?: string): Promise<void> {
@@ -84,7 +88,10 @@ export default class LinkModerationService {
       .whereNull('link_items.archived_at')
       .knexQuery.select('link_pages.id as page_id', 'link_items.url as url')
 
-    const unsafe = await WebRiskService.unsafeAmong(links.map((link) => link.url))
+    const unsafe = await WebRiskService.unsafeAmong(
+      links.map((link) => link.url),
+      env.get('WEB_RISK_NIGHTLY_LIMIT') ?? DEFAULT_NIGHTLY_LIMIT
+    )
     let suspended = 0
     for (const [pageId, found] of Map.groupBy(
       links.filter((link) => unsafe.has(link.url)),

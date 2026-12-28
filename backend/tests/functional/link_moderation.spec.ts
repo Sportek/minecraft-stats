@@ -3,8 +3,10 @@ import LinkPageReport from '#models/link_page_report'
 import LinkPlatform from '#models/link_platform'
 import User from '#models/user'
 import LinkModerationService from '#services/link_moderation_service'
+import WebRiskService from '#services/web_risk_service'
 import env from '#start/env'
 import testUtils from '@adonisjs/core/services/test_utils'
+import redis from '@adonisjs/redis/services/main'
 import type { ApiClient } from '@japa/api-client'
 import { test } from '@japa/runner'
 import { randomUUID } from 'node:crypto'
@@ -45,12 +47,13 @@ async function saveLink(client: ApiClient, token: string, url: string) {
     })
 }
 
-function fakeWebRisk() {
+function fakeWebRisk(calls: string[] = []) {
   const realFetch = globalThis.fetch
   env.set('WEB_RISK_API_KEY', 'test-key')
   globalThis.fetch = async (input, init) => {
     const url = new URL(String(input))
     if (url.hostname !== 'webrisk.googleapis.com') return realFetch(input, init)
+    calls.push(url.searchParams.get('uri')!)
     const flagged = url.searchParams.get('uri') === BAD_URL
     return Response.json(flagged ? { threat: { threatTypes: ['SOCIAL_ENGINEERING'] } } : {})
   }
@@ -62,6 +65,24 @@ function fakeWebRisk() {
 
 test.group('Link page moderation', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(async () => {
+    const keys = await redis.keys('mcstats:webrisk:*')
+    if (keys.length) await redis.del(...keys)
+  })
+
+  test('asks Google once a week per address, within the cap', async ({ assert, cleanup }) => {
+    const calls: string[] = []
+    cleanup(fakeWebRisk(calls))
+    const urls = ['https://a.example.com/', 'https://b.example.com/', BAD_URL]
+
+    await WebRiskService.unsafeAmong([...urls, ...urls], 2)
+    assert.lengthOf(calls, 2)
+    const unsafe = await WebRiskService.unsafeAmong(urls)
+    await WebRiskService.unsafeAmong(urls)
+
+    assert.sameMembers(calls, urls)
+    assert.deepEqual([...unsafe], [BAD_URL])
+  })
 
   test('refuses a link that Web Risk flags', async ({ client, cleanup }) => {
     const { token } = await createPage(client)

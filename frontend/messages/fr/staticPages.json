@@ -199,7 +199,7 @@
       "identityTitle": "Ce qui n’est pas conservé",
       "identityBody": "Aucun cookie, aucun identifiant sur votre appareil et aucune ligne par visiteur. Votre adresse IP et votre navigateur servent à calculer une empreinte chiffrée, gardée 30 minutes pour ne pas compter deux fois la même action, puis effacée. L’adresse IP n’est jamais enregistrée.",
       "safetyTitle": "Sécurité",
-      "safetyBody": "Les adresses placées sur une page sont vérifiées auprès du service Google Web Risk, à l’enregistrement puis chaque nuit : seules les adresses sont transmises à Google. Un signalement enregistre le motif et le texte saisi, sans compte ni adresse IP ; Cloudflare Turnstile vérifie qu’il ne vient pas d’un robot.",
+      "safetyBody": "Les adresses placées sur une page sont vérifiées auprès du service Google Web Risk, à l’enregistrement, puis à nouveau environ une fois par semaine : seules les adresses sont transmises à Google. Un signalement enregistre le motif et le texte saisi, sans compte ni adresse IP ; Cloudflare Turnstile vérifie qu’il ne vient pas d’un robot.",
       "sharingTitle": "Qui voit les chiffres",
       "sharingBody": "La personne qui a créé la page voit uniquement des totaux par jour. Ces totaux sont conservés tant que la page existe et sont supprimés avec elle."
     },

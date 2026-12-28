@@ -199,7 +199,7 @@
       "identityTitle": "What is not kept",
       "identityBody": "No cookie, no identifier on your device and no row per visitor. Your IP address and browser are used to compute an encrypted fingerprint, kept for 30 minutes so the same action is not counted twice, then erased. The IP address is never stored.",
       "safetyTitle": "Safety",
-      "safetyBody": "Addresses placed on a page are checked with the Google Web Risk service, when saved and then every night: only the addresses are sent to Google. A report stores the reason and the text entered, without an account or IP address; Cloudflare Turnstile checks that it does not come from a robot.",
+      "safetyBody": "Addresses placed on a page are checked with the Google Web Risk service, when saved and then again about once a week: only the addresses are sent to Google. A report stores the reason and the text entered, without an account or IP address; Cloudflare Turnstile checks that it does not come from a robot.",
       "sharingTitle": "Who sees the figures",
       "sharingBody": "The person who created the page only sees daily totals. These totals are kept as long as the page exists and are deleted with it."
     },

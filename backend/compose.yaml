@@ -47,6 +47,7 @@ services:
       - FRONTEND_INTERNAL_URL=http://stats-frontend-${APP_NAME}:3000
       - REVALIDATE_TOKEN=${REVALIDATE_TOKEN:-}
       - WEB_RISK_API_KEY=${WEB_RISK_API_KEY:-}
+      - WEB_RISK_NIGHTLY_LIMIT=${WEB_RISK_NIGHTLY_LIMIT:-2500}
     networks:
       - sail
     logging:
@@ -94,6 +95,7 @@ services:
       - FRONTEND_INTERNAL_URL=http://stats-frontend-${APP_NAME}:3000
       - REVALIDATE_TOKEN=${REVALIDATE_TOKEN:-}
       - WEB_RISK_API_KEY=${WEB_RISK_API_KEY:-}
+      - WEB_RISK_NIGHTLY_LIMIT=${WEB_RISK_NIGHTLY_LIMIT:-2500}
       - WEBSITE_URL=${WEBSITE_URL}
       - DRIVE_DISK=${DRIVE_DISK}
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
