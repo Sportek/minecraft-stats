@@ -104,6 +104,20 @@ test.group('Link page statistics', (group) => {
     assert.deepEqual(summary.totals, { views: 2, clicks: 1 })
   })
 
+  test('counts a new view when the visitor comes back through another source', async ({
+    client,
+    assert,
+  }) => {
+    const { token, handle } = await createPage(client)
+
+    await send(client, handle, { type: 'view' })
+    await send(client, handle, { type: 'view', src: 'yt' })
+    await send(client, handle, { type: 'view', src: 'yt' })
+
+    const summary = await stats(client, token)
+    assert.equal(summary.totals.views, 2)
+  })
+
   test('ignores robots and buttons that are not on the page', async ({ client, assert }) => {
     const { token, handle, blockId } = await createPage(client)
     const other = await createPage(client)

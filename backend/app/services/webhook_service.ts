@@ -1,3 +1,5 @@
+import type LinkPage from '#models/link_page'
+import type LinkPageReport from '#models/link_page_report'
 import type Server from '#models/server'
 import type ServerOwnershipClaim from '#models/server_ownership_claim'
 import type ServerReport from '#models/server_report'
@@ -5,6 +7,7 @@ import type User from '#models/user'
 import Webhook from '#models/webhook'
 import {
   type DiscordEmbed,
+  linkPageReportMessage,
   ownershipClaimMessage,
   serverReportMessage,
   serverSubmittedMessage,
@@ -36,6 +39,10 @@ export default class WebhookService {
 
   static async notifyServerReport(report: ServerReport, server: Server, reporter: User) {
     await this.notify('server_report.created', serverReportMessage(report, server, reporter))
+  }
+
+  static async notifyLinkPageReport(report: LinkPageReport, page: LinkPage) {
+    await this.notify('link_page_report.created', linkPageReportMessage(report, page))
   }
 
   static sendTest(webhook: Webhook): Promise<WebhookDelivery> {

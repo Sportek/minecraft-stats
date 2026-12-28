@@ -123,6 +123,7 @@
     "failed": "No se pudo crear la página"
   },
   "handle": {
+    "placeholder": "tunombre",
     "available": "Disponible",
     "taken": "Ya está en uso",
     "reserved": "Nombre reservado",

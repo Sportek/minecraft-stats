@@ -504,7 +504,8 @@
     "events": {
       "ownership_claim.created": "Nouvelle demande de propriété",
       "server.submitted": "Nouveau serveur à modérer",
-      "server_report.created": "Nouveau signalement"
+      "server_report.created": "Nouveau signalement",
+      "link_page_report.created": "Signalement d’une page de liens"
     },
     "created": "Webhook ajouté",
     "deleted": "Webhook supprimé",
@@ -568,5 +569,32 @@
     "urlExample": "Exemple d’adresse",
     "save": "Enregistrer",
     "failed": "Une erreur est survenue"
+  },
+  "linkPages": {
+    "title": "Pages de liens signalées",
+    "subtitle": "Signalements en attente et pages suspendues.",
+    "loading": "Chargement…",
+    "accessDenied": "Accès refusé",
+    "moderatorOnly": "Réservé à la modération.",
+    "failed": "Une erreur est survenue",
+    "empty": "Rien à traiter.",
+    "view": "Voir la page",
+    "suspend": "Suspendre",
+    "restore": "Rétablir",
+    "dismiss": "Classer",
+    "suspended": "Page suspendue : elle n’est plus visible.",
+    "links": "{count, plural, one {# lien} other {# liens}}",
+    "done": {
+      "suspend": "Page suspendue",
+      "restore": "Page rétablie",
+      "dismiss": "Signalements classés"
+    },
+    "reasons": {
+      "phishing": "Arnaque ou hameçonnage",
+      "impersonation": "Usurpation d’identité",
+      "inappropriate_content": "Contenu inapproprié",
+      "other": "Autre",
+      "unsafe_link": "Lien dangereux détecté"
+    }
   }
 }

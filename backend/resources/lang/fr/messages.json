@@ -136,7 +136,9 @@
       "taken": "Ce nom est déjà pris",
       "limit": "Une page ne peut pas avoir plus de 3 noms"
     },
+    "captchaFailed": "La vérification anti-robot a échoué. Réessaie.",
     "url": {
+      "unsafe": "Cette adresse est signalée comme dangereuse",
       "invalid": "Cette adresse n'est pas valide",
       "protocol": "Seuls les liens https et mailto sont acceptés",
       "host": "L'adresse doit pointer vers un nom de domaine public",

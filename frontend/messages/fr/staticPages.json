@@ -119,6 +119,10 @@
       "title": "8. Juridiction et droit applicable",
       "body": "Les présentes conditions sont régies par les lois du Québec. En cas de litige, et après une tentative de résolution à l'amiable, les tribunaux de Montréal (Québec) seront seuls compétents."
     },
+    "linkPages": {
+      "title": "12. Pages de liens",
+      "body": "Les pages de liens ne doivent mener à aucun contenu illégal, trompeur ou dangereux (hameçonnage, logiciels malveillants, usurpation d’identité). Nous pouvons suspendre sans préavis une page qui enfreint ces règles, et toute personne peut la signaler."
+    },
     "amendments": {
       "title": "9. Modifications des conditions",
       "body": "Gabriel Landry se réserve le droit de modifier les présentes conditions à tout moment. Les utilisateurs seront informés de toute modification par une notification sur le site. La poursuite de l'utilisation du site après notification des modifications vaut acceptation des nouvelles conditions."
@@ -142,7 +146,7 @@
     },
     "eyebrow": "Mentions légales",
     "title": "Politique de confidentialité",
-    "lastUpdated": "Dernière mise à jour : 22 décembre 2026",
+    "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "overview": {
       "title": "Aperçu",
       "body": "Minecraft Stats est une plateforme gratuite et open source de suivi des statistiques de serveurs Minecraft. Nous nous efforçons de collecter le moins de données personnelles possible et d'être transparents sur ce que nous collectons. Cette politique explique quelles données nous traitons, pourquoi, et les droits dont vous disposez à leur égard. Elle complète nos <link>conditions d'utilisation</link>."
@@ -188,12 +192,14 @@
       "retentionBody": "Les enregistrements individuels de consultation de page sont automatiquement supprimés après 90 jours. Seules les statistiques agrégées et anonymisées (telles que les décomptes quotidiens de pages) sont conservées au-delà de cette période."
     },
     "linkPages": {
-      "title": "Pages de liens",
+      "title": "12. Pages de liens",
       "intro": "Les pages de liens publiques (minecraft-stats.com/@nom) mesurent leurs vues et leurs clics, pour que la personne qui a créé la page sache d’où viennent ses visiteurs.",
       "countedTitle": "Ce qui est compté",
       "countedBody": "Une vue quand la page reste visible une seconde, et un clic quand un bouton est utilisé. Avec chaque compte : le mot placé après ?src= dans l’adresse, le pays fourni par notre hébergeur réseau (Cloudflare) et le type d’appareil (mobile, tablette ou ordinateur).",
       "identityTitle": "Ce qui n’est pas conservé",
       "identityBody": "Aucun cookie, aucun identifiant sur votre appareil et aucune ligne par visiteur. Votre adresse IP et votre navigateur servent à calculer une empreinte chiffrée, gardée 30 minutes pour ne pas compter deux fois la même action, puis effacée. L’adresse IP n’est jamais enregistrée.",
+      "safetyTitle": "Sécurité",
+      "safetyBody": "Les adresses placées sur une page sont vérifiées auprès du service Google Web Risk, à l’enregistrement, puis à nouveau environ une fois par semaine : seules les adresses sont transmises à Google. Un signalement enregistre le motif et le texte saisi, sans compte ni adresse IP ; Cloudflare Turnstile vérifie qu’il ne vient pas d’un robot.",
       "sharingTitle": "Qui voit les chiffres",
       "sharingBody": "La personne qui a créé la page voit uniquement des totaux par jour. Ces totaux sont conservés tant que la page existe et sont supprimés avec elle."
     },

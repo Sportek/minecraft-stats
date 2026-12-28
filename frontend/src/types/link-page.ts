@@ -86,3 +86,19 @@ export interface LinkStats {
   devices: (LinkCounts & { value: string })[];
   links: { blockId: number; itemId: number | null; label: string; context: string | null; clicks: number }[];
 }
+
+export interface ReportedLinkPage {
+  id: number;
+  handle: string;
+  displayName: string;
+  bio: string | null;
+  owner: { id: number; username: string };
+  suspendedAt: string | null;
+  links: string[];
+  reports: {
+    id: number;
+    reason: "phishing" | "impersonation" | "inappropriate_content" | "other" | "unsafe_link";
+    details: string | null;
+    createdAt: string;
+  }[];
+}

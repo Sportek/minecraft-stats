@@ -62,6 +62,11 @@ const MODERATION_ITEMS: NavItem[] = [
     key: "ownershipClaims",
     icon: "material-symbols:verified-user-outline",
   },
+  {
+    href: "/admin/link-pages",
+    key: "linkPages",
+    icon: "material-symbols:flag-outline",
+  },
 ];
 
 const ADMIN_ITEMS: NavItem[] = [
@@ -103,6 +108,8 @@ const ADMIN_ITEMS: NavItem[] = [
   },
 ];
 
+const LINK_PAGE_HREFS = new Set(["/account/links", "/account/links/stats", "/admin/link-pages", "/admin/link-platforms"]);
+
 const matches = (pathname: string | null, href: string) =>
   pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
 
@@ -126,7 +133,7 @@ const DashboardSidebar = () => {
   const { user } = useAuth();
   // The API answers 404 while link pages are closed (production, until launch).
   const { data: platforms } = useSWR("link-platforms", getLinkPlatforms, { shouldRetryOnError: false });
-  const items = buildItems(user?.role).filter((item) => !item.href.startsWith("/account/links") || platforms);
+  const items = buildItems(user?.role).filter((item) => !LINK_PAGE_HREFS.has(item.href) || platforms);
   const active = activeHref(pathname, items);
 
   return (
@@ -169,7 +176,7 @@ const DashboardSidebar = () => {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors",
+                  "flex min-h-9 items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm leading-tight transition-colors",
                   current
                     ? "bg-accent/10 font-semibold text-accent"
                     : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",

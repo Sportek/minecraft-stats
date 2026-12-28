@@ -123,6 +123,7 @@
     "failed": "The page could not be created"
   },
   "handle": {
+    "placeholder": "yourname",
     "available": "Available",
     "taken": "Already taken",
     "reserved": "Reserved name",

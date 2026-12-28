@@ -5,9 +5,10 @@ import type { Appearance } from "@/components/link-editor/preview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { IS_STAGING } from "@/lib/brand";
 import { useTranslations } from "next-intl";
 
-const DEFAULT_ACCENT = "#1aa3ff";
+const DEFAULT_ACCENT = IS_STAGING ? "#ffa31a" : "#1aa3ff";
 const THEMES = ["auto", "light", "dark"] as const;
 const LANGUAGES = { fr: "Français", en: "English", es: "Español" };
 const SELECT = "h-10 rounded-md border border-input bg-background px-3 text-sm";

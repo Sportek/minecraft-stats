@@ -248,6 +248,29 @@ export class LinkPageDailySchema extends BaseModel {
   declare views: number
 }
 
+export class LinkPageReportSchema extends BaseModel {
+  static $columns = ['createdAt', 'details', 'id', 'linkPageId', 'reason', 'resolvedAt', 'resolvedBy', 'status', 'updatedAt'] as const
+  $columns = LinkPageReportSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare details: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare linkPageId: number
+  @column()
+  declare reason: string
+  @column.dateTime()
+  declare resolvedAt: DateTime | null
+  @column()
+  declare resolvedBy: number | null
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+}
+
 export class LinkPageSchema extends BaseModel {
   static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
   $columns = LinkPageSchema.$columns

@@ -154,6 +154,11 @@ const CGU = async ({ params }: { params: Promise<{ locale: string }> }) => {
       </section>
 
       <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.linkPages.title")}</h2>
+        <p>{t("cgu.linkPages.body")}</p>
+      </section>
+
+      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
         <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.privacy.title")}</h2>
         <p>{t.rich("cgu.privacy.body", { link: privacyLink })}</p>
       </section>

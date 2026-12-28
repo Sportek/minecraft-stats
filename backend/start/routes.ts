@@ -317,6 +317,9 @@ router
       .post('link-pages/:handle/events', '#controllers/link_pages_controller.recordEvent')
       .use([middleware.linkPagesEnabled(), throttleLight('linkPages.events', 120), NO_STORE])
     router
+      .post('link-pages/:handle/report', '#controllers/link_page_reports_controller.store')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.report', 5), NO_STORE])
+    router
       .get('link-handles/:handle', '#controllers/link_pages_controller.checkHandle')
       .use([
         middleware.linkPagesEnabled(),
@@ -451,6 +454,39 @@ router
         router
           .post('servers/:id/review', '#controllers/server_moderation_controller.review')
           .use([middleware.moderator(), throttleLight('admin.moderation.review', 20), NO_STORE])
+
+        router
+          .get('link-pages', '#controllers/admin_link_pages_controller.index')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.index', 30),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/suspend', '#controllers/admin_link_pages_controller.suspend')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/restore', '#controllers/admin_link_pages_controller.restore')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/dismiss', '#controllers/admin_link_pages_controller.dismiss')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
 
         router
           .get('servers/reports', '#controllers/server_reports_controller.adminIndex')

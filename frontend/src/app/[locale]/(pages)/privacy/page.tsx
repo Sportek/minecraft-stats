@@ -138,6 +138,9 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
         <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.identityTitle")}</h3>
         <p>{t("privacy.linkPages.identityBody")}</p>
 
+        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.safetyTitle")}</h3>
+        <p>{t("privacy.linkPages.safetyBody")}</p>
+
         <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.sharingTitle")}</h3>
         <p>{t("privacy.linkPages.sharingBody")}</p>
       </section>

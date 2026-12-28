@@ -136,7 +136,9 @@
       "taken": "This name is already taken",
       "limit": "A page cannot have more than 3 names"
     },
+    "captchaFailed": "Anti-bot verification failed. Please try again.",
     "url": {
+      "unsafe": "This address is flagged as dangerous",
       "invalid": "This address is not valid",
       "protocol": "Only https and mailto links are allowed",
       "host": "The address must point to a public domain name",

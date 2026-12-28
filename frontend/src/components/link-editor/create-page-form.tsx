@@ -38,7 +38,7 @@ export function CreatePageForm({ onCreated }: Readonly<{ onCreated: (page: Owned
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="new-handle">{t("handle")}</Label>
-        <HandleInput id="new-handle" value={handle} onChange={setHandle} />
+        <HandleInput id="new-handle" locale={locale} value={handle} onChange={setHandle} />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="new-name">{t("displayName")}</Label>
