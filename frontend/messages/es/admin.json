@@ -504,7 +504,8 @@
     "events": {
       "ownership_claim.created": "Nueva solicitud de propiedad",
       "server.submitted": "Nuevo servidor por moderar",
-      "server_report.created": "Nueva denuncia"
+      "server_report.created": "Nueva denuncia",
+      "link_page_report.created": "Reporte de una página de enlaces"
     },
     "created": "Webhook añadido",
     "deleted": "Webhook eliminado",
@@ -546,5 +547,54 @@
     "truncated": "Solo se muestran los {count} votos más recientes. Las acciones sobre el día o una red los incluyen todos.",
     "changed": "{count, plural, =0 {Ningún voto modificado} one {# voto modificado} other {# votos modificados}}",
     "failed": "No se pudieron actualizar los votos."
+  },
+  "linkPlatforms": {
+    "title": "Tipos de enlace",
+    "subtitle": "Lo que los creadores pueden elegir al añadir un enlace.",
+    "new": "Nuevo tipo",
+    "editTitle": "Editar tipo",
+    "edit": "Editar {name}",
+    "delete": "Eliminar {name}",
+    "deleteConfirm": "¿Eliminar el tipo {name}?",
+    "enabledLabel": "Activar {name}",
+    "anyDomain": "cualquier dominio",
+    "name": "Nombre",
+    "icon": "Icono",
+    "iconHint": "SVG, PNG o WebP, 512 KB como máximo.",
+    "color": "Color",
+    "group": "Grupo",
+    "position": "Orden",
+    "domains": "Dominios aceptados",
+    "domainsHint": "Separados por comas. Vacío: cualquier dominio.",
+    "urlExample": "Dirección de ejemplo",
+    "save": "Guardar",
+    "failed": "Algo salió mal"
+  },
+  "linkPages": {
+    "title": "Páginas de enlaces reportadas",
+    "subtitle": "Reportes pendientes y páginas suspendidas.",
+    "loading": "Cargando…",
+    "accessDenied": "Acceso denegado",
+    "moderatorOnly": "Solo para moderación.",
+    "failed": "Se ha producido un error",
+    "empty": "No hay nada que revisar.",
+    "view": "Ver la página",
+    "suspend": "Suspender",
+    "restore": "Restablecer",
+    "dismiss": "Archivar",
+    "suspended": "Página suspendida: ya no es visible.",
+    "links": "{count, plural, one {# enlace} other {# enlaces}}",
+    "done": {
+      "suspend": "Página suspendida",
+      "restore": "Página restablecida",
+      "dismiss": "Reportes archivados"
+    },
+    "reasons": {
+      "phishing": "Estafa o phishing",
+      "impersonation": "Suplantación de identidad",
+      "inappropriate_content": "Contenido inapropiado",
+      "other": "Otro",
+      "unsafe_link": "Enlace peligroso detectado"
+    }
   }
 }

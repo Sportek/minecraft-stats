@@ -6,14 +6,26 @@
     "addServer": "Ajouter un serveur",
     "apiTokens": "Jetons d'API",
     "articles": "Articles",
-    "analytics": "Statistiques de fréquentation",
+    "analytics": "Fréquentation",
     "users": "Utilisateurs",
     "advertisements": "Publicités",
-    "ownershipClaims": "Demandes de propriété",
+    "ownershipClaims": "Revendications",
     "boostReports": "Connectés suspects",
     "voteReports": "Votes suspects",
-    "serversPending": "Modération des serveurs",
-    "webhooks": "Webhooks"
+    "serversPending": "Serveurs à modérer",
+    "webhooks": "Webhooks",
+    "linkPage": "Ma page de liens",
+    "linkPages": "Pages signalées",
+    "linkStats": "Stats des liens",
+    "linkPlatforms": "Types de liens",
+    "groups": {
+      "account": "Mon compte",
+      "servers": "Mes serveurs",
+      "links": "Mes liens",
+      "moderation": "Modération",
+      "content": "Contenu",
+      "administration": "Administration"
+    }
   },
   "common": {
     "loading": "Chargement…",

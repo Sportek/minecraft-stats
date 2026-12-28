@@ -67,6 +67,15 @@ export default await Env.create(new URL('../', import.meta.url), {
   // Bearer token of the Discord bot. When unset, /bot routes answer 401.
   BOT_API_TOKEN: Env.schema.string.optional(),
 
+  // Link pages stay closed in production until this is `true`.
+  LINK_PAGES_ENABLED: Env.schema.boolean.optional(),
+  // Without it, links are saved without being checked against Google Web Risk.
+  WEB_RISK_API_KEY: Env.schema.string.optional(),
+  WEB_RISK_NIGHTLY_LIMIT: Env.schema.number.optional(),
+  // Both set: saving a page purges it from the frontend cache right away.
+  FRONTEND_INTERNAL_URL: Env.schema.string.optional(),
+  REVALIDATE_TOKEN: Env.schema.string.optional(),
+
   /*
   |----------------------------------------------------------
   | Variables for configuring the limiter package

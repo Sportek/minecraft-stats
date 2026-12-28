@@ -49,6 +49,7 @@ router.use([
  * the routes or the routes group.
  */
 export const middleware = router.named({
+  linkPagesEnabled: () => import('#middleware/link_pages_enabled_middleware'),
   auth: () => import('#middleware/auth_middleware'),
   silentAuth: () => import('#middleware/silent_auth_middleware'),
   admin: () => import('#middleware/admin_middleware'),

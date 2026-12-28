@@ -53,7 +53,7 @@
     },
     "eyebrow": "Aviso legal",
     "title": "Condiciones de uso",
-    "lastUpdated": "Última actualización: 22 de diciembre de 2026",
+    "lastUpdated": "Última actualización: 28 de diciembre de 2026",
     "legalInfo": {
       "title": "1. Información legal",
       "body": "Este sitio web es editado por Gabriel Landry. Para cualquier pregunta o reclamación, puedes contactarnos por correo electrónico en la dirección: <mail>legal@minecraft-stats.com</mail>."
@@ -119,6 +119,10 @@
       "title": "8. Jurisdicción y legislación aplicable",
       "body": "Las presentes condiciones se rigen por las leyes de Quebec. En caso de litigio, y tras un intento de resolución amistosa, los tribunales de Montreal (Quebec) serán los únicos competentes."
     },
+    "linkPages": {
+      "title": "12. Páginas de enlaces",
+      "body": "Las páginas de enlaces no deben llevar a contenido ilegal, engañoso o peligroso (phishing, programas maliciosos, suplantación de identidad). Podemos suspender sin previo aviso una página que incumpla estas reglas, y cualquiera puede reportarla."
+    },
     "amendments": {
       "title": "9. Modificaciones de las condiciones",
       "body": "Gabriel Landry se reserva el derecho de modificar las presentes condiciones en cualquier momento. Los usuarios serán informados de cualquier modificación mediante una notificación en el sitio. El uso continuado del sitio tras la notificación de las modificaciones constituye la aceptación de las nuevas condiciones."
@@ -142,7 +146,7 @@
     },
     "eyebrow": "Aviso legal",
     "title": "Política de privacidad",
-    "lastUpdated": "Última actualización: 22 de diciembre de 2026",
+    "lastUpdated": "Última actualización: 28 de diciembre de 2026",
     "overview": {
       "title": "Resumen",
       "body": "Minecraft Stats es una plataforma gratuita y de código abierto para el seguimiento de estadísticas de servidores de Minecraft. Procuramos recopilar la menor cantidad posible de datos personales y ser transparentes sobre lo que recopilamos. Esta política explica qué datos tratamos, por qué y los derechos de los que dispones sobre ellos. Complementa nuestras <link>condiciones de uso</link>."
@@ -186,6 +190,18 @@
       "linkBody": "Si has iniciado sesión, podemos asociar tus visitas anónimas con tu cuenta para comprender el uso por parte de los miembros conectados. Un mismo dispositivo o conexión puede estar vinculado a más de una cuenta, y una misma cuenta a varios dispositivos. Puedes solicitar la eliminación de estos datos en cualquier momento (consulta Tus derechos más abajo).",
       "retentionTitle": "Conservación",
       "retentionBody": "Los registros individuales de visualización de página se eliminan automáticamente después de 90 días. Solo las estadísticas agregadas y anonimizadas (como los recuentos diarios de páginas) se conservan más allá de ese período."
+    },
+    "linkPages": {
+      "title": "12. Páginas de enlaces",
+      "intro": "Las páginas de enlaces públicas (minecraft-stats.com/@nombre) miden sus visitas y clics, para que la persona que creó la página sepa de dónde vienen sus visitantes.",
+      "countedTitle": "Qué se cuenta",
+      "countedBody": "Una visita cuando la página permanece visible un segundo, y un clic cuando se usa un botón. Con cada recuento: la palabra situada después de ?src= en la dirección, el país indicado por nuestro proveedor de red (Cloudflare) y el tipo de dispositivo (móvil, tableta u ordenador).",
+      "identityTitle": "Qué no se conserva",
+      "identityBody": "Ninguna cookie, ningún identificador en tu dispositivo y ninguna fila por visitante. Tu dirección IP y tu navegador sirven para calcular una huella cifrada, guardada 30 minutos para no contar dos veces la misma acción y luego borrada. La dirección IP nunca se registra.",
+      "safetyTitle": "Seguridad",
+      "safetyBody": "Las direcciones de una página se comprueban con el servicio Google Web Risk, al guardarlas y después aproximadamente una vez por semana: a Google solo se le envían las direcciones. Un reporte guarda el motivo y el texto escrito, sin cuenta ni dirección IP; Cloudflare Turnstile comprueba que no venga de un robot.",
+      "sharingTitle": "Quién ve las cifras",
+      "sharingBody": "La persona que creó la página solo ve totales diarios. Esos totales se conservan mientras exista la página y se eliminan con ella."
     },
     "thirdParty": {
       "title": "Servicios de terceros",

@@ -13,7 +13,7 @@ const sectionTitleClass = "text-xs font-semibold uppercase tracking-wider text-f
 const socialIconClass =
   "inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors";
 
-const Footer = () => {
+const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   const t = useTranslations("Footer");
   const isMinecraftStatsDomain =
     typeof window !== "undefined" && window.location.hostname.endsWith("minecraft-stats.com");
@@ -77,6 +77,20 @@ const Footer = () => {
                   {t("links.blog")}
                 </Link>
               </li>
+              {linkPages && (
+                <>
+                  <li>
+                    <Link href="/links" className={linkClass}>
+                      {t("links.linkPage")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/creators" className={linkClass}>
+                      {t("links.creators")}
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
 

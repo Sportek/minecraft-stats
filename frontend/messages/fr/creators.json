@@ -1,0 +1,94 @@
+{
+  "directory": {
+    "metaTitle": "Créateurs Minecraft",
+    "metaDescription": "Découvre les créateurs Minecraft : leurs chaînes, leurs communautés et les serveurs où ils jouent.",
+    "title": "Les créateurs <accent>Minecraft.</accent>",
+    "intro": "Leurs chaînes, leurs communautés et les serveurs où ils jouent, au même endroit.",
+    "createYours": "Crée ta page",
+    "allPlatforms": "Toutes les plateformes",
+    "allLanguages": "Toutes les langues",
+    "noMatch": "Aucun créateur ne correspond à ces filtres.",
+    "count": "{count, plural, one {# créateur} other {# créateurs}}",
+    "emptyTitle": "L’annuaire ouvre tout juste",
+    "emptyText": "Crée ta page avec un avatar, une bio et 3 liens : elle apparaîtra ici après 7 jours."
+  },
+  "links": {
+    "metaTitle": "Linktree Minecraft gratuit",
+    "metaDescription": "Crée ta page de liens Minecraft gratuite : YouTube, Twitch, Discord, ton serveur avec les joueurs en direct et les statistiques de clics.",
+    "title": "Tous tes liens Minecraft, <accent>une seule page.</accent>",
+    "intro": "Tes chaînes, ton Discord et ton serveur avec ses joueurs en direct. Choisis une adresse et partage-la partout.",
+    "claimLabel": "Choisis ton adresse",
+    "claim": "Créer ma page",
+    "examples": "Des pages de créateurs",
+    "allCreators": "Voir tous les créateurs",
+    "faqTitle": "Questions fréquentes",
+    "features": {
+      "blocks": {
+        "title": "Des blocs au choix",
+        "text": "Catégories, liens, cartes avec image et icônes sociales, dans l’ordre que tu veux."
+      },
+      "server": {
+        "title": "Ton serveur en direct",
+        "text": "Joueurs en ligne, copie de l’adresse et vote, directement sur ta page."
+      },
+      "stats": {
+        "title": "Tes statistiques",
+        "text": "Ajoute ?src= à ton lien pour savoir d’où viennent tes visites et tes clics."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "C’est gratuit ?",
+        "answer": "Oui. La page est gratuite."
+      },
+      "who": {
+        "question": "Qui peut en créer une ?",
+        "answer": "Tout compte avec une adresse courriel vérifiée, que tu sois créateur, joueur ou serveur."
+      },
+      "tracking": {
+        "question": "Est-ce que mes visiteurs sont suivis ?",
+        "answer": "Non. Seuls des compteurs par jour sont gardés, sans témoin ni adresse IP."
+      },
+      "indexing": {
+        "question": "Quand ma page apparaît sur Google ?",
+        "answer": "Quand elle a un avatar, une bio, au moins 3 liens et 7 jours d’existence."
+      }
+    },
+    "perks": {
+      "free": "Gratuit",
+      "stats": "Statistiques incluses",
+      "open": "Ouvert à tout le monde"
+    },
+    "stepsTitle": "En trois étapes",
+    "steps": {
+      "address": {
+        "title": "Choisis ton adresse",
+        "text": "Un nom court, facile à dire dans une vidéo."
+      },
+      "links": {
+        "title": "Ajoute tes blocs",
+        "text": "Colle tes liens : le type et la couleur suivent tout seuls."
+      },
+      "share": {
+        "title": "Partage et mesure",
+        "text": "Mets l’adresse sous tes vidéos et regarde d’où viennent les clics."
+      }
+    },
+    "closing": {
+      "title": "Prêt à monter ta page ?",
+      "text": "Quelques minutes suffisent, et tu peux tout changer après."
+    }
+  },
+  "server": {
+    "title": "Créateurs qui mettent ce serveur de l’avant"
+  },
+  "preview": {
+    "bio": "Builds, survie et concepts",
+    "online": "En ligne",
+    "copy": "Copier l’adresse",
+    "youtube": "Chaîne YouTube",
+    "youtubeText": "Builds et concepts",
+    "twitchText": "En live le mercredi",
+    "discordText": "Viens jaser avec la commu"
+  }
+}

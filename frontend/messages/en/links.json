@@ -1,0 +1,35 @@
+{
+  "share": "Share this page",
+  "copyAddress": "Copy address",
+  "copied": "Copied!",
+  "online": "Online",
+  "offline": "Offline",
+  "playersOnline": "players online",
+  "vote": "Vote",
+  "chartLabel": "Players over the last 24 hours",
+  "createYours": "Create your page on Minecraft Stats",
+  "privacy": "Privacy",
+  "metaDescription": "All of {name}'s links in one place.",
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or is no longer available.",
+    "backHome": "Go to Minecraft Stats"
+  },
+  "report": {
+    "button": "Report",
+    "title": "Report this page",
+    "description": "The report goes to the Minecraft Stats team, not to the person who created the page.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "phishing": "Scam or phishing",
+      "impersonation": "Impersonation",
+      "inappropriate_content": "Inappropriate content",
+      "other": "Other"
+    },
+    "detailsLabel": "Details (optional)",
+    "submit": "Send",
+    "sentTitle": "Report sent",
+    "sentBody": "Thank you, the team will look into it.",
+    "error": "The report could not be sent."
+  }
+}

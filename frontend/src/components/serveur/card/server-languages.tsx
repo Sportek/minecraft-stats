@@ -1,5 +1,6 @@
 "use client";
 
+import { LanguageFlag } from "@/components/ui/language-flag";
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Language } from "@/types/server";
@@ -53,14 +54,13 @@ const ServerLanguages = ({ languages, className }: ServerLanguagesProps) => {
           onPointerLeave={closeOnLeave}
           className="flex flex-row items-center cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="flex -space-x-2">
-            {displayedFlags.map((language, index) => (
+          <span className="flex gap-0.5">
+            {displayedFlags.map((language) => (
               <span
                 key={language.id}
-                className="text-lg relative hover:z-20 hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
-                style={{ zIndex: 10 - index }}
+                className="flex hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
               >
-                {language.flag}
+                <LanguageFlag code={language.code} label={language.name} className="h-3 w-[1.125rem]" />
               </span>
             ))}
           </span>
@@ -88,7 +88,7 @@ const ServerLanguages = ({ languages, className }: ServerLanguagesProps) => {
                 key={language.id}
                 className="flex h-9 shrink-0 items-center gap-3 rounded px-3 hover:bg-secondary transition-colors"
               >
-                <span className="text-lg">{language.flag}</span>
+                <LanguageFlag code={language.code} label={language.name} className="h-3 w-[1.125rem]" />
                 <span className="text-sm whitespace-nowrap">{language.name}</span>
               </li>
             ))}

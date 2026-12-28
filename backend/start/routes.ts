@@ -309,6 +309,58 @@ router
       .use(middleware.auth())
       .use([throttleLight('analytics.identify', 20), NO_STORE])
 
+    // Link pages (public page, owner editor, link types)
+    router
+      .get('link-pages', '#controllers/link_pages_controller.index')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.index', 300), NO_STORE])
+    router
+      .get('link-pages/:handle', '#controllers/link_pages_controller.show')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.show', 300), NO_STORE])
+    router
+      .post('link-pages/:handle/events', '#controllers/link_pages_controller.recordEvent')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.events', 120), NO_STORE])
+    router
+      .post('link-pages/:handle/report', '#controllers/link_page_reports_controller.store')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPages.report', 5), NO_STORE])
+    router
+      .get('link-handles/:handle', '#controllers/link_pages_controller.checkHandle')
+      .use([
+        middleware.linkPagesEnabled(),
+        middleware.auth(),
+        throttleLight('linkPages.handle', 60),
+        NO_STORE,
+      ])
+    router
+      .get('link-platforms', '#controllers/link_platforms_controller.index')
+      .use([middleware.linkPagesEnabled(), throttleLight('linkPlatforms.index', 60), NO_STORE])
+
+    router
+      .group(() => {
+        router
+          .get('/', '#controllers/account_link_pages_controller.show')
+          .use(throttleLight('account.linkPage.show', 60))
+        router
+          .get('stats', '#controllers/account_link_pages_controller.stats')
+          .use(throttleLight('account.linkPage.stats', 60))
+        router
+          .post('/', '#controllers/account_link_pages_controller.store')
+          .use(throttleLight('account.linkPage.store', 5))
+        router
+          .patch('/', '#controllers/account_link_pages_controller.update')
+          .use(throttleLight('account.linkPage.update', 20))
+        router
+          .delete('/', '#controllers/account_link_pages_controller.destroy')
+          .use(throttleLight('account.linkPage.destroy', 5))
+        router
+          .put('blocks', '#controllers/account_link_pages_controller.saveBlocks')
+          .use(throttleLight('account.linkPage.blocks', 30))
+        router
+          .post('images', '#controllers/account_link_pages_controller.uploadImage')
+          .use(throttleLight('account.linkPage.images', 10))
+      })
+      .prefix('account/link-page')
+      .use([middleware.linkPagesEnabled(), middleware.auth(), NO_STORE])
+
     // Blog - Posts management (writers and admins via policy)
     router
       .group(() => {
@@ -407,6 +459,39 @@ router
           .use([middleware.moderator(), throttleLight('admin.moderation.review', 20), NO_STORE])
 
         router
+          .get('link-pages', '#controllers/admin_link_pages_controller.index')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.index', 30),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/suspend', '#controllers/admin_link_pages_controller.suspend')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/restore', '#controllers/admin_link_pages_controller.restore')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .post('link-pages/:id/dismiss', '#controllers/admin_link_pages_controller.dismiss')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.moderator(),
+            throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+
+        router
           .get('servers/reports', '#controllers/server_reports_controller.adminIndex')
           .use([middleware.moderator(), throttleLight('admin.reports.index', 30), NO_STORE])
         router
@@ -426,6 +511,22 @@ router
         router
           .patch('users/:id/blacklist', '#controllers/users_controller.updateBlacklist')
           .use(throttleLight('admin.users.updateBlacklist', 10))
+
+        router
+          .get('link-platforms', '#controllers/link_platforms_controller.adminIndex')
+          .use([middleware.admin(), throttleLight('admin.linkPlatforms.index', 30), NO_STORE])
+        router
+          .post('link-platforms', '#controllers/link_platforms_controller.store')
+          .use([middleware.admin(), throttleLight('admin.linkPlatforms.write', 20), NO_STORE])
+        router
+          .patch('link-platforms/:id', '#controllers/link_platforms_controller.update')
+          .use([middleware.admin(), throttleLight('admin.linkPlatforms.write', 20), NO_STORE])
+        router
+          .post('link-platforms/:id/icon', '#controllers/link_platforms_controller.updateIcon')
+          .use([middleware.admin(), throttleLight('admin.linkPlatforms.write', 20), NO_STORE])
+        router
+          .delete('link-platforms/:id', '#controllers/link_platforms_controller.destroy')
+          .use([middleware.admin(), throttleLight('admin.linkPlatforms.write', 20), NO_STORE])
 
         // Advertisements management (admin only via policy)
         router

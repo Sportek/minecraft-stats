@@ -123,5 +123,36 @@
   "voteRewards": {
     "ownerOnly": "Verify ownership of this server to configure vote rewards.",
     "tokenRequired": "The Votifier token is required."
+  },
+  "linkPages": {
+    "notFound": "Page not found",
+    "gone": "This page is no longer available",
+    "emailNotVerified": "Verify your email address first",
+    "alreadyExists": "You already have a page",
+    "suspended": "This page is suspended",
+    "handle": {
+      "invalid": "Use 3 to 30 letters, digits, - or _, starting with a letter or a digit",
+      "reserved": "This name is reserved",
+      "taken": "This name is already taken",
+      "limit": "A page cannot have more than 3 names"
+    },
+    "captchaFailed": "Anti-bot verification failed. Please try again.",
+    "url": {
+      "unsafe": "This address is flagged as dangerous",
+      "invalid": "This address is not valid",
+      "protocol": "Only https and mailto links are allowed",
+      "host": "The address must point to a public domain name",
+      "shortener": "Link shorteners are not allowed",
+      "platform": "This address does not match the link type"
+    },
+    "unknownBlock": "Unknown block",
+    "unknownItem": "Unknown link",
+    "unknownPlatform": "This link type is not available",
+    "unknownServer": "Server not found",
+    "unknownImage": "Unknown image",
+    "itemCount": "Wrong number of links for this block",
+    "titleRequired": "A title is required",
+    "platformInUse": "Links use this type: disable it instead",
+    "platformNameTaken": "A link type already has this name"
   }
 }

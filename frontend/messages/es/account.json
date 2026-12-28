@@ -9,11 +9,23 @@
     "analytics": "Estadísticas de tráfico",
     "users": "Usuarios",
     "advertisements": "Anuncios",
-    "ownershipClaims": "Solicitudes de propiedad",
-    "boostReports": "Conectados sospechosos",
+    "ownershipClaims": "Reclamaciones",
+    "boostReports": "Boost sospechoso",
     "voteReports": "Votos sospechosos",
-    "serversPending": "Moderación de servidores",
-    "webhooks": "Webhooks"
+    "serversPending": "Moderación",
+    "webhooks": "Webhooks",
+    "linkPage": "Mi página de enlaces",
+    "linkPages": "Páginas reportadas",
+    "linkStats": "Datos de enlaces",
+    "linkPlatforms": "Tipos de enlace",
+    "groups": {
+      "account": "Mi cuenta",
+      "servers": "Mis servidores",
+      "links": "Mis enlaces",
+      "moderation": "Moderación",
+      "content": "Contenido",
+      "administration": "Administración"
+    }
   },
   "common": {
     "loading": "Cargando…",

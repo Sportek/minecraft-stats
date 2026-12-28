@@ -1,0 +1,132 @@
+{
+  "title": "Mi página de enlaces",
+  "subtitle": "Arrastra los bloques para cambiar el orden. Los cambios se publican al guardar.",
+  "unsaved": "Tienes cambios sin guardar.",
+  "save": "Guardar",
+  "saving": "Guardando…",
+  "saved": "Página guardada",
+  "failed": "Algo salió mal",
+  "loading": "Cargando…",
+  "unavailable": "Las páginas de enlaces no están disponibles por ahora.",
+  "suspended": "Esta página está suspendida y ya no es visible.",
+  "copy": "Copiar",
+  "copied": "Dirección copiada",
+  "view": "Ver la página",
+  "preview": "Vista previa en vivo",
+  "addBlock": "Añadir un bloque",
+  "addSection": "Añadir una categoría",
+  "add": "Añadir",
+  "apply": "Aplicar",
+  "empty": "Tu página está vacía. Añade tu primer bloque.",
+  "tabs": {
+    "content": "Contenido",
+    "appearance": "Apariencia",
+    "share": "Compartir"
+  },
+  "kinds": {
+    "card": "Tarjeta libre",
+    "server": "Servidor de Minecraft",
+    "section": "Categoría",
+    "icons": "Fila de iconos",
+    "link": "Enlace simple",
+    "contact": "Contacto"
+  },
+  "groups": {
+    "video": "Vídeo y directo",
+    "social": "Redes y comunidad",
+    "other": "Otros"
+  },
+  "picker": {
+    "search": "Pega un enlace o busca un tipo…",
+    "addLink": "Añadir este enlace ({type})",
+    "blocks": "Bloques",
+    "hint": "Al pegar una dirección, el tipo, el icono y el color se eligen solos."
+  },
+  "list": {
+    "move": "Mover {name}",
+    "show": "Mostrar {name}",
+    "edit": "Editar {name}",
+    "remove": "Quitar {name}"
+  },
+  "hidden": "Oculto por ahora",
+  "form": {
+    "image": "Imagen",
+    "title": {
+      "section": "Nombre de la categoría",
+      "link": "Título (opcional)",
+      "card": "Nombre",
+      "server": "Título (opcional)",
+      "icons": "Título"
+    },
+    "description": "Descripción",
+    "links": "Enlaces (hasta {max})",
+    "addLink": "Añadir un enlace",
+    "linkType": "Tipo del enlace {number}",
+    "anyType": "Otro",
+    "buttonText": "Texto del botón {number}",
+    "buttonTextPlaceholder": "Texto del botón",
+    "linkAddress": "Dirección del enlace {number}",
+    "removeLink": "Quitar el enlace {number}",
+    "badge": "Etiqueta (opcional)",
+    "badgePlaceholder": "Nuevo",
+    "highlight": "Destacar",
+    "server": "Servidor",
+    "serverSearch": "Nombre o dirección del servidor",
+    "noServer": "No se encontró ningún servidor",
+    "missing": {
+      "title": "Ponle un nombre a este bloque.",
+      "server": "Elige un servidor.",
+      "url": "Añade al menos un enlace."
+    },
+    "cancel": "Cancelar"
+  },
+  "image": {
+    "choose": "Elegir una imagen",
+    "remove": "Quitar",
+    "cropTitle": "Recortar la imagen",
+    "tooLarge": "El tamaño máximo es de 5 MB.",
+    "uploadFailed": "Error al subir"
+  },
+  "appearance": {
+    "avatar": "Foto de perfil",
+    "displayName": "Nombre visible",
+    "bio": "Biografía",
+    "theme": "Tema",
+    "themes": {
+      "auto": "Según el visitante",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "language": "Idioma de la página",
+    "accent": "Color de acento",
+    "resetAccent": "Color por defecto"
+  },
+  "share": {
+    "handle": "Dirección de la página",
+    "rename": "Cambiar la dirección",
+    "renameHint": "La dirección anterior redirige a la nueva. Cambios restantes: {count}.",
+    "previous": "Direcciones anteriores: {handles}",
+    "published": "Página publicada",
+    "publishedHint": "Si está desactivada, nadie puede verla.",
+    "listed": "Aparecer en el directorio",
+    "listedHint": "El directorio público de creadores. Hace falta un avatar, una biografía, 3 enlaces y 7 días de antigüedad.",
+    "delete": "Eliminar mi página",
+    "deleteHint": "Elimina la página y sus imágenes, y libera sus direcciones.",
+    "deleteConfirm": "¿Eliminar definitivamente tu página de enlaces?"
+  },
+  "create": {
+    "title": "Crea tu página de enlaces",
+    "subtitle": "Todos tus enlaces en un solo lugar, para poner bajo tus vídeos.",
+    "handle": "Dirección de la página",
+    "displayName": "Nombre visible",
+    "submit": "Crear mi página",
+    "failed": "No se pudo crear la página"
+  },
+  "handle": {
+    "placeholder": "tunombre",
+    "available": "Disponible",
+    "taken": "Ya está en uso",
+    "reserved": "Nombre reservado",
+    "invalid": "De 3 a 30 letras, números, - o _"
+  }
+}

@@ -504,7 +504,8 @@
     "events": {
       "ownership_claim.created": "Nouvelle demande de propriété",
       "server.submitted": "Nouveau serveur à modérer",
-      "server_report.created": "Nouveau signalement"
+      "server_report.created": "Nouveau signalement",
+      "link_page_report.created": "Signalement d’une page de liens"
     },
     "created": "Webhook ajouté",
     "deleted": "Webhook supprimé",
@@ -546,5 +547,54 @@
     "truncated": "Seuls les {count} votes les plus récents sont affichés. Les actions sur la journée ou un réseau les couvrent tous.",
     "changed": "{count, plural, =0 {Aucun vote modifié} one {# vote modifié} other {# votes modifiés}}",
     "failed": "La mise à jour des votes a échoué."
+  },
+  "linkPlatforms": {
+    "title": "Types de liens",
+    "subtitle": "Ce que les créateurs peuvent choisir en ajoutant un lien.",
+    "new": "Nouveau type",
+    "editTitle": "Modifier le type",
+    "edit": "Modifier {name}",
+    "delete": "Supprimer {name}",
+    "deleteConfirm": "Supprimer le type {name} ?",
+    "enabledLabel": "Activer {name}",
+    "anyDomain": "tous les domaines",
+    "name": "Nom",
+    "icon": "Icône",
+    "iconHint": "SVG, PNG ou WebP, 512 Ko maximum.",
+    "color": "Couleur",
+    "group": "Groupe",
+    "position": "Ordre",
+    "domains": "Domaines acceptés",
+    "domainsHint": "Séparés par des virgules. Vide : n’importe quel domaine.",
+    "urlExample": "Exemple d’adresse",
+    "save": "Enregistrer",
+    "failed": "Une erreur est survenue"
+  },
+  "linkPages": {
+    "title": "Pages de liens signalées",
+    "subtitle": "Signalements en attente et pages suspendues.",
+    "loading": "Chargement…",
+    "accessDenied": "Accès refusé",
+    "moderatorOnly": "Réservé à la modération.",
+    "failed": "Une erreur est survenue",
+    "empty": "Rien à traiter.",
+    "view": "Voir la page",
+    "suspend": "Suspendre",
+    "restore": "Rétablir",
+    "dismiss": "Classer",
+    "suspended": "Page suspendue : elle n’est plus visible.",
+    "links": "{count, plural, one {# lien} other {# liens}}",
+    "done": {
+      "suspend": "Page suspendue",
+      "restore": "Page rétablie",
+      "dismiss": "Signalements classés"
+    },
+    "reasons": {
+      "phishing": "Arnaque ou hameçonnage",
+      "impersonation": "Usurpation d’identité",
+      "inappropriate_content": "Contenu inapproprié",
+      "other": "Autre",
+      "unsafe_link": "Lien dangereux détecté"
+    }
   }
 }

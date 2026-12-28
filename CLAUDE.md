@@ -102,6 +102,23 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   every `Server` model read (find/query/count/paginate/relation preloads) via hooks on the model;
   owner/admin/duplicate-detection reads opt in with `.apply((scopes) => scopes.withHidden())`.
   Raw SQL (`db.from('servers')`) bypasses the hooks — filter `hidden_at IS NULL` yourself.
+- **Link pages** (`/@handle`): a page is a list of blocks (`link_blocks`) holding items
+  (`link_items`), all writes going through `LinkPageService`. Blocks and items are archived, never
+  deleted, so their ids keep their click history. Link types (`link_platforms`) are admin data, not
+  code. Every user-supplied URL goes through `checkLinkUrl`. Closed in production unless
+  `LINK_PAGES_ENABLED=true` (the dashboard hides its entry when `/link-platforms` 404s). The editor
+  (`/account/links`, `components/link-editor/`) previews with the public block components, so those
+  stay free of server-only imports. Frontend: `app/[locale]/(links)/`, outside the site chrome and
+  trackers of `(pages)/`; `/@handle` is a rewrite in `next.config.mjs`. Keep its `not-found.tsx` a
+  client component (a server `getTranslations` there turns the ISR page into a 500).
+  `LinkDirectoryService` owns the indexability rule (avatar, bio, 3 links, 7 days, no open report) that drives
+  the page's `noindex`, `/creators`, the sitemap and the creators shown on server pages.
+  Views and clicks are daily counters only (`link_page_daily`, `link_click_daily`), written by `LinkStatsService`:
+  no cookie, no row per visitor, IP never stored. `LinkTracker` finds buttons through the `data-block` /
+  `data-item` attributes, so keep them on any new block.
+  Moderation: `LinkModerationService` handles visitor reports, suspension and the nightly Web Risk recheck;
+  `WebRiskService` does nothing without `WEB_RISK_API_KEY`, caches verdicts 7 days and the night run is
+  capped by `WEB_RISK_NIGHTLY_LIMIT` (free quota: 100,000 calls a month).
 - **Response cache (Redis)**: `GET /servers/:id` (60 s) and `GET /servers` (5 min) are cached;
   `Server` model hooks (`afterSave`/`afterCreate`/`afterDelete`) purge them, so any write path is
   covered. `server_stats` has a composite PK `(server_id, created_at)` and no `id` column.

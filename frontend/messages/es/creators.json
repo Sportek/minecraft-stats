@@ -1,0 +1,94 @@
+{
+  "directory": {
+    "metaTitle": "Creadores de Minecraft",
+    "metaDescription": "Descubre creadores de Minecraft: sus canales, sus comunidades y los servidores en los que juegan.",
+    "title": "Creadores de <accent>Minecraft.</accent>",
+    "intro": "Sus canales, sus comunidades y los servidores donde juegan, en un solo sitio.",
+    "createYours": "Crea tu página",
+    "allPlatforms": "Todas las plataformas",
+    "allLanguages": "Todos los idiomas",
+    "noMatch": "Ningún creador coincide con estos filtros.",
+    "count": "{count, plural, one {# creador} other {# creadores}}",
+    "emptyTitle": "El directorio acaba de abrir",
+    "emptyText": "Crea tu página con un avatar, una biografía y 3 enlaces: aparecerá aquí a los 7 días."
+  },
+  "links": {
+    "metaTitle": "Linktree de Minecraft gratis",
+    "metaDescription": "Crea tu página de enlaces de Minecraft gratis: YouTube, Twitch, Discord, tu servidor con jugadores en directo y estadísticas de clics.",
+    "title": "Todos tus enlaces de Minecraft, <accent>una sola página.</accent>",
+    "intro": "Tus canales, tu Discord y tu servidor con sus jugadores en directo. Elige una dirección y compártela.",
+    "claimLabel": "Elige tu dirección",
+    "claim": "Crear mi página",
+    "examples": "Páginas de creadores",
+    "allCreators": "Ver todos los creadores",
+    "faqTitle": "Preguntas frecuentes",
+    "features": {
+      "blocks": {
+        "title": "Bloques a tu gusto",
+        "text": "Secciones, enlaces, tarjetas con imagen e iconos sociales, en el orden que quieras."
+      },
+      "server": {
+        "title": "Tu servidor en directo",
+        "text": "Jugadores conectados, copiar la dirección y votar, en tu propia página."
+      },
+      "stats": {
+        "title": "Tus estadísticas",
+        "text": "Añade ?src= a tu enlace para saber de dónde vienen las visitas y los clics."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "¿Es gratis?",
+        "answer": "Sí. La página es gratuita."
+      },
+      "who": {
+        "question": "¿Quién puede crear una?",
+        "answer": "Cualquier cuenta con el correo verificado, seas creador, jugador o servidor."
+      },
+      "tracking": {
+        "question": "¿Se rastrea a mis visitantes?",
+        "answer": "No. Solo se guardan contadores diarios, sin cookies ni direcciones IP."
+      },
+      "indexing": {
+        "question": "¿Cuándo aparece mi página en Google?",
+        "answer": "Cuando tiene avatar, biografía, al menos 3 enlaces y 7 días de antigüedad."
+      }
+    },
+    "perks": {
+      "free": "Gratis",
+      "stats": "Estadísticas incluidas",
+      "open": "Abierto a todos"
+    },
+    "stepsTitle": "En tres pasos",
+    "steps": {
+      "address": {
+        "title": "Elige tu dirección",
+        "text": "Un nombre corto, fácil de decir en un vídeo."
+      },
+      "links": {
+        "title": "Añade tus bloques",
+        "text": "Pega tus enlaces: el tipo y el color van solos."
+      },
+      "share": {
+        "title": "Comparte y mide",
+        "text": "Pon la dirección en tus vídeos y mira de dónde vienen los clics."
+      }
+    },
+    "closing": {
+      "title": "¿Listo para crear tu página?",
+      "text": "Bastan unos minutos y luego puedes cambiarlo todo."
+    }
+  },
+  "server": {
+    "title": "Creadores que destacan este servidor"
+  },
+  "preview": {
+    "bio": "Construcciones, supervivencia y conceptos",
+    "online": "En línea",
+    "copy": "Copiar dirección",
+    "youtube": "Canal de YouTube",
+    "youtubeText": "Construcciones y conceptos",
+    "twitchText": "En directo los miércoles",
+    "discordText": "Ven a charlar"
+  }
+}

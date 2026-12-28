@@ -93,6 +93,32 @@ class ImageStorageService {
     return `/${key}`
   }
 
+  async storeLinkImage(pageId: number, buffer: Buffer): Promise<string> {
+    const webp = await sharp(buffer, { limitInputPixels: 16_384 * 16_384, failOn: 'error' })
+      .rotate()
+      .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 85 })
+      .toBuffer()
+    return this.storeImmutableWebp(`images/links/${pageId}-${randomUUID()}.webp`, webp)
+  }
+
+  // Rasterized because an SVG can carry scripts.
+  async storeLinkPlatformIcon(buffer: Buffer): Promise<string> {
+    const webp = await sharp(buffer, { limitInputPixels: 16_384 * 16_384, failOn: 'error' })
+      .resize(128, 128, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .webp({ quality: 90 })
+      .toBuffer()
+    return this.storeImmutableWebp(`images/link-platforms/${randomUUID()}.webp`, webp)
+  }
+
+  private async storeImmutableWebp(key: string, webp: Buffer): Promise<string> {
+    await this.disk.put(key, webp, {
+      contentType: 'image/webp',
+      cacheControl: 'public, max-age=31536000, immutable',
+    })
+    return `/${key}`
+  }
+
   async deleteServerCustomImage(publicPath: string): Promise<void> {
     await Promise.all([
       this.deletePublicAsset(`${publicPath}.webp`),

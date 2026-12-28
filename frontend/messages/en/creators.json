@@ -1,0 +1,94 @@
+{
+  "directory": {
+    "metaTitle": "Minecraft creators",
+    "metaDescription": "Discover Minecraft creators: their channels, their communities and the servers they play on.",
+    "title": "Minecraft <accent>creators.</accent>",
+    "intro": "Their channels, their communities and the servers they play on, in one place.",
+    "createYours": "Create your page",
+    "allPlatforms": "All platforms",
+    "allLanguages": "All languages",
+    "noMatch": "No creator matches these filters.",
+    "count": "{count, plural, one {# creator} other {# creators}}",
+    "emptyTitle": "The directory is just opening",
+    "emptyText": "Create your page with an avatar, a bio and 3 links: it will show up here after 7 days."
+  },
+  "links": {
+    "metaTitle": "Free Minecraft linktree",
+    "metaDescription": "Create your free Minecraft link page: YouTube, Twitch, Discord, your server with live players and click statistics.",
+    "title": "All your Minecraft links, <accent>one page.</accent>",
+    "intro": "Your channels, your Discord and your server with its live player count. Pick an address and share it everywhere.",
+    "claimLabel": "Pick your address",
+    "claim": "Create my page",
+    "examples": "Creator pages",
+    "allCreators": "See all creators",
+    "faqTitle": "Frequently asked questions",
+    "features": {
+      "blocks": {
+        "title": "Blocks your way",
+        "text": "Sections, links, image cards and social icons, in any order."
+      },
+      "server": {
+        "title": "Your server, live",
+        "text": "Players online, address copy and voting, right on your page."
+      },
+      "stats": {
+        "title": "Your statistics",
+        "text": "Add ?src= to your link to see where views and clicks come from."
+      }
+    },
+    "faq": {
+      "free": {
+        "question": "Is it free?",
+        "answer": "Yes. The page is free."
+      },
+      "who": {
+        "question": "Who can create one?",
+        "answer": "Any account with a verified email, whether you are a creator, a player or a server."
+      },
+      "tracking": {
+        "question": "Are my visitors tracked?",
+        "answer": "No. Only daily counters are kept, with no cookie and no IP address."
+      },
+      "indexing": {
+        "question": "When does my page show up on Google?",
+        "answer": "Once it has an avatar, a bio, at least 3 links and is 7 days old."
+      }
+    },
+    "perks": {
+      "free": "Free",
+      "stats": "Statistics included",
+      "open": "Open to everyone"
+    },
+    "stepsTitle": "Three steps",
+    "steps": {
+      "address": {
+        "title": "Pick your address",
+        "text": "A short name, easy to say in a video."
+      },
+      "links": {
+        "title": "Add your blocks",
+        "text": "Paste your links: the type and colour follow."
+      },
+      "share": {
+        "title": "Share and measure",
+        "text": "Put the address under your videos and see where clicks come from."
+      }
+    },
+    "closing": {
+      "title": "Ready to build your page?",
+      "text": "It takes a few minutes, and you can change everything later."
+    }
+  },
+  "server": {
+    "title": "Creators featuring this server"
+  },
+  "preview": {
+    "bio": "Builds, survival and concepts",
+    "online": "Online",
+    "copy": "Copy address",
+    "youtube": "YouTube channel",
+    "youtubeText": "Builds and concepts",
+    "twitchText": "Live on Wednesdays",
+    "discordText": "Come chat with us"
+  }
+}

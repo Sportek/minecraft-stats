@@ -504,7 +504,8 @@
     "events": {
       "ownership_claim.created": "New ownership request",
       "server.submitted": "New server to moderate",
-      "server_report.created": "New report"
+      "server_report.created": "New report",
+      "link_page_report.created": "Link page report"
     },
     "created": "Webhook added",
     "deleted": "Webhook deleted",
@@ -546,5 +547,54 @@
     "truncated": "Only the {count} most recent votes are shown. Day and network actions cover all of them.",
     "changed": "{count, plural, =0 {No vote changed} one {# vote updated} other {# votes updated}}",
     "failed": "Updating the votes failed."
+  },
+  "linkPlatforms": {
+    "title": "Link types",
+    "subtitle": "What creators can pick when adding a link.",
+    "new": "New type",
+    "editTitle": "Edit type",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}",
+    "deleteConfirm": "Delete the {name} type?",
+    "enabledLabel": "Enable {name}",
+    "anyDomain": "any domain",
+    "name": "Name",
+    "icon": "Icon",
+    "iconHint": "SVG, PNG or WebP, 512 KB maximum.",
+    "color": "Colour",
+    "group": "Group",
+    "position": "Order",
+    "domains": "Accepted domains",
+    "domainsHint": "Comma separated. Empty: any domain.",
+    "urlExample": "Example address",
+    "save": "Save",
+    "failed": "Something went wrong"
+  },
+  "linkPages": {
+    "title": "Reported link pages",
+    "subtitle": "Pending reports and suspended pages.",
+    "loading": "Loading…",
+    "accessDenied": "Access denied",
+    "moderatorOnly": "Moderators only.",
+    "failed": "Something went wrong",
+    "empty": "Nothing to review.",
+    "view": "View page",
+    "suspend": "Suspend",
+    "restore": "Restore",
+    "dismiss": "Dismiss",
+    "suspended": "Suspended page: it is no longer visible.",
+    "links": "{count, plural, one {# link} other {# links}}",
+    "done": {
+      "suspend": "Page suspended",
+      "restore": "Page restored",
+      "dismiss": "Reports dismissed"
+    },
+    "reasons": {
+      "phishing": "Scam or phishing",
+      "impersonation": "Impersonation",
+      "inappropriate_content": "Inappropriate content",
+      "other": "Other",
+      "unsafe_link": "Dangerous link detected"
+    }
   }
 }

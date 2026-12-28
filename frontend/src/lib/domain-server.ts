@@ -8,6 +8,9 @@ import {
   isLocalhost,
   type DomainConfig,
 } from "./domain";
+import { LOCALE_HOME, localeHome } from "./locale-home";
+
+export { localeHome };
 
 /**
  * Gets the current domain configuration based on the request headers (Server-side)
@@ -72,32 +75,11 @@ export async function getBackendUrl(): Promise<string> {
 }
 
 /**
- * Production home domain per locale. hreflang/canonical always point at these
- * (not staging/localhost) so search engines index the real URLs. Each locale is
- * unprefixed on its own home domain, so the path passed in must be locale-free.
- */
-const LOCALE_HOME: Record<string, string> = {
-  fr: "https://minecraft-stats.fr",
-  en: "https://minecraft-stats.com",
-  // Spanish has no dedicated domain: it is served prefixed on the international (.com) host.
-  es: "https://minecraft-stats.com/es",
-};
-
-/**
  * Builds the hreflang map + the per-locale canonical for a given locale-free path
  * (e.g. "" for the homepage, "/servers/12/foo" for a server page). The canonical
  * is the current locale's home domain; every locale also gets an alternate, and
  * x-default points at the English (.com) URL.
  */
-/**
- * Production home of a locale, usable without request headers. Pages under
- * `[locale]` must stay header-free to be statically rendered / ISR-cached, so
- * they derive absolute URLs from the locale rather than from the request host.
- */
-export function localeHome(locale: string): string {
-  return LOCALE_HOME[locale] ?? LOCALE_HOME.en;
-}
-
 /** Origin of {@link localeHome}, for locale-agnostic resources (feed.xml, images). */
 export function localeOrigin(locale: string): string {
   return new URL(localeHome(locale)).origin;

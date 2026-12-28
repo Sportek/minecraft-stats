@@ -43,6 +43,11 @@ services:
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY}
       - METRICS_TOKEN=${METRICS_TOKEN}
       - BOT_API_TOKEN=${BOT_API_TOKEN:-}
+      - LINK_PAGES_ENABLED=${LINK_PAGES_ENABLED:-false}
+      - FRONTEND_INTERNAL_URL=http://stats-frontend-${APP_NAME}:3000
+      - REVALIDATE_TOKEN=${REVALIDATE_TOKEN:-}
+      - WEB_RISK_API_KEY=${WEB_RISK_API_KEY:-}
+      - WEB_RISK_NIGHTLY_LIMIT=${WEB_RISK_NIGHTLY_LIMIT:-2500}
     networks:
       - sail
     logging:
@@ -87,6 +92,10 @@ services:
       - REDIS_PORT=${REDIS_PORT}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
       - APP_NAME=${APP_NAME}
+      - FRONTEND_INTERNAL_URL=http://stats-frontend-${APP_NAME}:3000
+      - REVALIDATE_TOKEN=${REVALIDATE_TOKEN:-}
+      - WEB_RISK_API_KEY=${WEB_RISK_API_KEY:-}
+      - WEB_RISK_NIGHTLY_LIMIT=${WEB_RISK_NIGHTLY_LIMIT:-2500}
       - WEBSITE_URL=${WEBSITE_URL}
       - DRIVE_DISK=${DRIVE_DISK}
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
@@ -141,6 +150,7 @@ services:
       # Nom de conteneur et non `adonis_app` : l'alias est porté par les backends
       # prod et staging sur dokploy-network (cf. API_BASE_URL du MCP).
       - INTERNAL_API_URL=http://stats-backend-${APP_NAME}:${PORT}/api/v1
+      - REVALIDATE_TOKEN=${REVALIDATE_TOKEN:-}
     networks:
       - sail
     logging:

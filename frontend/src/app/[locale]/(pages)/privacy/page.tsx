@@ -129,6 +129,23 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
       </section>
 
       <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("privacy.linkPages.title")}</h2>
+        <p>{t("privacy.linkPages.intro")}</p>
+
+        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.countedTitle")}</h3>
+        <p>{t("privacy.linkPages.countedBody")}</p>
+
+        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.identityTitle")}</h3>
+        <p>{t("privacy.linkPages.identityBody")}</p>
+
+        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.safetyTitle")}</h3>
+        <p>{t("privacy.linkPages.safetyBody")}</p>
+
+        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.linkPages.sharingTitle")}</h3>
+        <p>{t("privacy.linkPages.sharingBody")}</p>
+      </section>
+
+      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
         <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("privacy.thirdParty.title")}</h2>
 
         <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("privacy.thirdParty.umamiTitle")}</h3>

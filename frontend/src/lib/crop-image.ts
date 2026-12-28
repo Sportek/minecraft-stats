@@ -1,6 +1,7 @@
 import type { Area } from "react-easy-crop";
 
-const OUTPUT_SIZE = 512;
+const SQUARE_WIDTH = 512;
+const BANNER_WIDTH = 800;
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -12,16 +13,17 @@ const loadImage = (src: string) =>
 
 export async function cropImageToFile(src: string, area: Area, fileName: string): Promise<File> {
   const image = await loadImage(src);
-  const size = Math.min(OUTPUT_SIZE, Math.round(area.width));
+  const maxWidth = area.width > area.height ? BANNER_WIDTH : SQUARE_WIDTH;
+  const width = Math.min(maxWidth, Math.round(area.width));
 
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = width;
+  canvas.height = Math.round((width * area.height) / area.width);
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Canvas is not supported by this browser");
 
   // Image entière décalée plutôt qu'un rectangle source : gère une zone qui déborde après un dézoom.
-  const scale = size / area.width;
+  const scale = width / area.width;
   context.imageSmoothingQuality = "high";
   context.drawImage(
     image,

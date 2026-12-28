@@ -17,7 +17,9 @@
     "about": "À propos",
     "contact": "Contact",
     "privacy": "Politique de confidentialité",
-    "terms": "Conditions d'utilisation"
+    "terms": "Conditions d'utilisation",
+    "linkPage": "Page de liens",
+    "creators": "Créateurs"
   },
   "copyright": "© {year} Minecraft Stats. Non affilié à Mojang.",
   "craftedWith": "Conçu avec",

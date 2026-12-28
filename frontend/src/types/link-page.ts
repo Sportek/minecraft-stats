@@ -1,0 +1,116 @@
+import type { ServerType } from "./server";
+
+export interface LinkPlatform {
+  id: number;
+  name: string;
+  iconUrl: string | null;
+  color: string;
+}
+
+export interface LinkItem {
+  id: number;
+  label: string | null;
+  url: string;
+  platform: LinkPlatform | null;
+}
+
+export interface LinkServer {
+  id: number;
+  name: string;
+  address: string;
+  port: number;
+  type: ServerType;
+  imageUrl: string | null;
+  lastPlayerCount: number | null;
+  lastStatsAt: string | null;
+}
+
+export interface LinkBlock {
+  id: number;
+  type: "section" | "link" | "card" | "server" | "icons";
+  title: string | null;
+  description: string | null;
+  imageUrl: string | null;
+  server: LinkServer | null;
+  highlighted: boolean;
+  badge: string | null;
+  items: LinkItem[];
+}
+
+export interface LinkPlatformType extends LinkPlatform {
+  group: "video" | "social" | "other";
+  domains: string[];
+  urlExample: string | null;
+  position: number;
+  enabled: boolean;
+}
+
+export interface OwnedLinkBlock extends LinkBlock {
+  visible: boolean;
+  serverId: number | null;
+}
+
+export interface OwnedLinkPage extends Omit<LinkPage, "blocks"> {
+  id: number;
+  previousHandles: string[];
+  listedInDirectory: boolean;
+  publishedAt: string | null;
+  suspendedAt: string | null;
+  blocks: OwnedLinkBlock[];
+}
+
+export interface LinkPage {
+  handle: string;
+  displayName: string;
+  bio: string | null;
+  avatarUrl: string | null;
+  locale: string;
+  theme: "auto" | "light" | "dark";
+  accentColor: string | null;
+  indexable?: boolean;
+  createdAt: string;
+  updatedAt: string;
+  blocks: LinkBlock[];
+}
+
+export interface Creator {
+  handle: string;
+  displayName: string;
+  bio: string;
+  avatarUrl: string;
+  locale: string;
+  listed: boolean;
+  updatedAt: string;
+  platforms: LinkPlatform[];
+}
+
+export interface LinkCounts {
+  views: number;
+  clicks: number;
+}
+
+export interface LinkStats {
+  totals: LinkCounts;
+  previous: LinkCounts | null;
+  series: (LinkCounts & { date: string })[];
+  sources: (LinkCounts & { value: string })[];
+  countries: (LinkCounts & { value: string })[];
+  devices: (LinkCounts & { value: string })[];
+  links: { blockId: number; itemId: number | null; label: string; context: string | null; clicks: number }[];
+}
+
+export interface ReportedLinkPage {
+  id: number;
+  handle: string;
+  displayName: string;
+  bio: string | null;
+  owner: { id: number; username: string };
+  suspendedAt: string | null;
+  links: string[];
+  reports: {
+    id: number;
+    reason: "phishing" | "impersonation" | "inappropriate_content" | "other" | "unsafe_link";
+    details: string | null;
+    createdAt: string;
+  }[];
+}
