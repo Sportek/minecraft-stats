@@ -84,7 +84,10 @@
     "cancel": "Cancelar",
     "channel": "Tu canal de YouTube",
     "channelPlaceholder": "@tuusuario o dirección del canal",
-    "channelSearch": "Buscando el canal…"
+    "channelSearch": "Buscando el canal…",
+    "videosShown": "Vídeos mostrados",
+    "latestOne": "El último",
+    "latestSeveral": "Los 4 últimos"
   },
   "image": {
     "choose": "Elegir una imagen",

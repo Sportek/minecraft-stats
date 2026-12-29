@@ -33,5 +33,6 @@
     "error": "The report could not be sent."
   },
   "latestVideos": "Latest videos",
-  "views": "{count, plural, one {# view} other {# views}}"
+  "views": "{count, plural, one {# view} other {# views}}",
+  "latestVideo": "Latest video"
 }

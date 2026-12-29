@@ -98,6 +98,28 @@ export function BlockForm({
         />
       )}
 
+      {draft.type === "youtube" && (
+        <div role="group" aria-labelledby="videos-shown" className="flex flex-col gap-1.5">
+          <span id="videos-shown" className="text-sm font-medium">
+            {t("videosShown")}
+          </span>
+          <div className="flex gap-2">
+            {[false, true].map((latestOnly) => (
+              <Button
+                key={String(latestOnly)}
+                type="button"
+                variant={draft.latestOnly === latestOnly ? "accent" : "outline"}
+                aria-pressed={draft.latestOnly === latestOnly}
+                className="flex-1"
+                onClick={() => set({ latestOnly })}
+              >
+                {t(latestOnly ? "latestOne" : "latestSeveral")}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {limit > 0 && draft.type !== "youtube" && (
         <div className="flex flex-col gap-2">
           {limit > 1 && <span className="text-sm font-medium">{t("links", { max: limit })}</span>}

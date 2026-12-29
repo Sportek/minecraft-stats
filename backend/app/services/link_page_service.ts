@@ -221,6 +221,7 @@ export default class LinkPageService {
       youtube: channelId ? await this.youtubeChannel(channelId) : null,
       visible: block.visible,
       highlighted: block.highlighted,
+      latestOnly: block.latestOnly,
       badge: block.badge,
       items: block.items.map((item) => ({
         id: item.id,
@@ -347,6 +348,7 @@ export default class LinkPageService {
           serverId,
           visible: input.visible ?? true,
           highlighted: input.highlighted ?? false,
+          latestOnly: input.latestOnly ?? false,
           badge: input.badge ?? null,
         },
         items: items.map((item, itemIndex) => {

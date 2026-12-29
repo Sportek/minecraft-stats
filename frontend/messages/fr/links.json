@@ -33,5 +33,6 @@
     "error": "Le signalement n’a pas pu être envoyé."
   },
   "latestVideos": "Dernières vidéos",
-  "views": "{count, plural, one {# vue} other {# vues}}"
+  "views": "{count, plural, one {# vue} other {# vues}}",
+  "latestVideo": "Dernière vidéo"
 }

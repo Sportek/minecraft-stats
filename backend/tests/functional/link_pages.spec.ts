@@ -436,11 +436,12 @@ test.group('Link pages: YouTube block', (group) => {
     const { token, handle } = await createPage(client)
     stubYoutube(`UC${uid()}${uid()}ab`)
 
-    const saved = await saveBlocks(client, token, [youtubeBlock()])
+    const saved = await saveBlocks(client, token, [{ ...youtubeBlock(), latestOnly: true }])
 
     saved.assertStatus(200)
     const response = await client.get(`/api/v1/link-pages/${handle}`)
     const [block] = response.body().blocks
+    assert.isTrue(block.latestOnly)
     assert.equal(block.youtube.name, 'Nova')
     assert.equal(block.youtube.videos[0].title, 'Bed wars')
   })

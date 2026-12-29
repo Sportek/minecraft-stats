@@ -33,5 +33,6 @@
     "error": "No se pudo enviar el reporte."
   },
   "latestVideos": "Últimos vídeos",
-  "views": "{count, plural, one {# visualización} other {# visualizaciones}}"
+  "views": "{count, plural, one {# visualización} other {# visualizaciones}}",
+  "latestVideo": "Último vídeo"
 }

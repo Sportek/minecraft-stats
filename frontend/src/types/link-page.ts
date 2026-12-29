@@ -48,6 +48,7 @@ export interface LinkBlock {
   server: LinkServer | null;
   youtube: YoutubeChannel | null;
   highlighted: boolean;
+  latestOnly: boolean;
   badge: string | null;
   items: LinkItem[];
 }

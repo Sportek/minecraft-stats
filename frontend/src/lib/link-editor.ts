@@ -39,6 +39,7 @@ export interface DraftBlock {
   youtube: YoutubeChannel | null;
   visible: boolean;
   highlighted: boolean;
+  latestOnly: boolean;
   badge: string;
   items: DraftItem[];
 }
@@ -61,6 +62,7 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
     youtube: null,
     visible: true,
     highlighted: false,
+    latestOnly: false,
     badge: "",
     items,
   };
@@ -79,6 +81,7 @@ export function toDraft(block: OwnedLinkBlock): DraftBlock {
     youtube: block.youtube,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
     badge: block.badge ?? "",
     items: block.items.map((item) => ({
       key: String(item.id),
@@ -100,6 +103,7 @@ export function toPayload(blocks: DraftBlock[]) {
     serverId: block.serverId,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
     badge: block.badge.trim() || null,
     items: block.items.map((item) => ({
       id: item.id,
@@ -120,6 +124,7 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     server: draft.server,
     youtube: draft.youtube,
     highlighted: draft.highlighted,
+    latestOnly: draft.latestOnly,
     badge: draft.badge.trim() || null,
     items: draft.items.map((item, index) => ({
       id: item.id ?? -index - 1,
