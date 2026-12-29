@@ -34,21 +34,31 @@ export default class LinkDirectoryService {
     return pages.map((page) => this.serialize(page))
   }
 
+  /** An admin can feature a page before it is complete, but never past moderation. */
   private static indexable() {
     return LinkPage.query()
       .whereNotNull('published_at')
       .whereNull('suspended_at')
-      .whereNotNull('avatar_url')
-      .whereNotNull('bio')
-      .where('created_at', '<=', DateTime.now().minus({ days: INDEXABLE_MIN_AGE_DAYS }).toSQL()!)
       .whereHas('user', (user) => user.whereNull('blacklisted_at'))
       .whereDoesntHave('reports', (reports) => reports.where('status', 'open'))
-      .whereRaw(
-        `(select count(*) from link_items
-          join link_blocks on link_blocks.id = link_items.link_block_id
-          where link_blocks.link_page_id = link_pages.id and link_blocks.visible
-            and link_blocks.archived_at is null and link_items.archived_at is null) >= ?`,
-        [INDEXABLE_MIN_LINKS]
+      .where((page) =>
+        page.whereNotNull('featured_at').orWhere((complete) =>
+          complete
+            .whereNotNull('avatar_url')
+            .whereNotNull('bio')
+            .where(
+              'created_at',
+              '<=',
+              DateTime.now().minus({ days: INDEXABLE_MIN_AGE_DAYS }).toSQL()!
+            )
+            .whereRaw(
+              `(select count(*) from link_items
+                join link_blocks on link_blocks.id = link_items.link_block_id
+                where link_blocks.link_page_id = link_pages.id and link_blocks.visible
+                  and link_blocks.archived_at is null and link_items.archived_at is null) >= ?`,
+              [INDEXABLE_MIN_LINKS]
+            )
+        )
       )
   }
 

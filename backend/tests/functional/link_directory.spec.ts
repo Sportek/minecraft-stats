@@ -87,3 +87,56 @@ test.group('Link page directory', (group) => {
     assert.includeMembers(await listedHandles(client), [unlisted.handle, other.handle])
   })
 })
+
+test.group('Featured link pages', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  async function tokenFor(role: User['role']) {
+    const { user } = await createPage()
+    await user.merge({ role }).save()
+    const accessToken = await User.accessTokens.create(user)
+    return accessToken.value!.release()
+  }
+
+  const feature = (client: ApiClient, token: string, handle: string) =>
+    client.post('/api/v1/admin/featured-link-pages').bearerToken(token).json({ handle })
+
+  test('lists an incomplete page once an admin features it', async ({ client, assert }) => {
+    const admin = await tokenFor('admin')
+    const { page, handle } = await createPage({ links: 0, ageDays: 0 })
+    await page.merge({ avatarUrl: null, bio: null }).save()
+
+    const featured = await feature(client, admin, handle)
+    featured.assertStatus(204)
+    assert.include(await listedHandles(client), handle)
+    const shown = await client.get(`/api/v1/link-pages/${handle}`)
+    shown.assertBodyContains({ indexable: true })
+
+    const removed = await client
+      .delete(`/api/v1/admin/featured-link-pages/${page.id}`)
+      .bearerToken(admin)
+    removed.assertStatus(204)
+    assert.notInclude(await listedHandles(client), handle)
+  })
+
+  test('never gets a page past moderation', async ({ client, assert }) => {
+    const admin = await tokenFor('admin')
+    const { page, handle } = await createPage()
+    await LinkPageReport.create({ linkPageId: page.id, reason: 'other', status: 'open' })
+
+    const featured = await feature(client, admin, handle)
+    featured.assertStatus(204)
+
+    assert.notInclude(await listedHandles(client), handle)
+    const list = await client.get('/api/v1/admin/featured-link-pages').bearerToken(admin)
+    list.assertBodyContains([{ handle, indexable: false }])
+  })
+
+  test('is reserved to admins', async ({ client }) => {
+    const support = await tokenFor('support')
+    const { handle } = await createPage()
+
+    const forbidden = await feature(client, support, handle)
+    forbidden.assertStatus(403)
+  })
+})

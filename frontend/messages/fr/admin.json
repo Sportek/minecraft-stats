@@ -595,6 +595,17 @@
       "inappropriate_content": "Contenu inapproprié",
       "other": "Autre",
       "unsafe_link": "Lien dangereux détecté"
+    },
+    "featured": {
+      "title": "Pages mises en avant",
+      "subtitle": "Une page mise en avant est tout de suite ouverte à Google et au répertoire des créateurs, sans attendre l’avatar, la bio, les 3 liens ni les 7 jours.",
+      "handle": "Nom ou adresse de la page",
+      "add": "Mettre en avant",
+      "remove": "Retirer",
+      "added": "Page mise en avant",
+      "removed": "Mise en avant retirée",
+      "blocked": "Toujours cachée : brouillon, signalement ouvert, suspension ou compte bloqué.",
+      "failed": "Une erreur est survenue"
     }
   }
 }

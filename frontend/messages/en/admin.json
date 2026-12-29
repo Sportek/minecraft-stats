@@ -595,6 +595,17 @@
       "inappropriate_content": "Inappropriate content",
       "other": "Other",
       "unsafe_link": "Dangerous link detected"
+    },
+    "featured": {
+      "title": "Featured pages",
+      "subtitle": "A featured page is open to Google and the creator directory right away, without waiting for the avatar, the bio, the 3 links or the 7 days.",
+      "handle": "Page name or address",
+      "add": "Feature",
+      "remove": "Remove",
+      "added": "Page featured",
+      "removed": "Page no longer featured",
+      "blocked": "Still hidden: draft, open report, suspension or blocked account.",
+      "failed": "Something went wrong"
     }
   }
 }
