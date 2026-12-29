@@ -93,6 +93,7 @@ export type ScannedRoutes = {
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
     'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'account_link_pages.youtube_channel': { paramsTuple?: []; params?: {} }
+    'account_link_pages.twitch_channel': { paramsTuple?: []; params?: {} }
     'account_link_pages.store': { paramsTuple?: []; params?: {} }
     'account_link_pages.update': { paramsTuple?: []; params?: {} }
     'account_link_pages.destroy': { paramsTuple?: []; params?: {} }
@@ -193,6 +194,7 @@ export type ScannedRoutes = {
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
     'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'account_link_pages.youtube_channel': { paramsTuple?: []; params?: {} }
+    'account_link_pages.twitch_channel': { paramsTuple?: []; params?: {} }
     'posts.admin_index': { paramsTuple?: []; params?: {} }
     'posts.admin_stats': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -257,6 +259,7 @@ export type ScannedRoutes = {
     'account_link_pages.show': { paramsTuple?: []; params?: {} }
     'account_link_pages.stats': { paramsTuple?: []; params?: {} }
     'account_link_pages.youtube_channel': { paramsTuple?: []; params?: {} }
+    'account_link_pages.twitch_channel': { paramsTuple?: []; params?: {} }
     'posts.admin_index': { paramsTuple?: []; params?: {} }
     'posts.admin_stats': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'posts.admin_show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
