@@ -156,12 +156,14 @@ export class LanguageSchema extends BaseModel {
 }
 
 export class LinkBlockSchema extends BaseModel {
-  static $columns = ['archivedAt', 'badge', 'description', 'highlighted', 'id', 'imageUrl', 'latestOnly', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
+  static $columns = ['archivedAt', 'badge', 'compact', 'description', 'highlighted', 'id', 'imageUrl', 'latestOnly', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
   $columns = LinkBlockSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
   @column()
   declare badge: string | null
+  @column()
+  declare compact: boolean
   @column()
   declare description: string | null
   @column()

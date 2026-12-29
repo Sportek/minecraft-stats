@@ -76,6 +76,11 @@ function BlockRow({ block, platforms, hasError, onEdit, onRemove, onVisibleChang
         </span>
         {!isSection && <span className="truncate text-xs text-muted-foreground">{detail}</span>}
       </span>
+      {block.compact && (
+        <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
+          {t("form.displayCompact")}
+        </span>
+      )}
       <Switch checked={block.visible} onCheckedChange={onVisibleChange} label={t("list.show", { name })} />
       <Button type="button" variant="ghost" size="icon" className="size-8" onClick={onEdit} aria-label={t("list.edit", { name })}>
         <Pencil className="size-4" />

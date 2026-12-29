@@ -19,6 +19,7 @@ import type { ModelQueryBuilderContract } from '@adonisjs/lucid/types/model'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
 import { DateTime } from 'luxon'
 import {
+  COMPACTABLE_BLOCK_TYPES,
   HANDLE_PATTERN,
   LINK_ITEMS_PER_BLOCK,
   MAX_HANDLES_PER_PAGE,
@@ -233,6 +234,7 @@ export default class LinkPageService {
       visible: block.visible,
       highlighted: block.highlighted,
       latestOnly: block.latestOnly,
+      compact: block.compact,
       badge: block.badge,
       items: block.items.map((item) => ({
         id: item.id,
@@ -360,6 +362,7 @@ export default class LinkPageService {
           visible: input.visible ?? true,
           highlighted: input.highlighted ?? false,
           latestOnly: input.latestOnly ?? false,
+          compact: COMPACTABLE_BLOCK_TYPES.includes(input.type) && (input.compact ?? false),
           badge: input.badge ?? null,
         },
         items: items.map((item, itemIndex) => {

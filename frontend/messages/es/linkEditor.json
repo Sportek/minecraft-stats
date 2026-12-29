@@ -92,7 +92,11 @@
     "twitchUnavailable": "Estado en directo no disponible: solo se muestra el enlace.",
     "videosShown": "Vídeos mostrados",
     "latestOne": "El último",
-    "latestSeveral": "Los 4 últimos"
+    "latestSeveral": "Los 4 últimos",
+    "display": "Vista",
+    "displayLarge": "Grande",
+    "displayCompact": "Compacta",
+    "compactHint": "Solo: miniatura en fila. Varios seguidos: 2 por línea."
   },
   "image": {
     "choose": "Elegir una imagen",

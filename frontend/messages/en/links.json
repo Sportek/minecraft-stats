@@ -33,6 +33,7 @@
     "error": "The report could not be sent."
   },
   "latestVideos": "Latest videos",
+  "playersShort": "{count} online",
   "views": "{count, plural, one {# view} other {# views}}",
   "twitch": {
     "live": "Live",

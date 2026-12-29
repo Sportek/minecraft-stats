@@ -1,3 +1,4 @@
+import { CompactBlock } from "@/components/link-page/compact-block";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { TwitchBlock } from "@/components/link-page/twitch-block";
 import { YoutubeBlock } from "@/components/link-page/youtube-block";
@@ -139,11 +140,47 @@ function BlockContent({
   return <SingleLinkBlock block={block} item={block.items[0]} />;
 }
 
-export function Block(props: Readonly<{ block: LinkBlock; serverBlock: ServerRenderer }>) {
-  if (props.block.type === "server" && !props.block.server) return null;
+function Block(props: Readonly<{ block: LinkBlock; serverBlock: ServerRenderer }>) {
   return (
     <div data-block={props.block.id}>
       <BlockContent {...props} />
     </div>
+  );
+}
+
+// Consecutive compact blocks share a two-column grid; one left without a neighbour takes the full width.
+function CompactGroup({ blocks }: Readonly<{ blocks: LinkBlock[] }>) {
+  return (
+    <div className="grid grid-cols-2 gap-2.5">
+      {blocks.map((block, index) => {
+        const alone = index === blocks.length - 1 && blocks.length % 2 === 1;
+        return (
+          <div key={block.id} data-block={block.id} className={cn("grid min-w-0", alone && "col-span-2")}>
+            <CompactBlock block={block} layout={alone ? "row" : "tile"} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function groupCompact(blocks: LinkBlock[]) {
+  const groups: LinkBlock[][] = [];
+  for (const block of blocks) {
+    const previous = groups.at(-1);
+    if (block.compact && previous?.[0].compact) previous.push(block);
+    else groups.push([block]);
+  }
+  return groups;
+}
+
+export function Blocks({ blocks, serverBlock }: Readonly<{ blocks: LinkBlock[]; serverBlock: ServerRenderer }>) {
+  const shown = blocks.filter((block) => block.type !== "server" || block.server);
+  return groupCompact(shown).map((group) =>
+    group[0].compact ? (
+      <CompactGroup key={group[0].id} blocks={group} />
+    ) : (
+      <Block key={group[0].id} block={group[0]} serverBlock={serverBlock} />
+    ),
   );
 }

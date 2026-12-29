@@ -446,6 +446,23 @@ test.group('Link pages: YouTube block', (group) => {
     assert.equal(block.youtube.videos[0].title, 'Bed wars')
   })
 
+  test('keeps the compact display', async ({ client, assert }) => {
+    const { token, handle } = await createPage(client)
+    stubYoutube(`UC${uid()}${uid()}ab`)
+
+    const saved = await saveBlocks(client, token, [
+      { ...youtubeBlock(), compact: true },
+      { type: 'section', title: 'Liens', compact: true },
+    ])
+
+    saved.assertStatus(200)
+    const response = await client.get(`/api/v1/link-pages/${handle}`)
+    assert.deepEqual(
+      response.body().blocks.map((block: { compact: boolean }) => block.compact),
+      [true, false]
+    )
+  })
+
   test('refuses an address without a channel', async ({ client }) => {
     const { token } = await createPage(client)
     stubYoutube(null)

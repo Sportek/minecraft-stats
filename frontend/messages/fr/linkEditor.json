@@ -92,7 +92,11 @@
     "twitchUnavailable": "Statut en direct indisponible : seul le lien est affiché.",
     "videosShown": "Vidéos affichées",
     "latestOne": "La dernière",
-    "latestSeveral": "Les 4 dernières"
+    "latestSeveral": "Les 4 dernières",
+    "display": "Affichage",
+    "displayLarge": "Grand",
+    "displayCompact": "Compact",
+    "compactHint": "Seul : vignette. Plusieurs à la suite : 2 par ligne."
   },
   "image": {
     "choose": "Choisir une image",
