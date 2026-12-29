@@ -87,9 +87,9 @@
     "channel": "Your YouTube channel",
     "channelPlaceholder": "@yourhandle or channel address",
     "channelSearch": "Looking for the channel…",
-    "twitchChannel": "Your Twitch channel",
-    "twitchChannelPlaceholder": "yourname or channel address",
-    "twitchUnavailable": "Live status is not available right now: the block only shows the link.",
+    "twitchChannel": "Twitch channel",
+    "twitchChannelPlaceholder": "Username or channel address",
+    "twitchUnavailable": "Live status unavailable: only the link is shown.",
     "videosShown": "Videos shown",
     "latestOne": "Latest one",
     "latestSeveral": "Latest 4"

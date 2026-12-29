@@ -151,8 +151,8 @@
       "unavailable": "YouTube is not answering right now. Try again."
     },
     "twitch": {
-      "invalid": "Paste the address of a Twitch channel or its username",
-      "notFound": "No Twitch channel at this address"
+      "invalid": "Invalid Twitch channel address",
+      "notFound": "Twitch channel not found"
     },
     "unknownBlock": "Unknown block",
     "unknownItem": "Unknown link",

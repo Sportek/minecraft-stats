@@ -87,9 +87,9 @@
     "channel": "Tu canal de YouTube",
     "channelPlaceholder": "@tuusuario o dirección del canal",
     "channelSearch": "Buscando el canal…",
-    "twitchChannel": "Tu canal de Twitch",
-    "twitchChannelPlaceholder": "tuusuario o dirección del canal",
-    "twitchUnavailable": "El estado en directo no está disponible ahora: el bloque solo muestra el enlace.",
+    "twitchChannel": "Canal de Twitch",
+    "twitchChannelPlaceholder": "Usuario o dirección del canal",
+    "twitchUnavailable": "Estado en directo no disponible: solo se muestra el enlace.",
     "videosShown": "Vídeos mostrados",
     "latestOne": "El último",
     "latestSeveral": "Los 4 últimos"

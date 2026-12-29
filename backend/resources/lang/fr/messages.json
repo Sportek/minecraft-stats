@@ -151,8 +151,8 @@
       "unavailable": "YouTube ne répond pas pour le moment. Réessaie."
     },
     "twitch": {
-      "invalid": "Colle l'adresse d'une chaîne Twitch ou son pseudo",
-      "notFound": "Aucune chaîne Twitch à cette adresse"
+      "invalid": "Adresse de chaîne Twitch invalide",
+      "notFound": "Chaîne Twitch introuvable"
     },
     "unknownBlock": "Bloc inconnu",
     "unknownItem": "Lien inconnu",
