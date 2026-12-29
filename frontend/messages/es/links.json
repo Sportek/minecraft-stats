@@ -31,5 +31,8 @@
     "sentTitle": "Reporte enviado",
     "sentBody": "Gracias, el equipo lo revisará.",
     "error": "No se pudo enviar el reporte."
-  }
+  },
+  "latestVideos": "Últimos vídeos",
+  "views": "{count, plural, one {# visualización} other {# visualizaciones}}",
+  "latestVideo": "Último vídeo"
 }

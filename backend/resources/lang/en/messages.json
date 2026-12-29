@@ -145,6 +145,11 @@
       "shortener": "Link shorteners are not allowed",
       "platform": "This address does not match the link type"
     },
+    "youtube": {
+      "invalid": "Invalid YouTube channel address",
+      "notFound": "YouTube channel not found",
+      "unavailable": "YouTube is not responding"
+    },
     "unknownBlock": "Unknown block",
     "unknownItem": "Unknown link",
     "unknownPlatform": "This link type is not available",

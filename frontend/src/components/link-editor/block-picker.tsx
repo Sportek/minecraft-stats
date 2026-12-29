@@ -13,7 +13,11 @@ const GROUPS = ["video", "social", "other"] as const;
 const OPTION =
   "flex min-h-14 items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 py-2 text-left text-[13px] font-semibold hover:border-accent";
 
-const draftFor = (kind: BlockKind): DraftBlock => {
+const draftFor = (kind: BlockKind, platforms: LinkPlatformType[]): DraftBlock => {
+  if (kind === "youtube") {
+    const youtube = detectPlatform("https://www.youtube.com", platforms);
+    return newBlock(kind, [newItem(youtube?.id ?? null)]);
+  }
   if (kind === "contact") return newBlock("link", [newItem(null, "mailto:")]);
   if (kind === "link" || kind === "icons") return newBlock(kind, [newItem()]);
   return newBlock(kind);
@@ -71,7 +75,7 @@ export function BlockPicker({
               </h3>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {BLOCK_KINDS.map((kind) => (
-                  <button key={kind} type="button" className={OPTION} onClick={() => onPick(draftFor(kind))}>
+                  <button key={kind} type="button" className={OPTION} onClick={() => onPick(draftFor(kind, platforms))}>
                     <KindIcon kind={kind} />
                     {t(`kinds.${kind}`)}
                   </button>

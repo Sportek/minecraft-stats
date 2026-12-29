@@ -8,6 +8,7 @@ import {
   CreateLinkPageValidator,
   SaveLinkBlocksValidator,
   UpdateLinkPageValidator,
+  YoutubeChannelValidator,
 } from '#validators/link_page'
 import type { HttpContext } from '@adonisjs/core/http'
 import { resolveLocale } from '../constants/locales.js'
@@ -45,7 +46,7 @@ export default class AccountLinkPagesController {
       ...data,
       locale: data.locale ?? user.locale ?? resolveLocale(request.language(['fr', 'en', 'es'])),
     })
-    return response.created(LinkPageService.serializeForOwner(await this.ownPage(user.id)))
+    return response.created(await LinkPageService.serializeForOwner(await this.ownPage(user.id)))
   }
 
   /**
@@ -127,6 +128,23 @@ export default class AccountLinkPagesController {
     return response.created({
       url: await ImageStorageService.storeLinkImage(page.id, upload.buffer),
     })
+  }
+
+  /**
+   * @youtubeChannel
+   * @operationId findMyYoutubeChannel
+   * @tag LINK PAGES
+   * @summary Find a YouTube channel and its latest videos, to preview a `youtube` block
+   * @paramQuery url - Channel address - @type(string) @example(https://www.youtube.com/@novabuilds) @required
+   * @responseBody 200 - {"channelId": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "name": "NovaBuilds", "videos": [{"id": "", "title": "", "url": "", "publishedAt": "", "views": 120}]}
+   * @responseBody 422 - {"errors": [{"message": "No YouTube channel found at this address", "field": "url"}]}
+   */
+  async youtubeChannel({ request }: HttpContext) {
+    const { url } = await request.validateUsing(YoutubeChannelValidator)
+    const channelId = await LinkPageService.findYoutubeChannelId(url, 'url')
+    const channel = await LinkPageService.youtubeChannel(channelId)
+    if (!channel) throw new LinkPageException(422, 'youtube.unavailable', 'url')
+    return channel
   }
 
   /**

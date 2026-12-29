@@ -1,5 +1,6 @@
 "use client";
 
+import { ChannelPicker } from "@/components/link-editor/channel-picker";
 import { ImageField } from "@/components/link-editor/image-field";
 import { ItemFields } from "@/components/link-editor/item-fields";
 import { ServerPicker } from "@/components/link-editor/server-picker";
@@ -19,6 +20,9 @@ const missingField = (draft: DraftBlock) => {
   if ((draft.type === "section" || draft.type === "card") && !draft.title.trim()) return "title";
   if (draft.type === "server" && !draft.serverId) return "server";
   if ((draft.type === "link" || draft.type === "icons") && draft.items.every(isBlank)) return "url";
+  // A saved block stays editable while YouTube is down: the server checks its address anyway.
+  const unknownChannel = !draft.youtube && (draft.id === undefined || draft.items.every(isBlank));
+  if (draft.type === "youtube" && unknownChannel) return "channel";
   return null;
 };
 
@@ -42,6 +46,7 @@ export function BlockForm({
 
   const limit = ITEM_LIMITS[draft.type];
   const hasText = draft.type !== "icons" && draft.type !== "section";
+  const hasDescription = hasText && draft.type !== "youtube";
   const hasImage = draft.type === "card" || draft.type === "link";
 
   const submit = (event: React.FormEvent) => {
@@ -73,7 +78,7 @@ export function BlockForm({
         </div>
       )}
 
-      {hasText && (
+      {hasDescription && (
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="block-description">{t("description")}</Label>
           <Input
@@ -85,7 +90,37 @@ export function BlockForm({
         </div>
       )}
 
-      {limit > 0 && (
+      {draft.type === "youtube" && (
+        <ChannelPicker
+          item={draft.items[0]}
+          channel={draft.youtube}
+          onChange={(item, youtube) => set({ items: [item], youtube })}
+        />
+      )}
+
+      {draft.type === "youtube" && (
+        <div role="group" aria-labelledby="videos-shown" className="flex flex-col gap-1.5">
+          <span id="videos-shown" className="text-sm font-medium">
+            {t("videosShown")}
+          </span>
+          <div className="flex gap-2">
+            {[false, true].map((latestOnly) => (
+              <Button
+                key={String(latestOnly)}
+                type="button"
+                variant={draft.latestOnly === latestOnly ? "accent" : "outline"}
+                aria-pressed={draft.latestOnly === latestOnly}
+                className="flex-1"
+                onClick={() => set({ latestOnly })}
+              >
+                {t(latestOnly ? "latestOne" : "latestSeveral")}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {limit > 0 && draft.type !== "youtube" && (
         <div className="flex flex-col gap-2">
           {limit > 1 && <span className="text-sm font-medium">{t("links", { max: limit })}</span>}
           {draft.items.map((item, index) => (

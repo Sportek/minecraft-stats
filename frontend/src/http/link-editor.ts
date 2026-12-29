@@ -1,4 +1,4 @@
-import type { LinkPlatformType, LinkStats, OwnedLinkPage } from "@/types/link-page";
+import type { LinkPlatformType, LinkStats, OwnedLinkPage, YoutubeChannel } from "@/types/link-page";
 import type { BlockPayload } from "@/lib/link-editor";
 import { apiFetch, ApiError } from "./client";
 import type { RankingResponse } from "./rankings";
@@ -57,6 +57,12 @@ export const uploadLinkImage = (file: File, token: string) => {
 
 export const checkLinkHandle = (handle: string, token: string) =>
   apiFetch<HandleCheck>(`/link-handles/${encodeURIComponent(handle)}`, { token });
+
+export const findYoutubeChannel = (url: string, token: string) =>
+  apiFetch<YoutubeChannel>(`/account/link-page/youtube-channel?url=${encodeURIComponent(url)}`, {
+    token,
+    cache: "no-store",
+  });
 
 export const getLinkPlatforms = () => apiFetch<LinkPlatformType[]>("/link-platforms");
 

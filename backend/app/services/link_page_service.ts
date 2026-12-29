@@ -9,7 +9,9 @@ import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
 import ImageStorageService from '#services/image_storage_service'
 import WebRiskService from '#services/web_risk_service'
+import YoutubeService, { YoutubeUnavailableError } from '#services/youtube_service'
 import { checkLinkUrl } from '#utils/link_url'
+import { channelPageUrl } from '#utils/youtube'
 import type { LinkBlockInput } from '#validators/link_page'
 import db from '@adonisjs/lucid/services/db'
 import type { ModelQueryBuilderContract } from '@adonisjs/lucid/types/model'
@@ -121,6 +123,7 @@ export default class LinkPageService {
     const blocksById = new Map(existing.map((block) => [block.id, block]))
     const prepared = await this.prepareBlocks(page, inputs, blocksById)
     await this.assertSafeUrls(prepared)
+    await this.resolveYoutubeChannels(prepared)
     const previousImages = existing.map((block) => block.imageUrl)
 
     await db.transaction(async (trx) => {
@@ -149,7 +152,7 @@ export default class LinkPageService {
     await this.deleteUnusedImages(page, previousImages)
   }
 
-  static serialize(page: LinkPage) {
+  static async serialize(page: LinkPage) {
     return {
       displayName: page.displayName,
       bio: page.bio,
@@ -158,14 +161,14 @@ export default class LinkPageService {
       theme: page.theme,
       accentColor: page.accentColor,
       handle: page.handles.find((handle) => handle.isCurrent)!.handle,
-      blocks: page.blocks.map((block) => this.serializeBlock(block)),
+      blocks: await Promise.all(page.blocks.map((block) => this.serializeBlock(block))),
     }
   }
 
-  static serializeForOwner(page: LinkPage) {
+  static async serializeForOwner(page: LinkPage) {
     return {
       id: page.id,
-      ...this.serialize(page),
+      ...(await this.serialize(page)),
       previousHandles: page.handles
         .filter((handle) => !handle.isCurrent)
         .map((handle) => handle.handle),
@@ -177,8 +180,8 @@ export default class LinkPageService {
     }
   }
 
-  static serializeForPublic(page: LinkPage) {
-    const serialized = this.serialize(page)
+  static async serializeForPublic(page: LinkPage) {
+    const serialized = await this.serialize(page)
     return {
       ...serialized,
       createdAt: page.createdAt,
@@ -189,7 +192,13 @@ export default class LinkPageService {
     }
   }
 
-  private static serializeBlock(block: LinkBlock) {
+  static async youtubeChannel(channelId: string) {
+    const feed = await YoutubeService.feed(channelId)
+    return feed && { channelId, ...feed }
+  }
+
+  private static async serializeBlock(block: LinkBlock) {
+    const channelId = block.type === 'youtube' ? block.items[0]?.youtubeChannelId : null
     return {
       id: block.id,
       type: block.type,
@@ -209,8 +218,10 @@ export default class LinkPageService {
             lastStatsAt: block.server.lastStatsAt,
           }
         : null,
+      youtube: channelId ? await this.youtubeChannel(channelId) : null,
       visible: block.visible,
       highlighted: block.highlighted,
+      latestOnly: block.latestOnly,
       badge: block.badge,
       items: block.items.map((item) => ({
         id: item.id,
@@ -337,6 +348,7 @@ export default class LinkPageService {
           serverId,
           visible: input.visible ?? true,
           highlighted: input.highlighted ?? false,
+          latestOnly: input.latestOnly ?? false,
           badge: input.badge ?? null,
         },
         items: items.map((item, itemIndex) => {
@@ -361,7 +373,13 @@ export default class LinkPageService {
 
           return {
             item: currentItem ?? new LinkItem(),
-            attributes: { linkPlatformId: platformId, label: item.label ?? null, url: check.url },
+            attributes: {
+              linkPlatformId: platformId,
+              label: item.label ?? null,
+              url: check.url,
+              youtubeChannelId: null as string | null,
+            },
+            youtubeField: input.type === 'youtube' ? `${itemField}.url` : null,
           }
         }),
       })
@@ -384,6 +402,37 @@ export default class LinkPageService {
     const unsafe = await WebRiskService.unsafeAmong(changed.map((link) => link.url))
     const rejected = changed.find((link) => unsafe.has(link.url))
     if (rejected) throw new LinkPageException(422, 'url.unsafe', rejected.field)
+  }
+
+  private static async resolveYoutubeChannels(
+    prepared: {
+      items: {
+        item: LinkItem
+        attributes: { url: string; youtubeChannelId: string | null }
+        youtubeField: string | null
+      }[]
+    }[]
+  ) {
+    for (const { item, attributes, youtubeField } of prepared.flatMap((block) => block.items)) {
+      if (!youtubeField) continue
+      const isUnchanged = item.url === attributes.url && item.youtubeChannelId
+      attributes.youtubeChannelId = isUnchanged
+        ? item.youtubeChannelId
+        : await this.findYoutubeChannelId(attributes.url, youtubeField)
+    }
+  }
+
+  static async findYoutubeChannelId(url: string, field: string): Promise<string> {
+    const channelUrl = channelPageUrl(url)
+    if (!channelUrl) throw new LinkPageException(422, 'youtube.invalid', field)
+    try {
+      const channelId = await YoutubeService.resolveChannelId(channelUrl)
+      if (!channelId) throw new LinkPageException(422, 'youtube.notFound', field)
+      return channelId
+    } catch (error) {
+      if (!(error instanceof YoutubeUnavailableError)) throw error
+      throw new LinkPageException(422, 'youtube.unavailable', field)
+    }
   }
 
   private static async saveItems(

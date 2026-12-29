@@ -25,14 +25,30 @@ export interface LinkServer {
   lastStatsAt: string | null;
 }
 
+export interface YoutubeVideo {
+  id: string;
+  title: string;
+  url: string;
+  publishedAt: string;
+  views: number | null;
+}
+
+export interface YoutubeChannel {
+  channelId: string;
+  name: string;
+  videos: YoutubeVideo[];
+}
+
 export interface LinkBlock {
   id: number;
-  type: "section" | "link" | "card" | "server" | "icons";
+  type: "section" | "link" | "card" | "server" | "icons" | "youtube";
   title: string | null;
   description: string | null;
   imageUrl: string | null;
   server: LinkServer | null;
+  youtube: YoutubeChannel | null;
   highlighted: boolean;
+  latestOnly: boolean;
   badge: string | null;
   items: LinkItem[];
 }

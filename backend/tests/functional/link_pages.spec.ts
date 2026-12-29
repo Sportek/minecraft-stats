@@ -402,3 +402,57 @@ test.group('Link platforms: admin', (group) => {
     response.assertStatus(422)
   })
 })
+
+test.group('Link pages: YouTube block', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => {
+    const realFetch = globalThis.fetch
+    return () => {
+      globalThis.fetch = realFetch
+    }
+  })
+
+  function stubYoutube(channelId: string | null) {
+    globalThis.fetch = async (input) => {
+      const url = String(input)
+      if (!channelId) return new Response('', { status: 404 })
+      if (url.includes('/feeds/')) {
+        return new Response(
+          '<feed><title>Nova</title><entry><yt:videoId>abc</yt:videoId><title>Bed wars</title><published>2026-12-01T10:00:00+00:00</published></entry></feed>'
+        )
+      }
+      return new Response(
+        `<link rel="canonical" href="https://www.youtube.com/channel/${channelId}">`
+      )
+    }
+  }
+
+  const youtubeBlock = () => ({
+    type: 'youtube',
+    items: [{ url: `https://www.youtube.com/@${uid()}` }],
+  })
+
+  test('shows the latest videos of the channel', async ({ client, assert }) => {
+    const { token, handle } = await createPage(client)
+    stubYoutube(`UC${uid()}${uid()}ab`)
+
+    const saved = await saveBlocks(client, token, [{ ...youtubeBlock(), latestOnly: true }])
+
+    saved.assertStatus(200)
+    const response = await client.get(`/api/v1/link-pages/${handle}`)
+    const [block] = response.body().blocks
+    assert.isTrue(block.latestOnly)
+    assert.equal(block.youtube.name, 'Nova')
+    assert.equal(block.youtube.videos[0].title, 'Bed wars')
+  })
+
+  test('refuses an address without a channel', async ({ client }) => {
+    const { token } = await createPage(client)
+    stubYoutube(null)
+
+    const response = await saveBlocks(client, token, [youtubeBlock()])
+
+    response.assertStatus(422)
+    response.assertBodyContains({ errors: [{ field: 'blocks.0.items.0.url' }] })
+  })
+})

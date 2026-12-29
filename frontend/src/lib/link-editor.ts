@@ -3,6 +3,7 @@ import type {
   LinkPlatformType,
   LinkServer,
   OwnedLinkBlock,
+  YoutubeChannel,
 } from "@/types/link-page";
 
 export type BlockType = LinkBlock["type"];
@@ -15,6 +16,7 @@ export const ITEM_LIMITS: Record<BlockType, number> = {
   card: 4,
   server: 0,
   icons: 10,
+  youtube: 1,
 };
 
 export interface DraftItem {
@@ -34,8 +36,10 @@ export interface DraftBlock {
   imageUrl: string | null;
   serverId: number | null;
   server: LinkServer | null;
+  youtube: YoutubeChannel | null;
   visible: boolean;
   highlighted: boolean;
+  latestOnly: boolean;
   badge: string;
   items: DraftItem[];
 }
@@ -55,8 +59,10 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
     imageUrl: null,
     serverId: null,
     server: null,
+    youtube: null,
     visible: true,
     highlighted: false,
+    latestOnly: false,
     badge: "",
     items,
   };
@@ -72,8 +78,10 @@ export function toDraft(block: OwnedLinkBlock): DraftBlock {
     imageUrl: block.imageUrl,
     serverId: block.serverId,
     server: block.server,
+    youtube: block.youtube,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
     badge: block.badge ?? "",
     items: block.items.map((item) => ({
       key: String(item.id),
@@ -95,6 +103,7 @@ export function toPayload(blocks: DraftBlock[]) {
     serverId: block.serverId,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
     badge: block.badge.trim() || null,
     items: block.items.map((item) => ({
       id: item.id,
@@ -113,7 +122,9 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     description: draft.description.trim() || null,
     imageUrl: draft.imageUrl,
     server: draft.server,
+    youtube: draft.youtube,
     highlighted: draft.highlighted,
+    latestOnly: draft.latestOnly,
     badge: draft.badge.trim() || null,
     items: draft.items.map((item, index) => ({
       id: item.id ?? -index - 1,
@@ -126,6 +137,7 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
 
 export function normalizeUrl(raw: string): string {
   const url = raw.trim();
+  if (/^@[^\s/@]+$/.test(url)) return `https://www.youtube.com/${url}`;
   if (!url || /^[a-z][a-z0-9+.-]*:/i.test(url)) return url;
   if (/^[^\s/@]+@[^\s/@]+\.[a-z]{2,}$/i.test(url)) return `mailto:${url}`;
   return `https://${url}`;

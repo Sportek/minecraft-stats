@@ -22,6 +22,9 @@ export default class LinkItem extends BaseModel {
   @column()
   declare url: string
 
+  @column()
+  declare youtubeChannelId: string | null
+
   @column.dateTime()
   declare archivedAt: DateTime | null
 

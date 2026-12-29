@@ -111,6 +111,8 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   stay free of server-only imports. Frontend: `app/[locale]/(links)/`, outside the site chrome and
   trackers of `(pages)/`; `/@handle` is a rewrite in `next.config.mjs`. Keep its `not-found.tsx` a
   client component (a server `getTranslations` there turns the ISR page into a 500).
+  The `youtube` block stores the channel id on its item and `YoutubeService` reads the public RSS feed
+  (no API key, Redis cache of a few hours, last good answer kept during an outage).
   `LinkDirectoryService` owns the indexability rule (avatar, bio, 3 links, 7 days, no open report) that drives
   the page's `noindex`, `/creators`, the sitemap and the creators shown on server pages.
   Views and clicks are daily counters only (`link_page_daily`, `link_click_daily`), written by `LinkStatsService`:

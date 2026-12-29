@@ -156,7 +156,7 @@ export class LanguageSchema extends BaseModel {
 }
 
 export class LinkBlockSchema extends BaseModel {
-  static $columns = ['archivedAt', 'badge', 'description', 'highlighted', 'id', 'imageUrl', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
+  static $columns = ['archivedAt', 'badge', 'description', 'highlighted', 'id', 'imageUrl', 'latestOnly', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
   $columns = LinkBlockSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
@@ -170,6 +170,8 @@ export class LinkBlockSchema extends BaseModel {
   declare id: number
   @column()
   declare imageUrl: string | null
+  @column()
+  declare latestOnly: boolean
   @column()
   declare linkPageId: number
   @column()
@@ -213,7 +215,7 @@ export class LinkHandleSchema extends BaseModel {
 }
 
 export class LinkItemSchema extends BaseModel {
-  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url'] as const
+  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url', 'youtubeChannelId'] as const
   $columns = LinkItemSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
@@ -229,6 +231,8 @@ export class LinkItemSchema extends BaseModel {
   declare position: number
   @column()
   declare url: string
+  @column()
+  declare youtubeChannelId: string | null
 }
 
 export class LinkPageDailySchema extends BaseModel {
