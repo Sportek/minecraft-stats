@@ -20,7 +20,9 @@ const missingField = (draft: DraftBlock) => {
   if ((draft.type === "section" || draft.type === "card") && !draft.title.trim()) return "title";
   if (draft.type === "server" && !draft.serverId) return "server";
   if ((draft.type === "link" || draft.type === "icons") && draft.items.every(isBlank)) return "url";
-  if (draft.type === "youtube" && !draft.youtube) return "channel";
+  // A saved block stays editable while YouTube is down: the server checks its address anyway.
+  const unknownChannel = !draft.youtube && (draft.id === undefined || draft.items.every(isBlank));
+  if (draft.type === "youtube" && unknownChannel) return "channel";
   return null;
 };
 

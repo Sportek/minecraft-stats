@@ -213,7 +213,7 @@ export class LinkHandleSchema extends BaseModel {
 }
 
 export class LinkItemSchema extends BaseModel {
-  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url'] as const
+  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url', 'youtubeChannelId'] as const
   $columns = LinkItemSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
@@ -229,6 +229,8 @@ export class LinkItemSchema extends BaseModel {
   declare position: number
   @column()
   declare url: string
+  @column()
+  declare youtubeChannelId: string | null
 }
 
 export class LinkPageDailySchema extends BaseModel {

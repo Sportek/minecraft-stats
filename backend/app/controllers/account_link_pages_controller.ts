@@ -46,7 +46,7 @@ export default class AccountLinkPagesController {
       ...data,
       locale: data.locale ?? user.locale ?? resolveLocale(request.language(['fr', 'en', 'es'])),
     })
-    return response.created(LinkPageService.serializeForOwner(await this.ownPage(user.id)))
+    return response.created(await LinkPageService.serializeForOwner(await this.ownPage(user.id)))
   }
 
   /**

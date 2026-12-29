@@ -26,7 +26,7 @@ export function ChannelPicker({
   const { getToken } = useAuth();
   const [typed, setTyped] = useState(false);
   const url = useDebounce(normalizeUrl(item.url), 500);
-  const { error, isLoading } = useSWR(
+  const { data, error, isLoading } = useSWR(
     typed && looksComplete(url) ? ["youtube-channel", url] : null,
     () => findYoutubeChannel(url, getToken() ?? ""),
     { shouldRetryOnError: false, onSuccess: (found) => onChange(item, found) },
@@ -41,7 +41,8 @@ export function ChannelPicker({
         placeholder={t("channelPlaceholder")}
         onChange={(event) => {
           setTyped(true);
-          onChange({ ...item, url: event.target.value }, null);
+          const next = event.target.value;
+          onChange({ ...item, url: next }, normalizeUrl(next) === url ? (data ?? null) : null);
         }}
       />
       {isLoading && <p className="text-sm text-muted-foreground">{t("channelSearch")}</p>}
