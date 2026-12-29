@@ -81,12 +81,12 @@
       "title": "Donne un nom à ce bloc.",
       "server": "Choisis un serveur.",
       "url": "Ajoute au moins un lien.",
-      "channel": "Indique ta chaîne."
+      "channel": "Chaîne requise."
     },
     "cancel": "Annuler",
-    "channel": "Ta chaîne YouTube",
-    "channelPlaceholder": "@tonpseudo ou adresse de la chaîne",
-    "channelSearch": "Recherche de la chaîne…",
+    "channel": "Chaîne YouTube",
+    "channelPlaceholder": "@pseudo ou URL de la chaîne",
+    "channelSearch": "Recherche…",
     "twitchChannel": "Chaîne Twitch",
     "twitchChannelPlaceholder": "Pseudo ou adresse de la chaîne",
     "twitchUnavailable": "Statut en direct indisponible : seul le lien est affiché.",

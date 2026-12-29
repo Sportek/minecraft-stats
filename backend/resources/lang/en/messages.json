@@ -146,9 +146,9 @@
       "platform": "This address does not match the link type"
     },
     "youtube": {
-      "invalid": "Paste the address of a YouTube channel or its @handle",
-      "notFound": "No YouTube channel at this address",
-      "unavailable": "YouTube is not answering right now. Try again."
+      "invalid": "Invalid YouTube channel address",
+      "notFound": "YouTube channel not found",
+      "unavailable": "YouTube is not responding"
     },
     "twitch": {
       "invalid": "Invalid Twitch channel address",
