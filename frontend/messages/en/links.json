@@ -31,5 +31,7 @@
     "sentTitle": "Report sent",
     "sentBody": "Thank you, the team will look into it.",
     "error": "The report could not be sent."
-  }
+  },
+  "latestVideos": "Latest videos",
+  "views": "{count, plural, one {# view} other {# views}}"
 }

@@ -145,6 +145,11 @@
       "shortener": "Les raccourcisseurs de liens ne sont pas acceptés",
       "platform": "Cette adresse ne correspond pas au type de lien"
     },
+    "youtube": {
+      "invalid": "Colle l'adresse d'une chaîne YouTube ou son @pseudo",
+      "notFound": "Aucune chaîne YouTube à cette adresse",
+      "unavailable": "YouTube ne répond pas pour le moment. Réessaie."
+    },
     "unknownBlock": "Bloc inconnu",
     "unknownItem": "Lien inconnu",
     "unknownPlatform": "Ce type de lien n'est pas disponible",

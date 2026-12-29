@@ -31,5 +31,7 @@
     "sentTitle": "Signalement envoyé",
     "sentBody": "Merci, l’équipe va regarder ça.",
     "error": "Le signalement n’a pas pu être envoyé."
-  }
+  },
+  "latestVideos": "Dernières vidéos",
+  "views": "{count, plural, one {# vue} other {# vues}}"
 }

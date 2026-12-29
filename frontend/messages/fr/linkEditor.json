@@ -29,7 +29,8 @@
     "section": "Catégorie",
     "icons": "Rangée d’icônes",
     "link": "Lien simple",
-    "contact": "Contact"
+    "contact": "Contact",
+    "youtube": "Vidéos YouTube"
   },
   "groups": {
     "video": "Vidéo et live",
@@ -56,7 +57,8 @@
       "link": "Titre (facultatif)",
       "card": "Nom",
       "server": "Titre (facultatif)",
-      "icons": "Titre"
+      "icons": "Titre",
+      "youtube": "Titre (facultatif)"
     },
     "description": "Description",
     "links": "Liens (jusqu’à {max})",
@@ -76,9 +78,13 @@
     "missing": {
       "title": "Donne un nom à ce bloc.",
       "server": "Choisis un serveur.",
-      "url": "Ajoute au moins un lien."
+      "url": "Ajoute au moins un lien.",
+      "channel": "Indique ta chaîne."
     },
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "channel": "Ta chaîne YouTube",
+    "channelPlaceholder": "@tonpseudo ou adresse de la chaîne",
+    "channelSearch": "Recherche de la chaîne…"
   },
   "image": {
     "choose": "Choisir une image",

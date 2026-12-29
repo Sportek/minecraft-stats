@@ -68,6 +68,7 @@ const nextConfig = {
       { hostname: "api-prod.minecraft-stats.com" },
       { hostname: "upload.wikimedia.org" },
       { hostname: "i.imgur.com" },
+      { hostname: "i.ytimg.com" },
       { hostname: "picsum.photos" },
       ...assetsRemotePattern,
     ],

@@ -29,7 +29,8 @@
     "section": "Category",
     "icons": "Icon row",
     "link": "Simple link",
-    "contact": "Contact"
+    "contact": "Contact",
+    "youtube": "YouTube videos"
   },
   "groups": {
     "video": "Video and live",
@@ -56,7 +57,8 @@
       "link": "Title (optional)",
       "card": "Name",
       "server": "Title (optional)",
-      "icons": "Title"
+      "icons": "Title",
+      "youtube": "Title (optional)"
     },
     "description": "Description",
     "links": "Links (up to {max})",
@@ -76,9 +78,13 @@
     "missing": {
       "title": "Give this block a name.",
       "server": "Pick a server.",
-      "url": "Add at least one link."
+      "url": "Add at least one link.",
+      "channel": "Enter your channel."
     },
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "channel": "Your YouTube channel",
+    "channelPlaceholder": "@yourhandle or channel address",
+    "channelSearch": "Looking for the channel…"
   },
   "image": {
     "choose": "Choose an image",

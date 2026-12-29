@@ -69,6 +69,10 @@ export type LinkBlockInput = Awaited<
   ReturnType<typeof SaveLinkBlocksValidator.validate>
 >['blocks'][number]
 
+export const YoutubeChannelValidator = vine.create({
+  url: vine.string().trim().maxLength(MAX_LINK_URL_LENGTH),
+})
+
 export const LinkDirectoryValidator = vine.create({
   serverId: vine.number().positive().withoutDecimals().optional(),
 })

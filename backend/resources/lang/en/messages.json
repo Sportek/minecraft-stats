@@ -145,6 +145,11 @@
       "shortener": "Link shorteners are not allowed",
       "platform": "This address does not match the link type"
     },
+    "youtube": {
+      "invalid": "Paste the address of a YouTube channel or its @handle",
+      "notFound": "No YouTube channel at this address",
+      "unavailable": "YouTube is not answering right now. Try again."
+    },
     "unknownBlock": "Unknown block",
     "unknownItem": "Unknown link",
     "unknownPlatform": "This link type is not available",

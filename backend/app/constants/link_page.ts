@@ -1,4 +1,4 @@
-export const LINK_BLOCK_TYPES = ['section', 'link', 'card', 'server', 'icons'] as const
+export const LINK_BLOCK_TYPES = ['section', 'link', 'card', 'server', 'icons', 'youtube'] as const
 export type LinkBlockType = (typeof LINK_BLOCK_TYPES)[number]
 
 export const LINK_ITEMS_PER_BLOCK: Record<LinkBlockType, { min: number; max: number }> = {
@@ -7,6 +7,7 @@ export const LINK_ITEMS_PER_BLOCK: Record<LinkBlockType, { min: number; max: num
   card: { min: 0, max: 4 },
   server: { min: 0, max: 0 },
   icons: { min: 1, max: 10 },
+  youtube: { min: 1, max: 1 },
 }
 
 export const LINK_PAGE_THEMES = ['auto', 'light', 'dark'] as const
