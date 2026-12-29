@@ -2,7 +2,6 @@ import LinkPage from '#models/link_page'
 import LinkPageReport from '#models/link_page_report'
 import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
-import LinkApprovalService from '#services/link_approval_service'
 import WebhookService from '#services/webhook_service'
 import WebRiskService from '#services/web_risk_service'
 import env from '#start/env'
@@ -89,9 +88,8 @@ export default class LinkModerationService {
       .whereNull('link_items.archived_at')
       .knexQuery.select('link_pages.id as page_id', 'link_items.url as url')
 
-    const approved = await LinkApprovalService.approvedUrls()
     const unsafe = await WebRiskService.unsafeAmong(
-      links.map((link) => link.url).filter((url) => !approved.has(url)),
+      links.map((link) => link.url),
       env.get('WEB_RISK_NIGHTLY_LIMIT') ?? DEFAULT_NIGHTLY_LIMIT
     )
     let suspended = 0

@@ -114,10 +114,3 @@ export interface ReportedLinkPage {
     createdAt: string;
   }[];
 }
-
-export interface LinkApproval {
-  id: number;
-  url: string;
-  approvedBy: string | null;
-  createdAt: string;
-}

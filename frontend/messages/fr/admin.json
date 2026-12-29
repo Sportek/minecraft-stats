@@ -595,16 +595,6 @@
       "inappropriate_content": "Contenu inapproprié",
       "other": "Autre",
       "unsafe_link": "Lien dangereux détecté"
-    },
-    "approvals": {
-      "title": "Liens autorisés",
-      "subtitle": "Une adresse refusée à tort peut être forcée ici. Elle n’est plus vérifiée ni à l’enregistrement ni la nuit. Une page déjà suspendue reste à rétablir.",
-      "url": "Adresse du lien",
-      "approve": "Autoriser",
-      "revoke": "Retirer",
-      "approved": "Lien autorisé",
-      "revoked": "Autorisation retirée",
-      "failed": "Une erreur est survenue"
     }
   }
 }

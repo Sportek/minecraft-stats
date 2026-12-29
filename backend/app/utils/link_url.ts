@@ -19,11 +19,7 @@ function isPublicHostName(host: string): boolean {
 }
 
 /** `platformDomains` restricts the link to a platform; empty accepts any public domain. */
-export function checkLinkUrl(
-  raw: string,
-  platformDomains: readonly string[] = [],
-  approvedUrls: ReadonlySet<string> = new Set()
-): LinkUrlCheck {
+export function checkLinkUrl(raw: string, platformDomains: readonly string[] = []): LinkUrlCheck {
   const url = URL.parse(raw.trim())
   // Percent-encoding can make the stored address longer than the one typed.
   if (!url || url.href.length > MAX_LINK_URL_LENGTH) return { ok: false, problem: 'invalid' }
@@ -40,9 +36,7 @@ export function checkLinkUrl(
   if (url.username || url.password || !isPublicHostName(host)) {
     return { ok: false, problem: 'host' }
   }
-  if (matchesDomain(host, LINK_SHORTENERS) && !approvedUrls.has(url.href)) {
-    return { ok: false, problem: 'shortener' }
-  }
+  if (matchesDomain(host, LINK_SHORTENERS)) return { ok: false, problem: 'shortener' }
   if (platformDomains.length > 0 && !matchesDomain(host, platformDomains)) {
     return { ok: false, problem: 'platform' }
   }
