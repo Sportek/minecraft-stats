@@ -72,6 +72,9 @@ export default await Env.create(new URL('../', import.meta.url), {
   // Without it, links are saved without being checked against Google Web Risk.
   WEB_RISK_API_KEY: Env.schema.string.optional(),
   WEB_RISK_NIGHTLY_LIMIT: Env.schema.number.optional(),
+  // Without them, Twitch blocks on link pages only show the channel link.
+  TWITCH_CLIENT_ID: Env.schema.string.optional(),
+  TWITCH_CLIENT_SECRET: Env.schema.string.optional(),
   // Both set: saving a page purges it from the frontend cache right away.
   FRONTEND_INTERNAL_URL: Env.schema.string.optional(),
   REVALIDATE_TOKEN: Env.schema.string.optional(),

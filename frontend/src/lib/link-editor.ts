@@ -3,6 +3,7 @@ import type {
   LinkPlatformType,
   LinkServer,
   OwnedLinkBlock,
+  TwitchChannel,
   YoutubeChannel,
 } from "@/types/link-page";
 
@@ -17,6 +18,7 @@ export const ITEM_LIMITS: Record<BlockType, number> = {
   server: 0,
   icons: 10,
   youtube: 1,
+  twitch: 1,
 };
 
 export interface DraftItem {
@@ -37,6 +39,7 @@ export interface DraftBlock {
   serverId: number | null;
   server: LinkServer | null;
   youtube: YoutubeChannel | null;
+  twitch: TwitchChannel | null;
   visible: boolean;
   highlighted: boolean;
   latestOnly: boolean;
@@ -60,6 +63,7 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
     serverId: null,
     server: null,
     youtube: null,
+    twitch: null,
     visible: true,
     highlighted: false,
     latestOnly: false,
@@ -79,6 +83,7 @@ export function toDraft(block: OwnedLinkBlock): DraftBlock {
     serverId: block.serverId,
     server: block.server,
     youtube: block.youtube,
+    twitch: block.twitch,
     visible: block.visible,
     highlighted: block.highlighted,
     latestOnly: block.latestOnly,
@@ -109,7 +114,7 @@ export function toPayload(blocks: DraftBlock[]) {
       id: item.id,
       platformId: item.platformId,
       label: item.label.trim() || null,
-      url: normalizeUrl(item.url),
+      url: blockUrl(block.type, item.url),
     })),
   }));
 }
@@ -123,16 +128,23 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     imageUrl: draft.imageUrl,
     server: draft.server,
     youtube: draft.youtube,
+    twitch: draft.twitch,
     highlighted: draft.highlighted,
     latestOnly: draft.latestOnly,
     badge: draft.badge.trim() || null,
     items: draft.items.map((item, index) => ({
       id: item.id ?? -index - 1,
       label: item.label.trim() || null,
-      url: normalizeUrl(item.url),
+      url: blockUrl(draft.type, item.url),
       platform: platforms.find((platform) => platform.id === item.platformId) ?? null,
     })),
   };
+}
+
+// A Twitch block also takes the bare username.
+export function blockUrl(type: BlockType, raw: string): string {
+  const username = type === "twitch" ? /^@?(\w{3,25})$/.exec(raw.trim())?.[1] : null;
+  return username ? `https://www.twitch.tv/${username}` : normalizeUrl(raw);
 }
 
 export function normalizeUrl(raw: string): string {

@@ -34,5 +34,11 @@
   },
   "latestVideos": "Dernières vidéos",
   "views": "{count, plural, one {# vue} other {# vues}}",
+  "twitch": {
+    "live": "En direct",
+    "viewers": "{count, plural, one {# spectateur} other {# spectateurs}}",
+    "lastStream": "Dernier live",
+    "channel": "Chaîne Twitch"
+  },
   "latestVideo": "Dernière vidéo"
 }

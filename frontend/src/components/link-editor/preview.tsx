@@ -22,7 +22,7 @@ function PreviewServerBlock({ block, server }: Readonly<{ block: LinkBlock; serv
 }
 
 const isShown = (block: LinkBlock) =>
-  ((block.type !== "link" && block.type !== "youtube") || block.items.length > 0) && (block.type !== "server" || block.server);
+  (!["link", "youtube", "twitch"].includes(block.type) || block.items.length > 0) && (block.type !== "server" || block.server);
 
 export function Preview({
   appearance,

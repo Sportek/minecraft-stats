@@ -1,4 +1,4 @@
-import type { LinkPlatformType, LinkStats, OwnedLinkPage, YoutubeChannel } from "@/types/link-page";
+import type { LinkPlatformType, LinkStats, OwnedLinkPage, TwitchChannel, YoutubeChannel } from "@/types/link-page";
 import type { BlockPayload } from "@/lib/link-editor";
 import { apiFetch, ApiError } from "./client";
 import type { RankingResponse } from "./rankings";
@@ -60,6 +60,12 @@ export const checkLinkHandle = (handle: string, token: string) =>
 
 export const findYoutubeChannel = (url: string, token: string) =>
   apiFetch<YoutubeChannel>(`/account/link-page/youtube-channel?url=${encodeURIComponent(url)}`, {
+    token,
+    cache: "no-store",
+  });
+
+export const findTwitchChannel = (url: string, token: string) =>
+  apiFetch<TwitchChannel>(`/account/link-page/twitch-channel?url=${encodeURIComponent(url)}`, {
     token,
     cache: "no-store",
   });

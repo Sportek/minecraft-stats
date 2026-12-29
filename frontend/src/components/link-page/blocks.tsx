@@ -1,4 +1,5 @@
 import { PlatformIcon } from "@/components/link-page/platform-icon";
+import { TwitchBlock } from "@/components/link-page/twitch-block";
 import { YoutubeBlock } from "@/components/link-page/youtube-block";
 import { buttonVariants } from "@/components/ui/button";
 import { resolveAssetUrl } from "@/lib/domain";
@@ -131,6 +132,9 @@ function BlockContent({
   }
   if (block.type === "youtube" && block.youtube?.videos.length) {
     return <YoutubeBlock block={block} channel={block.youtube} item={block.items[0]} />;
+  }
+  if (block.type === "twitch" && block.twitch) {
+    return <TwitchBlock block={block} channel={block.twitch} item={block.items[0]} />;
   }
   return <SingleLinkBlock block={block} item={block.items[0]} />;
 }

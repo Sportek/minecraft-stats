@@ -16,13 +16,15 @@ import { useState } from "react";
 
 const isBlank = (item: DraftItem) => !item.url.trim() || item.url.trim() === "mailto:";
 
+const isChannelBlock = (draft: DraftBlock) => draft.type === "youtube" || draft.type === "twitch";
+
 const missingField = (draft: DraftBlock) => {
   if ((draft.type === "section" || draft.type === "card") && !draft.title.trim()) return "title";
   if (draft.type === "server" && !draft.serverId) return "server";
   if ((draft.type === "link" || draft.type === "icons") && draft.items.every(isBlank)) return "url";
   // A saved block stays editable while YouTube is down: the server checks its address anyway.
-  const unknownChannel = !draft.youtube && (draft.id === undefined || draft.items.every(isBlank));
-  if (draft.type === "youtube" && unknownChannel) return "channel";
+  const unknownChannel = !draft.youtube && !draft.twitch && (draft.id === undefined || draft.items.every(isBlank));
+  if (isChannelBlock(draft) && unknownChannel) return "channel";
   return null;
 };
 
@@ -46,7 +48,7 @@ export function BlockForm({
 
   const limit = ITEM_LIMITS[draft.type];
   const hasText = draft.type !== "icons" && draft.type !== "section";
-  const hasDescription = hasText && draft.type !== "youtube";
+  const hasDescription = hasText && !isChannelBlock(draft);
   const hasImage = draft.type === "card" || draft.type === "link";
 
   const submit = (event: React.FormEvent) => {
@@ -92,6 +94,7 @@ export function BlockForm({
 
       {draft.type === "youtube" && (
         <ChannelPicker
+          source="youtube"
           item={draft.items[0]}
           channel={draft.youtube}
           onChange={(item, youtube) => set({ items: [item], youtube })}
@@ -120,7 +123,16 @@ export function BlockForm({
         </div>
       )}
 
-      {limit > 0 && draft.type !== "youtube" && (
+      {draft.type === "twitch" && (
+        <ChannelPicker
+          source="twitch"
+          item={draft.items[0]}
+          channel={draft.twitch}
+          onChange={(item, twitch) => set({ items: [item], twitch })}
+        />
+      )}
+
+      {limit > 0 && !isChannelBlock(draft) && (
         <div className="flex flex-col gap-2">
           {limit > 1 && <span className="text-sm font-medium">{t("links", { max: limit })}</span>}
           {draft.items.map((item, index) => (

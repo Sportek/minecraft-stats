@@ -8,6 +8,7 @@ import Server from '#models/server'
 import type User from '#models/user'
 import FrontendCacheService from '#services/frontend_cache_service'
 import ImageStorageService from '#services/image_storage_service'
+import TwitchService, { twitchLogin } from '#services/twitch_service'
 import WebRiskService from '#services/web_risk_service'
 import YoutubeService, { YoutubeUnavailableError } from '#services/youtube_service'
 import { checkLinkUrl } from '#utils/link_url'
@@ -197,8 +198,17 @@ export default class LinkPageService {
     return feed && { channelId, ...feed }
   }
 
+  static async twitchChannel(url: string, field: string) {
+    const login = twitchLogin(url)
+    if (!login) throw new LinkPageException(422, 'twitch.invalid', field)
+    const status = await TwitchService.status(login)
+    if (!status) throw new LinkPageException(422, 'twitch.notFound', field)
+    return status
+  }
+
   private static async serializeBlock(block: LinkBlock) {
     const channelId = block.type === 'youtube' ? block.items[0]?.youtubeChannelId : null
+    const login = block.type === 'twitch' ? twitchLogin(block.items[0]?.url ?? '') : null
     return {
       id: block.id,
       type: block.type,
@@ -219,6 +229,7 @@ export default class LinkPageService {
           }
         : null,
       youtube: channelId ? await this.youtubeChannel(channelId) : null,
+      twitch: login ? await TwitchService.status(login) : null,
       visible: block.visible,
       highlighted: block.highlighted,
       latestOnly: block.latestOnly,
@@ -369,6 +380,9 @@ export default class LinkPageService {
           const check = checkLinkUrl(item.url, platform?.domains)
           if (!check.ok) {
             throw new LinkPageException(422, `url.${check.problem}`, `${itemField}.url`)
+          }
+          if (input.type === 'twitch' && !twitchLogin(check.url)) {
+            throw new LinkPageException(422, 'twitch.invalid', `${itemField}.url`)
           }
 
           return {

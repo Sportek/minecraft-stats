@@ -456,3 +456,54 @@ test.group('Link pages: YouTube block', (group) => {
     response.assertBodyContains({ errors: [{ field: 'blocks.0.items.0.url' }] })
   })
 })
+
+test.group('Link pages: Twitch block', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  async function twitchBlock(url: string) {
+    const twitch = await platform('Twitch')
+    return { type: 'twitch', items: [{ platformId: twitch.id, url }] }
+  }
+
+  test('publishes the channel, with nothing live without credentials', async ({
+    client,
+    assert,
+  }) => {
+    const { token, handle } = await createPage(client)
+
+    const saved = await saveBlocks(client, token, [
+      await twitchBlock('https://www.twitch.tv/NovaBuilds'),
+    ])
+    saved.assertStatus(200)
+
+    const published = await client.get(`/api/v1/link-pages/${handle}`)
+    assert.deepInclude(published.body().blocks[0].twitch, {
+      login: 'novabuilds',
+      available: false,
+      stream: null,
+    })
+  })
+
+  test('refuses an address that is not a channel', async ({ client }) => {
+    const { token } = await createPage(client)
+
+    const response = await saveBlocks(client, token, [
+      await twitchBlock('https://www.twitch.tv/videos/123'),
+    ])
+
+    response.assertStatus(422)
+    response.assertBodyContains({ errors: [{ field: 'blocks.0.items.0.url' }] })
+  })
+
+  test('previews a channel for the editor', async ({ client }) => {
+    const { token } = await createPage(client)
+
+    const response = await client
+      .get('/api/v1/account/link-page/twitch-channel')
+      .qs({ url: 'https://twitch.tv/novabuilds' })
+      .bearerToken(token)
+
+    response.assertStatus(200)
+    response.assertBodyContains({ login: 'novabuilds', available: false })
+  })
+})

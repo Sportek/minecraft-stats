@@ -34,5 +34,11 @@
   },
   "latestVideos": "Latest videos",
   "views": "{count, plural, one {# view} other {# views}}",
+  "twitch": {
+    "live": "Live",
+    "viewers": "{count, plural, one {# viewer} other {# viewers}}",
+    "lastStream": "Last stream",
+    "channel": "Twitch channel"
+  },
   "latestVideo": "Latest video"
 }

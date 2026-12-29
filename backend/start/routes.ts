@@ -346,6 +346,9 @@ router
           .get('youtube-channel', '#controllers/account_link_pages_controller.youtubeChannel')
           .use(throttleLight('account.linkPage.youtube', 30))
         router
+          .get('twitch-channel', '#controllers/account_link_pages_controller.twitchChannel')
+          .use(throttleLight('account.linkPage.twitch', 30))
+        router
           .post('/', '#controllers/account_link_pages_controller.store')
           .use(throttleLight('account.linkPage.store', 5))
         router

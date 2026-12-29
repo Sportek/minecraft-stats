@@ -30,7 +30,8 @@
     "icons": "Fila de iconos",
     "link": "Enlace simple",
     "contact": "Contacto",
-    "youtube": "Vídeos de YouTube"
+    "youtube": "Vídeos de YouTube",
+    "twitch": "Canal de Twitch"
   },
   "groups": {
     "video": "Vídeo y directo",
@@ -58,7 +59,8 @@
       "card": "Nombre",
       "server": "Título (opcional)",
       "icons": "Título",
-      "youtube": "Título (opcional)"
+      "youtube": "Título (opcional)",
+      "twitch": "Título (opcional)"
     },
     "description": "Descripción",
     "links": "Enlaces (hasta {max})",
@@ -85,6 +87,9 @@
     "channel": "Canal de YouTube",
     "channelPlaceholder": "@usuario o URL del canal",
     "channelSearch": "Buscando…",
+    "twitchChannel": "Canal de Twitch",
+    "twitchChannelPlaceholder": "Usuario o dirección del canal",
+    "twitchUnavailable": "Estado en directo no disponible: solo se muestra el enlace.",
     "videosShown": "Vídeos mostrados",
     "latestOne": "El último",
     "latestSeveral": "Los 4 últimos"

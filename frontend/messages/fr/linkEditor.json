@@ -30,7 +30,8 @@
     "icons": "Rangée d’icônes",
     "link": "Lien simple",
     "contact": "Contact",
-    "youtube": "Vidéos YouTube"
+    "youtube": "Vidéos YouTube",
+    "twitch": "Chaîne Twitch"
   },
   "groups": {
     "video": "Vidéo et live",
@@ -58,7 +59,8 @@
       "card": "Nom",
       "server": "Titre (facultatif)",
       "icons": "Titre",
-      "youtube": "Titre (facultatif)"
+      "youtube": "Titre (facultatif)",
+      "twitch": "Titre (facultatif)"
     },
     "description": "Description",
     "links": "Liens (jusqu’à {max})",
@@ -85,6 +87,9 @@
     "channel": "Chaîne YouTube",
     "channelPlaceholder": "@pseudo ou URL de la chaîne",
     "channelSearch": "Recherche…",
+    "twitchChannel": "Chaîne Twitch",
+    "twitchChannelPlaceholder": "Pseudo ou adresse de la chaîne",
+    "twitchUnavailable": "Statut en direct indisponible : seul le lien est affiché.",
     "videosShown": "Vidéos affichées",
     "latestOne": "La dernière",
     "latestSeveral": "Les 4 dernières"
