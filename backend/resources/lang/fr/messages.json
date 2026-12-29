@@ -146,9 +146,9 @@
       "platform": "Cette adresse ne correspond pas au type de lien"
     },
     "youtube": {
-      "invalid": "Colle l'adresse d'une chaîne YouTube ou son @pseudo",
-      "notFound": "Aucune chaîne YouTube à cette adresse",
-      "unavailable": "YouTube ne répond pas pour le moment. Réessaie."
+      "invalid": "Adresse de chaîne YouTube non valide",
+      "notFound": "Chaîne YouTube introuvable",
+      "unavailable": "YouTube ne répond pas"
     },
     "unknownBlock": "Bloc inconnu",
     "unknownItem": "Lien inconnu",

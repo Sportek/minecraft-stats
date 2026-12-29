@@ -79,12 +79,12 @@
       "title": "Ponle un nombre a este bloque.",
       "server": "Elige un servidor.",
       "url": "Añade al menos un enlace.",
-      "channel": "Indica tu canal."
+      "channel": "Canal obligatorio."
     },
     "cancel": "Cancelar",
-    "channel": "Tu canal de YouTube",
-    "channelPlaceholder": "@tuusuario o dirección del canal",
-    "channelSearch": "Buscando el canal…",
+    "channel": "Canal de YouTube",
+    "channelPlaceholder": "@usuario o URL del canal",
+    "channelSearch": "Buscando…",
     "videosShown": "Vídeos mostrados",
     "latestOne": "El último",
     "latestSeveral": "Los 4 últimos"

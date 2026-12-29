@@ -79,12 +79,12 @@
       "title": "Give this block a name.",
       "server": "Pick a server.",
       "url": "Add at least one link.",
-      "channel": "Enter your channel."
+      "channel": "Channel required."
     },
     "cancel": "Cancel",
-    "channel": "Your YouTube channel",
-    "channelPlaceholder": "@yourhandle or channel address",
-    "channelSearch": "Looking for the channel…",
+    "channel": "YouTube channel",
+    "channelPlaceholder": "@handle or channel URL",
+    "channelSearch": "Searching…",
     "videosShown": "Videos shown",
     "latestOne": "Latest one",
     "latestSeveral": "Latest 4"
