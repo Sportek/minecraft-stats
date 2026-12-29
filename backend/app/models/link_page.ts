@@ -42,6 +42,12 @@ export default class LinkPage extends BaseModel {
   @column.dateTime()
   declare suspendedAt: DateTime | null
 
+  @column.dateTime()
+  declare featuredAt: DateTime | null
+
+  @column()
+  declare featuredBy: number | null
+
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 

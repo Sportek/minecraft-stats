@@ -76,8 +76,8 @@ export interface LinkPage {
 export interface Creator {
   handle: string;
   displayName: string;
-  bio: string;
-  avatarUrl: string;
+  bio: string | null;
+  avatarUrl: string | null;
   locale: string;
   listed: boolean;
   updatedAt: string;
@@ -113,4 +113,12 @@ export interface ReportedLinkPage {
     details: string | null;
     createdAt: string;
   }[];
+}
+
+export interface FeaturedLinkPage {
+  id: number;
+  handle: string;
+  displayName: string;
+  featuredAt: string;
+  indexable: boolean;
 }

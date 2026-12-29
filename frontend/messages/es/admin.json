@@ -595,6 +595,17 @@
       "inappropriate_content": "Contenido inapropiado",
       "other": "Otro",
       "unsafe_link": "Enlace peligroso detectado"
+    },
+    "featured": {
+      "title": "Páginas destacadas",
+      "subtitle": "Una página destacada se abre enseguida a Google y al directorio de creadores, sin esperar el avatar, la biografía, los 3 enlaces ni los 7 días.",
+      "handle": "Nombre o dirección de la página",
+      "add": "Destacar",
+      "remove": "Quitar",
+      "added": "Página destacada",
+      "removed": "Página ya no destacada",
+      "blocked": "Sigue oculta: borrador, denuncia abierta, suspensión o cuenta bloqueada.",
+      "failed": "Se ha producido un error"
     }
   }
 }

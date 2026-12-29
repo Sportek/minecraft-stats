@@ -272,7 +272,7 @@ export class LinkPageReportSchema extends BaseModel {
 }
 
 export class LinkPageSchema extends BaseModel {
-  static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
+  static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'featuredAt', 'featuredBy', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
   $columns = LinkPageSchema.$columns
   @column()
   declare accentColor: string | null
@@ -284,6 +284,10 @@ export class LinkPageSchema extends BaseModel {
   declare createdAt: DateTime
   @column()
   declare displayName: string
+  @column.dateTime()
+  declare featuredAt: DateTime | null
+  @column()
+  declare featuredBy: number | null
   @column({ isPrimary: true })
   declare id: number
   @column()

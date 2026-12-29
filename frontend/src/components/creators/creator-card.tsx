@@ -12,13 +12,19 @@ export function CreatorCard({ creator }: Readonly<{ creator: Creator }>) {
       className="group flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xs transition-colors hover:border-accent"
     >
       <span className="flex items-center gap-3">
-        <Image
-          src={resolveAssetUrl(creator.avatarUrl)}
-          alt=""
-          width={56}
-          height={56}
-          className="size-14 shrink-0 rounded-[14px] object-cover"
-        />
+        {creator.avatarUrl ? (
+          <Image
+            src={resolveAssetUrl(creator.avatarUrl)}
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 shrink-0 rounded-[14px] object-cover"
+          />
+        ) : (
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] bg-accent text-2xl font-extrabold text-accent-foreground">
+            {creator.displayName.charAt(0).toUpperCase()}
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className="block truncate font-bold tracking-tight">{creator.displayName}</span>
           <span className="block truncate text-xs text-muted-foreground">@{creator.handle}</span>

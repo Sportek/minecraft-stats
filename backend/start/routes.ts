@@ -492,6 +492,34 @@ router
           ])
 
         router
+          .get('featured-link-pages', '#controllers/admin_featured_link_pages_controller.index')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.index', 30),
+            NO_STORE,
+          ])
+        router
+          .post('featured-link-pages', '#controllers/admin_featured_link_pages_controller.store')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .delete(
+            'featured-link-pages/:id',
+            '#controllers/admin_featured_link_pages_controller.destroy'
+          )
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.write', 20),
+            NO_STORE,
+          ])
+
+        router
           .get('servers/reports', '#controllers/server_reports_controller.adminIndex')
           .use([middleware.moderator(), throttleLight('admin.reports.index', 30), NO_STORE])
         router
