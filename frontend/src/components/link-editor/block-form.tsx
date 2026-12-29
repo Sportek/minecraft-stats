@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { ITEM_LIMITS, newItem, type DraftBlock, type DraftItem } from "@/lib/link-editor";
+import { COMPACTABLE_TYPES, ITEM_LIMITS, newItem, type DraftBlock, type DraftItem } from "@/lib/link-editor";
 import type { LinkPlatformType } from "@/types/link-page";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -27,6 +27,38 @@ const missingField = (draft: DraftBlock) => {
   if (isChannelBlock(draft) && unknownChannel) return "channel";
   return null;
 };
+
+function Choice({
+  label,
+  options,
+  value,
+  onChange,
+}: Readonly<{
+  label: string;
+  options: { value: boolean; label: string }[];
+  value: boolean;
+  onChange: (value: boolean) => void;
+}>) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-col gap-1.5">
+      <span className="text-sm font-medium">{label}</span>
+      <div className="flex gap-2">
+        {options.map((option) => (
+          <Button
+            key={String(option.value)}
+            type="button"
+            variant={value === option.value ? "accent" : "outline"}
+            aria-pressed={value === option.value}
+            className="flex-1"
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function BlockForm({
   initial,
@@ -48,7 +80,7 @@ export function BlockForm({
 
   const limit = ITEM_LIMITS[draft.type];
   const hasText = draft.type !== "icons" && draft.type !== "section";
-  const hasDescription = hasText && !isChannelBlock(draft);
+  const hasDescription = hasText && !isChannelBlock(draft) && !(draft.type === "server" && draft.compact);
   const hasImage = draft.type === "card" || draft.type === "link";
 
   const submit = (event: React.FormEvent) => {
@@ -101,26 +133,16 @@ export function BlockForm({
         />
       )}
 
-      {draft.type === "youtube" && (
-        <div role="group" aria-labelledby="videos-shown" className="flex flex-col gap-1.5">
-          <span id="videos-shown" className="text-sm font-medium">
-            {t("videosShown")}
-          </span>
-          <div className="flex gap-2">
-            {[false, true].map((latestOnly) => (
-              <Button
-                key={String(latestOnly)}
-                type="button"
-                variant={draft.latestOnly === latestOnly ? "accent" : "outline"}
-                aria-pressed={draft.latestOnly === latestOnly}
-                className="flex-1"
-                onClick={() => set({ latestOnly })}
-              >
-                {t(latestOnly ? "latestOne" : "latestSeveral")}
-              </Button>
-            ))}
-          </div>
-        </div>
+      {draft.type === "youtube" && !draft.compact && (
+        <Choice
+          label={t("videosShown")}
+          options={[
+            { value: false, label: t("latestSeveral") },
+            { value: true, label: t("latestOne") },
+          ]}
+          value={draft.latestOnly}
+          onChange={(latestOnly) => set({ latestOnly })}
+        />
       )}
 
       {draft.type === "twitch" && (
@@ -152,6 +174,21 @@ export function BlockForm({
               {t("addLink")}
             </Button>
           )}
+        </div>
+      )}
+
+      {COMPACTABLE_TYPES.includes(draft.type) && (
+        <div className="flex flex-col gap-1.5">
+          <Choice
+            label={t("display")}
+            options={[
+              { value: false, label: t("displayLarge") },
+              { value: true, label: t("displayCompact") },
+            ]}
+            value={draft.compact}
+            onChange={(compact) => set({ compact })}
+          />
+          {draft.compact && <p className="text-xs text-muted-foreground">{t("compactHint")}</p>}
         </div>
       )}
 

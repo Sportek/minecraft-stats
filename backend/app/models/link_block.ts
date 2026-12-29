@@ -42,6 +42,9 @@ export default class LinkBlock extends BaseModel {
   @column()
   declare latestOnly: boolean
 
+  @column()
+  declare compact: boolean
+
   @column.dateTime()
   declare archivedAt: DateTime | null
 

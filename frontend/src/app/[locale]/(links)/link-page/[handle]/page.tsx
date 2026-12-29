@@ -1,6 +1,6 @@
 import BrandLogo from "@/components/brand-logo";
 import { ThemeProvider } from "@/components/dark-mode/provider";
-import { Block } from "@/components/link-page/blocks";
+import { Blocks } from "@/components/link-page/blocks";
 import { CanonicalHandleRedirect } from "@/components/link-page/canonical-handle-redirect";
 import { LinkTracker } from "@/components/link-page/link-tracker";
 import { ReportButton } from "@/components/link-page/report-button";
@@ -88,9 +88,7 @@ export default async function LinkPagePage({ params }: Props) {
 
           <PageHeader page={page} />
 
-          {page.blocks.map((block) => (
-            <Block key={block.id} block={block} serverBlock={ServerBlock} />
-          ))}
+          <Blocks blocks={page.blocks} serverBlock={ServerBlock} />
 
           <footer className="mt-auto flex flex-col items-center gap-2 pt-4 text-xs text-muted-foreground">
             <Link

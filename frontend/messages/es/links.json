@@ -33,6 +33,7 @@
     "error": "No se pudo enviar el reporte."
   },
   "latestVideos": "Últimos vídeos",
+  "playersShort": "{count} en línea",
   "views": "{count, plural, one {# visualización} other {# visualizaciones}}",
   "twitch": {
     "live": "En directo",

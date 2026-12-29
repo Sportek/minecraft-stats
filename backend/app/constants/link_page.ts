@@ -9,6 +9,8 @@ export const LINK_BLOCK_TYPES = [
 ] as const
 export type LinkBlockType = (typeof LINK_BLOCK_TYPES)[number]
 
+export const COMPACTABLE_BLOCK_TYPES: LinkBlockType[] = ['link', 'server', 'youtube', 'twitch']
+
 export const LINK_ITEMS_PER_BLOCK: Record<LinkBlockType, { min: number; max: number }> = {
   section: { min: 0, max: 0 },
   link: { min: 1, max: 1 },

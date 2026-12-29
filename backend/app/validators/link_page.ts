@@ -49,6 +49,7 @@ export const SaveLinkBlocksValidator = vine.compile(
           visible: vine.boolean().optional(),
           highlighted: vine.boolean().optional(),
           latestOnly: vine.boolean().optional(),
+          compact: vine.boolean().optional(),
           badge: text(20),
           items: vine
             .array(

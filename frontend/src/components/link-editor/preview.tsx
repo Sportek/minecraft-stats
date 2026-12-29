@@ -1,6 +1,6 @@
 "use client";
 
-import { Block } from "@/components/link-page/blocks";
+import { Blocks } from "@/components/link-page/blocks";
 import { PageHeader } from "@/components/link-page/page-header";
 import { ServerCard } from "@/components/link-page/server-card";
 import { getDayOfPlayerCounts } from "@/http/link-page";
@@ -22,7 +22,7 @@ function PreviewServerBlock({ block, server }: Readonly<{ block: LinkBlock; serv
 }
 
 const isShown = (block: LinkBlock) =>
-  (!["link", "youtube", "twitch"].includes(block.type) || block.items.length > 0) && (block.type !== "server" || block.server);
+  (!["link", "youtube", "twitch"].includes(block.type) || block.items.length > 0);
 
 export function Preview({
   appearance,
@@ -32,8 +32,10 @@ export function Preview({
   const t = useTranslations("LinkEditor");
   const shown = blocks
     .filter((block) => block.visible)
-    .map((block) => ({ key: block.key, content: toPreviewBlock(block, platforms) }))
-    .filter(({ content }) => isShown(content));
+    .map((block) => toPreviewBlock(block, platforms))
+    // Unsaved blocks have no id yet, and the list keys on it.
+    .map((block, index) => ({ ...block, id: block.id || -(index + 1) }))
+    .filter(isShown);
 
   return (
     <div className="flex flex-col items-center gap-2">
@@ -47,9 +49,7 @@ export function Preview({
         style={accentStyle(appearance.accentColor)}
       >
         <PageHeader page={appearance} />
-        {shown.map(({ key, content }) => (
-          <Block key={key} block={content} serverBlock={PreviewServerBlock} />
-        ))}
+        <Blocks blocks={shown} serverBlock={PreviewServerBlock} />
       </div>
     </div>
   );

@@ -33,6 +33,7 @@
     "error": "Le signalement n’a pas pu être envoyé."
   },
   "latestVideos": "Dernières vidéos",
+  "playersShort": "{count} en ligne",
   "views": "{count, plural, one {# vue} other {# vues}}",
   "twitch": {
     "live": "En direct",

@@ -66,6 +66,7 @@ export interface LinkBlock {
   twitch: TwitchChannel | null;
   highlighted: boolean;
   latestOnly: boolean;
+  compact: boolean;
   badge: string | null;
   items: LinkItem[];
 }

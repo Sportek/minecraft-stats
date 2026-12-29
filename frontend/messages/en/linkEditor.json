@@ -92,7 +92,11 @@
     "twitchUnavailable": "Live status unavailable: only the link is shown.",
     "videosShown": "Videos shown",
     "latestOne": "Latest one",
-    "latestSeveral": "Latest 4"
+    "latestSeveral": "Latest 4",
+    "display": "Display",
+    "displayLarge": "Large",
+    "displayCompact": "Compact",
+    "compactHint": "Alone: thumbnail row. Several in a row: 2 per line."
   },
   "image": {
     "choose": "Choose an image",

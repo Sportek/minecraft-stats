@@ -21,6 +21,8 @@ export const ITEM_LIMITS: Record<BlockType, number> = {
   twitch: 1,
 };
 
+export const COMPACTABLE_TYPES: BlockType[] = ["link", "server", "youtube", "twitch"];
+
 export interface DraftItem {
   key: string;
   id?: number;
@@ -43,6 +45,7 @@ export interface DraftBlock {
   visible: boolean;
   highlighted: boolean;
   latestOnly: boolean;
+  compact: boolean;
   badge: string;
   items: DraftItem[];
 }
@@ -67,6 +70,7 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
     visible: true,
     highlighted: false,
     latestOnly: false,
+    compact: false,
     badge: "",
     items,
   };
@@ -87,6 +91,7 @@ export function toDraft(block: OwnedLinkBlock): DraftBlock {
     visible: block.visible,
     highlighted: block.highlighted,
     latestOnly: block.latestOnly,
+    compact: block.compact,
     badge: block.badge ?? "",
     items: block.items.map((item) => ({
       key: String(item.id),
@@ -109,6 +114,7 @@ export function toPayload(blocks: DraftBlock[]) {
     visible: block.visible,
     highlighted: block.highlighted,
     latestOnly: block.latestOnly,
+    compact: block.compact,
     badge: block.badge.trim() || null,
     items: block.items.map((item) => ({
       id: item.id,
@@ -131,6 +137,7 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     twitch: draft.twitch,
     highlighted: draft.highlighted,
     latestOnly: draft.latestOnly,
+    compact: draft.compact,
     badge: draft.badge.trim() || null,
     items: draft.items.map((item, index) => ({
       id: item.id ?? -index - 1,
