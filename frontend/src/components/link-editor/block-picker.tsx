@@ -14,9 +14,9 @@ const OPTION =
   "flex min-h-14 items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 py-2 text-left text-[13px] font-semibold hover:border-accent";
 
 const draftFor = (kind: BlockKind, platforms: LinkPlatformType[]): DraftBlock => {
-  if (kind === "youtube") {
-    const youtube = detectPlatform("https://www.youtube.com", platforms);
-    return newBlock(kind, [newItem(youtube?.id ?? null)]);
+  if (kind === "youtube" || kind === "twitch") {
+    const platform = detectPlatform(`https://www.${kind === "youtube" ? "youtube.com" : "twitch.tv"}`, platforms);
+    return newBlock(kind, [newItem(platform?.id ?? null)]);
   }
   if (kind === "contact") return newBlock("link", [newItem(null, "mailto:")]);
   if (kind === "link" || kind === "icons") return newBlock(kind, [newItem()]);

@@ -7,6 +7,7 @@ import { readUploadedImage } from '#utils/uploaded_image'
 import {
   CreateLinkPageValidator,
   SaveLinkBlocksValidator,
+  TwitchChannelValidator,
   UpdateLinkPageValidator,
   YoutubeChannelValidator,
 } from '#validators/link_page'
@@ -145,6 +146,20 @@ export default class AccountLinkPagesController {
     const channel = await LinkPageService.youtubeChannel(channelId)
     if (!channel) throw new LinkPageException(422, 'youtube.unavailable', 'url')
     return channel
+  }
+
+  /**
+   * @twitchChannel
+   * @operationId findMyTwitchChannel
+   * @tag LINK PAGES
+   * @summary Find a Twitch channel and its current stream, to preview a `twitch` block
+   * @paramQuery url - Channel address - @type(string) @example(https://www.twitch.tv/novabuilds) @required
+   * @responseBody 200 - {"login": "novabuilds", "name": "NovaBuilds", "avatarUrl": "", "available": true, "stream": {"title": "", "game": "Minecraft", "viewers": 42, "startedAt": "", "thumbnailUrl": ""}, "lastVideo": {}}
+   * @responseBody 422 - {"errors": [{"message": "No Twitch channel found at this address", "field": "url"}]}
+   */
+  async twitchChannel({ request }: HttpContext) {
+    const { url } = await request.validateUsing(TwitchChannelValidator)
+    return LinkPageService.twitchChannel(url, 'url')
   }
 
   /**

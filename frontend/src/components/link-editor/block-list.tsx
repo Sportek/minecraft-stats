@@ -44,7 +44,7 @@ function BlockRow({ block, platforms, hasError, onEdit, onRemove, onVisibleChang
   const item = toPreviewBlock(block, platforms).items[0];
 
   const isSection = block.type === "section";
-  const name = block.title || block.server?.name || block.youtube?.name || (item && itemName(item)) || t(`kinds.${block.type}`);
+  const name = block.title || block.server?.name || block.youtube?.name || block.twitch?.name || (item && itemName(item)) || t(`kinds.${block.type}`);
   const detail = block.visible ? (block.type === "link" ? item?.url : t(`kinds.${block.type}`)) : t("hidden");
 
   return (

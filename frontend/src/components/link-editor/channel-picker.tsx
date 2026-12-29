@@ -4,45 +4,61 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/auth";
 import { useDebounce } from "@/hooks/use-debounce";
-import { findYoutubeChannel } from "@/http/link-editor";
-import { normalizeUrl, type DraftItem } from "@/lib/link-editor";
-import type { YoutubeChannel } from "@/types/link-page";
+import { findTwitchChannel, findYoutubeChannel } from "@/http/link-editor";
+import { blockUrl, type DraftItem } from "@/lib/link-editor";
+import type { TwitchChannel, YoutubeChannel } from "@/types/link-page";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import useSWR from "swr";
 
-const looksComplete = (url: string) => /youtube\.com\/(@[^/]{3,}|channel\/|c\/.|user\/.)/i.test(url);
+const SOURCES = {
+  youtube: {
+    find: findYoutubeChannel,
+    looksComplete: (url: string) => /youtube\.com\/(@[^/]{3,}|channel\/|c\/.|user\/.)/i.test(url),
+    label: "channel",
+    placeholder: "channelPlaceholder",
+  },
+  twitch: {
+    find: findTwitchChannel,
+    looksComplete: (url: string) => /twitch\.tv\/\w{3,}/i.test(url),
+    label: "twitchChannel",
+    placeholder: "twitchChannelPlaceholder",
+  },
+} as const;
 
-export function ChannelPicker({
+export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
+  source,
   item,
   channel,
   onChange,
 }: Readonly<{
+  source: keyof typeof SOURCES;
   item: DraftItem;
-  channel: YoutubeChannel | null;
-  onChange: (item: DraftItem, channel: YoutubeChannel | null) => void;
+  channel: T | null;
+  onChange: (item: DraftItem, channel: T | null) => void;
 }>) {
   const t = useTranslations("LinkEditor.form");
   const { getToken } = useAuth();
   const [typed, setTyped] = useState(false);
-  const url = useDebounce(normalizeUrl(item.url), 500);
+  const { find, looksComplete, label, placeholder } = SOURCES[source];
+  const url = useDebounce(blockUrl(source, item.url), 500);
   const { data, error, isLoading } = useSWR(
-    typed && looksComplete(url) ? ["youtube-channel", url] : null,
-    () => findYoutubeChannel(url, getToken() ?? ""),
+    typed && looksComplete(url) ? [`${source}-channel`, url] : null,
+    () => find(url, getToken() ?? "") as Promise<T>,
     { shouldRetryOnError: false, onSuccess: (found) => onChange(item, found) },
   );
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor="channel-url">{t("channel")}</Label>
+      <Label htmlFor="channel-url">{t(label)}</Label>
       <Input
         id="channel-url"
         value={item.url}
-        placeholder={t("channelPlaceholder")}
+        placeholder={t(placeholder)}
         onChange={(event) => {
           setTyped(true);
           const next = event.target.value;
-          onChange({ ...item, url: next }, normalizeUrl(next) === url ? (data ?? null) : null);
+          onChange({ ...item, url: next }, blockUrl(source, next) === url ? (data ?? null) : null);
         }}
       />
       {isLoading && <p className="text-sm text-muted-foreground">{t("channelSearch")}</p>}
@@ -53,6 +69,9 @@ export function ChannelPicker({
       )}
       {channel && (
         <p className="rounded-md border border-accent bg-accent/10 px-3 py-2 text-sm font-semibold">{channel.name}</p>
+      )}
+      {channel && "available" in channel && !channel.available && (
+        <p className="text-sm text-muted-foreground">{t("twitchUnavailable")}</p>
       )}
     </div>
   );

@@ -39,14 +39,31 @@ export interface YoutubeChannel {
   videos: YoutubeVideo[];
 }
 
+export interface TwitchChannel {
+  login: string;
+  name: string;
+  avatarUrl: string | null;
+  /** `false` when Twitch could not be asked: nothing is known about the stream. */
+  available: boolean;
+  stream: { title: string; game: string; viewers: number; startedAt: string; thumbnailUrl: string } | null;
+  lastVideo: {
+    title: string;
+    url: string;
+    publishedAt: string;
+    duration: string;
+    thumbnailUrl: string | null;
+  } | null;
+}
+
 export interface LinkBlock {
   id: number;
-  type: "section" | "link" | "card" | "server" | "icons" | "youtube";
+  type: "section" | "link" | "card" | "server" | "icons" | "youtube" | "twitch";
   title: string | null;
   description: string | null;
   imageUrl: string | null;
   server: LinkServer | null;
   youtube: YoutubeChannel | null;
+  twitch: TwitchChannel | null;
   highlighted: boolean;
   badge: string | null;
   items: LinkItem[];

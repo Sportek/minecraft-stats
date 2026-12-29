@@ -150,6 +150,10 @@
       "notFound": "Aucune chaîne YouTube à cette adresse",
       "unavailable": "YouTube ne répond pas pour le moment. Réessaie."
     },
+    "twitch": {
+      "invalid": "Colle l'adresse d'une chaîne Twitch ou son pseudo",
+      "notFound": "Aucune chaîne Twitch à cette adresse"
+    },
     "unknownBlock": "Bloc inconnu",
     "unknownItem": "Lien inconnu",
     "unknownPlatform": "Ce type de lien n'est pas disponible",

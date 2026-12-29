@@ -30,7 +30,8 @@
     "icons": "Icon row",
     "link": "Simple link",
     "contact": "Contact",
-    "youtube": "YouTube videos"
+    "youtube": "YouTube videos",
+    "twitch": "Twitch channel"
   },
   "groups": {
     "video": "Video and live",
@@ -58,7 +59,8 @@
       "card": "Name",
       "server": "Title (optional)",
       "icons": "Title",
-      "youtube": "Title (optional)"
+      "youtube": "Title (optional)",
+      "twitch": "Title (optional)"
     },
     "description": "Description",
     "links": "Links (up to {max})",
@@ -84,7 +86,10 @@
     "cancel": "Cancel",
     "channel": "Your YouTube channel",
     "channelPlaceholder": "@yourhandle or channel address",
-    "channelSearch": "Looking for the channel…"
+    "channelSearch": "Looking for the channel…",
+    "twitchChannel": "Your Twitch channel",
+    "twitchChannelPlaceholder": "yourname or channel address",
+    "twitchUnavailable": "Live status is not available right now: the block only shows the link."
   },
   "image": {
     "choose": "Choose an image",

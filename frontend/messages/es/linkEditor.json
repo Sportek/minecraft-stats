@@ -30,7 +30,8 @@
     "icons": "Fila de iconos",
     "link": "Enlace simple",
     "contact": "Contacto",
-    "youtube": "Vídeos de YouTube"
+    "youtube": "Vídeos de YouTube",
+    "twitch": "Canal de Twitch"
   },
   "groups": {
     "video": "Vídeo y directo",
@@ -58,7 +59,8 @@
       "card": "Nombre",
       "server": "Título (opcional)",
       "icons": "Título",
-      "youtube": "Título (opcional)"
+      "youtube": "Título (opcional)",
+      "twitch": "Título (opcional)"
     },
     "description": "Descripción",
     "links": "Enlaces (hasta {max})",
@@ -84,7 +86,10 @@
     "cancel": "Cancelar",
     "channel": "Tu canal de YouTube",
     "channelPlaceholder": "@tuusuario o dirección del canal",
-    "channelSearch": "Buscando el canal…"
+    "channelSearch": "Buscando el canal…",
+    "twitchChannel": "Tu canal de Twitch",
+    "twitchChannelPlaceholder": "tuusuario o dirección del canal",
+    "twitchUnavailable": "El estado en directo no está disponible ahora: el bloque solo muestra el enlace."
   },
   "image": {
     "choose": "Elegir una imagen",

@@ -150,6 +150,10 @@
       "notFound": "No YouTube channel at this address",
       "unavailable": "YouTube is not answering right now. Try again."
     },
+    "twitch": {
+      "invalid": "Paste the address of a Twitch channel or its username",
+      "notFound": "No Twitch channel at this address"
+    },
     "unknownBlock": "Unknown block",
     "unknownItem": "Unknown link",
     "unknownPlatform": "This link type is not available",

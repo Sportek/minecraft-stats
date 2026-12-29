@@ -35,7 +35,7 @@ export function itemName(item: LinkItem): string {
 
 export function officialProfiles(page: LinkPage): string[] {
   const urls = page.blocks
-    .filter((block) => block.type === "link" || block.type === "icons" || block.type === "youtube")
+    .filter((block) => block.type === "link" || block.type === "icons" || block.type === "youtube" || block.type === "twitch")
     .flatMap((block) => block.items)
     .filter((item) => item.platform && item.url.startsWith("https:"))
     .map((item) => item.url);
