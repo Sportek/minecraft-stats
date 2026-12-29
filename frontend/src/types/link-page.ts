@@ -65,6 +65,7 @@ export interface LinkBlock {
   youtube: YoutubeChannel | null;
   twitch: TwitchChannel | null;
   highlighted: boolean;
+  latestOnly: boolean;
   badge: string | null;
   items: LinkItem[];
 }

@@ -89,7 +89,10 @@
     "channelSearch": "Looking for the channel…",
     "twitchChannel": "Your Twitch channel",
     "twitchChannelPlaceholder": "yourname or channel address",
-    "twitchUnavailable": "Live status is not available right now: the block only shows the link."
+    "twitchUnavailable": "Live status is not available right now: the block only shows the link.",
+    "videosShown": "Videos shown",
+    "latestOne": "Latest one",
+    "latestSeveral": "Latest 4"
   },
   "image": {
     "choose": "Choose an image",

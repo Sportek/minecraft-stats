@@ -34,7 +34,8 @@ export function YoutubeBlock({
   item,
 }: Readonly<{ block: LinkBlock; channel: YoutubeChannel; item: LinkItem }>) {
   const t = useTranslations("Links");
-  const [latest, ...others] = channel.videos;
+  const [latest, ...older] = channel.videos;
+  const others = block.latestOnly ? [] : older;
 
   return (
     <div
@@ -58,7 +59,7 @@ export function YoutubeBlock({
               </span>
             )}
           </span>
-          <span className="text-xs text-muted-foreground">{t("latestVideos")}</span>
+          <span className="text-xs text-muted-foreground">{t(block.latestOnly ? "latestVideo" : "latestVideos")}</span>
         </span>
         <ChevronRight className="size-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
       </a>

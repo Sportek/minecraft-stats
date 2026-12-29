@@ -39,5 +39,6 @@
     "viewers": "{count, plural, one {# viewer} other {# viewers}}",
     "lastStream": "Last stream",
     "channel": "Twitch channel"
-  }
+  },
+  "latestVideo": "Latest video"
 }

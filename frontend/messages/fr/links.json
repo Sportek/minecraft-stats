@@ -39,5 +39,6 @@
     "viewers": "{count, plural, one {# spectateur} other {# spectateurs}}",
     "lastStream": "Dernier live",
     "channel": "Chaîne Twitch"
-  }
+  },
+  "latestVideo": "Dernière vidéo"
 }

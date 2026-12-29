@@ -89,7 +89,10 @@
     "channelSearch": "Recherche de la chaîne…",
     "twitchChannel": "Ta chaîne Twitch",
     "twitchChannelPlaceholder": "tonpseudo ou adresse de la chaîne",
-    "twitchUnavailable": "Le statut en direct n’est pas disponible pour le moment : le bloc affiche seulement le lien."
+    "twitchUnavailable": "Le statut en direct n’est pas disponible pour le moment : le bloc affiche seulement le lien.",
+    "videosShown": "Vidéos affichées",
+    "latestOne": "La dernière",
+    "latestSeveral": "Les 4 dernières"
   },
   "image": {
     "choose": "Choisir une image",
