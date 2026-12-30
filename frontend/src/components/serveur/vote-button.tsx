@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { Loader2, ThumbsUp } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -24,9 +25,12 @@ interface VoteButtonProps {
   serverName: string;
   initialVoteCount: number;
   onVoted: () => void;
+  className?: string;
+  /** A small bare button, where the votes are already listed beside it. */
+  compact?: boolean;
 }
 
-const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteButtonProps) => {
+const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className, compact }: VoteButtonProps) => {
   const t = useTranslations("Vote");
   const format = useFormatter();
   const vote = useVote(serverId, initialVoteCount, onVoted);
@@ -36,19 +40,19 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteBut
     .join(" · ");
 
   return (
-    <div className="w-full sm:w-52" title={title}>
+    <div className={cn("w-full sm:w-52", className)} title={title}>
       {vote.canVote ? (
-        <BlockButton variant="gold" size="lg" onClick={() => vote.setOpen(true)} className="w-full">
-          <Image src="/images/icons/votes.webp" alt="" width={22} height={22} className="[image-rendering:pixelated]" />
+        <BlockButton variant="gold" size={compact ? "sm" : "lg"} onClick={() => vote.setOpen(true)} className="w-full">
+          {!compact && <Image src="/images/icons/votes.webp" alt="" width={22} height={22} className="[image-rendering:pixelated]" />}
           {t("button")}
-          {monthly && (
+          {monthly && !compact && (
             <span className="absolute right-3 rounded-sm bg-black/15 px-2 py-1 text-sm tabular-nums" title={t("votesThisMonth")}>
               {monthly}
             </span>
           )}
         </BlockButton>
       ) : (
-        <div className="relative overflow-hidden rounded-md border-2 border-navy bg-(--stone) px-3 py-3 text-center font-bold text-(--stone-ink)">
+        <div className={cn("relative overflow-hidden rounded-md border-2 border-navy bg-(--stone) px-3 py-3 text-center font-bold text-(--stone-ink)", compact && "px-1 py-1.5 text-[13px]")}>
           <span
             aria-hidden="true"
             className="absolute inset-y-0 left-0 bg-(--gold-face) transition-[width] duration-700"

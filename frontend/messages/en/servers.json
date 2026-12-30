@@ -58,7 +58,8 @@
     },
     "offline": "Offline",
     "players": "players",
-    "historyTitle": "Player count history"
+    "historyTitle": "Player count history",
+    "compare": "Compare with another server"
   },
   "faq": {
     "heading": "Frequently Asked Questions",

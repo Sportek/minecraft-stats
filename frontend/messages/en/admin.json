@@ -33,7 +33,8 @@
       "home": "Home",
       "servers": "Servers",
       "rankings": "Rankings",
-      "none": "None"
+      "none": "None",
+      "compare": "Comparison"
     },
     "viewsClicks": "{views} views / {clicks} clicks",
     "statusActive": "Active",
@@ -93,7 +94,8 @@
     "start": "Start (optional)",
     "end": "End (optional)",
     "enable": "Enable the advertisement (visible on the site)",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "comparePage": "Comparison"
   },
   "adSlot": {
     "label": "Advertisement",

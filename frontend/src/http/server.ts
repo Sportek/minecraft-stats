@@ -15,8 +15,7 @@ import {
   ServerRanks,
   ServerOwnershipClaim,
   ServerStat,
-  ServerType,
-} from "@/types/server";
+  ServerType, ServerData } from "@/types/server";
 import { localeHeaders } from "@/app/_cheatcode";
 import { apiFetch, ApiError } from "./client";
 

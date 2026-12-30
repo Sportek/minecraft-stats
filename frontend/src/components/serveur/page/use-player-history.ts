@@ -1,16 +1,12 @@
 import {
-  clampPeriod,
-  DEFAULT_PERIOD,
   earliestSelectable,
   Period,
   periodBounds,
   periodRangeMs,
-  toAllowance,
   toStatsQuery,
 } from "@/components/stats/period";
 import { useAuth } from "@/contexts/auth";
-import { useEntitlements } from "@/hooks/use-entitlements";
-import { useNow } from "@/hooks/use-now";
+import { usePeriodState } from "@/components/stats/use-period-state";
 import { getServerStats } from "@/http/server";
 import type { ServerStat } from "@/types/server";
 import { useState } from "react";
@@ -25,14 +21,7 @@ const fetchStats = (serverId: number, period: Period, token: string | null, shif
 
 export function usePlayerHistory(serverId: number) {
   const { getToken } = useAuth();
-  const [selectedPeriod, setPeriod] = useState<Period>(DEFAULT_PERIOD);
-  const entitlements = useEntitlements();
-  const allowance = toAllowance(entitlements);
-
-  // Derived rather than stored: signing out narrows the tier, and the chosen period
-  // has to fall back with it or the chart answers 400.
-  const now = useNow();
-  const period = clampPeriod(selectedPeriod, allowance, now);
+  const { period, setPeriod, allowance, entitlements, now } = usePeriodState();
 
   const { data, error, isLoading, mutate } = useSWR<ServerStat[], Error>(
     ["server-stats", serverId, period, entitlements.tier],

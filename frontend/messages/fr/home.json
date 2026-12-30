@@ -79,5 +79,8 @@
     "text": "Joueurs, classements et alertes directement dans les salons.",
     "addBot": "Ajouter le bot",
     "join": "Rejoindre le Discord"
+  },
+  "compare": {
+    "title": "Comparer deux serveurs"
   }
 }

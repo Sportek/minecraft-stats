@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { buildAlternates, buildAlternatesForSlugs, getDomainConfig } from '@/lib/domain-server';
-import { RANKING_SORTS } from '@/http/rankings';
+import { getRanking, RANKING_SORTS } from '@/http/rankings';
+import { comparePath, popularPairs } from '@/lib/compare-url';
 import { isServerIndexable, serverPath } from '@/lib/server-url';
 import { getCreators } from '@/http/link-page';
 import { linkPageUrl } from '@/lib/link-page';
@@ -162,6 +163,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const top = await getRanking("players", 8).catch(() => null);
+  const compareRoutes: MetadataRoute.Sitemap = [
+    '/compare',
+    ...popularPairs(top?.data.map(({ server }) => server) ?? []).map((pair) =>
+      comparePath(pair)
+    ),
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: 'daily' as const,
+    priority: 0.6,
+    alternates: { languages: buildAlternates(domainLocale, path).languages },
+  }));
+
   // Dynamic blog post routes
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -209,5 +223,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return [...routes, ...postRoutes, ...serverRoutes, ...linkRoutes];
+  return [...routes, ...postRoutes, ...serverRoutes, ...compareRoutes, ...linkRoutes];
 }

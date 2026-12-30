@@ -40,6 +40,18 @@ export function summarizeWeek(week: WeekCell[][]) {
   };
 }
 
+/** Average players per slot of `hours` hours of the day, in the reader's time zone. */
+export function buildDay(stats: ServerStat[], hours: number): (number | null)[] {
+  const totals = new Array<number>(24 / hours).fill(0);
+  const counts = new Array<number>(24 / hours).fill(0);
+  for (const stat of stats) {
+    const slot = Math.floor(new Date(stat.createdAt).getHours() / hours);
+    totals[slot] += stat.playerCount;
+    counts[slot] += 1;
+  }
+  return totals.map((total, slot) => (counts[slot] ? total / counts[slot] : null));
+}
+
 /** Shade from 0 (quiet) to `levels - 1` (full), between the week's own extremes. */
 export function shadeOf(value: number, lowest: number, highest: number, levels: number) {
   if (highest <= lowest) return levels - 1;

@@ -33,7 +33,8 @@
       "home": "Accueil",
       "servers": "Serveurs",
       "rankings": "Classements",
-      "none": "Aucun"
+      "none": "Aucun",
+      "compare": "Comparaison"
     },
     "viewsClicks": "{views} vues / {clicks} clics",
     "statusActive": "Active",
@@ -93,7 +94,8 @@
     "start": "Début (optionnel)",
     "end": "Fin (optionnel)",
     "enable": "Activer la publicité (visible sur le site)",
-    "saving": "Enregistrement…"
+    "saving": "Enregistrement…",
+    "comparePage": "Comparaison"
   },
   "adSlot": {
     "label": "Publicité",

@@ -42,7 +42,7 @@ export class AdvertisementEventSchema extends BaseModel {
 }
 
 export class AdvertisementSchema extends BaseModel {
-  static $columns = ['createdAt', 'enabled', 'endsAt', 'htmlContent', 'id', 'name', 'showOnHome', 'showOnRankings', 'showOnServer', 'startsAt', 'type', 'updatedAt', 'weight'] as const
+  static $columns = ['createdAt', 'enabled', 'endsAt', 'htmlContent', 'id', 'name', 'showOnCompare', 'showOnHome', 'showOnRankings', 'showOnServer', 'startsAt', 'type', 'updatedAt', 'weight'] as const
   $columns = AdvertisementSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -56,6 +56,8 @@ export class AdvertisementSchema extends BaseModel {
   declare id: number
   @column()
   declare name: string
+  @column()
+  declare showOnCompare: boolean
   @column()
   declare showOnHome: boolean
   @column()

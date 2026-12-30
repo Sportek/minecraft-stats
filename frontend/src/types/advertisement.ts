@@ -1,4 +1,4 @@
-export type AdPlacement = "home" | "server" | "rankings";
+export type AdPlacement = "home" | "server" | "rankings" | "compare";
 export type AdType = "custom" | "network";
 
 export interface AdCategory {
@@ -19,6 +19,7 @@ export interface Advertisement {
   showOnHome: boolean;
   showOnServer: boolean;
   showOnRankings: boolean;
+  showOnCompare: boolean;
   startsAt: string | null;
   endsAt: string | null;
   categories: AdCategory[];
@@ -52,6 +53,7 @@ export interface AdvertisementInput {
   showOnHome?: boolean;
   showOnServer?: boolean;
   showOnRankings?: boolean;
+  showOnCompare?: boolean;
   startsAt?: string | null;
   endsAt?: string | null;
   categoryIds?: number[];
