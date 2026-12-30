@@ -8,7 +8,6 @@ import AdSlot from "@/components/ads/ad-slot";
 import { RankingExplorer } from "@/components/rankings/explorer";
 import { toRankingPage } from "@/components/rankings/server-row";
 import { Link } from "@/i18n/navigation";
-import type { Category, Language } from "@/types/server";
 import { RankingsStructuredData } from "@/components/seo/structured-data";
 
 // ISR : la page est régénérée au plus toutes les 10 min, aligné sur le cache backend.
@@ -81,7 +80,7 @@ const Ranking = async ({ params }: Props) => {
     getRanking(sort, RANKING_LIMIT)
       .then(toRankingPage)
       .catch(() => null),
-    getFilterOptions().catch((): [Category[], Language[]] => [[], []]),
+    getFilterOptions(),
   ]);
 
   const title = t(`sections.${sort}.title`);

@@ -44,13 +44,14 @@ export interface RankingResponse {
  * pour éviter les problèmes de loopback NAT. ISR : revalidation toutes les 10 min,
  * alignée sur le TTL du cache backend.
  */
-export const getFilterOptions = () =>
-  Promise.all([
-    apiFetch<Category[]>("/categories", { next: { revalidate: 600 } }),
-    apiFetch<Language[]>("/languages", { next: { revalidate: 600 } }),
-  ]);
-
 export const getRanking = (sort: RankingSort, limit = 15): Promise<RankingResponse> =>
   apiFetch<RankingResponse>(`/servers/paginate?sort=${sort}&limit=${limit}`, {
     next: { revalidate: 600 },
   });
+
+/** An empty list means the request failed: the browser then loads it itself. */
+export const getFilterOptions = () =>
+  Promise.all([
+    apiFetch<Category[]>("/categories", { next: { revalidate: 600 } }).catch((): Category[] => []),
+    apiFetch<Language[]>("/languages", { next: { revalidate: 600 } }).catch((): Language[] => []),
+  ]);

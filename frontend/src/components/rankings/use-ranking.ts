@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import useSWRImmutable from "swr/immutable";
 import { fetcher } from "@/app/_cheatcode";
 import type { RankingSort } from "@/http/rankings";
 import { getClientApiUrl } from "@/lib/domain";
@@ -18,10 +19,20 @@ export function useRanking(sort: RankingSort, filters: Filters, initial: Ranking
     { keepPreviousData: true }
   );
 
+  const hasFailed = !isInitial && error !== undefined;
+  const staleResult = isInitial ? initial : (data ?? initial);
+
   return {
-    result: isInitial ? initial : (data ?? initial),
-    hasFailed: !isInitial && error !== undefined,
+    // A failed request shows no list rather than one that does not match the filters.
+    result: hasFailed ? null : staleResult,
+    hasFailed,
     isLoading: !isInitial && isValidating,
     retry: () => mutate(),
   };
+}
+
+/** The list rendered on the server, fetched here only when that request failed. */
+export function useFilterOptions<T>(path: "categories" | "languages", initial: T[]): T[] {
+  const { data } = useSWRImmutable<T[]>(initial.length > 0 ? null : `${getClientApiUrl()}/${path}`, fetcher);
+  return data ?? initial;
 }

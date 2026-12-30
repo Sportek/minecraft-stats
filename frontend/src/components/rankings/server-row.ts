@@ -1,9 +1,7 @@
 import type { RankingEntry, RankingResponse } from "@/http/rankings";
 import type { Language } from "@/types/server";
+import { isRecentlyPinged } from "@/utils/server-freshness";
 import { extractVersions } from "@/utils/server-version";
-
-// Same window as the API: an older reading no longer counts as online.
-const STALE_AFTER_MS = 30 * 60 * 1000;
 
 /** What a ranking row shows. Keeps the server-rendered payload small. */
 export interface ServerRow {
@@ -34,8 +32,6 @@ const versionRange = (version: string | null) => {
 
 export function toServerRow(entry: RankingEntry, now: number): ServerRow {
   const { server, stats, categories, growthStat, monthlyVoteCount } = entry;
-  const isFresh = server.lastStatsAt !== null && now - new Date(server.lastStatsAt).getTime() < STALE_AFTER_MS;
-
   return {
     id: server.id,
     name: server.name,
@@ -45,7 +41,7 @@ export function toServerRow(entry: RankingEntry, now: number): ServerRow {
     version: versionRange(server.version),
     category: categories[0]?.name ?? null,
     languages: server.languages ?? [],
-    players: isFresh ? server.lastPlayerCount : null,
+    players: isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null,
     series: stats
       .map((stat) => [new Date(stat.createdAt).getTime(), stat.playerCount] as const)
       .sort(([a], [b]) => a - b)

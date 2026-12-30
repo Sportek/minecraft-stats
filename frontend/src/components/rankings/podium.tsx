@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import ServerImage from "@/components/serveur/card/server-image";
 import type { RankingSort } from "@/http/rankings";
 import { cn } from "@/lib/utils";
+import { MEDALS } from "./medals";
 import { buildMetric } from "./metric";
 import { ServerName } from "./server-name";
 import type { ServerRow } from "./server-row";
@@ -12,19 +14,19 @@ const steps = [
     order: "order-2",
     value: "text-[22px]",
     image: "size-12",
-    block: "h-[104px] rounded-t-md text-[52px] bg-[#f2ae00] shadow-[inset_0_11px_#ffd55c,inset_0_-5px_#c98a00]",
+    block: "h-[104px] rounded-t-md text-[52px]",
   },
   {
     order: "order-1",
     value: "text-lg",
     image: "size-10",
-    block: "h-[74px] rounded-tl-md text-[38px] -mr-[3px] w-[calc(100%+3px)] bg-[#c2cad6] shadow-[inset_0_11px_#eaeef4,inset_0_-5px_#929dae]",
+    block: "h-[74px] rounded-tl-md text-[38px] -mr-[3px] w-[calc(100%+3px)]",
   },
   {
     order: "order-3",
     value: "text-lg",
     image: "size-10",
-    block: "h-[54px] rounded-tr-md text-[28px] -ml-[3px] w-[calc(100%+3px)] bg-[#db8459] shadow-[inset_0_11px_#f2ae8b,inset_0_-5px_#ae5b34]",
+    block: "h-[54px] rounded-tr-md text-[28px] -ml-[3px] w-[calc(100%+3px)]",
   },
 ];
 
@@ -37,6 +39,7 @@ export function Podium({ rows, sort, className }: Readonly<{ rows: ServerRow[]; 
     <ol className={cn("grid grid-cols-3 items-end", className)}>
       {rows.map((row, i) => {
         const step = steps[i];
+        const medal = MEDALS[i];
         const metric = buildMetric(sort, row, format, t);
 
         return (
@@ -54,9 +57,11 @@ export function Podium({ rows, sort, className }: Readonly<{ rows: ServerRow[]; 
             <div
               aria-hidden="true"
               className={cn(
-                "grid w-full place-items-center border-[3px] border-b-0 border-[#03205c] pt-2 font-extrabold text-[#03205c]",
+                "grid w-full place-items-center border-[3px] border-b-0 border-navy pt-2 font-extrabold text-navy shadow-[inset_0_11px_var(--light),inset_0_-5px_var(--shade)]",
+                medal.face,
                 step.block
               )}
+              style={{ "--light": medal.light, "--shade": medal.shade } as CSSProperties}
             >
               {i + 1}
             </div>

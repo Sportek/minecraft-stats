@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import ServerImage from "@/components/serveur/card/server-image";
 import ServerLanguages from "@/components/serveur/card/server-languages";
 import type { RankingSort } from "@/http/rankings";
 import { cn } from "@/lib/utils";
 import { CopyAddress } from "./copy-address";
+import { MEDALS } from "./medals";
 import { buildMetric } from "./metric";
 import { ServerName } from "./server-name";
 import type { ServerRow } from "./server-row";
@@ -11,21 +13,18 @@ import { ServerTags } from "./server-tags";
 import { Sparkline } from "./sparkline";
 import { Growth, Offline, positiveClass, negativeClass } from "./values";
 
-const medalClasses = [
-  "bg-[#f2ae00] shadow-[inset_0_3px_#ffd55c,inset_0_-4px_#c98a00]",
-  "bg-[#c2cad6] shadow-[inset_0_3px_#eaeef4,inset_0_-4px_#929dae]",
-  "bg-[#db8459] shadow-[inset_0_3px_#f2ae8b,inset_0_-4px_#ae5b34]",
-];
-
 function Rank({ rank }: Readonly<{ rank: number }>) {
-  const medal = medalClasses[rank - 1];
+  const medal = MEDALS.at(rank - 1);
 
   return (
     <span
       className={cn(
         "grid h-[34px] min-w-[34px] place-items-center justify-self-center px-0.5 text-[17px] font-extrabold tabular-nums @max-[760px]:h-[30px] @max-[760px]:min-w-[30px] @max-[760px]:text-[15px]",
-        medal ? `rounded-[5px] border-2 border-[#03205c] pb-px text-[#03205c] ${medal}` : "text-ink-muted"
+        medal
+          ? ["rounded-[5px] border-2 border-navy pb-px text-navy shadow-[inset_0_3px_var(--light),inset_0_-4px_var(--shade)]", medal.face]
+          : "text-ink-muted"
       )}
+      style={medal && ({ "--light": medal.light, "--shade": medal.shade } as CSSProperties)}
     >
       {rank}
     </span>

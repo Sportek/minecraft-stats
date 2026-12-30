@@ -1,6 +1,9 @@
 import { RANKING_LIMIT, type RankingSort } from "@/http/rankings";
+import type { ServerType } from "@/types/server";
 
-export type Edition = "java" | "bedrock" | null;
+export const EDITION_LABELS: Record<ServerType, string> = { java: "Java", bedrock: "Bedrock" };
+
+export type Edition = ServerType | null;
 
 export interface Filters {
   search: string;

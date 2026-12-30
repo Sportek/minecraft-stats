@@ -12,7 +12,7 @@ import type { Category, Language } from "@/types/server";
 import { ActiveFilters, type FilterChip } from "./active-filters";
 import { useCategoryLabel } from "./categories";
 import { CategoryBar } from "./category-bar";
-import { type Filters, NO_FILTERS, parseFilters, toggleId, toPageQuery } from "./filters";
+import { EDITION_LABELS, type Filters, NO_FILTERS, parseFilters, toggleId, toPageQuery } from "./filters";
 import { LanguageFilter, useLanguageName } from "./language-filter";
 import { Podium } from "./podium";
 import { RankRow } from "./rank-row";
@@ -20,7 +20,7 @@ import { RankingPagination } from "./ranking-pagination";
 import { RankingTabs } from "./ranking-tabs";
 import { SearchBox } from "./search-box";
 import type { RankingPage } from "./server-row";
-import { useRanking } from "./use-ranking";
+import { useFilterOptions, useRanking } from "./use-ranking";
 
 interface ExplorerProps {
   sort: RankingSort;
@@ -32,12 +32,14 @@ interface ExplorerProps {
 const EDITIONS = [null, "java", "bedrock"] as const;
 
 // Writing the history directly updates `useSearchParams` without asking the server for the page again.
-const writeFilters = (filters: Filters) => {
+const writeFilters = (filters: Filters, mode: "replaceState" | "pushState" = "replaceState") => {
   const query = toPageQuery(filters);
-  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  window.history[mode](null, "", query ? `?${query}` : window.location.pathname);
 };
 
-function ExplorerView({ sort, initial, categories, languages, filters }: Readonly<ExplorerProps & { filters: Filters }>) {
+function ExplorerView({ sort, initial, filters, ...options }: Readonly<ExplorerProps & { filters: Filters }>) {
+  const categories = useFilterOptions("categories", options.categories);
+  const languages = useFilterOptions("languages", options.languages);
   const t = useTranslations("Rankings");
   const categoryLabel = useCategoryLabel();
   const languageName = useLanguageName();
@@ -50,7 +52,7 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
   const toggleLanguage = (id: number) => update({ languageIds: toggleId(filters.languageIds, id) });
   const clear = () => writeFilters(NO_FILTERS);
   const changePage = (page: number) => {
-    writeFilters({ ...filters, page });
+    writeFilters({ ...filters, page }, "pushState");
     topRef.current?.scrollIntoView({ block: "start" });
   };
 
@@ -71,7 +73,7 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
       })),
   ];
   if (filters.edition) {
-    chips.push({ key: "edition", label: filters.edition === "java" ? "Java" : "Bedrock", onRemove: () => update({ edition: null }) });
+    chips.push({ key: "edition", label: EDITION_LABELS[filters.edition], onRemove: () => update({ edition: null }) });
   }
   if (filters.search) {
     chips.push({ key: "search", label: filters.search, onRemove: () => update({ search: "" }) });
@@ -80,6 +82,8 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
   const rows = result?.rows ?? [];
   const firstRank = result ? (result.page - 1) * RANKING_LIMIT + 1 : 1;
   const hasPodium = result?.page === 1 && rows.length >= PODIUM_SIZE;
+  // Also true past the last page or for a filter on something that no longer exists.
+  const isFiltered = toPageQuery(filters) !== "";
   const hiddenFilterCount = filters.languageIds.length + (filters.edition ? 1 : 0);
 
   return (
@@ -109,7 +113,7 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
                 aria-pressed={filters.edition === edition}
                 onClick={() => update({ edition })}
               >
-                {edition === null ? t("filters.allEditions") : edition === "java" ? "Java" : "Bedrock"}
+                {edition ? EDITION_LABELS[edition] : t("filters.allEditions")}
               </BlockButton>
             ))}
           </BlockButtonGroup>
@@ -134,9 +138,9 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
         {result && rows.length === 0 && (
           <div className="grid justify-items-center gap-2 rounded-lg border border-line px-5 py-11 text-center">
             <Image src="/images/icons/search.webp" alt="" width={56} height={56} className="size-14" />
-            <p className="text-xl font-bold">{chips.length > 0 ? t("empty.title") : t(`sections.${sort}.empty`)}</p>
+            <p className="text-xl font-bold">{isFiltered ? t("empty.title") : t(`sections.${sort}.empty`)}</p>
             <div className="mt-2 flex flex-wrap justify-center gap-3">
-              {chips.length > 0 && (
+              {isFiltered && (
                 <BlockButton variant="stone" size="sm" onClick={clear}>
                   {t("empty.clear")}
                 </BlockButton>
@@ -155,7 +159,7 @@ function ExplorerView({ sort, initial, categories, languages, filters }: Readonl
             start={firstRank}
             className={cn(
               "overflow-hidden rounded-lg border border-line",
-              hasPodium && "@max-[760px]:rounded-t-none @max-[760px]:border-t-[3px] @max-[760px]:border-t-[#03205c]"
+              hasPodium && "@max-[760px]:rounded-t-none @max-[760px]:border-t-[3px] @max-[760px]:border-t-navy"
             )}
           >
             {rows.map((row, i) => (

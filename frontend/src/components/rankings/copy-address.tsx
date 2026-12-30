@@ -23,6 +23,7 @@ export function CopyAddress({ address, className }: Readonly<{ address: string; 
   const copy = () => navigator.clipboard.writeText(address).then(() => setCopied(true), () => {});
 
   return (
+    <>
     <button
       type="button"
       onClick={copy}
@@ -37,7 +38,7 @@ export function CopyAddress({ address, className }: Readonly<{ address: string; 
         <span className="truncate">{address}</span>
         <Copy aria-hidden="true" className="size-3 shrink-0 opacity-70" />
       </span>
-      <span role="status" className={cn(lineClass, "font-bold text-green-700 dark:text-green-400", copied && "-translate-y-full")}>
+      <span aria-hidden="true" className={cn(lineClass, "font-bold text-green-700 dark:text-green-400", copied && "-translate-y-full")}>
         {copied && (
           <>
             <Check aria-hidden="true" className="size-3 shrink-0" />
@@ -46,5 +47,9 @@ export function CopyAddress({ address, className }: Readonly<{ address: string; 
         )}
       </span>
     </button>
+      <span role="status" className="sr-only">
+        {copied && t("copied")}
+      </span>
+    </>
   );
 }

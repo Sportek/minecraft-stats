@@ -8,18 +8,26 @@ const COMMIT_DELAY_MS = 300;
 export function SearchBox({ value, onCommit }: Readonly<{ value: string; onCommit: (value: string) => void }>) {
   const t = useTranslations("Rankings.filters");
   const [draft, setDraft] = useState(value);
-  const [committed, setCommitted] = useState(value);
+  const [sent, setSent] = useState(value);
+  const [seen, setSeen] = useState(value);
 
-  if (committed !== value) {
-    setCommitted(value);
-    setDraft(value);
+  // The address catches up with a delay: our own commit coming back must not overwrite newer keystrokes.
+  if (seen !== value) {
+    setSeen(value);
+    if (value !== sent) {
+      setSent(value);
+      setDraft(value);
+    }
   }
 
   useEffect(() => {
-    if (draft === value) return;
-    const timer = setTimeout(() => onCommit(draft), COMMIT_DELAY_MS);
+    if (draft === sent) return;
+    const timer = setTimeout(() => {
+      setSent(draft);
+      onCommit(draft);
+    }, COMMIT_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [draft, value, onCommit]);
+  }, [draft, sent, onCommit]);
 
   return (
     <div className="relative flex min-w-0 flex-1 items-center">

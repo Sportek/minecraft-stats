@@ -13,6 +13,8 @@ export function RankingTabs({ sort, query }: Readonly<{ sort: RankingSort; query
         {RANKING_SORTS.map((item) => (
           <BlockButton key={item} asChild size="sm" variant="stone">
             <Link
+              // A filtered address is a new prefetch entry after every change.
+              prefetch={query ? false : undefined}
               href={query ? `/rankings/${item}?${query}` : `/rankings/${item}`}
               aria-current={item === sort ? "page" : undefined}
             >

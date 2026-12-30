@@ -1,12 +1,10 @@
 import { IS_STAGING } from "@/lib/brand";
 import { localeHome } from "@/lib/locale-home";
+import { isRecentlyPinged } from "@/utils/server-freshness";
 import type { LinkItem, LinkPage, LinkServer } from "@/types/link-page";
 
-// `lastStatsAt` only advances when a ping succeeds.
-const STALE_AFTER_MS = 30 * 60_000;
-
 export function isOnline(server: LinkServer): boolean {
-  return !!server.lastStatsAt && Date.now() - new Date(server.lastStatsAt).getTime() < STALE_AFTER_MS;
+  return isRecentlyPinged(server.lastStatsAt, Date.now());
 }
 
 export function linkPageUrl(page: Pick<LinkPage, "handle" | "locale">): string {

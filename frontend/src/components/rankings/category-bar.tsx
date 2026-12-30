@@ -25,7 +25,7 @@ export function CategoryBar({ categories, selectedIds, onToggle }: Readonly<Cate
     <div
       role="group"
       aria-label={t("categories")}
-      className="flex gap-1 overflow-x-auto rounded-[7px] bg-[#03205c] p-1 [scrollbar-width:none] max-sm:-mx-4 max-sm:rounded-none max-sm:px-4"
+      className="flex gap-1 overflow-x-auto rounded-[7px] bg-navy p-1 [scrollbar-width:none] max-sm:-mx-4 max-sm:rounded-none max-sm:px-4"
     >
       {sorted.map((category) => (
         <button
