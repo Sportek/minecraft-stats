@@ -31,11 +31,11 @@ interface ServerRowProps {
   canChangeVisibility: boolean;
   isBusy: boolean;
   onClaim: () => void;
-  onVisibility: (hidden: boolean) => void;
+  onUnhide: () => void;
 }
 
 export function ServerRow(props: Readonly<ServerRowProps>) {
-  const { server, figures, now, canChangeVisibility, isBusy, onClaim, onVisibility } = props;
+  const { server, figures, now, canChangeVisibility, isBusy, onClaim, onUnhide } = props;
   const t = useTranslations("Account.myServers");
   const format = useFormatter();
   const isHidden = server.hiddenAt !== null;
@@ -44,7 +44,7 @@ export function ServerRow(props: Readonly<ServerRowProps>) {
 
   let action: { label: string; run: () => void } | undefined;
   if (state?.key === "toVerify") action = { label: t("verify"), run: onClaim };
-  if (state?.key === "hiddenBadge" && canChangeVisibility) action = { label: t("unhide"), run: () => onVisibility(false) };
+  if (state?.key === "hiddenBadge" && canChangeVisibility) action = { label: t("unhide"), run: onUnhide };
 
   return (
     <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-3 p-4 lg:flex lg:gap-x-4">

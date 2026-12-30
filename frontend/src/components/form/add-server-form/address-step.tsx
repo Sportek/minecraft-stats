@@ -1,6 +1,7 @@
 "use client";
 
 import ServerImage from "@/components/serveur/card/server-image";
+import { EditionToggle } from "@/components/form/edition-toggle";
 import { BlockButton } from "@/components/ui/block-button";
 import { LetterTile } from "@/components/ui/letter-tile";
 import type { ServerPreview } from "@/http/server";
@@ -95,23 +96,12 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
       {preview?.status !== "found" &&
         (isAdvanced ? (
           <div className="flex flex-wrap items-end gap-4">
-            <fieldset disabled={isChecking}>
-              <legend className={labelClass}>{t("address.edition")}</legend>
-              <div className="flex gap-1">
-                {(["java", "bedrock"] as const).map((type) => (
-                  <BlockButton
-                    key={type}
-                    type="button"
-                    size="sm"
-                    variant={target.type === type ? "blue" : "stone"}
-                    aria-pressed={target.type === type}
-                    onClick={() => onChange({ ...target, type, port: String(DEFAULT_PORTS[type]) })}
-                  >
-                    {EDITION_LABELS[type]}
-                  </BlockButton>
-                ))}
-              </div>
-            </fieldset>
+            <EditionToggle
+              legend={t("address.edition")}
+              value={target.type}
+              disabled={isChecking}
+              onChange={(type) => onChange({ ...target, type, port: String(DEFAULT_PORTS[type]) })}
+            />
             <label className="w-32">
               <span className={labelClass}>{t("address.port")}</span>
               <input type="number" required readOnly={isChecking} min={1} max={65535} value={target.port} onChange={(event) => onChange({ ...target, port: event.target.value })} className={inputClass} />

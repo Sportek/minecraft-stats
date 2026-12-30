@@ -34,11 +34,11 @@ const MyServersPage = () => {
   // Serveur dont on ouvre la modale de vérification de propriété.
   const [claimTarget, setClaimTarget] = useState<MyServerItem | null>(null);
 
-  const changeVisibility = async (item: MyServerItem, hidden: boolean) => {
+  const unhide = async (item: MyServerItem) => {
     setBusy(true);
     try {
-      await setServerVisibility(item.server.id, hidden, token ?? "");
-      toast({ title: hidden ? t("myServers.hiddenToastTitle") : t("myServers.shownToastTitle"), variant: "success" });
+      await setServerVisibility(item.server.id, false, token ?? "");
+      toast({ title: t("myServers.shownToastTitle"), variant: "success" });
       await mutate();
       titleRef.current?.focus();
     } catch (error) {
@@ -88,7 +88,7 @@ const MyServersPage = () => {
               canChangeVisibility={item.server.ownerVerifiedAt !== null || isAdmin}
               isBusy={isBusy}
               onClaim={() => setClaimTarget(item)}
-              onVisibility={(hidden) => void changeVisibility(item, hidden)}
+              onUnhide={() => void unhide(item)}
             />
           ))}
         </ul>

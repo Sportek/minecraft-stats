@@ -4,7 +4,7 @@ import ServerImage from "@/components/serveur/card/server-image";
 import { BlockButton } from "@/components/ui/block-button";
 import { ImageCropDialog } from "@/components/ui/image-crop-dialog";
 import { useToast } from "@/components/ui/use-toast";
-import { useAuth } from "@/contexts/auth";
+import { useServerAction } from "@/components/server-manage/use-server-action";
 import { resetServerImage, uploadServerImage } from "@/http/server";
 import type { Server } from "@/types/server";
 import { useTranslations } from "next-intl";
@@ -14,11 +14,10 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 export function ImageField({ server, canEdit, onChange }: Readonly<{ server: Server; canEdit: boolean; onChange: () => void }>) {
   const t = useTranslations("Servers.edit.image");
-  const { getToken } = useAuth();
   const { toast } = useToast();
+  const { isBusy, run } = useServerAction();
   const inputRef = useRef<HTMLInputElement>(null);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
-  const [isBusy, setBusy] = useState(false);
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -31,18 +30,10 @@ export function ImageField({ server, canEdit, onChange }: Readonly<{ server: Ser
     setPendingFile(file);
   };
 
-  const run = async (action: (token: string) => Promise<unknown>, done: string, failed: string) => {
-    setBusy(true);
-    try {
-      await action(getToken() ?? "");
-      setPendingFile(null);
-      onChange();
-      toast({ title: done, variant: "success" });
-    } catch (error) {
-      toast({ title: failed, description: error instanceof Error ? error.message : undefined, variant: "error" });
-    } finally {
-      setBusy(false);
-    }
+  const save = async (action: (token: string) => Promise<unknown>, done: string, failed: string) => {
+    if (!(await run(action, done, failed))) return;
+    setPendingFile(null);
+    onChange();
   };
 
   return (
@@ -58,7 +49,7 @@ export function ImageField({ server, canEdit, onChange }: Readonly<{ server: Ser
               variant="stone"
               size="sm"
               disabled={isBusy}
-              onClick={() => void run((token) => resetServerImage(server.id, token), t("resetDone"), t("resetFailed"))}
+              onClick={() => void save((token) => resetServerImage(server.id, token), t("resetDone"), t("resetFailed"))}
             >
               {t("reset")}
             </BlockButton>
@@ -74,7 +65,7 @@ export function ImageField({ server, canEdit, onChange }: Readonly<{ server: Ser
         title={t("cropTitle")}
         description={t("cropDescription")}
         onCancel={() => setPendingFile(null)}
-        onConfirm={(cropped) => run((token) => uploadServerImage(server.id, cropped, token), t("updated"), t("uploadFailed"))}
+        onConfirm={(cropped) => save((token) => uploadServerImage(server.id, cropped, token), t("updated"), t("uploadFailed"))}
       />
     </div>
   );

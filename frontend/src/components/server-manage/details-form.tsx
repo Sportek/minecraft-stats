@@ -2,11 +2,10 @@
 
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import { CategoryChoices, LanguageChoices } from "@/components/form/choices";
-import { EDITION_LABELS } from "@/components/rankings/filters";
+import { EditionToggle } from "@/components/form/edition-toggle";
+import { useServerAction } from "@/components/server-manage/use-server-action";
 import { BlockButton } from "@/components/ui/block-button";
 import { Spinner } from "@/components/ui/spinner";
-import { useToast } from "@/components/ui/use-toast";
-import { useAuth } from "@/contexts/auth";
 import { editServer } from "@/http/server";
 import { inputClass, labelClass } from "@/lib/form-classes";
 import { Category, Language, Server } from "@/types/server";
@@ -23,11 +22,9 @@ interface DetailsFormProps {
 
 export function DetailsForm({ server, serverCategories, onSaved }: Readonly<DetailsFormProps>) {
   const t = useTranslations("Auth");
-  const { getToken } = useAuth();
-  const { toast } = useToast();
+  const { isBusy, run } = useServerAction();
   const { data: categories } = useSWRImmutable<Category[]>(`${getBaseUrl()}/categories`, fetcher);
   const { data: languages } = useSWRImmutable<Language[]>(`${getBaseUrl()}/languages`, fetcher);
-  const [isSaving, setSaving] = useState(false);
   const [fields, setFields] = useState(() => ({
     name: server.name,
     website: server.website ?? "",
@@ -41,30 +38,23 @@ export function DetailsForm({ server, serverCategories, onSaved }: Readonly<Deta
 
   const save = async (event: FormEvent) => {
     event.preventDefault();
-    setSaving(true);
-    try {
-      await editServer(
-        server.id,
-        {
-          ...fields,
-          name: fields.name.trim(),
-          address: fields.address.trim(),
-          port: Number(fields.port),
-          website: cleanWebsiteHost(fields.website),
-        },
-        getToken() ?? ""
-      );
-      onSaved();
-      toast({ title: t("editServer.successTitle"), description: t("editServer.successDescription"), variant: "success" });
-    } catch (error) {
-      toast({
-        title: t("editServer.errorTitle"),
-        description: error instanceof Error ? error.message : undefined,
-        variant: "error",
-      });
-    } finally {
-      setSaving(false);
-    }
+    const saved = await run(
+      (token) =>
+        editServer(
+          server.id,
+          {
+            ...fields,
+            name: fields.name.trim(),
+            address: fields.address.trim(),
+            port: Number(fields.port),
+            website: cleanWebsiteHost(fields.website),
+          },
+          token
+        ),
+      t("editServer.successTitle"),
+      t("editServer.errorTitle")
+    );
+    if (saved) onSaved();
   };
 
   const textField = (key: "name" | "website" | "address", placeholder?: string) => (
@@ -88,16 +78,7 @@ export function DetailsForm({ server, serverCategories, onSaved }: Readonly<Deta
         {textField("website", "example.net")}
         {textField("address")}
         <div className="flex flex-wrap items-end gap-3">
-          <fieldset>
-            <legend className={labelClass}>{t("serverForm.edition")}</legend>
-            <div className="flex gap-1">
-              {(["java", "bedrock"] as const).map((type) => (
-                <BlockButton key={type} size="sm" variant="stone" aria-pressed={fields.type === type} onClick={() => update({ type })}>
-                  {EDITION_LABELS[type]}
-                </BlockButton>
-              ))}
-            </div>
-          </fieldset>
+          <EditionToggle legend={t("serverForm.edition")} value={fields.type} onChange={(type) => update({ type })} />
           <label className="w-28">
             <span className={labelClass}>{t("serverForm.port")}</span>
             <input
@@ -130,7 +111,7 @@ export function DetailsForm({ server, serverCategories, onSaved }: Readonly<Deta
         )}
       </div>
 
-      <BlockButton type="submit" disabled={isSaving}>
+      <BlockButton type="submit" disabled={isBusy}>
         {t("editServer.save")}
       </BlockButton>
     </form>

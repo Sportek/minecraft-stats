@@ -94,6 +94,10 @@ export interface MyServerItem {
 export const getMyServers = (token: string) =>
   apiFetch<MyServerItem[]>("/servers/mine", { token });
 
+/** With a moderator's token, hidden servers are returned too. */
+export const getServerAsModerator = (serverId: number, token: string) =>
+  apiFetch<{ server: Server; categories: Category[] }>(`/servers/${serverId}`, { token });
+
 export const getServer = (serverId: number) =>
   apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
 

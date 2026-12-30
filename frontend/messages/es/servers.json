@@ -114,7 +114,8 @@
     "ownership": "Propiedad",
     "rewardsLocked": "Disponible una vez verificada la propiedad.",
     "visibility": "Visibilidad",
-    "deletion": "Eliminación"
+    "deletion": "Eliminación",
+    "unavailable": "Esta cuenta no puede gestionar este servidor."
   },
   "admin": {
     "label": "Admin",

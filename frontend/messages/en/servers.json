@@ -114,7 +114,8 @@
     "ownership": "Ownership",
     "rewardsLocked": "Available once ownership is verified.",
     "visibility": "Visibility",
-    "deletion": "Deletion"
+    "deletion": "Deletion",
+    "unavailable": "This account cannot manage this server."
   },
   "admin": {
     "label": "Admin",
