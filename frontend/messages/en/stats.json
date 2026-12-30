@@ -105,6 +105,8 @@
     "endDate": "End date",
     "label": "Players online over time: {names}",
     "moreRanges": "Other ranges",
-    "empty": "No data for this period"
+    "empty": "No data for this period",
+    "error": "The data could not be loaded.",
+    "retry": "Try again"
   }
 }

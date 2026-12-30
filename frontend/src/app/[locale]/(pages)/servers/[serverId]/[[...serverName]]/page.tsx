@@ -10,13 +10,16 @@ import { SERIES_COLORS, StatsChart, toChartPoints } from "@/components/chart/sta
 import {
   clampPeriod,
   DEFAULT_PERIOD,
+  earliestSelectable,
   Period,
+  periodBounds,
   periodRangeMs,
   toAllowance,
   toStatsQuery,
 } from "@/components/stats/period";
 import { StatsExportButton } from "@/components/stats/stats-export-button";
 import { useEntitlements } from "@/hooks/use-entitlements";
+import { useNow } from "@/hooks/use-now";
 import { useAuth } from "@/contexts/auth";
 import { SeriesMode, SeriesModeToggle } from "@/components/stats/series-mode-toggle";
 import { ServerFAQStructuredData, ServerStructuredData } from "@/components/seo/structured-data";
@@ -108,6 +111,13 @@ const ServerLoadError = ({ error, onRetry }: { error: Error; onRetry: () => void
 
 const bearer = (token: string | null) => (token ? { Authorization: `Bearer ${token}` } : undefined);
 
+/** `shift` moves the range into the past, to read the one that came before it. */
+const fetchStats = (serverId: number, period: Period, token: string | null, shift = 0) => {
+  const { fromDate, toDate, interval } = toStatsQuery(period, Date.now());
+  const from = fromDate === undefined ? undefined : fromDate - shift;
+  return getServerStats(serverId, from, toDate - shift, interval, token);
+};
+
 const ServerPage = () => {
   const { serverId } = useParams();
   const locale = useLocale();
@@ -136,30 +146,35 @@ const ServerPage = () => {
 
   // Dérivée plutôt que stockée : une déconnexion resserre le palier, et la période
   // choisie doit y revenir d'elle-même — sinon le graphe part en erreur 400.
-  const period = clampPeriod(selectedPeriod, allowance);
+  const now = useNow();
+  const period = clampPeriod(selectedPeriod, allowance, now);
 
-  const { data: statsData, isLoading: isStatsLoading } = useSWR<ServerStat[], Error>(
+  const {
+    data: statsData,
+    error: statsError,
+    isLoading: isStatsLoading,
+    mutate: retryStats,
+  } = useSWR<ServerStat[], Error>(
     ["server-stats", serverId, period, entitlements.tier],
-    () => {
-      const { fromDate, toDate, interval } = toStatsQuery(period, Date.now());
-      return getServerStats(Number(serverId), fromDate, toDate, interval, getToken());
-    },
+    () => fetchStats(Number(serverId), period, getToken()),
     { refreshInterval: 1000 * 60 * 2, keepPreviousData: true }
   );
 
-  // The range before this one feeds the hover card only: asked for on first hover.
+  // The range before this one feeds the hover card only: asked for on first hover,
+  // and not at all when it starts before what the tier can read.
   const [wantsPrevious, setWantsPrevious] = useState(false);
   const span = periodRangeMs(period);
+  const earliest = now === null ? null : earliestSelectable(allowance, now);
+  const bounds = now === null ? null : periodBounds(period, now, 0);
+  const hasPrevious = span !== null && bounds !== null && (earliest === null || bounds.from - span >= earliest);
   const { data: previousData } = useSWR<ServerStat[], Error>(
-    wantsPrevious && span !== null ? ["server-stats-previous", serverId, period, entitlements.tier] : null,
-    () => {
-      const { fromDate, toDate, interval } = toStatsQuery(period, Date.now());
-      return getServerStats(Number(serverId), fromDate! - span!, toDate - span!, interval, getToken());
-    },
+    wantsPrevious && hasPrevious ? ["server-stats-previous", serverId, period, entitlements.tier] : null,
+    () => fetchStats(Number(serverId), period, getToken(), span ?? 0),
     { shouldRetryOnError: false }
   );
 
-  const stats = statsData ?? [];
+  // After a failure SWR still holds the previous range: never draw it under the new one.
+  const stats = statsError ? [] : (statsData ?? []);
   const previous =
     span === null || !previousData
       ? undefined
@@ -275,6 +290,7 @@ const ServerPage = () => {
             previous={previous}
             onInspect={() => setWantsPrevious(true)}
             isLoading={isStatsLoading}
+            onRetry={statsError ? () => retryStats() : undefined}
           />
         </div>
 

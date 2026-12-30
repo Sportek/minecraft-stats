@@ -105,6 +105,8 @@
     "endDate": "Fecha final",
     "label": "Jugadores conectados a lo largo del tiempo: {names}",
     "moreRanges": "Otras duraciones",
-    "empty": "Sin datos en este periodo"
+    "empty": "Sin datos en este periodo",
+    "error": "No se han podido cargar los datos.",
+    "retry": "Reintentar"
   }
 }

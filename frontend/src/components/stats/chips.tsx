@@ -5,6 +5,10 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { Availability } from "./period";
 
+/** Out of reach for this tier only, as opposed to for everyone. */
+export const isLocked = (availability: Availability) =>
+  !availability.available && availability.reason === "needsAccount";
+
 export const Chip = ({
   active,
   disabled,
@@ -62,7 +66,7 @@ export const GuardedChip = ({
 }) => {
   const t = useTranslations("Stats");
   const unlock = useUnlock();
-  const locked = !availability.available && availability.reason === "needsAccount";
+  const locked = isLocked(availability);
 
   return (
     <Chip

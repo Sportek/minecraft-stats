@@ -4,6 +4,7 @@ import {
   autoResolution,
   bucketCount,
   clampPeriod,
+  DAY,
   earliestSelectable,
   effectiveResolution,
   Period,
@@ -19,7 +20,6 @@ import {
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
 const preset = (id: PresetId): Period => ({ kind: "preset", preset: id, resolution: "auto" });
 const custom = (from: number, to: number): Period => ({ kind: "custom", from, to, resolution: "auto" });
@@ -213,7 +213,7 @@ describe("rangePeriod", () => {
   it("keeps the range inside the history and at least a day long", () => {
     expect(rangePeriod(now - 500 * DAY, now + DAY, earliest, now, "auto")).toEqual(custom(earliest, now));
     expect(rangePeriod(now - 10 * DAY, now - 10 * DAY, earliest, now, "auto")).toEqual(
-      custom(now - 11 * DAY, now - 10 * DAY)
+      custom(now - 10 * DAY - 23 * HOUR, now - 10 * DAY)
     );
   });
 });

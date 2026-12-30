@@ -18,6 +18,7 @@ import { useGlobalInsight } from "./use-global-insight";
  */
 const GlobalInsightSection = () => {
   const t = useTranslations("Home");
+  const tStats = useTranslations("Stats");
   const insight = useGlobalInsight();
 
   const series =
@@ -94,6 +95,8 @@ const GlobalInsightSection = () => {
           onPeriodChange={insight.setPeriod}
           allowance={insight.allowance}
           isLoading={insight.isLoading}
+          peakLabel={insight.selectedServers.length === 0 ? tStats("seriesMode.peakGlobal") : undefined}
+          onRetry={insight.hasFailed ? insight.retry : undefined}
         />
       </div>
     </section>

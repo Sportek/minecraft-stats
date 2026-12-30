@@ -1,3 +1,4 @@
+import { DAY } from "@/components/stats/period";
 import type { DateTimeFormatOptions } from "next-intl";
 
 export interface ChartPoint {
@@ -6,7 +7,6 @@ export interface ChartPoint {
   peak: number;
 }
 
-const DAY = 86_400_000;
 const HOUR = 3_600_000;
 
 export function niceScale(max: number) {
@@ -57,7 +57,7 @@ export function splitAtGaps(points: ChartPoint[], bucketMs: number) {
 
 export type TickUnit = "hour" | "day" | "month";
 
-const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+export const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
 
 /** Calendar-aligned axis marks, in the reader's time zone. */
 export function timeTicks(from: number, to: number, width: number) {
@@ -100,7 +100,9 @@ export const tickFormat = (unit: TickUnit): DateTimeFormatOptions => {
   return { day: "numeric", month: "short" };
 };
 
-export const bucketDateFormat = (bucketMs: number): DateTimeFormatOptions => {
-  if (bucketMs >= DAY) return { weekday: "long", day: "numeric", month: "long" };
-  return { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: bucketMs < HOUR * 6 ? "2-digit" : undefined };
+export const bucketDateFormat = (bucketMs: number, withYear: boolean): DateTimeFormatOptions => {
+  const year = withYear ? "numeric" : undefined;
+  // Daily and weekly buckets start at midnight UTC: read elsewhere, they would show the day before.
+  if (bucketMs >= DAY) return { weekday: "long", day: "numeric", month: "long", year, timeZone: "UTC" };
+  return { weekday: "short", day: "numeric", month: "short", year, hour: "numeric", minute: bucketMs < HOUR * 6 ? "2-digit" : undefined };
 };

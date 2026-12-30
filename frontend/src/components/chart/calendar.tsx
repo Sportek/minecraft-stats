@@ -2,8 +2,10 @@
 
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { startOfDay } from "./math";
+import { useLocalFormatter } from "./use-local-formatter";
 
 interface CalendarProps {
   from: number;
@@ -13,8 +15,7 @@ interface CalendarProps {
   onPick: (from: number, to: number) => void;
 }
 
-const dayStart = (time: number) => new Date(time).setHours(0, 0, 0, 0);
-const dayEnd = (time: number) => new Date(time).setHours(23, 59, 59, 999);
+const nextDay = (time: number) => new Date(time).setHours(24, 0, 0, 0);
 const addMonths = (time: number, count: number) => {
   const date = new Date(time);
   return new Date(date.getFullYear(), date.getMonth() + count, 1).getTime();
@@ -23,7 +24,7 @@ const addMonths = (time: number, count: number) => {
 /** Two clicks pick a range: the first day, then the last one, in any order. */
 export function Calendar({ from, to, earliest, now, onPick }: CalendarProps) {
   const t = useTranslations("Stats.chart");
-  const format = useFormatter();
+  const format = useLocalFormatter();
   const [month, setMonth] = useState(() => addMonths(to, 0));
   const [firstDay, setFirstDay] = useState<number | null>(null);
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
@@ -34,18 +35,18 @@ export function Calendar({ from, to, earliest, now, onPick }: CalendarProps) {
   const days = Array.from({ length }, (_, index) => new Date(first.getFullYear(), first.getMonth(), index + 1).getTime());
   // 2024-01-01 is a Monday.
   const weekdays = Array.from({ length: 7 }, (_, index) =>
-    format.dateTime(new Date(2024, 0, 1 + index), { weekday: "narrow" })
+    format.date(new Date(2024, 0, 1 + index).getTime(), { weekday: "narrow" })
   );
 
-  const other = firstDay === null ? dayStart(to) : (hoveredDay ?? firstDay);
-  const anchor = firstDay ?? dayStart(from);
+  const other = firstDay === null ? startOfDay(to - 1) : (hoveredDay ?? firstDay);
+  const anchor = firstDay ?? startOfDay(from);
   const low = Math.min(anchor, other);
   const high = Math.max(anchor, other);
 
   const pick = (day: number) => {
     if (firstDay === null) return setFirstDay(day);
     setFirstDay(null);
-    onPick(Math.min(firstDay, day), dayEnd(Math.max(firstDay, day)));
+    onPick(Math.min(firstDay, day), nextDay(Math.max(firstDay, day)));
   };
 
   const monthButton = (direction: -1 | 1) => (
@@ -64,7 +65,7 @@ export function Calendar({ from, to, earliest, now, onPick }: CalendarProps) {
     <div>
       <div className="flex items-center justify-between">
         {monthButton(-1)}
-        <p className="font-bold first-letter:uppercase">{format.dateTime(first, { month: "long", year: "numeric" })}</p>
+        <p className="font-bold first-letter:uppercase">{format.date(month, { month: "long", year: "numeric" })}</p>
         {monthButton(1)}
       </div>
       <div className="mt-2 grid grid-cols-7 gap-y-0.5 text-center text-sm">
@@ -80,8 +81,8 @@ export function Calendar({ from, to, earliest, now, onPick }: CalendarProps) {
           <button
             key={day}
             type="button"
-            disabled={dayEnd(day) < earliest || day > now}
-            aria-label={format.dateTime(new Date(day), { dateStyle: "long" })}
+            disabled={nextDay(day) <= earliest || day > now}
+            aria-label={format.date(day, { dateStyle: "long" })}
             aria-pressed={day === low || day === high}
             onClick={() => pick(day)}
             onPointerEnter={() => setHoveredDay(day)}

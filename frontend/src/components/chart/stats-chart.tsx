@@ -2,6 +2,7 @@
 
 import { Allowance, effectiveResolution, historyStart, movePeriod, Period, periodBounds, rangePeriod, RESOLUTION_MS } from "@/components/stats/period";
 import { SeriesMode } from "@/components/stats/series-mode-toggle";
+import { BlockButton } from "@/components/ui/block-button";
 import { Spinner } from "@/components/ui/spinner";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
@@ -32,9 +33,12 @@ interface StatsChartProps {
   previous?: ChartPoint[];
   onInspect?: () => void;
   isLoading: boolean;
+  /** Set when the request failed. */
+  onRetry?: () => void;
+  peakLabel?: string;
 }
 
-export function StatsChart({ series, period, onPeriodChange, allowance, since, previous, onInspect, isLoading }: StatsChartProps) {
+export function StatsChart({ series, period, onPeriodChange, allowance, since, previous, onInspect, isLoading, onRetry, peakLabel }: StatsChartProps) {
   const t = useTranslations("Stats.chart");
   const now = useNow();
   const [focusedId, setFocusedId] = useState<ChartSeries["id"]>();
@@ -48,6 +52,7 @@ export function StatsChart({ series, period, onPeriodChange, allowance, since, p
   const isAll = period.kind === "preset" && period.preset === "all";
   const from = isAll && times.length > 0 ? times.reduce((low, time) => Math.min(low, time)) : bounds.from;
   const to = bounds.to;
+  const min = Math.min(earliest, from);
   const visible = series.map((entry) => ({
     ...entry,
     points: entry.points.filter((point) => point.time >= from - bucketMs && point.time <= to + bucketMs),
@@ -57,7 +62,7 @@ export function StatsChart({ series, period, onPeriodChange, allowance, since, p
 
   return (
     <div className="space-y-4">
-      <PeriodToolbar period={period} from={from} to={to} earliest={Math.min(earliest, from)} now={now} allowance={allowance} onChange={onPeriodChange} />
+      <PeriodToolbar period={period} from={from} to={to} earliest={min} now={now} allowance={allowance} onChange={onPeriodChange} />
 
       {series.length > 1 && (
         <ul className="flex flex-wrap gap-2">
@@ -81,13 +86,21 @@ export function StatsChart({ series, period, onPeriodChange, allowance, since, p
       )}
 
       <div className="relative">
-        <TimeChart series={visible} from={from} to={to} bucketMs={bucketMs} focusedId={focused} previous={previous} onInspect={onInspect} isLive={now - to < bucketMs} />
+        <TimeChart series={visible} from={from} to={to} bucketMs={bucketMs} focusedId={focused} previous={previous} onInspect={onInspect} isLive={now - to < bucketMs} peakLabel={peakLabel ?? t("peak")} />
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/60">
             <Spinner size="md" />
           </div>
         )}
-        {isEmpty && !isLoading && (
+        {onRetry && !isLoading && (
+          <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/80 text-sm">
+            <p>{t("error")}</p>
+            <BlockButton variant="stone" size="sm" onClick={onRetry}>
+              {t("retry")}
+            </BlockButton>
+          </div>
+        )}
+        {isEmpty && !isLoading && !onRetry && (
           <p className="absolute inset-0 flex items-center justify-center text-sm text-ink-muted">{t("empty")}</p>
         )}
       </div>
@@ -95,10 +108,10 @@ export function StatsChart({ series, period, onPeriodChange, allowance, since, p
       <RangeBar
         from={from}
         to={to}
-        min={Math.min(earliest, from)}
+        min={min}
         max={now}
-        onCommit={(start, end) => onPeriodChange(rangePeriod(start, end, earliest, now, period.resolution))}
-        onStep={(direction) => onPeriodChange(movePeriod(period, direction, now, earliest))}
+        onCommit={(start, end) => onPeriodChange(rangePeriod(start, end, min, now, period.resolution))}
+        onStep={(direction) => onPeriodChange(movePeriod(period, direction, now, min))}
       />
     </div>
   );

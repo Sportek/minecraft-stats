@@ -3,6 +3,7 @@
 import { useAuth } from "@/contexts/auth";
 import { useFavorite } from "@/contexts/favorite";
 import { useEntitlements } from "@/hooks/use-entitlements";
+import { useNow } from "@/hooks/use-now";
 import { getClientApiUrl } from "@/lib/domain";
 import { clampPeriod, DEFAULT_PERIOD, Period, toAllowance, toStatsQuery } from "@/components/stats/period";
 import { SeriesMode } from "@/components/stats/series-mode-toggle";
@@ -42,6 +43,8 @@ export function useGlobalInsight() {
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [hasFailed, setHasFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // Avoids a hydration mismatch: `isLoading` is true during SSR, but Radix Select
   // serializes `disabled` differently on the server. We only apply the disabled
   // state after mount so the first client render matches the server output.
@@ -56,7 +59,7 @@ export function useGlobalInsight() {
   // Dérivée : quand le palier se resserre (déconnexion), la période revient d'elle-même
   // dans les clous. `clampPeriod` rend l'objet inchangé quand il n'y a rien à corriger,
   // ce dont dépendent les effets ci-dessous pour ne pas boucler.
-  const period = clampPeriod(selectedPeriod, allowance);
+  const period = clampPeriod(selectedPeriod, allowance, useNow());
   const tier = entitlements.tier;
 
   useEffect(() => {
@@ -102,6 +105,7 @@ export function useGlobalInsight() {
     const controller = new AbortController();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(true);
+    setHasFailed(false);
 
     let url = `${apiUrl}/global-stats?${periodQueryString(period)}`;
     if (selectedCategory) url += `&categoryId=${selectedCategory}`;
@@ -120,11 +124,13 @@ export function useGlobalInsight() {
       .catch((err) => {
         if ((err as Error).name === "AbortError") return;
         console.error("Error fetching global stats:", err);
+        setGlobalStats([]);
+        setHasFailed(true);
         setIsLoading(false);
       });
 
     return () => controller.abort();
-  }, [selectedServers.length, period, selectedCategory, selectedLanguage, apiUrl, tier, getToken]);
+  }, [selectedServers.length, period, selectedCategory, selectedLanguage, apiUrl, tier, getToken, attempt]);
 
   // Branche par-serveur : fetch incrémental, seulement ce qui manque au cache.
   useEffect(() => {
@@ -139,6 +145,7 @@ export function useGlobalInsight() {
 
     const controller = new AbortController();
     setIsLoading(true);
+    setHasFailed(false);
     const query = periodQueryString(period);
 
     Promise.all(
@@ -169,11 +176,12 @@ export function useGlobalInsight() {
       .catch((err) => {
         if ((err as Error).name === "AbortError") return;
         console.error("Error fetching server stats:", err);
+        setHasFailed(true);
         setIsLoading(false);
       });
 
     return () => controller.abort();
-  }, [selectedServers, statsCache, period, apiUrl, tier, getToken]);
+  }, [selectedServers, statsCache, period, apiUrl, tier, getToken, attempt]);
 
   // Vue projetée pour le chart : on lit le cache dans l'ordre de selectedServers.
   // Les entrées encore en vol sont juste absentes — le chart affiche les autres
@@ -205,6 +213,8 @@ export function useGlobalInsight() {
     filtersDisabled,
     controlsDisabled,
     isLoading,
+    hasFailed,
+    retry: () => setAttempt((count) => count + 1),
     globalStats: selectedServers.length === 0 ? globalStats : [],
     serverStats,
     favoritesCount: favorites.length,
