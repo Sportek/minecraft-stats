@@ -38,7 +38,7 @@ export default function ClientLayout({
           <ConsentProvider>
             <ServersProvider>
               <FavoriteProvider>
-                <Header />
+                <Header linkPages={linkPages} />
                 <Toaster />
                 <div className="flex-1 flex flex-col items-center bg-canvas text-foreground">
                   <RestrictedWidthLayout className="flex-1 flex flex-col">{children}</RestrictedWidthLayout>

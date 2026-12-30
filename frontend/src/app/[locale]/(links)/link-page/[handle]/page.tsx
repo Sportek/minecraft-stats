@@ -82,7 +82,7 @@ export default async function LinkPagePage({ params }: Props) {
       <div className="flex flex-1 flex-col bg-canvas text-foreground" style={accentStyle(page.accentColor)}>
         <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-2.5 p-5">
           <div className="flex items-center justify-between">
-            <BrandLogo size={20} />
+            <BrandLogo size={20} className="gap-2 text-base text-foreground" />
             <ShareButton url={linkPageShareUrl(page)} title={page.displayName} />
           </div>
 
