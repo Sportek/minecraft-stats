@@ -3,6 +3,8 @@ import path from "node:path";
 import { BRAND_LOGO } from "@/lib/brand";
 import { getClientAssetsUrl } from "@/lib/domain";
 
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+
 export const asDataUri = (type: string, content: Buffer) => `data:${type};base64,${content.toString("base64")}`;
 
 export const readPublic = (file: string) => fs.readFile(path.join(process.cwd(), "public", file));
@@ -17,5 +19,8 @@ export async function fetchImage(source: string) {
   const url = /^https?:\/\//i.test(source) ? source : `${base}${source}`;
 
   const response = await fetch(url, { signal: AbortSignal.timeout(3000) }).catch(() => null);
-  return response?.ok ? Buffer.from(await response.arrayBuffer()) : null;
+  if (!response?.ok || Number(response.headers.get("content-length")) > MAX_IMAGE_BYTES) return null;
+
+  const content = Buffer.from(await response.arrayBuffer());
+  return content.length > MAX_IMAGE_BYTES ? null : content;
 }

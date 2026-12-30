@@ -8,7 +8,7 @@ import { VoteCard } from "@/components/discord/vote-card";
 import { apiFetch } from "@/http/client";
 import { type RankingResponse, type RankingSort } from "@/http/rankings";
 import { formatGrowth } from "@/lib/format";
-import { rankedValue } from "@/lib/ranking-value";
+import { formatRankedValue, rankedValue } from "@/lib/ranking-value";
 import type { Server, ServerGrowthStat, ServerStat } from "@/types/server";
 import { isRecentlyPinged } from "@/utils/server-freshness";
 import { loadIcon } from "./assets";
@@ -67,7 +67,7 @@ export async function topCard(sort: RankingSort, type: string | null, locale: st
         id: entry.server.id,
         name: entry.server.name,
         icon: await loadIcon(entry.server.imageUrl),
-        value: sort === "trending" ? formatGrowth(value) : value.toLocaleString(locale),
+        value: formatRankedValue(sort, value, locale),
         share: Math.max(0, value) / highest,
       };
     })

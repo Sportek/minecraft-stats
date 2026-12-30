@@ -46,10 +46,10 @@ export const Slots = ({ slots }: { slots: { value: string; label: string }[] }) 
           display: "flex",
           flexDirection: "column",
           flex: 1,
-          padding: "22px 24px 26px",
+          padding: "17px 24px 18px",
           background: "#dde3ec",
           borderRadius: 4,
-          boxShadow: bevel("#fff", "#a9b3c4"),
+          ...bevel("#fff", "#a9b3c4"),
           color: "#10141c",
         }}
       >

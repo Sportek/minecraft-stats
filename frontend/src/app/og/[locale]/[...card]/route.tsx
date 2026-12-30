@@ -13,9 +13,9 @@ export function generateStaticParams() {
 function buildImage(locale: string, [kind, id, ...rest]: string[]) {
   if (rest.length > 0) return null;
   if (kind === "site" && !id) return siteImage(locale);
-  if (kind === "servers" && /^[1-9]\d*$/.test(id ?? "")) return serverImage(locale, Number(id));
+  if (kind === "servers" && /^[1-9]\d{0,8}$/.test(id ?? "")) return serverImage(locale, Number(id));
   if (kind === "rankings" && id && isRankingSort(id)) return rankingImage(locale, id);
-  if (kind === "blog" && /^[a-z0-9-]+$/.test(id ?? "")) return articleImage(locale, id);
+  if (kind === "blog" && /^[a-z0-9-]{1,200}$/.test(id ?? "")) return articleImage(locale, id);
   return null;
 }
 

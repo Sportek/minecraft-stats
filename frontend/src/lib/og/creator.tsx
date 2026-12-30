@@ -2,6 +2,7 @@ import { BRAND_ICONS } from "@/components/link-page/platform-icon";
 import { readableOn } from "@/lib/link-page";
 import type { LinkPage } from "@/types/link-page";
 import { ellipsis } from "./parts";
+import { printable } from "./text";
 import { loadPicture } from "./picture";
 import { ogResponse } from "./response";
 import { bevel, OG_COLORS } from "./theme";
@@ -46,7 +47,7 @@ export async function creatorImage(page: LinkPage) {
         )}
         <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
           <div style={{ ...ellipsis, fontSize: 104, lineHeight: 1.15, fontWeight: 800, letterSpacing: "-0.035em" }}>
-            {page.displayName}
+            {printable(page.displayName)}
           </div>
           <div style={{ ...ellipsis, fontSize: 46, color: OG_COLORS.muted }}>{`@${page.handle}`}</div>
         </div>
@@ -64,10 +65,11 @@ export async function creatorImage(page: LinkPage) {
                 justifyContent: "center",
                 width: 104,
                 height: 104,
-                border: `5px solid ${OG_COLORS.outline}`,
+                borderLeft: `5px solid ${OG_COLORS.outline}`,
+                borderRight: `5px solid ${OG_COLORS.outline}`,
                 borderRadius: 12,
                 background: color,
-                boxShadow: bevel("rgba(255,255,255,0.35)", "rgba(0,0,0,0.35)"),
+                ...bevel("rgba(255,255,255,0.35)", "rgba(0,0,0,0.35)"),
                 color: readableOn(color),
                 fontSize: 44,
                 fontWeight: 800,

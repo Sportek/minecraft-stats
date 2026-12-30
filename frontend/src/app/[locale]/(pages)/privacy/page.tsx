@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/domain-server";
 import { Link } from "@/i18n/navigation";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({
   params,
@@ -19,6 +20,7 @@ export const generateMetadata = async ({
     keywords: t("privacy.meta.keywords"),
     openGraph: {
       title: t("privacy.meta.ogTitle"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       description: t("privacy.meta.ogDescription"),
       type: "website",
       url: canonical,

@@ -10,4 +10,8 @@ export const OG_COLORS = {
   muted: "#4a5870",
 };
 
-export const bevel = (highlight: string, shade: string) => `inset 0 5px ${highlight}, inset 0 -8px ${shade}`;
+// Borders rather than inset shadows, which the renderer is about four times slower to draw.
+export const bevel = (highlight: string, shade: string) => ({
+  borderTop: `5px solid ${highlight}`,
+  borderBottom: `8px solid ${shade}`,
+});
