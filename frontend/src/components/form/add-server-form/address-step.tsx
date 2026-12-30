@@ -6,7 +6,7 @@ import { LetterTile } from "@/components/ui/letter-tile";
 import type { ServerPreview } from "@/http/server";
 import { Link } from "@/i18n/navigation";
 import { serverPath } from "@/lib/server-url";
-import type { ServerType } from "@/types/server";
+import { DEFAULT_PORTS, ServerType } from "@/types/server";
 import { useFormatter, useTranslations } from "next-intl";
 import { FormEvent, ReactNode, useState } from "react";
 import { EDITION_LABELS } from "@/components/rankings/filters";
@@ -26,22 +26,21 @@ interface AddressStepProps {
   /** `undefined` until the address is checked. */
   preview: ServerPreview | undefined;
   isChecking: boolean;
-  hasFailed: boolean;
+  error: string | undefined;
   onCheck: () => void;
   name: string;
   onNameChange: (name: string) => void;
   onContinue: () => void;
 }
 
-const DEFAULT_PORTS: Record<ServerType, string> = { java: "25565", bedrock: "19132" };
-
 export function AddressStep(props: Readonly<AddressStepProps>) {
-  const { target, onChange, preview, isChecking, hasFailed, onCheck, name, onNameChange, onContinue } = props;
+  const { target, onChange, preview, isChecking, error, onCheck, name, onNameChange, onContinue } = props;
   const t = useTranslations("AddServer");
   const [isAdvanced, setAdvanced] = useState(false);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (isChecking) return;
     if (preview?.status === "found") onContinue();
     else onCheck();
   };
@@ -60,21 +59,28 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
             placeholder="play.example.net"
             autoComplete="off"
             spellCheck={false}
+            readOnly={isChecking}
             required
             className={inputClass}
           />
-          <BlockButton type="button" variant={preview?.status === "found" ? "stone" : "blue"} disabled={isChecking || !target.address.trim()} onClick={onCheck} className="shrink-0">
+          <BlockButton
+            type={preview?.status === "found" ? "button" : "submit"}
+            variant={preview?.status === "found" ? "stone" : "blue"}
+            disabled={isChecking}
+            onClick={preview?.status === "found" ? onCheck : undefined}
+            className="shrink-0"
+          >
             {isChecking ? t("address.checking") : t("address.check")}
           </BlockButton>
         </div>
       </div>
 
-      <div aria-live="polite" className="space-y-4 empty:hidden">
-        {hasFailed && <p className="text-sm font-semibold">{t("address.error")}</p>}
+      <div aria-live="polite" className={preview || error ? "space-y-4" : "sr-only"}>
+        {error && <p className="text-sm font-semibold">{error}</p>}
         {preview?.status === "found" && (
           <div className={boxClass}>
             <p className="font-bold text-green-700 dark:text-green-400">{t("address.found")}</p>
-            <Found image={<LetterTile name={name || target.address} className="size-10 rounded-md" />} title={name || target.address} detail={[EDITION_LABELS[target.type], preview.version].filter(Boolean).join(" ")} players={preview.players} />
+            <Found image={<LetterTile name={target.address} className="size-10 rounded-md" />} title={target.address} detail={[EDITION_LABELS[target.type], preview.version].filter(Boolean).join(" ")} players={preview.players} />
           </div>
         )}
         {preview?.status === "unreachable" && (
@@ -89,7 +95,7 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
       {preview?.status !== "found" &&
         (isAdvanced ? (
           <div className="flex flex-wrap items-end gap-4">
-            <fieldset>
+            <fieldset disabled={isChecking}>
               <legend className={labelClass}>{t("address.edition")}</legend>
               <div className="flex gap-1">
                 {(["java", "bedrock"] as const).map((type) => (
@@ -99,7 +105,7 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
                     size="sm"
                     variant={target.type === type ? "blue" : "stone"}
                     aria-pressed={target.type === type}
-                    onClick={() => onChange({ ...target, type, port: DEFAULT_PORTS[type] })}
+                    onClick={() => onChange({ ...target, type, port: String(DEFAULT_PORTS[type]) })}
                   >
                     {EDITION_LABELS[type]}
                   </BlockButton>
@@ -108,7 +114,7 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
             </fieldset>
             <label className="w-32">
               <span className={labelClass}>{t("address.port")}</span>
-              <input type="number" min={1} max={65535} value={target.port} onChange={(event) => onChange({ ...target, port: event.target.value })} className={inputClass} />
+              <input type="number" required readOnly={isChecking} min={1} max={65535} value={target.port} onChange={(event) => onChange({ ...target, port: event.target.value })} className={inputClass} />
             </label>
           </div>
         ) : (

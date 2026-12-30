@@ -4,7 +4,6 @@ import ClaimServerDialog from "@/components/serveur/claim-server-dialog";
 import { BlockButton } from "@/components/ui/block-button";
 import { PixelTick } from "@/components/ui/pixel-tick";
 import { useRouter } from "@/i18n/navigation";
-import { serverPath } from "@/lib/server-url";
 import type { Server } from "@/types/server";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -39,7 +38,7 @@ export function Sent({ server, onAgain }: Readonly<{ server: Server; onAgain: ()
         serverName={server.name}
         open={isClaimOpen}
         onOpenChange={setClaimOpen}
-        onVerified={() => router.push(serverPath(server.id, server.name))}
+        onVerified={() => router.push("/account/my-servers")}
       />
     </div>
   );
