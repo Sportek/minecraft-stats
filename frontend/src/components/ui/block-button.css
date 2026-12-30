@@ -198,6 +198,28 @@
     --press: 0px;
   }
 
+  /* On phones only the pressed choice looks like a key, the others are plain text. */
+  @media (max-width: 639px) {
+    .block-btn-group-quiet {
+      flex-wrap: nowrap;
+    }
+
+    .block-btn-group-quiet .block-btn-face {
+      padding-inline: 5px;
+      font-size: 13px;
+    }
+
+    .block-btn-group-quiet .block-btn:not([aria-pressed="true"]) :is(.block-btn-outline, .block-btn-side) {
+      opacity: 0;
+    }
+
+    .block-btn-group-quiet .block-btn:not([aria-pressed="true"]) .block-btn-face {
+      color: var(--ink-muted);
+      background: none;
+      box-shadow: none;
+    }
+  }
+
   .block-btn-glint .block-btn-face::after {
     content: "";
     position: absolute;

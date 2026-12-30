@@ -11,7 +11,7 @@ import { Entitlements, TierLimits } from "@/types/entitlements";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
+export const DAY = 24 * HOUR;
 
 /** Tailles de bucket acceptées par l'API (`STAT_INTERVALS` côté backend). */
 export const RESOLUTIONS = ["30 minutes", "1 hour", "6 hours", "1 day", "1 week"] as const;
@@ -156,7 +156,12 @@ export function presetAvailability(preset: PresetId, allowance: Allowance): Avai
  * (ou un palier qui se resserre) laisserait l'interface sur un choix que le
  * backend refuse, et le graphique afficherait une erreur au lieu d'une courbe.
  */
-export function clampPeriod(period: Period, allowance: Allowance): Period {
+export function clampPeriod(period: Period, allowance: Allowance, now: number | null = null): Period {
+  if (period.kind === "custom" && now !== null) {
+    const earliest = earliestSelectable(allowance, now);
+    if (earliest !== null && period.from < earliest - DAY) return DEFAULT_PERIOD;
+  }
+
   const resolution =
     period.resolution !== "auto" &&
     !resolutionAvailability(period, period.resolution, allowance).available
@@ -175,14 +180,6 @@ export function clampPeriod(period: Period, allowance: Allowance): Period {
 export function earliestSelectable(allowance: Allowance, now: number): number | null {
   const maxDays = allowance.limits.maxHistoryDays;
   return maxDays === null ? null : now - maxDays * DAY;
-}
-
-/**
- * Format d'étiquette de l'axe temporel. Au-delà du pas journalier, afficher
- * l'heure ne dit plus rien — et sur deux ans, « 01/11 00:00 » se répète.
- */
-export function axisTimeFormat(resolution: Resolution): string {
-  return RESOLUTION_MS[resolution] >= DAY ? "%d/%m/%y" : "%d/%m %H:%M";
 }
 
 export interface StatsQuery {
@@ -209,14 +206,32 @@ export function toStatsQuery(period: Period, now: number): StatsQuery {
   return { fromDate: now - PRESET_RANGE_MS[period.preset], toDate: now, interval };
 }
 
-/**
- * Décale une période custom d'une durée entière vers le passé ou le futur, sans
- * jamais dépasser maintenant — c'est ce qui permet de comparer mai à avril d'un clic.
- */
-export function shiftPeriod(period: Period, direction: -1 | 1, now: number): Period {
-  if (period.kind !== "custom") return period;
+export function periodBounds(period: Period, now: number, earliest: number) {
+  if (period.kind === "custom") return { from: period.from, to: period.to };
+  if (period.preset === "all") return { from: earliest, to: now };
+  return { from: now - PRESET_RANGE_MS[period.preset], to: now };
+}
 
-  const span = period.to - period.from;
-  const to = Math.min(period.to + direction * span, now);
-  return { ...period, from: to - span, to };
+/** The oldest date the date bar and the calendar may reach. */
+export function historyStart(allowance: Allowance, now: number, since: number | undefined): number {
+  const oldest = since ?? now - PRESET_RANGE_MS["2y"];
+  return Math.max(oldest, earliestSelectable(allowance, now) ?? oldest);
+}
+
+// A day is only 23 hours long when the clocks jump forward.
+export const MIN_RANGE_MS = 23 * HOUR;
+
+/** A custom range kept inside what exists, never shorter than a day. */
+export function rangePeriod(from: number, to: number, earliest: number, now: number, resolution: Period["resolution"]): Period {
+  const end = Math.min(now, Math.max(to, earliest + MIN_RANGE_MS));
+  const start = Math.max(earliest, Math.min(from, end - MIN_RANGE_MS));
+  return { kind: "custom", from: start, to: end, resolution };
+}
+
+/** Moves the range by its own length, without leaving the available history. */
+export function movePeriod(period: Period, direction: -1 | 1, now: number, earliest: number): Period {
+  const { from, to } = periodBounds(period, now, earliest);
+  const span = to - from;
+  const end = Math.max(earliest + span, Math.min(now, to + direction * span));
+  return rangePeriod(end - span, end, earliest, now, period.resolution);
 }

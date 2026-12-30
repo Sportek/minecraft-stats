@@ -202,6 +202,12 @@
     --gold: #f2ae00;
     --navy: #03205c;
 
+    --chart-2: #d98a00;
+    --chart-3: #b0379b;
+    --chart-4: #0f9f7f;
+    --chart-5: #7a4fe0;
+    --chart-grid: #e6eaf0;
+
     --block-blue: #0086e0;
     --block-blue-highlight: #66c2ff;
     --block-blue-shade: #005c99;
@@ -254,6 +260,11 @@
     --data: #0099ff;
     --gold: #ffc52b;
     --block-focus: #66c2ff;
+    --chart-2: #c98500;
+    --chart-3: #d053b8;
+    --chart-4: #14a085;
+    --chart-5: #8b6cf0;
+    --chart-grid: #1f2026;
   }
 
   [data-env="staging"] {
@@ -264,6 +275,7 @@
     --hero-to: 24 90% 18%;
     --sky: #ffebc7;
     --data: #b36b00;
+    --chart-2: #0072c6;
     --block-blue: #b36b00;
     --block-blue-highlight: #ffc266;
     --block-blue-shade: #7a4900;
@@ -276,6 +288,7 @@
     --canvas: 240 12% 4%;
     --sky: #2b1a04;
     --data: #ffad33;
+    --chart-2: #3aa9ff;
     --block-focus: #ff9900;
   }
 }

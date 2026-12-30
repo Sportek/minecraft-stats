@@ -2,22 +2,24 @@ import { describe, expect, it } from "vitest";
 import {
   Allowance,
   autoResolution,
-  axisTimeFormat,
   bucketCount,
   clampPeriod,
+  DAY,
   earliestSelectable,
   effectiveResolution,
   Period,
   presetAvailability,
   PresetId,
   resolutionAvailability,
-  shiftPeriod,
+  historyStart,
+  movePeriod,
+  periodBounds,
+  rangePeriod,
   toStatsQuery,
 } from "./period";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
 const preset = (id: PresetId): Period => ({ kind: "preset", preset: id, resolution: "auto" });
 const custom = (from: number, to: number): Period => ({ kind: "custom", from, to, resolution: "auto" });
@@ -184,37 +186,50 @@ describe("toStatsQuery", () => {
   });
 });
 
-describe("shiftPeriod", () => {
+describe("periodBounds", () => {
   const now = 1_700_000_000_000;
+  const earliest = now - 100 * DAY;
 
-  it("steps back by a whole span", () => {
-    const period = custom(now - 30 * DAY, now);
-    expect(shiftPeriod(period, -1, now)).toMatchObject({ from: now - 60 * DAY, to: now - 30 * DAY });
-  });
-
-  it("never runs past now", () => {
-    const period = custom(now - 30 * DAY, now);
-    expect(shiftPeriod(period, 1, now)).toMatchObject({ from: now - 30 * DAY, to: now });
-  });
-
-  it("preserves the span when clamping", () => {
-    const period = custom(now - 40 * DAY, now - 10 * DAY);
-    const shifted = shiftPeriod(period, 1, now);
-    expect(shifted).toMatchObject({ kind: "custom" });
-    if (shifted.kind !== "custom") throw new Error("expected a custom period");
-    expect(shifted.to - shifted.from).toBe(30 * DAY);
-  });
-
-  it("leaves presets alone — they are already anchored to now", () => {
-    const period = preset("7d");
-    expect(shiftPeriod(period, -1, now)).toBe(period);
+  it("turns presets and custom ranges into dates", () => {
+    expect(periodBounds(preset("7d"), now, earliest)).toEqual({ from: now - 7 * DAY, to: now });
+    expect(periodBounds(preset("all"), now, earliest)).toEqual({ from: earliest, to: now });
+    expect(periodBounds(custom(5, 9), now, earliest)).toEqual({ from: 5, to: 9 });
   });
 });
 
-describe("axisTimeFormat", () => {
-  it("drops the clock once a bucket spans a day or more", () => {
-    expect(axisTimeFormat("6 hours")).toBe("%d/%m %H:%M");
-    expect(axisTimeFormat("1 day")).toBe("%d/%m/%y");
-    expect(axisTimeFormat("1 week")).toBe("%d/%m/%y");
+describe("historyStart", () => {
+  const now = 1_700_000_000_000;
+
+  it("stops at the first reading or at what the tier allows, whichever is closer", () => {
+    expect(historyStart(GUEST, now, now - 30 * DAY)).toBe(now - 30 * DAY);
+    expect(historyStart(GUEST, now, now - 5000 * DAY)).toBe(now - GUEST.limits.maxHistoryDays! * DAY);
+  });
+});
+
+describe("rangePeriod", () => {
+  const now = 1_700_000_000_000;
+  const earliest = now - 100 * DAY;
+
+  it("keeps the range inside the history and at least a day long", () => {
+    expect(rangePeriod(now - 500 * DAY, now + DAY, earliest, now, "auto")).toEqual(custom(earliest, now));
+    expect(rangePeriod(now - 10 * DAY, now - 10 * DAY, earliest, now, "auto")).toEqual(
+      custom(now - 10 * DAY - 23 * HOUR, now - 10 * DAY)
+    );
+  });
+});
+
+describe("movePeriod", () => {
+  const now = 1_700_000_000_000;
+  const earliest = now - 100 * DAY;
+
+  it("steps back by a whole span, presets included", () => {
+    expect(movePeriod(preset("30d"), -1, now, earliest)).toEqual(custom(now - 60 * DAY, now - 30 * DAY));
+  });
+
+  it("never runs past now or before the history", () => {
+    expect(movePeriod(custom(now - 30 * DAY, now), 1, now, earliest)).toEqual(custom(now - 30 * DAY, now));
+    expect(movePeriod(custom(now - 90 * DAY, now - 60 * DAY), -1, now, earliest)).toEqual(
+      custom(earliest, now - 70 * DAY)
+    );
   });
 });

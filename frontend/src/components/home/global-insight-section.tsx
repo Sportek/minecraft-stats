@@ -1,10 +1,8 @@
 "use client";
 
 import { Icon } from "@iconify/react/dist/iconify.js";
-import { axisTimeFormat, effectiveResolution } from "@/components/stats/period";
-import { PeriodPicker } from "@/components/stats/period-picker";
+import { SERIES_COLORS, StatsChart, toChartPoints } from "@/components/chart/stats-chart";
 import { SeriesModeToggle } from "@/components/stats/series-mode-toggle";
-import { GlobalStatsChart } from "./charts/global-stats-chart";
 import { ServerSelect } from "./selects/server-select";
 import { CategorySelect } from "./selects/category-select";
 import { LanguageSelect } from "./selects/language-select";
@@ -20,7 +18,18 @@ import { useGlobalInsight } from "./use-global-insight";
  */
 const GlobalInsightSection = () => {
   const t = useTranslations("Home");
+  const tStats = useTranslations("Stats");
   const insight = useGlobalInsight();
+
+  const series =
+    insight.selectedServers.length === 0
+      ? [{ id: "all", label: t("allMonitoredServers"), color: SERIES_COLORS[0], points: toChartPoints(insight.globalStats, insight.seriesMode) }]
+      : insight.serverStats.map(({ server, stats }, index) => ({
+          id: server.id,
+          label: server.name,
+          color: SERIES_COLORS[index % SERIES_COLORS.length],
+          points: toChartPoints(stats, insight.seriesMode),
+        }));
 
   return (
     <section className="w-full rounded-xl border border-border bg-card text-card-foreground shadow-xs">
@@ -40,12 +49,6 @@ const GlobalInsightSection = () => {
         <div className="flex flex-wrap gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
           <CategorySelect value={insight.selectedCategory} onChange={insight.setSelectedCategory} disabled={insight.filtersDisabled} />
           <LanguageSelect value={insight.selectedLanguage} onChange={insight.setSelectedLanguage} disabled={insight.filtersDisabled} />
-          <PeriodPicker
-            value={insight.period}
-            onChange={insight.setPeriod}
-            disabled={insight.controlsDisabled}
-            allowance={insight.allowance}
-          />
         </div>
         <ServerSelect selectedServers={insight.selectedServers} onChange={insight.handleSelectionChange} disabled={insight.controlsDisabled} />
         {insight.hasFavorites && (
@@ -86,12 +89,14 @@ const GlobalInsightSection = () => {
             )}
           </div>
         )}
-        <GlobalStatsChart
-          globalStats={insight.globalStats}
-          serverStats={insight.serverStats}
-          seriesMode={insight.seriesMode}
-          axisFormat={axisTimeFormat(effectiveResolution(insight.period))}
+        <StatsChart
+          series={series}
+          period={insight.period}
+          onPeriodChange={insight.setPeriod}
+          allowance={insight.allowance}
           isLoading={insight.isLoading}
+          peakLabel={insight.selectedServers.length === 0 ? tStats("seriesMode.peakGlobal") : undefined}
+          onRetry={insight.hasFailed ? insight.retry : undefined}
         />
       </div>
     </section>

@@ -1,11 +1,6 @@
 {
   "period": {
     "ariaLabel": "Displayed period",
-    "customRange": "{from} → {to}",
-    "tabs": {
-      "presets": "Shortcuts",
-      "custom": "Custom"
-    },
     "presets": {
       "24h": "24h",
       "7d": "7 days",
@@ -25,19 +20,12 @@
       "1 week": "1 week"
     },
     "auto": "Auto · {resolution}",
-    "points": "{count, plural, one {# point} other {# points}}",
-    "wholeHistory": "Whole history",
     "unavailable": {
       "tooManyPoints": "Too many points for this range",
       "rangeTooShort": "Range too short for this step",
       "beyondHistory": "History out of reach for this range",
       "needsAccount": "Members only — click to create an account"
-    },
-    "from": "From",
-    "to": "To",
-    "previous": "Previous period",
-    "next": "Next period",
-    "pointsOfMax": "{count} / {max} points"
+    }
   },
   "seriesMode": {
     "ariaLabel": "Highlighted value",
@@ -98,5 +86,27 @@
   "export": {
     "label": "Export",
     "failed": "The export could not be downloaded. Try again in a moment."
+  },
+  "chart": {
+    "average": "Avg.",
+    "peak": "Peak",
+    "vsAverage": "Vs. average",
+    "vsPrevious": "Vs. previous period",
+    "bucketPeak": "Peak in this slot",
+    "now": "now",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "previousPeriod": "Previous period",
+    "nextPeriod": "Next period",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "chooseStart": "Choose the start date",
+    "chooseEnd": "Choose the end date",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "label": "Players online over time: {names}",
+    "moreRanges": "Other ranges",
+    "empty": "No data for this period",
+    "error": "The data could not be loaded.",
+    "retry": "Try again"
   }
 }

@@ -12,6 +12,7 @@ import {
 import { LockIcon, UpsellNote, useUnlock } from "@/components/upsell/unlock";
 import { useAuth } from "@/contexts/auth";
 import { useEntitlements } from "@/hooks/use-entitlements";
+import { useNow } from "@/hooks/use-now";
 import { getServerDailyRhythm } from "@/http/server";
 import { cn } from "@/lib/utils";
 import { DayType, ISO_WEEKDAYS } from "@/types/server";
@@ -57,15 +58,6 @@ const subscribeNever = () => () => {};
 const readTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 const readNothing = () => null;
 
-const subscribeToMinute = (onChange: () => void) => {
-  const id = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(id);
-};
-const readNowMinutes = () => {
-  const now = new Date();
-  return now.getHours() * 60 + now.getMinutes();
-};
-
 interface DailyRhythmProps {
   serverId: number;
   seriesMode: SeriesMode;
@@ -89,7 +81,8 @@ export const DailyRhythm = ({ serverId, seriesMode }: DailyRhythmProps) => {
   const [dayType, setDayType] = useState<DayType>("all");
   const [rawCursor, setCursor] = useState<number | null>(null);
   const timezone = useSyncExternalStore(subscribeNever, readTimezone, readNothing);
-  const nowMinutes = useSyncExternalStore(subscribeToMinute, readNowMinutes, readNothing);
+  const now = useNow();
+  const nowMinutes = now === null ? null : new Date(now).getHours() * 60 + new Date(now).getMinutes();
   const { getToken } = useAuth();
   const { maxRhythmDays, upgrade } = useEntitlements();
   const unlock = useUnlock();
