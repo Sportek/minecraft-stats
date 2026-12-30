@@ -114,7 +114,7 @@ export function RangeBar({ from, to, min, max, onCommit, onStep }: RangeBarProps
       onKeyDown={nudge(grip)}
       onKeyUp={drop}
       onBlur={drop}
-      className="absolute top-1/2 h-7 w-4 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-[5px] border-[3px] border-navy bg-white shadow-[inset_0_-5px_0_#c6cbd3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="absolute top-1/2 h-7 w-4 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-[5px] border-[3px] border-navy bg-white shadow-[inset_0_-5px_0_var(--stone)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       style={{ left: grip === "from" ? fromX : toX }}
     />
   );
@@ -147,7 +147,7 @@ export function RangeBar({ from, to, min, max, onCommit, onStep }: RangeBarProps
             <div className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 overflow-hidden rounded-[3px] bg-[#d5dbe6] dark:bg-[#343a48]">
               <div className="absolute inset-y-0 bg-data" style={{ left: fromX, width: toX - fromX }} />
               <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/52_-_2px),var(--page)_calc(100%/52_-_2px)_calc(100%/52))] opacity-75" />
-              <div className="absolute inset-0 rounded-[3px] ring-2 ring-navy ring-inset dark:ring-[#6079b0]" />
+              <div className="absolute inset-0 rounded-[3px] ring-2 ring-navy ring-inset dark:ring-[color-mix(in_srgb,var(--navy),white_40%)]" />
             </div>
             {handle("from")}
             {handle("to")}

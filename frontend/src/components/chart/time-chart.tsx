@@ -33,7 +33,8 @@ interface TimeChartProps {
   onInspect?: () => void;
   /** The range ends now: the last reading of each line is the live one. */
   isLive: boolean;
-  peakLabel: string;
+  /** Left out, the chart is bare: no peak nor average. */
+  peakLabel?: string;
 }
 
 const TOP = 36;
@@ -111,7 +112,7 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
   };
 
   const peakMarker = () => {
-    if (!focus) return null;
+    if (!focus || !peakLabel) return null;
     const px = x(focus.peak.time);
     const py = y(focus.peak.peak);
     let anchor: "start" | "middle" | "end" = "middle";
@@ -129,7 +130,7 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
   };
 
   const averageLine = () => {
-    if (!focus || isPhone) return null;
+    if (!focus || !peakLabel || isPhone) return null;
     const level = y(focus.average);
     return (
       <g className="fill-ink-muted text-xs">

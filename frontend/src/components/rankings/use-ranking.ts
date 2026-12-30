@@ -9,9 +9,9 @@ import { type RankingPage, toRankingPage } from "./server-row";
 const fetchRankingPage = async (url: string) => toRankingPage(await fetcher(url));
 
 /** `initial` is the unfiltered first page rendered on the server, so showing it costs no request. */
-export function useRanking(sort: RankingSort, filters: Filters, initial: RankingPage | null) {
-  const query = toApiQuery(sort, filters);
-  const isInitial = initial !== null && query === toApiQuery(sort, NO_FILTERS);
+export function useRanking(sort: RankingSort, filters: Filters, initial: RankingPage | null, limit?: number) {
+  const query = toApiQuery(sort, filters, limit);
+  const isInitial = initial !== null && query === toApiQuery(sort, NO_FILTERS, limit);
 
   const { data, error, isValidating, mutate } = useSWR(
     isInitial ? null : `${getClientApiUrl()}/servers/paginate?${query}`,

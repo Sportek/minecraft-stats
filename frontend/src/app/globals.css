@@ -191,6 +191,13 @@
     --data: #0086e0;
     --gold: #f2ae00;
     --navy: #03205c;
+    --footer: #03205c;
+    --stone: #c6cbd3;
+    --stone-ink: #10141c;
+    --gold-face: #ffc52b;
+    --gold-ink: #3b2300;
+    --green-face: #2f8f2c;
+    --discord: #4752c4;
 
     --chart-2: #d98a00;
     --chart-3: #b0379b;
@@ -255,6 +262,7 @@
     --chart-4: #14a085;
     --chart-5: #8b6cf0;
     --chart-grid: #1f2026;
+    --footer: #071227;
   }
 
   /* Images leaving the site (link previews, Discord cards). The brand colours come from
@@ -295,6 +303,8 @@
   }
 
   [data-env="staging"] {
+    --navy: #3b2300;
+    --footer: #3b2300;
     --accent: 36 100% 30%;
     --ring: 36 100% 30%;
     --canvas: 36 60% 96%;
@@ -315,6 +325,7 @@
   }
 
   .dark[data-env="staging"] {
+    --footer: #1c1102;
     --accent: 36 100% 55%;
     --ring: 36 100% 55%;
     --canvas: 240 12% 4%;

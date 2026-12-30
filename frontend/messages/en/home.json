@@ -9,70 +9,75 @@
     "twitterDescription": "Free Minecraft server analytics. Monitor player counts, track growth trends, and analyze performance in real-time."
   },
   "hero": {
-    "badge": "Live monitoring · every 10 minutes",
-    "title": "Track Minecraft server popularity <accent>in real time.</accent>",
-    "subtitle": "Real player counts, growth trends, and side-by-side comparisons — all backed by years of historical data.",
-    "addServer": "Add Your Server",
-    "exploreServers": "Explore Servers"
+    "title": "Minecraft server popularity, in real time",
+    "subtitle": "{count, plural, one {# server} other {# servers}} tracked every 10 minutes, with their full history.",
+    "searchPlaceholder": "Name or address",
+    "search": "Search",
+    "players": "{count} players",
+    "addServer": "Add a server"
   },
-  "stats": {
-    "monitoredServers": "Monitored Servers",
-    "playersOnlineNow": "Players Online Now",
-    "totalDataRows": "Total Data Rows",
-    "error": "Error loading stats"
+  "figures": {
+    "players": "Players online",
+    "servers": "Tracked servers",
+    "votes": "Votes",
+    "interval": "Updated every",
+    "intervalValue": "10 min"
   },
-  "globalInsight": {
-    "title": "Global Insight",
-    "description": "Compare aggregated player counts across servers, categories, and languages.",
-    "followingFavorites": "Following your <strong>{count}</strong> {count, plural, one {favorite} other {favorites}}.",
-    "showAllServers": "Show all servers",
-    "customSelection": "Custom selection.",
-    "resetToFavorites": "Reset to favorites"
+  "ranking": {
+    "title": "Ranking",
+    "all": "Full ranking",
+    "error": "This ranking could not be loaded.",
+    "retry": "Try again"
   },
-  "allMonitoredServers": "All monitored servers",
-  "players": "players",
-  "categorySelect": {
-    "ariaLabel": "Filter by category",
-    "all": "All categories"
-  },
-  "languageSelect": {
-    "ariaLabel": "Filter by language",
-    "all": "All languages"
-  },
-  "serverSelect": {
-    "ariaLabel": "Select servers to compare",
-    "placeholder": "Search for a server...",
-    "empty": "No server found.",
-    "selected": "{count, plural, one {# server selected} other {# servers selected}}",
-    "serverFallback": "Server {id}",
-    "unknown": "Unknown"
-  },
-  "articles": {
-    "title": "From the blog",
-    "seeAll": "See all →",
-    "category": "News"
+  "votes": {
+    "title": "{month} votes",
+    "text": "The month ends on {date}, then everything starts over. One vote per server every 90 minutes.",
+    "button": "Vote for a server"
   },
   "favorites": {
-    "title": "Your favorites"
+    "title": "Favorites",
+    "error": "Favorites could not be loaded.",
+    "retry": "Try again"
   },
-  "browse": {
-    "title": "Browse Servers",
-    "tracked": "{count, number} tracked",
-    "searchPlaceholder": "Search by name or IP...",
-    "categories": "Categories",
-    "searchCategories": "Search categories...",
-    "noCategories": "No categories found.",
-    "languages": "Languages",
-    "searchLanguages": "Search languages...",
-    "noLanguages": "No languages found.",
-    "editionAriaLabel": "Edition",
-    "allEditions": "All editions",
-    "clearFilters": "Clear filters",
-    "showing": "Showing <strong>{start}–{end}</strong> of <strong>{total, number}</strong>",
-    "page": "Page <strong>{current}</strong> of <strong>{total}</strong>",
-    "perPage": "Per page",
-    "perPageAriaLabel": "Servers per page",
-    "noServersFound": "No servers found",
-    "noServersHint": "Try clearing filters or searching a different term."
+  "movers": {
+    "title": "Right now",
+    "trending": "Rising",
+    "newest": "New",
+    "peak": "Records"
+  },
+  "addServer": {
+    "title": "Add a server",
+    "text": "An address is enough. Tracking starts once approved.",
+    "address": "Server address",
+    "button": "Add"
+  },
+  "globalChart": {
+    "title": "All tracked players",
+    "series": "All servers",
+    "period": "Last 30 days",
+    "error": "This chart could not be loaded.",
+    "retry": "Try again"
+  },
+  "categories": {
+    "title": "Categories",
+    "all": "All servers",
+    "servers": "{count, plural, one {# server} other {# servers}}"
+  },
+  "linkPages": {
+    "title": "One page for all your links",
+    "text": "Channels, Discord and server with its live players, at a single address. Free and open to everyone.",
+    "create": "Create a page",
+    "directory": "See the creators",
+    "mostViewed": "Most viewed this week"
+  },
+  "articles": {
+    "title": "Blog",
+    "seeAll": "All articles"
+  },
+  "discord": {
+    "title": "Statistics in Discord",
+    "text": "Players, rankings and alerts right in the channels.",
+    "addBot": "Add the bot",
+    "join": "Join the Discord"
   }
 }

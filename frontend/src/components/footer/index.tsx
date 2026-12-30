@@ -11,7 +11,7 @@ import RestrictedWidthLayout from "../restricted-width-layout";
 
 const GITHUB_URL = "https://github.com/Sportek/minecraft-stats";
 
-const linkClass = "hover:underline underline-offset-4 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-[#66c2ff]";
+const linkClass = "hover:underline underline-offset-4 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-(--block-focus)";
 const socialClass = `inline-flex size-9 items-center justify-center rounded-md hover:bg-white/10 ${linkClass}`;
 const externalProps = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -75,7 +75,7 @@ const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   ];
 
   return (
-    <footer className="bg-[#03205c] pt-11 pb-[30px] text-[15px] text-[#c9dbf5] dark:bg-[#071227]">
+    <footer className="bg-(--footer) pt-11 pb-[30px] text-[15px] text-white/80">
       <RestrictedWidthLayout>
         <div className="grid grid-cols-2 gap-[30px] lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
@@ -95,7 +95,7 @@ const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
           <FooterColumn title={t("sections.site")} links={site} />
         </div>
 
-        <div className="mt-7 flex flex-wrap justify-between gap-3 border-t border-[#29447c] pt-[18px] text-sm">
+        <div className="mt-7 flex flex-wrap justify-between gap-3 border-t border-white/20 pt-[18px] text-sm">
           <p>{t("copyright", { year: new Date().getFullYear() })}</p>
           <p>
             {t("craftedBy")}{" "}

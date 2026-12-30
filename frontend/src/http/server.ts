@@ -1,3 +1,4 @@
+import type { FeaturedCreator } from "@/types/link-page";
 import {
   AdminBoostReport,
   AdminOwnershipClaim,
@@ -89,6 +90,13 @@ export const getMyServers = (token: string) =>
 export const getServer = (serverId: number) =>
   apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
 
+const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
+  const params = new URLSearchParams({ toDate: String(toDate) });
+  if (fromDate !== undefined) params.set("fromDate", String(fromDate));
+  if (interval) params.set("interval", interval);
+  return params;
+};
+
 /**
  * `fromDate` omis = depuis la première donnée connue du serveur (vue « Tout »).
  * Le jeton est facultatif : l'endpoint est public, mais un membre y a droit à plus
@@ -100,15 +108,17 @@ export const getServerStats = (
   toDate: EpochTimeStamp,
   interval?: string,
   token?: string | null
-) => {
-  const params = new URLSearchParams({ toDate: String(toDate) });
-  if (fromDate !== undefined) params.set("fromDate", String(fromDate));
-  if (interval) params.set("interval", interval);
-
-  return apiFetch<ServerStat[]>(`/servers/${serverId}/stats?${params}`, {
+) =>
+  apiFetch<ServerStat[]>(`/servers/${serverId}/stats?${statsQuery(fromDate, toDate, interval)}`, {
     token: token ?? undefined,
   });
-};
+
+export const getGlobalStats = (
+  fromDate: EpochTimeStamp | undefined,
+  toDate: EpochTimeStamp,
+  interval?: string,
+  token?: string | null
+) => apiFetch<ServerStat[]>(`/global-stats?${statsQuery(fromDate, toDate, interval)}`, { token: token ?? undefined });
 
 // Skips the browser cache: a vote has to move the ranks straight away.
 export const getServerRanks = (serverId: number) => apiFetch<ServerRanks>(`/servers/${serverId}/ranks`, { cache: "no-cache" });
@@ -277,3 +287,13 @@ export const resolveServerReport = (reportId: number, token: string) =>
     method: "POST",
     token,
   });
+
+export interface WebsiteStats {
+  totalServers: number;
+  playersOnline: number;
+  totalVotes: number;
+  categoryCounts: Record<string, number>;
+  topCreator: FeaturedCreator | null;
+}
+
+export const getWebsiteStats = () => apiFetch<WebsiteStats>("/website-stats", { next: { revalidate: 300 } });

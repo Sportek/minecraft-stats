@@ -18,7 +18,7 @@ export default class WebsiteStatsController {
    * @tag WEBSITE_STATS
    * @summary Global platform statistics
    * @description Returns aggregate statistics about the Minecraft Stats platform: `totalRecords` (rows in `server_stats`), `totalServers` (monitored servers), and `playersOnline` (sum of the last player count across servers pinged within the last 30 minutes), `totalVotes` (votes received by every listed server), `categoryCounts` (listed servers per category id) and `topCreator` (the listed creator page with the most views over the last 7 days, or null). All aggregation is done server-side. Publicly accessible.
-   * @responseBody 200 - {"totalRecords": 1234567, "totalServers": 320, "playersOnline": 48210, "totalVotes": 9120, "categoryCounts": {"1": 409}, "topCreator": {"handle": "pixelia", "displayName": "Pixelia", "bio": "Builds", "avatarUrl": null, "locale": "fr", "listed": true, "updatedAt": "2026-12-30T12:00:00.000Z", "platforms": []}}
+   * @responseBody 200 - {"totalRecords": 1234567, "totalServers": 320, "playersOnline": 48210, "totalVotes": 9120, "categoryCounts": {"1": 409}, "topCreator": {"handle": "pixelia", "displayName": "Pixelia", "bio": "Builds", "avatarUrl": null, "locale": "fr", "listed": true, "updatedAt": "2026-12-30T12:00:00.000Z", "platforms": [], "links": [{"id": 1, "label": "Discord", "url": "https://discord.gg/abc", "platform": null}]}}
    */
   async index({ response }: HttpContext) {
     const stats = await CacheService.cacheOrFetch(CacheService.WEBSITE_STATS_KEY, 300, async () => {

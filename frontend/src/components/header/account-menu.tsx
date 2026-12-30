@@ -30,7 +30,7 @@ export const AccountMenu = ({ user, linkPages, onSignOut }: Readonly<AccountMenu
         aria-label={label}
         align="end"
         sideOffset={8}
-        className="max-h-(--radix-popover-content-available-height) w-[300px] divide-y divide-line overflow-y-auto rounded-lg border-line bg-page p-0 py-1.5 shadow-[0_18px_44px_rgb(3_14_34/0.28)]"
+        className="max-h-(--radix-popover-content-available-height) w-[300px] divide-y divide-line overflow-y-auto rounded-lg border-line bg-page p-0 py-1.5 shadow-[0_18px_44px_rgb(0_0_0/0.28)]"
         onClick={closeOnLink(() => setOpen(false))}
       >
         {user && <MenuIdentity user={user} />}

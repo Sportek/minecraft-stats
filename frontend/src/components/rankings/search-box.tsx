@@ -40,7 +40,7 @@ export function SearchBox({ value, onCommit }: Readonly<{ value: string; onCommi
         aria-label={t("search")}
         autoComplete="off"
         maxLength={100}
-        className="h-11.5 w-full rounded-md border-2 border-navy bg-page pr-3.5 pl-11 text-base font-medium text-ink placeholder:text-ink-muted focus:outline-[3px] focus:outline-offset-1 focus:outline-(--block-focus) dark:border-[#41588a]"
+        className="h-11.5 w-full rounded-md border-2 border-navy bg-page pr-3.5 pl-11 text-base font-medium text-ink placeholder:text-ink-muted focus:outline-[3px] focus:outline-offset-1 focus:outline-(--block-focus) dark:border-[color-mix(in_srgb,var(--navy),white_40%)]"
       />
     </div>
   );

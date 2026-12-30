@@ -17,15 +17,7 @@
     },
     "address": {
       "copy": "Copy server address",
-      "copied": "Address copied",
-      "clickToCopy": "Click to copy",
-      "copiedShort": "Copied!"
-    },
-    "website": {
-      "visit": "Visit {host}"
-    },
-    "status": {
-      "growthTooltip": "This shows how the average player count this week compares to the average for the past 30 days. Positive values indicate growth."
+      "copied": "Address copied"
     }
   },
   "chart": {

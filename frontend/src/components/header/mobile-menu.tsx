@@ -54,13 +54,13 @@ export const MobileMenu = ({ links, user, linkPages, onSignOut }: Readonly<Mobil
         <PixelIcon path={open ? CLOSE_ICON : OPEN_ICON} />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-x-0 top-16 bottom-0 z-50 bg-[rgb(3_14_34/0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
+        <Dialog.Overlay className="fixed inset-x-0 top-16 bottom-0 z-50 bg-[rgb(0_0_0/0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           // The trigger stays on screen as the close button: without this it would close, then reopen.
           onPointerDownOutside={(event) => triggerRef.current?.contains(event.target as Node) && event.preventDefault()}
           onClick={closeOnLink(close)}
-          className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-t-[14px] bg-page pb-2.5 shadow-[0_-14px_40px_rgb(3_14_34/0.35)] data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-t-[14px] bg-page pb-2.5 shadow-[0_-14px_40px_rgb(0_0_0/0.35)] data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none lg:hidden"
         >
           <Dialog.Title className="sr-only">{t("a11y.navigationMenu")}</Dialog.Title>
           <Dialog.Close className={cn("sr-only focus-visible:not-sr-only focus-visible:mx-3.5 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-ink", focusClass)}>{t("a11y.closeMenu")}</Dialog.Close>
