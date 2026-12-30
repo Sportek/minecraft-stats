@@ -1,3 +1,4 @@
+import Category from '#models/category'
 import LinkPage from '#models/link_page'
 import Server from '#models/server'
 import CacheService from '#services/cache_service'
@@ -45,19 +46,23 @@ test.group('Website stats', (group) => {
     await CacheService.invalidate('website-stats')
   })
 
-  test('totals the votes of every listed server', async ({ client, assert }) => {
+  test('totals the votes and the categories of listed servers', async ({ client, assert }) => {
     const before = await client.get('/api/v1/website-stats')
     await CacheService.invalidate('website-stats')
-    await Server.create({
+    const category = await Category.create({ name: `Cat ${uid()}` })
+    const server = await Server.create({
       name: `Votes ${uid()}`,
       address: `${uid()}.example.com`,
       port: 25565,
       voteCount: 7,
+      moderationStatus: 'approved',
     })
+    await server.related('categories').attach([category.id])
 
     const after = await client.get('/api/v1/website-stats')
 
     assert.equal(after.body().totalVotes - before.body().totalVotes, 7)
+    assert.equal(after.body().categoryCounts[category.id], 1)
   })
 
   test('names the listed page viewed the most this week', async ({ client, assert }) => {
