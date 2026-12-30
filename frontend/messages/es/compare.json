@@ -20,7 +20,10 @@
   },
   "slots": {
     "add": "Añadir un servidor",
-    "remove": "Quitar {name}"
+    "remove": "Quitar {name}",
+    "players": "{count} jugadores",
+    "offline": "Sin conexión",
+    "addShort": "Añadir"
   },
   "view": {
     "breadcrumbAria": "Ruta de navegación",

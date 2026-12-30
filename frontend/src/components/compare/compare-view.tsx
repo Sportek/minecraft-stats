@@ -23,7 +23,7 @@ export function CompareView({ entries }: Readonly<{ entries: Omit<ServerData, "s
 
   return (
     <>
-      <ServerSlots servers={servers} colors={SERIES_COLORS} focusedId={focusedId} onFocus={setFocusedId} />
+      <ServerSlots servers={servers} colors={SERIES_COLORS} now={now} focusedId={focusedId} onFocus={setFocusedId} />
       <section className={cn(panelClass, "p-3 sm:p-5")}>
         <h2 className="sr-only">{t("chart")}</h2>
         <StatsChart
@@ -45,7 +45,7 @@ export function CompareView({ entries }: Readonly<{ entries: Omit<ServerData, "s
       <AdSlot placement="compare" />
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("table")}</h2>
-        <CompareTable entries={entries} now={now} />
+        <CompareTable entries={entries} colors={SERIES_COLORS} now={now} />
       </section>
       <CompareHours servers={servers} colors={SERIES_COLORS} />
     </>

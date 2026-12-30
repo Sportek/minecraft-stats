@@ -20,7 +20,10 @@
   },
   "slots": {
     "add": "Add a server",
-    "remove": "Remove {name}"
+    "remove": "Remove {name}",
+    "players": "{count} players",
+    "offline": "Offline",
+    "addShort": "Add"
   },
   "view": {
     "breadcrumbAria": "Breadcrumb",

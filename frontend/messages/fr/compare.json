@@ -20,7 +20,10 @@
   },
   "slots": {
     "add": "Ajouter un serveur",
-    "remove": "Retirer {name}"
+    "remove": "Retirer {name}",
+    "players": "{count} joueurs",
+    "offline": "Hors ligne",
+    "addShort": "Ajouter"
   },
   "view": {
     "breadcrumbAria": "Fil d’Ariane",
