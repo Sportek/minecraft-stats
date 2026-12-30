@@ -1,18 +1,23 @@
-import { Link } from "@/i18n/navigation";
-import { buttonVariants } from "@/components/ui/button";
 import { getTranslations } from "next-intl/server";
+
+import { BrokenBlocks } from "@/components/not-found/broken-blocks";
+import { BlockButton } from "@/components/ui/block-button";
+import { Link } from "@/i18n/navigation";
 
 export default async function NotFound() {
   const t = await getTranslations("Common.notFound");
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4 py-24 text-center">
-      <h1 className="text-4xl font-bold">404</h1>
-      <h2 className="text-xl font-semibold">{t("title")}</h2>
-      <p className="text-muted-foreground max-w-md">{t("description")}</p>
-      <Link href="/" className={buttonVariants({ variant: "default" })}>
-        {t("backHome")}
-      </Link>
-    </div>
+    <main className="flex w-full flex-1 flex-col justify-center py-16 text-center">
+      <BrokenBlocks title={t("title")} description={t("description")} allBroken={t("allBroken")} />
+      <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
+        <BlockButton asChild>
+          <Link href="/">{t("backHome")}</Link>
+        </BlockButton>
+        <BlockButton asChild variant="stone">
+          <Link href="/rankings/players">{t("seeServers")}</Link>
+        </BlockButton>
+      </div>
+    </main>
   );
 }

@@ -148,6 +148,13 @@
     --text: #10141c;
   }
 
+  .block-btn-discord {
+    --face: #5865f2;
+    --highlight: #98a1ff;
+    --shade: #343da8;
+    --text: #fff;
+  }
+
   @media (hover: hover) {
     .block-btn:hover {
       --press: -3px;

@@ -14,6 +14,7 @@ const blockButtonVariants = cva("block-btn", {
       green: "block-btn-green",
       red: "block-btn-red",
       stone: "block-btn-stone",
+      discord: "block-btn-discord",
     },
     size: {
       sm: "block-btn-sm",
