@@ -107,6 +107,7 @@ const AdminAdvertisementsPage = () => {
     const slots: string[] = [];
     if (ad.showOnHome) slots.push(t("ads.placements.home"));
     if (ad.showOnServer) slots.push(t("ads.placements.servers"));
+    if (ad.showOnRankings) slots.push(t("ads.placements.rankings"));
     return slots.length > 0 ? slots.join(" + ") : t("ads.placements.none");
   };
 

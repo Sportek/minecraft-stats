@@ -31,7 +31,7 @@ const Header = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActivePath(pathname, link.href, link.prefix) ? "page" : undefined}
+                aria-current={isActivePath(pathname, link.href, link.prefixes) ? "page" : undefined}
                 className={cn(textLinkClass, focusClass)}
               >
                 {t(`nav.${link.key}`)}

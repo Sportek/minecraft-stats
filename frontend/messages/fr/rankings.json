@@ -3,9 +3,8 @@
   "aboutTitle": "Comment est calculé ce classement ?",
   "sections": {
     "players": {
-      "nav": "Top joueurs",
+      "nav": "Joueurs",
       "title": "Meilleurs serveurs Minecraft, classés par joueurs en ligne",
-      "description": "Les meilleurs serveurs Minecraft en ce moment, classés par joueurs connectés. Le top serveurs de référence, en temps réel.",
       "empty": "Aucune donnée de joueurs disponible pour l'instant.",
       "metaTitle": "Meilleurs serveurs Minecraft : top 25 en direct",
       "metaDescription": "Les meilleurs serveurs Minecraft du moment : top 25 classé par joueurs en ligne, mis à jour toutes les 10 minutes, compteurs gonflés rétrogradés.",
@@ -15,7 +14,6 @@
     "trending": {
       "nav": "Tendances",
       "title": "Serveurs Minecraft en tendance",
-      "description": "Les serveurs qui montent le plus vite, classés par croissance du nombre de joueurs sur la dernière semaine.",
       "empty": "Pas encore assez de données de croissance pour établir ce classement.",
       "metaTitle": "Serveurs Minecraft en tendance cette semaine",
       "metaDescription": "Les serveurs Minecraft qui grandissent le plus vite cette semaine, classés par croissance de joueurs. Repérez le prochain meilleur serveur avant tout le monde.",
@@ -25,7 +23,6 @@
     "peak": {
       "nav": "Records",
       "title": "Plus gros serveurs Minecraft : records de fréquentation",
-      "description": "Les plus gros pics de joueurs jamais enregistrés sur un serveur Minecraft. Les plus gros serveurs de l'histoire du jeu, par affluence.",
       "empty": "Aucun record de fréquentation disponible pour l'instant.",
       "metaTitle": "Plus gros serveurs Minecraft : les records",
       "metaDescription": "Les plus gros serveurs Minecraft de tous les temps, classés par leur record de joueurs connectés. Des records mesurés à partir de données réelles.",
@@ -35,7 +32,6 @@
     "newest": {
       "nav": "Nouveaux",
       "title": "Nouveaux serveurs Minecraft",
-      "description": "Les derniers serveurs ajoutés à Minecraft Stats. À découvrir avant tout le monde.",
       "empty": "Aucun serveur récent à afficher pour l'instant.",
       "metaTitle": "Nouveaux serveurs Minecraft : derniers ajouts",
       "metaDescription": "Découvrez les nouveaux serveurs Minecraft, tout juste ajoutés à Minecraft Stats. Suivez leur croissance de joueurs dès le premier jour.",
@@ -45,7 +41,6 @@
     "votes": {
       "nav": "Votes",
       "title": "Top serveurs Minecraft par votes ce mois-ci",
-      "description": "Les serveurs les plus soutenus par la communauté ce mois-ci. Chaque joueur peut voter toutes les 90 minutes — le classement repart à zéro chaque mois.",
       "empty": "Aucun vote pour l'instant ce mois-ci. Soyez le premier à soutenir votre serveur !",
       "metaTitle": "Top serveurs Minecraft les plus votés du mois",
       "metaDescription": "Les serveurs Minecraft les plus votés ce mois-ci par la communauté. Votez pour votre serveur préféré, sans compte, avec votre pseudo Minecraft.",
@@ -53,11 +48,62 @@
       "about": "Les serveurs sont classés selon le nombre de votes reçus depuis le 1er du mois en cours, et le classement repart à zéro au début de chaque mois. Chacun peut voter toutes les 90 minutes avec son pseudo Minecraft, sans créer de compte."
     }
   },
-  "metrics": {
-    "playersOnline": "en ligne",
-    "weeklyGrowth": "cette semaine",
-    "allTimePeak": "pic all-time",
-    "added": "ajouté le",
-    "votesThisMonth": "votes ce mois-ci"
-  }
+  "breadcrumb": {
+    "home": "Accueil",
+    "servers": "Serveurs"
+  },
+  "filters": {
+    "search": "Nom ou adresse d'un serveur",
+    "more": "Filtres",
+    "edition": "Édition",
+    "allEditions": "Toutes",
+    "language": "Langue",
+    "languageCount": "{count} langues",
+    "categories": "Catégories",
+    "count": "{count, plural, one {# serveur} other {# serveurs}}",
+    "remove": "Retirer le filtre {name}",
+    "clear": "Tout effacer"
+  },
+  "empty": {
+    "title": "Aucun serveur trouvé",
+    "clear": "Effacer les filtres",
+    "addServer": "Ajouter un serveur"
+  },
+  "error": "Impossible de charger la liste.",
+  "retry": "Réessayer",
+  "row": {
+    "offline": "Hors ligne",
+    "stable": "stable",
+    "overMonth": "Sur un mois",
+    "chart": "Joueurs des dernières 24 heures",
+    "copy": "Copier l'adresse {address}",
+    "copied": "Adresse copiée",
+    "votes": "{count, plural, one {vote} other {votes}}",
+    "players": "{count, plural, one {# joueur} other {# joueurs}}",
+    "thisWeek": "cette semaine",
+    "votesThisMonth": "{count, plural, one {vote ce mois-ci} other {votes ce mois-ci}}",
+    "added": "ajout"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page}",
+    "position": "Page {page} sur {lastPage}"
+  },
+  "categories": {
+    "survival": "Survie",
+    "pvpfaction": "PvP et factions",
+    "minigames": "Mini-jeux",
+    "skyblock": "Skyblock",
+    "roleplay": "Jeu de rôle",
+    "mmorpg": "MMORPG",
+    "creative": "Créatif",
+    "boxed": "Boxed",
+    "oneblock": "OneBlock",
+    "prison": "Prison",
+    "genstycoon": "Tycoon",
+    "other": "Autres"
+  },
+  "subtitle": "Mis à jour toutes les 10 minutes."
 }

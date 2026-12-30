@@ -340,8 +340,8 @@ export default class ServersController {
     const { request } = ctx
     const page = Math.max(1, Number.parseInt(request.input('page', 1), 10) || 1)
     const limit = Math.min(100, Math.max(1, Number.parseInt(request.input('limit', 10), 10) || 10))
-    const categoryIds = request.input('categoryIds')
-    const languageIds = request.input('languageIds')
+    const categoryIds = ServersController.toTokens(request.input('categoryIds')).join(',')
+    const languageIds = ServersController.toTokens(request.input('languageIds')).join(',')
     const search = request.input('search', '')
     const version = String(request.input('version', '')).slice(0, 32)
     const idsParam = request.input('ids')

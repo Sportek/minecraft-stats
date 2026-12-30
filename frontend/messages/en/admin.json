@@ -32,6 +32,7 @@
     "placements": {
       "home": "Home",
       "servers": "Servers",
+      "rankings": "Rankings",
       "none": "None"
     },
     "viewsClicks": "{views} views / {clicks} clicks",
@@ -84,6 +85,7 @@
     "placements": "Placements",
     "homePage": "Home page",
     "serverPages": "Server pages",
+    "rankingPages": "Rankings",
     "categoryTargeting": "Category targeting (server pages)",
     "categoryTargetingHelp": "No category selected = the advertisement is shown on all server pages.",
     "weight": "Weight (rotation)",

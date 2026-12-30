@@ -19,8 +19,8 @@ export const focusClass = "focus-visible:outline-solid focus-visible:outline-3 f
 const menuItemClass =
   "flex min-h-12 w-full items-center gap-3 px-3.5 py-2 text-left text-base font-semibold tracking-[-0.01em] text-ink hover:bg-panel aria-[current=page]:bg-panel focus-visible:-outline-offset-3";
 
-export const isActivePath = (pathname: string, href: string, prefix?: string) =>
-  pathname === href || (prefix !== undefined && pathname.startsWith(prefix));
+export const isActivePath = (pathname: string, href: string, prefixes: string[] = []) =>
+  pathname === href || prefixes.some((prefix) => pathname.startsWith(prefix));
 
 export const MenuIcon = ({ name, className }: Readonly<{ name: string; className?: string }>) => (
   <Image src={`/images/icons/${name}.webp`} alt="" width={28} height={28} className={cn("size-7 shrink-0", className)} />
@@ -76,7 +76,7 @@ export const AccountLinks = ({ linkPages, className }: Readonly<{ linkPages: boo
       href={link.href}
       icon={link.icon}
       label={t(link.key)}
-      active={isActivePath(pathname, link.href, link.href)}
+      active={isActivePath(pathname, link.href, [link.href])}
       className={className}
     />
   ));

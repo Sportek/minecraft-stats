@@ -32,6 +32,7 @@
     "placements": {
       "home": "Inicio",
       "servers": "Servidores",
+      "rankings": "Clasificaciones",
       "none": "Ninguno"
     },
     "viewsClicks": "{views} visualizaciones / {clicks} clics",
@@ -84,6 +85,7 @@
     "placements": "Ubicaciones",
     "homePage": "Página de inicio",
     "serverPages": "Páginas de servidor",
+    "rankingPages": "Clasificaciones",
     "categoryTargeting": "Segmentación por categoría (páginas de servidor)",
     "categoryTargetingHelp": "Ninguna categoría seleccionada = el anuncio se muestra en todas las páginas de servidor.",
     "weight": "Peso (rotación)",

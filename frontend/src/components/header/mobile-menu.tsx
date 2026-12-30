@@ -73,7 +73,7 @@ export const MobileMenu = ({ links, user, linkPages, onSignOut }: Readonly<Mobil
                 href={link.href}
                 icon={link.icon}
                 label={t(`nav.${link.key}`)}
-                active={isActivePath(pathname, link.href, link.prefix)}
+                active={isActivePath(pathname, link.href, link.prefixes)}
                 className={sheetLinkClass}
               />
             ))}
