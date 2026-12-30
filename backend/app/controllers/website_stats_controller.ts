@@ -42,9 +42,9 @@ export default class WebsiteStatsController {
             .join('servers', 'servers.id', 'server_categories.server_id')
             .whereNull('servers.hidden_at')
             .where('servers.moderation_status', 'approved')
-            .select('category_id')
+            .select('server_categories.category_id')
             .count('* as total')
-            .groupBy('category_id'),
+            .groupBy('server_categories.category_id'),
           linkPagesEnabled() ? LinkDirectoryService.mostViewed(7) : null,
         ])
 
