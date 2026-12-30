@@ -1,9 +1,9 @@
 import LinkPage from '#models/link_page'
 import Server from '#models/server'
+import CacheService from '#services/cache_service'
 import User from '#models/user'
 import testUtils from '@adonisjs/core/services/test_utils'
 import db from '@adonisjs/lucid/services/db'
-import redis from '@adonisjs/redis/services/main'
 import { test } from '@japa/runner'
 import { DateTime } from 'luxon'
 import { randomUUID } from 'node:crypto'
@@ -42,12 +42,12 @@ async function createPage({ views = 0, daysAgo = 0, listed = true } = {}) {
 test.group('Website stats', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
   group.each.setup(async () => {
-    await redis.del('website-stats')
+    await CacheService.invalidate('website-stats')
   })
 
   test('totals the votes of every listed server', async ({ client, assert }) => {
     const before = await client.get('/api/v1/website-stats')
-    await redis.del('website-stats')
+    await CacheService.invalidate('website-stats')
     await Server.create({
       name: `Votes ${uid()}`,
       address: `${uid()}.example.com`,
