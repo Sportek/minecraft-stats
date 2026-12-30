@@ -13,10 +13,9 @@ import { apiFetch } from './client'
 
 // Public endpoints
 
-export const getPosts = (page: number = 1, limit: number = 10, locale: PostLocale = 'en') =>
-  apiFetch<PostsListResponse>(`/posts?page=${page}&limit=${limit}&locale=${locale}`, {
-    cache: 'no-store',
-  })
+/** Pass `next` from a static page: a `no-store` request would make it dynamic. */
+export const getPosts = (page: number = 1, limit: number = 10, locale: PostLocale = 'en', next?: { revalidate: number }) =>
+  apiFetch<PostsListResponse>(`/posts?page=${page}&limit=${limit}&locale=${locale}`, next ? { next } : { cache: 'no-store' })
 
 export const resolvePlaceholders = (placeholders: string[]) =>
   apiFetch<Record<string, string>>('/posts/placeholders/resolve', {

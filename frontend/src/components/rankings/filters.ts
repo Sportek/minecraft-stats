@@ -44,8 +44,12 @@ export function toPageQuery({ search, edition, categoryIds, languageIds, page }:
   return params.toString();
 }
 
-export function toApiQuery(sort: RankingSort, { search, edition, categoryIds, languageIds, page }: Filters): string {
-  const params = new URLSearchParams({ sort, page: String(page), limit: String(RANKING_LIMIT) });
+export function toApiQuery(
+  sort: RankingSort,
+  { search, edition, categoryIds, languageIds, page }: Filters,
+  limit = RANKING_LIMIT
+): string {
+  const params = new URLSearchParams({ sort, page: String(page), limit: String(limit) });
   if (search.trim()) params.set("search", search.trim());
   if (edition) params.set("type", edition);
   if (categoryIds.length > 0) params.set("categoryIds", categoryIds.join(","));

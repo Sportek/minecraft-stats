@@ -141,18 +141,25 @@
     --text: #fff;
   }
 
+  .block-btn-white {
+    --face: #fff;
+    --highlight: #fff;
+    --shade: #b3e0ff;
+    --text: var(--navy);
+  }
+
+  .block-btn-discord {
+    --face: #5865f2;
+    --highlight: #98a1ff;
+    --shade: #343da8;
+    --text: #fff;
+  }
+
   .block-btn-stone {
     --face: #c6cbd3;
     --highlight: #f1f3f6;
     --shade: #868d99;
     --text: #10141c;
-  }
-
-  .block-btn-discord {
-    --face: var(--discord);
-    --highlight: var(--discord-highlight);
-    --shade: var(--discord-shade);
-    --text: var(--block-on-color);
   }
 
   @media (hover: hover) {

@@ -132,10 +132,10 @@ export function PeriodToolbar({ period, from, to, earliest, now, allowance, onCh
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger className={triggerClass}>{title}</Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(3_14_34/0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(0_0_0/0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
             <Dialog.Content
               aria-describedby={undefined}
-              className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-3rem)] space-y-3 overflow-y-auto overscroll-contain rounded-t-[14px] bg-page p-3.5 shadow-[0_-14px_40px_rgb(3_14_34/0.35)] data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none"
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-3rem)] space-y-3 overflow-y-auto overscroll-contain rounded-t-[14px] bg-page p-3.5 shadow-[0_-14px_40px_rgb(0_0_0/0.35)] data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none"
             >
               <Dialog.Title className="sr-only">{t("period.ariaLabel")}</Dialog.Title>
               <div aria-hidden="true" className="mx-auto h-[5px] w-11 rounded-full bg-line" />

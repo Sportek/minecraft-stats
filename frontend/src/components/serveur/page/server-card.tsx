@@ -5,7 +5,7 @@ import { CopyAddress } from "@/components/rankings/copy-address";
 import { EDITION_LABELS } from "@/components/rankings/filters";
 import { versionRange } from "@/components/rankings/server-row";
 import { Growth } from "@/components/rankings/values";
-import { useFavoriteToggle } from "@/components/serveur/card/use-favorite-toggle";
+import { FavoriteHeart } from "@/components/serveur/favorite-heart";
 import ServerImage from "@/components/serveur/card/server-image";
 import ServerLanguages from "@/components/serveur/card/server-languages";
 import VoteButton from "@/components/serveur/vote-button";
@@ -40,7 +40,7 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
     <section
       className={cn(
         panelClass,
-        "flex flex-col gap-4 bg-linear-to-r from-sky-200/70 to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:from-sky-950/60"
+        "flex flex-col gap-4 bg-linear-to-r from-sky to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
       )}
     >
       <div className="min-w-0 space-y-3">
@@ -134,17 +134,5 @@ function VerifiedTick() {
         {t("verifiedBadge")}
       </PopoverContent>
     </Popover>
-  );
-}
-
-function FavoriteHeart({ serverId }: Readonly<{ serverId: number }>) {
-  const t = useTranslations("Servers.card.favorite");
-  const { active, toggle } = useFavoriteToggle(serverId);
-  const label = active ? t("remove") : t("add");
-
-  return (
-    <button type="button" onClick={toggle} aria-label={label} title={label} aria-pressed={active} className="shrink-0 cursor-pointer p-1 transition-transform hover:scale-110">
-      <Image src={`/images/icons/heart${active ? "" : "-empty"}.webp`} alt="" width={20} height={20} className="[image-rendering:pixelated]" />
-    </button>
   );
 }

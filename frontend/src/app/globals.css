@@ -191,6 +191,13 @@
     --data: #0086e0;
     --gold: #f2ae00;
     --navy: #03205c;
+    --footer: #03205c;
+    --stone: #c6cbd3;
+    --stone-ink: #10141c;
+    --gold-face: #ffc52b;
+    --gold-ink: #3b2300;
+    --green-face: #2f8f2c;
+    --discord: #4752c4;
 
     --chart-2: #d98a00;
     --chart-3: #b0379b;
@@ -203,14 +210,11 @@
     --block-blue-shade: #005c99;
     --block-focus: #0099ff;
 
-    --block-green: #2f8f2c;
+    --block-green: var(--green-face);
     --block-green-highlight: #7cd05f;
     --block-green-shade: #1c5c1d;
     --block-on-color: #fff;
 
-    --discord: #5865f2;
-    --discord-highlight: #98a1ff;
-    --discord-shade: #343da8;
     --discord-chat: #313338;
     --discord-avatar: #41434a;
     --discord-text: #dbdee1;
@@ -268,6 +272,7 @@
     --chart-4: #14a085;
     --chart-5: #8b6cf0;
     --chart-grid: #1f2026;
+    --footer: #071227;
   }
 
   /* Images leaving the site (link previews, Discord cards). The brand colours come from
@@ -308,6 +313,8 @@
   }
 
   [data-env="staging"] {
+    --navy: #3b2300;
+    --footer: #3b2300;
     --accent: 36 100% 30%;
     --ring: 36 100% 30%;
     --canvas: 36 60% 96%;
@@ -328,6 +335,7 @@
   }
 
   .dark[data-env="staging"] {
+    --footer: #1c1102;
     --accent: 36 100% 55%;
     --ring: 36 100% 55%;
     --canvas: 240 12% 4%;

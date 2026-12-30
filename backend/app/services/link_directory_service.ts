@@ -39,7 +39,22 @@ export default class LinkDirectoryService {
       .whereRaw(`${views} > 0`, [since])
       .orderByRaw(`${views} desc, link_pages.id`, [since])
       .first()
-    return page ? this.serialize(page) : null
+    if (!page) return null
+    const links = page.blocks
+      .flatMap((block) => block.items)
+      .slice(0, 3)
+      .map(({ id, label, url, platform }) => ({
+        id,
+        label,
+        url,
+        platform: platform && {
+          id: platform.id,
+          name: platform.name,
+          iconUrl: platform.iconUrl,
+          color: platform.color,
+        },
+      }))
+    return { ...this.serialize(page), links }
   }
 
   private static withProfile(query: ReturnType<typeof LinkDirectoryService.indexable>) {
@@ -49,7 +64,10 @@ export default class LinkDirectoryService {
         blocks
           .whereNull('archived_at')
           .where('visible', true)
-          .preload('items', (items) => items.whereNull('archived_at').preload('platform'))
+          .orderBy('position')
+          .preload('items', (items) =>
+            items.whereNull('archived_at').orderBy('position').preload('platform')
+          )
       )
   }
 

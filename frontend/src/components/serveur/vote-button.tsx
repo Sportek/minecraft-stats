@@ -48,10 +48,10 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteBut
           )}
         </BlockButton>
       ) : (
-        <div className="relative overflow-hidden rounded-md border-2 border-navy bg-[#c6cbd3] px-3 py-3 text-center font-bold text-[#10141c]">
+        <div className="relative overflow-hidden rounded-md border-2 border-navy bg-(--stone) px-3 py-3 text-center font-bold text-(--stone-ink)">
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 bg-[#ffc52b] transition-[width] duration-700"
+            className="absolute inset-y-0 left-0 bg-(--gold-face) transition-[width] duration-700"
             style={{ width: `max(10px, ${vote.cooldownProgress * 100}%)` }}
           />
           <span className="relative">

@@ -1,6 +1,6 @@
 "use client";
 import { fetcher, getBaseUrl, HttpError } from "@/app/_cheatcode";
-import { ServerData } from "@/app/[locale]/(pages)/(index)/page";
+import type { ServerData } from "@/types/server";
 import AdSlot from "@/components/ads/ad-slot";
 import { ServerStructuredData } from "@/components/seo/structured-data";
 import ClaimServerBanner from "@/components/serveur/claim-server-banner";

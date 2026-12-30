@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/domain-server";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
-import { getWebsiteStats } from "@/http/website-stats";
+import { getWebsiteStats } from "@/http/server";
 import { cn } from "@/lib/utils";
 import { ogImage } from "@/lib/og/image";
 
@@ -63,7 +63,7 @@ const PixelIcon = ({ name, className }: { name: string; className?: string }) =>
 
 const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
   setRequestLocale((await params).locale);
-  const [t, format, stats] = await Promise.all([getTranslations("StaticPages.about"), getFormatter(), getWebsiteStats()]);
+  const [t, format, stats] = await Promise.all([getTranslations("StaticPages.about"), getFormatter(), getWebsiteStats().catch(() => null)]);
 
   return (
     <main className="w-full flex-1 py-8 md:py-10">
