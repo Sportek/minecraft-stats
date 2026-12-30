@@ -1,7 +1,8 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { cn } from "@/lib/utils";
@@ -60,17 +61,17 @@ const ChangeUsernameForm: FC<ChangeUsernameFormProps> = ({ className, ...props }
             name="username"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("settings.username")}</FormLabel>
+                <FormLabel className="sr-only">{t("settings.username")}</FormLabel>
                 <FormControl>
-                  <Input autoComplete="username" placeholder={user?.username ?? ""} {...field} />
+                  <Input className={inputClass} autoComplete="username" placeholder={user?.username ?? ""} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <Button variant="accent" className="w-full" type="submit" disabled={isSubmitting}>
+          <BlockButton type="submit" size="sm" disabled={isSubmitting}>
             {isSubmitting ? t("settings.usernameSubmitting") : t("settings.usernameSubmit")}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
     </div>

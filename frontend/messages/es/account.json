@@ -1,7 +1,7 @@
 {
   "nav": {
     "dashboard": "Panel de control",
-    "profile": "Perfil",
+    "profile": "Ajustes",
     "myServers": "Mis servidores",
     "addServer": "Añadir servidor",
     "apiTokens": "Tokens de API",
@@ -41,9 +41,6 @@
     "uploadFailed": "Error al subir",
     "cropTitle": "Recorta tu foto de perfil"
   },
-  "dangerZone": {
-    "heading": "Zona de peligro"
-  },
   "apiTokens": {
     "loadError": "No se pudieron cargar los tokens",
     "createError": "No se pudo crear el token",
@@ -55,12 +52,17 @@
     "nameLabel": "Nombre",
     "namePlaceholder": "Bot de blog SEO",
     "expiryLabel": "Caduca (días)",
-    "creating": "Creando…",
     "create": "Crear token",
     "copyWarning": "Copia este token ahora — no se volverá a mostrar.",
     "yourTokens": "Tus tokens",
     "empty": "Todavía no tienes ningún token de API.",
-    "meta": "Creado {created} · Último uso {lastUsed} · Caduca {expires}"
+    "meta": "Creado {created} · Último uso {lastUsed} · Caduca {expires}",
+    "newToken": "Nuevo token",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "revoke": "Revocar",
+    "holdToRevoke": "Mantener para revocar",
+    "neverUsed": "nunca"
   },
   "myServers": {
     "removedTitle": "Servidor eliminado",
@@ -97,54 +99,38 @@
   },
   "signInMethods": {
     "title": "Métodos de inicio de sesión",
-    "subtitle": "Vincula Google o Discord para iniciar sesión con un clic.",
     "linkedSince": "Conectado desde el {date}",
     "notLinked": "No conectado",
     "link": "Conectar",
     "unlink": "Desconectar",
-    "unlinking": "Desconectando…",
     "unlinkConfirm": "¿Desconectar {provider}? Ya no podrás iniciar sesión con él.",
     "unlinkedTitle": "Método de inicio de sesión eliminado",
     "unlinkedDescription": "{provider} ha sido desconectado de tu cuenta.",
-    "lastMethodHint": "No puedes eliminar tu único método de inicio de sesión."
+    "lastMethodHint": "No puedes eliminar tu único método de inicio de sesión.",
+    "holdToUnlink": "Mantener para desvincular"
   },
   "settings": {
-    "roles": {
-      "user": "Miembro",
-      "writer": "Redactor",
-      "admin": "Administrador"
-    },
     "logoutAllConfirm": "¿Cerrar sesión en todos los dispositivos? Esto revoca todas las sesiones activas, incluida esta.",
     "sessionsRevokedTitle": "Se han revocado todas las sesiones",
     "sessionsRevokedDescription": "Se ha cerrado tu sesión en todos los dispositivos.",
-    "memberSince": "{email} · Miembro desde {date}",
-    "yourInformation": "Tu información",
-    "readOnly": "Solo lectura",
     "username": "Nombre de usuario",
-    "email": "Correo electrónico",
-    "role": "Rol",
-    "registeredAt": "Registrado el",
-    "manageUsername": "Gestionar nombre de usuario",
-    "manageUsernameSubtitle": "Cambia cómo aparece tu nombre en Minecraft Stats.",
-    "usernameSubmit": "Actualizar nombre de usuario",
+    "email": "Correo",
+    "usernameSubmit": "Guardar",
     "usernameSubmitting": "Actualizando…",
     "usernameSuccessTitle": "Nombre de usuario actualizado",
     "usernameSuccessDescription": "Tu nombre de usuario se ha cambiado correctamente.",
     "usernameErrorTitle": "Error al actualizar el nombre de usuario",
-    "preferredLanguage": "Idioma de las comunicaciones",
-    "preferredLanguageSubtitle": "El idioma de los correos que te enviamos: verificación, contraseña, moderación de tus servidores…",
+    "preferredLanguage": "Idioma de los correos",
     "preferredLanguagePlaceholder": "Aún no elegido",
     "preferredLanguageEmailNote": "Los correos aún no están disponibles en español: los recibirás en inglés.",
     "localeSuccessTitle": "Idioma guardado",
     "localeErrorTitle": "No se pudo guardar el idioma",
     "usernameUnchanged": "Ese ya es tu nombre de usuario.",
-    "managePassword": "Gestionar contraseña",
-    "managePasswordSubtitle": "Elige una contraseña segura que no uses en ningún otro sitio.",
-    "setPassword": "Definir una contraseña",
-    "setPasswordSubtitle": "Añade una contraseña para iniciar sesión también con tu correo.",
-    "dangerTitle": "Cerrar sesión en todos los dispositivos",
-    "dangerDescription": "Cierra sesión en todas las sesiones activas, incluida esta. Usa esta opción si sospechas que tu cuenta ha sido comprometida.",
-    "loggingOut": "Cerrando sesión…",
-    "logoutEverywhere": "Cerrar sesión en todas partes"
+    "title": "Ajustes",
+    "photo": "Foto",
+    "password": "Contraseña",
+    "devices": "Dispositivos",
+    "devicesNote": "Cierra todas las sesiones, incluida esta.",
+    "holdToLogoutAll": "Mantener para cerrar todas"
   }
 }
