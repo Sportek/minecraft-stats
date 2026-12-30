@@ -18,12 +18,24 @@ interface ChoicesProps<T> {
   children: (option: T) => ReactNode;
 }
 
+/** Widens the last cells so the two or four column grid leaves no hole. */
+function fillLastRow(index: number, count: number) {
+  const isLast = index === count - 1;
+  const rest = count % 4;
+  return cn(
+    isLast && count % 2 === 1 && "col-span-2",
+    isLast && rest === 1 && "sm:col-span-4",
+    isLast && rest === 3 && "sm:col-span-2",
+    rest === 2 && index >= count - 2 && "sm:col-span-2"
+  );
+}
+
 function Choices<T>({ legend, options, selected, onChange, valueOf, children }: Readonly<ChoicesProps<T>>) {
   return (
     <fieldset>
       <legend className="sr-only">{legend}</legend>
       <div className="grid grid-cols-2 gap-1 rounded-[7px] bg-navy p-1 sm:grid-cols-4">
-        {options.map((option) => {
+        {options.map((option, index) => {
           const value = valueOf(option);
           const isSelected = selected.includes(value);
           return (
@@ -34,6 +46,7 @@ function Choices<T>({ legend, options, selected, onChange, valueOf, children }: 
               onClick={() => onChange(isSelected ? selected.filter((other) => other !== value) : [...selected, value])}
               className={cn(
                 slotClass,
+                fillLastRow(index, options.length),
                 "flex min-w-0 cursor-pointer items-center gap-2 rounded-[3px] px-2 py-3 text-left text-sm font-bold aria-pressed:outline-4 aria-pressed:-outline-offset-4 aria-pressed:outline-gold aria-pressed:outline-solid"
               )}
             >

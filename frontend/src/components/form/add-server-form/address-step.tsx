@@ -10,7 +10,7 @@ import { DEFAULT_PORTS, ServerType } from "@/types/server";
 import { useFormatter, useTranslations } from "next-intl";
 import { FormEvent, ReactNode, useState } from "react";
 import { EDITION_LABELS } from "@/components/rankings/filters";
-import { inputClass, labelClass } from "./field";
+import { inputClass, labelClass } from "@/lib/form-classes";
 
 const boxClass = "space-y-3 rounded-md border border-line bg-panel p-4";
 
@@ -167,7 +167,7 @@ function Tracked({ server }: Readonly<{ server: Extract<ServerPreview, { status:
       {server ? (
         <>
           <Found image={<ServerImage imageUrl={server.imageUrl} name={server.name} className="size-10 rounded-md" />} title={server.name} detail={server.address} players={server.lastPlayerCount} />
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 max-sm:flex-col">
             <BlockButton asChild variant="stone" size="sm">
               <Link href={serverPath(server.id, server.name)}>{t("view")}</Link>
             </BlockButton>

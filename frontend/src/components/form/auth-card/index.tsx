@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 
 interface AuthCardProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children: ReactNode;
 }
 
@@ -15,7 +15,7 @@ const AuthCard = ({ title, subtitle, children }: AuthCardProps) => {
       <div className="mb-5 flex flex-col items-center text-center">
         <Image src={BRAND_LOGO} alt="" width={64} height={64} priority />
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{title}</h1>
-        <p className="text-sm text-ink-muted">{subtitle}</p>
+        {subtitle && <p className="text-sm text-ink-muted">{subtitle}</p>}
       </div>
 
       <div className="rounded-lg border border-line bg-tile p-5 sm:p-6">{children}</div>

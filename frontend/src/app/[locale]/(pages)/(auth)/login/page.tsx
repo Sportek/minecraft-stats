@@ -11,7 +11,6 @@ const LoginPage: FC = () => {
   return (
     <AuthCard
       title={t("login.title")}
-      subtitle={t("login.subtitle")}
     >
       <LoginForm />
 

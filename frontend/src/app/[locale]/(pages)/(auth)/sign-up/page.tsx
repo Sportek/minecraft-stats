@@ -11,7 +11,6 @@ const SignUpPage: FC = () => {
   return (
     <AuthCard
       title={t("signUp.title")}
-      subtitle={t("signUp.subtitle")}
     >
       <SignUpForm />
 

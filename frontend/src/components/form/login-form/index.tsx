@@ -4,6 +4,7 @@ import OAuthButtons from "@/components/form/auth-card/oauth-buttons";
 import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/use-toast";
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
@@ -82,7 +83,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.email")}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
+                  <Input className={inputClass} type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -95,7 +96,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.password")}</FormLabel>
                 <FormControl>
-                  <Input type="password" autoComplete="current-password" placeholder="••••••••" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="current-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

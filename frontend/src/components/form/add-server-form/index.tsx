@@ -14,7 +14,7 @@ import { ReactNode, useRef, useState } from "react";
 import useSWRImmutable from "swr/immutable";
 import { AddressStep, Target } from "./address-step";
 import { CategoryChoices, LanguageChoices } from "./choice-steps";
-import { inputClass, labelClass } from "./field";
+import { inputClass, labelClass } from "@/lib/form-classes";
 import { ProgressBar } from "./progress-bar";
 import { Sent } from "./sent";
 
