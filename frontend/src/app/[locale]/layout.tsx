@@ -2,6 +2,7 @@ import { routing } from "@/i18n/routing";
 import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -61,15 +62,7 @@ export const generateMetadata = async ({
       siteName: "Minecraft Stats",
       title: t("meta.ogTitle"),
       description: t("meta.ogDescription"),
-      images: [
-        {
-          url: "/images/minecraft-stats/og-image.webp",
-          width: 1200,
-          height: 630,
-          alt: "Minecraft Stats - Server Performance Tracking & Analytics",
-          type: "image/webp",
-        },
-      ],
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       locale: og.locale,
       alternateLocale: og.alternateLocale,
     },
@@ -77,7 +70,7 @@ export const generateMetadata = async ({
       card: "summary_large_image",
       title: t("meta.twitterTitle"),
       description: t("meta.twitterDescription"),
-      images: ["/images/minecraft-stats/og-image.webp"],
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       creator: "@MinecraftStats",
     },
     robots: {

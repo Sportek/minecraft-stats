@@ -1,17 +1,13 @@
 import type Server from '#models/server'
 import type User from '#models/user'
-import { BaseMail } from '@adonisjs/mail'
-import i18nManager from '@adonisjs/i18n/services/main'
+import { displayAddress, serverIconUrl } from '#utils/server_presentation'
+import CardMail from './card_mail.js'
 
 export type ClaimDecision = 'approved' | 'rejected'
 
-const DEFAULT_PORT = 25565
-
-export default class OwnershipClaimReviewedNotification extends BaseMail {
-  from = 'no-reply@minecraft-stats.fr'
+export default class OwnershipClaimReviewedNotification extends CardMail {
   subject: string
 
-  private readonly t: ReturnType<typeof i18nManager.locale>
   private readonly key: string
 
   constructor(
@@ -21,37 +17,31 @@ export default class OwnershipClaimReviewedNotification extends BaseMail {
     public note: string | null,
     public locale: string = 'en'
   ) {
-    super()
-    this.t = i18nManager.locale(i18nManager.getSupportedLocaleFor(locale) ?? 'en')
+    super(locale)
     this.key = decision === 'approved' ? 'emails.ownershipApproved' : 'emails.ownershipRejected'
     this.subject = this.t.t(`${this.key}.subject`, { server: server.name })
   }
 
-  private link(path: string) {
-    return `${process.env.WEBSITE_URL}/${this.t.locale}${path}`
-  }
-
   prepare() {
-    const { server } = this
-    const tr = (name: string, data: Record<string, string> = {}) =>
-      this.t.t(`${this.key}.${name}`, data)
+    const approved = this.decision === 'approved'
+    const tr = (name: string) => this.t.t(`${this.key}.${name}`, { username: this.user.username })
 
-    this.message.to(this.user.email)
-    this.message.htmlView('emails/ownership_claim_html', {
+    this.card('emails/ownership_claim_html', this.user.email, {
+      icon: approved ? 'moderation' : 'flag',
       title: tr('title'),
-      greeting: tr('greeting', { username: this.user.username }),
+      greeting: tr('greeting'),
       intro: tr('intro'),
-      serverName: server.name,
-      serverAddress:
-        server.port === DEFAULT_PORT ? server.address : `${server.address}:${server.port}`,
-      noteLabel: this.note ? tr('noteLabel') : null,
+      server: {
+        name: this.server.name,
+        address: displayAddress(this.server),
+        icon: serverIconUrl(this.server),
+      },
       note: this.note,
+      noteLabel: tr('noteLabel'),
       cta: tr('cta'),
-      cta_url: this.link(
-        this.decision === 'approved' ? `/servers/${server.id}/edit` : `/servers/${server.id}`
-      ),
-      footerReason: tr('footerReason'),
-      copyright: this.t.t('emails.verifyEmail.copyright'),
+      button: approved ? 'brand' : 'stone',
+      url: this.localizedLink(`/servers/${this.server.id}${approved ? '/edit' : ''}`),
+      footer: tr('footerReason'),
     })
   }
 }

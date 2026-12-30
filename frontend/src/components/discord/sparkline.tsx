@@ -1,19 +1,17 @@
-const WIDTH = 736;
-const HEIGHT = 150;
+const WIDTH = 780;
 
-export const Sparkline = ({ values }: { values: number[] }) => {
-  const low = Math.min(...values) * 0.9;
-  const range = Math.max(...values) * 1.03 - low || 1;
+export const Sparkline = ({ values, height = 150 }: { values: number[]; height?: number }) => {
+  const high = Math.max(1, ...values) * 1.12;
   const points = values.map((value, index) => {
     const x = (index / (values.length - 1)) * WIDTH;
-    const y = HEIGHT - ((value - low) / range) * HEIGHT;
+    const y = height - (value / high) * height;
     return `${x.toFixed(1)} ${y.toFixed(1)}`;
   });
   const line = `M${points.join(" L")}`;
 
   return (
-    <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="text-accent">
-      <path d={`${line} L${WIDTH} ${HEIGHT} L0 ${HEIGHT}Z`} fill="currentColor" fillOpacity={0.14} />
+    <svg width={WIDTH} height={height} viewBox={`0 0 ${WIDTH} ${height}`} className="text-data">
+      <path d={`${line} L${WIDTH} ${height} L0 ${height}Z`} fill="currentColor" fillOpacity={0.2} />
       <path d={line} fill="none" stroke="currentColor" strokeWidth={3} strokeLinejoin="round" />
     </svg>
   );

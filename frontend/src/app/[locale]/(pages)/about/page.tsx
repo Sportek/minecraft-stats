@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({
   params,
@@ -18,6 +19,7 @@ export const generateMetadata = async ({
     keywords: t("about.meta.keywords"),
     openGraph: {
       title: t("about.meta.ogTitle"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       description: t("about.meta.ogDescription"),
       type: "website",
       url: canonical,

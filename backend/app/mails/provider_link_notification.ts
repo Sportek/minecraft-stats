@@ -1,12 +1,8 @@
 import type User from '#models/user'
-import { BaseMail } from '@adonisjs/mail'
-import i18nManager from '@adonisjs/i18n/services/main'
+import CardMail from './card_mail.js'
 
-export default class ProviderLinkNotification extends BaseMail {
-  from = 'no-reply@minecraft-stats.fr'
+export default class ProviderLinkNotification extends CardMail {
   subject: string
-
-  private readonly t: ReturnType<typeof i18nManager.locale>
 
   constructor(
     public user: User,
@@ -14,8 +10,7 @@ export default class ProviderLinkNotification extends BaseMail {
     public linkToken: string,
     public locale: string = 'en'
   ) {
-    super()
-    this.t = i18nManager.locale(i18nManager.getSupportedLocaleFor(locale) ?? 'en')
+    super(locale)
     this.subject = this.t.t('emails.providerLink.subject', { provider: this.providerName })
   }
 
@@ -23,23 +18,22 @@ export default class ProviderLinkNotification extends BaseMail {
     return this.provider === 'google' ? 'Google' : 'Discord'
   }
 
-  /**
-   * The "prepare" method is called automatically when
-   * the email is sent or queued.
-   */
   prepare() {
-    const provider = this.providerName
-    this.message.to(this.user.email)
-    this.message.htmlView('emails/provider_link_html', {
-      link_url: `${process.env.WEBSITE_URL}/link-provider/${this.linkToken}`,
-      title: this.t.t('emails.providerLink.title', { provider }),
-      greeting: this.t.t('emails.providerLink.greeting', { username: this.user.username }),
-      intro: this.t.t('emails.providerLink.intro', { provider }),
-      cta: this.t.t('emails.providerLink.cta', { provider }),
-      expiry: this.t.t('emails.providerLink.expiry', { provider }),
-      ignore: this.t.t('emails.providerLink.ignore', { provider }),
-      footerReason: this.t.t('emails.providerLink.footerReason', { provider }),
-      copyright: this.t.t('emails.providerLink.copyright', { provider }),
+    const tr = (name: string) =>
+      this.t.t(`emails.providerLink.${name}`, {
+        provider: this.providerName,
+        username: this.user.username,
+      })
+
+    this.card('emails/provider_link_html', this.user.email, {
+      icon: 'key',
+      title: tr('title'),
+      greeting: tr('greeting'),
+      intro: tr('intro'),
+      cta: tr('cta'),
+      url: this.link(`/link-provider/${this.linkToken}`),
+      hint: tr('hint'),
+      footer: tr('footerReason'),
     })
   }
 }
