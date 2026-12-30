@@ -80,7 +80,8 @@
     }
   },
   "server": {
-    "title": "Creadores que destacan este servidor"
+    "title": "Creadores que destacan este servidor",
+    "create": "Crear una página de enlaces"
   },
   "preview": {
     "bio": "Construcciones, supervivencia y conceptos",

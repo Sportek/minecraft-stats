@@ -40,7 +40,7 @@ export default function ClientLayout({
               <FavoriteProvider>
                 <Header linkPages={linkPages} />
                 <Toaster />
-                <div className="flex-1 flex flex-col items-center bg-canvas text-foreground">
+                <div className="flex-1 flex flex-col items-center bg-page text-foreground">
                   <RestrictedWidthLayout className="flex-1 flex flex-col">{children}</RestrictedWidthLayout>
                   <Metrics />
                 </div>

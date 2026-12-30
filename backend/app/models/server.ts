@@ -215,11 +215,13 @@ export default class Server extends BaseModel {
   @afterSave()
   static async purgePublicCache(server: Server) {
     await CacheService.invalidate(CacheService.serverKey(server.id))
+    await CacheService.invalidate(CacheService.ranksKey(server.id))
   }
 
   @afterDelete()
   static async purgeCachesOnDelete(server: Server) {
     await CacheService.invalidate(CacheService.serverKey(server.id))
+    await CacheService.invalidate(CacheService.ranksKey(server.id))
     await CacheService.invalidate(CacheService.SERVERS_LIST_KEY)
   }
 

@@ -80,7 +80,8 @@
     }
   },
   "server": {
-    "title": "Créateurs qui mettent ce serveur de l’avant"
+    "title": "Créateurs qui mettent ce serveur de l’avant",
+    "create": "Créer une page de liens"
   },
   "preview": {
     "bio": "Builds, survie et concepts",

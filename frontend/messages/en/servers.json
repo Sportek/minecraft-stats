@@ -45,14 +45,9 @@
     }
   },
   "detail": {
-    "playersOnline": "Players online",
     "breadcrumbAria": "Breadcrumb",
     "breadcrumb": "Servers",
     "loading": "Loading server data...",
-    "history": {
-      "title": "Player Count History",
-      "subtitle": "Online players over time."
-    },
     "notFound": {
       "title": "Server Not Found",
       "description": "The server you're looking for doesn't exist or has been removed.",
@@ -68,7 +63,10 @@
     "hidden": {
       "title": "Server Not Listed",
       "description": "The owner of this server has chosen not to make it visible on Minecraft Stats."
-    }
+    },
+    "offline": "Offline",
+    "players": "players",
+    "historyTitle": "Player count history"
   },
   "faq": {
     "heading": "Frequently Asked Questions",
@@ -92,6 +90,14 @@
     "statistics": {
       "question": "Can I see player statistics for {name}?",
       "answer": "Yes, this page provides comprehensive statistics for {name} including current player count, maximum players, historical player trends, daily and weekly growth statistics, and server uptime monitoring. Stats are updated every 10 minutes."
+    },
+    "record": {
+      "question": "What is the player record of {name}?",
+      "answer": "The record of {name} is {count} players, reached on {date}."
+    },
+    "busiest": {
+      "question": "When is {name} the busiest?",
+      "answer": "Over the last 30 days, the busiest time is {day} around {hour}, local time, with {count} players on average."
     }
   },
   "edit": {
@@ -189,8 +195,8 @@
       "auto": "Re-checking automatically…"
     },
     "banner": {
-      "title": "This server isn't claimed — is it yours?",
-      "subtitle": "Verify ownership to manage its listing and earn a verified badge."
+      "title": "Is this your server?",
+      "subtitle": "Claim it to manage its page and get the verified check."
     },
     "back": "Back",
     "close": "Close",
@@ -261,5 +267,43 @@
       "invalid_greeting": "this is not a Votifier v2 receiver",
       "http": "HTTP {status} response"
     }
+  },
+  "voteRank": {
+    "rank": "<b>{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}</b> in the vote ranking this month.",
+    "next": "<b>{count, plural, one {# more vote} other {# more votes}}</b> to pass {name}."
+  },
+  "week": {
+    "title": "When to play?",
+    "subtitle": "Average players per hour over 30 days, in local time.",
+    "empty": "Not enough readings yet.",
+    "noReading": "no reading",
+    "players": "{count} players",
+    "vsAverage": "Compared with average",
+    "rank": "Rank in the week",
+    "quiet": "Quiet",
+    "full": "Full",
+    "best": "Best time: {day}, {hour}",
+    "error": "The readings could not be loaded.",
+    "retry": "Try again"
+  },
+  "figures": {
+    "record": "Record",
+    "month": "30-day average",
+    "week": "This week",
+    "since": "Tracked since",
+    "players": "players",
+    "overAWeek": "over a week"
+  },
+  "ranks": {
+    "title": "Rankings",
+    "names": {
+      "players": "Players",
+      "peak": "Records",
+      "votes": "Votes"
+    },
+    "online": "{count} online",
+    "record": "{count} players",
+    "votes": "{count} this month",
+    "all": "See the rankings"
   }
 }

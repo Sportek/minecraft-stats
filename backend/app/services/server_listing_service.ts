@@ -20,6 +20,69 @@ export default class ServerListingService {
    */
   private static readonly BOOST_DEMOTION_SQL = `CASE WHEN servers.boost_status = 'boosting' THEN 1 ELSE 0 END ASC`
 
+  // A count older than 30 minutes (three missed pings) no longer ranks the server.
+  private static readonly LIVE_PLAYERS_SQL = `CASE
+    WHEN last_stats_at > now() - interval '30 minutes'
+      THEN COALESCE(last_player_count, -1)
+    ELSE -1
+   END DESC`
+
+  private static monthStart() {
+    return DateTime.now().startOf('month').toSQL()!
+  }
+
+  /**
+   * Position of one public server in the player, record and monthly vote rankings, in the
+   * same order as `paginate`. A server with no record or no vote has no rank there.
+   */
+  static async ranks(serverId: number) {
+    const { rows } = await db.rawQuery(
+      `
+      WITH listed AS (
+        SELECT servers.id, servers.name, servers.peak_player_count,
+          COALESCE(month.votes, 0) AS votes,
+          row_number() OVER (
+            ORDER BY ${this.BOOST_DEMOTION_SQL}, ${this.LIVE_PLAYERS_SQL}, last_stats_at DESC, servers.id
+          )::int AS players_rank,
+          row_number() OVER (
+            ORDER BY ${this.BOOST_DEMOTION_SQL}, peak_player_count DESC NULLS LAST, servers.id
+          )::int AS peak_rank
+        FROM servers
+        LEFT JOIN (
+          SELECT server_id, count(*)::int AS votes FROM server_votes
+          WHERE created_at >= :monthStart AND invalidated_at IS NULL
+          GROUP BY server_id
+        ) AS month ON month.server_id = servers.id
+        WHERE hidden_at IS NULL AND moderation_status = 'approved'
+      ),
+      voted AS (
+        SELECT *, row_number() OVER (ORDER BY votes DESC, id)::int AS votes_rank FROM listed
+      )
+      SELECT mine.players_rank, mine.peak_rank, mine.peak_player_count, mine.votes, mine.votes_rank,
+        above.name AS above_name, above.votes AS above_votes
+      FROM voted AS mine
+      LEFT JOIN voted AS above ON above.votes_rank = mine.votes_rank - 1
+      WHERE mine.id = :serverId
+      `,
+      { serverId, monthStart: this.monthStart() }
+    )
+    const [row] = rows
+    if (!row) return null
+
+    return {
+      players: row.players_rank,
+      peak: row.peak_player_count === null ? null : row.peak_rank,
+      votes: {
+        count: row.votes,
+        rank: row.votes > 0 ? row.votes_rank : null,
+        next:
+          row.above_name === null
+            ? null
+            : { name: row.above_name, votesToPass: row.above_votes - row.votes + 1 },
+      },
+    }
+  }
+
   /**
    * Construit la requête paginée du classement des serveurs à partir de
    * paramètres déjà parsés par le contrôleur, puis transforme chaque ligne
@@ -93,7 +156,7 @@ export default class ServerListingService {
       // classement (TTL 10 min). La borne du mois est calculée côté Node (luxon),
       // comme VoteService.monthlyCount : un date_trunc PG utiliserait le fuseau de
       // la session DB et pourrait diverger autour du changement de mois.
-      const monthStart = DateTime.now().startOf('month').toSQL()!
+      const monthStart = ServerListingService.monthStart()
       query = query
         .select('servers.*')
         .select(
@@ -111,13 +174,7 @@ export default class ServerListingService {
     } else {
       query = query
         .orderByRaw(ServerListingService.BOOST_DEMOTION_SQL)
-        .orderByRaw(
-          `CASE
-            WHEN last_stats_at > now() - interval '30 minutes'
-              THEN COALESCE(last_player_count, -1)
-            ELSE -1
-           END DESC`
-        )
+        .orderByRaw(ServerListingService.LIVE_PLAYERS_SQL)
         .orderBy('last_stats_at', 'desc')
     }
 

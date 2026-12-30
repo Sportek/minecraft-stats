@@ -1,7 +1,6 @@
 import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { MAX_FAVORITES, useFavorite } from "@/contexts/favorite";
-import { useToast } from "@/components/ui/use-toast";
+import { useFavoriteToggle } from "./use-favorite-toggle";
 import { cn } from "@/lib/utils";
 
 interface FavoriteButtonProps {
@@ -11,27 +10,11 @@ interface FavoriteButtonProps {
 
 const FavoriteButton = ({ serverId, serverName }: FavoriteButtonProps) => {
   const t = useTranslations("Servers");
-  const { isFavorite, toggleFavorite } = useFavorite();
-  const { toast } = useToast();
-  const active = isFavorite(serverId);
-
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    event.preventDefault();
-    const applied = toggleFavorite(serverId);
-    if (!applied) {
-      toast({
-        title: t("card.favorite.limitTitle"),
-        description: t("card.favorite.limitDescription", { max: MAX_FAVORITES }),
-        variant: "error",
-      });
-    }
-  };
-
+  const { active, toggle } = useFavoriteToggle(serverId);
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={toggle}
       aria-label={active ? t("card.favorite.remove") : t("card.favorite.add")}
       aria-pressed={active}
       title={active ? t("card.favorite.remove") : t("card.favorite.add")}
