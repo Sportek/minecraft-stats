@@ -16,6 +16,19 @@
   }
 }
 
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+  --color-panel: var(--panel);
+  --color-sky: var(--sky);
+  --color-data: var(--data);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+}
+
 @theme {
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -48,17 +61,6 @@
   --color-card-foreground: hsl(var(--card-foreground));
 
   --color-canvas: hsl(var(--canvas));
-
-  --color-page: var(--page);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-line: var(--line);
-  --color-tile: var(--tile);
-  --color-panel: var(--panel);
-  --color-sky: var(--sky);
-  --color-data: var(--data);
-  --color-gold: var(--gold);
-  --color-navy: var(--navy);
 
   --color-stats-blue-0: #eff9ff;
   --color-stats-blue-50: #e6f5ff;
@@ -199,6 +201,11 @@
     --data: #0086e0;
     --gold: #f2ae00;
     --navy: #03205c;
+
+    --block-blue: #0086e0;
+    --block-blue-highlight: #66c2ff;
+    --block-blue-shade: #005c99;
+    --block-focus: #0099ff;
   }
 
   .dark {
@@ -246,6 +253,7 @@
     --sky: #071a33;
     --data: #0099ff;
     --gold: #ffc52b;
+    --block-focus: #66c2ff;
   }
 
   [data-env="staging"] {
@@ -256,6 +264,10 @@
     --hero-to: 24 90% 18%;
     --sky: #ffebc7;
     --data: #b36b00;
+    --block-blue: #b36b00;
+    --block-blue-highlight: #ffc266;
+    --block-blue-shade: #7a4900;
+    --block-focus: #ff9900;
   }
 
   .dark[data-env="staging"] {
@@ -264,6 +276,7 @@
     --canvas: 240 12% 4%;
     --sky: #2b1a04;
     --data: #ffad33;
+    --block-focus: #ff9900;
   }
 }
 
@@ -292,16 +305,6 @@
     --color-card: hsl(var(--card));
     --color-card-foreground: hsl(var(--card-foreground));
     --color-canvas: hsl(var(--canvas));
-    --color-page: var(--page);
-    --color-ink: var(--ink);
-    --color-ink-muted: var(--ink-muted);
-    --color-line: var(--line);
-    --color-tile: var(--tile);
-    --color-panel: var(--panel);
-    --color-sky: var(--sky);
-    --color-data: var(--data);
-    --color-gold: var(--gold);
-    --color-navy: var(--navy);
   }
 }
 
