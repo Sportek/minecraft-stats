@@ -33,6 +33,10 @@ export default class CacheService {
     return `server:${serverId}`
   }
 
+  static ranksKey(serverId: number): string {
+    return `server-ranks:${serverId}`
+  }
+
   /**
    * Renvoie la valeur Redis pour `key` si présente, sinon exécute `fetcher`,
    * stocke le résultat avec TTL (en secondes) et le retourne.

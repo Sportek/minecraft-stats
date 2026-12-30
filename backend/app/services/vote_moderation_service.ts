@@ -119,6 +119,7 @@ export default class VoteModerationService {
     })
 
     await CacheService.invalidate(CacheService.serverKey(selection.serverId))
+    await CacheService.invalidate(CacheService.ranksKey(selection.serverId))
     await CacheService.invalidate(CacheService.SERVERS_LIST_KEY)
 
     return changed

@@ -24,7 +24,7 @@ export interface ServerRow {
   createdAt: string;
 }
 
-const versionRange = (version: string | null) => {
+export const versionRange = (version: string | null) => {
   const versions = extractVersions(version ?? "");
   if (versions.length === 0) return null;
   return versions.length === 1 ? versions[0] : `${versions[0]} – ${versions.at(-1)}`;

@@ -10,7 +10,7 @@ export function Offline({ className }: Readonly<{ className?: string }>) {
   return <span className={cn("text-base font-bold whitespace-nowrap text-ink-muted", className)}>{t("offline")}</span>;
 }
 
-export function Growth({ value }: Readonly<{ value: number | null }>) {
+export function Growth({ value, title }: Readonly<{ value: number | null; title?: string }>) {
   const t = useTranslations("Rankings.row");
   const format = useFormatter();
   if (value === null) return null;
@@ -19,7 +19,7 @@ export function Growth({ value }: Readonly<{ value: number | null }>) {
   if (percent === 0) return <span className="text-[13px] text-ink-muted">{t("stable")}</span>;
 
   return (
-    <span className={cn("text-[13px] font-bold whitespace-nowrap", percent > 0 ? positiveClass : negativeClass)} title={t("overMonth")}>
+    <span className={cn("text-[13px] font-bold whitespace-nowrap", percent > 0 ? positiveClass : negativeClass)} title={title ?? t("overMonth")}>
       {percent > 0 ? "▲" : "▼"} {format.number(Math.abs(percent) / 100, { style: "percent" })}
     </span>
   );

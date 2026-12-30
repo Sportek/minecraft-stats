@@ -218,6 +218,30 @@ export default class ServersController {
   }
 
   /**
+   * @ranks
+   * @operationId getServerRanks
+   * @tag SERVERS
+   * @summary Position of a server in the rankings
+   * @description Where a public server stands in the current player count, all-time record and monthly vote rankings, and how many votes it needs to pass the server above. `peak` is null without a record, `votes.rank` is null without a vote this month. Cached for 5 minutes. Publicly accessible.
+   * @paramPath server_id - The server id - @type(number) @example(134) @required
+   * @responseBody 200 - {"players": 3, "peak": 2, "votes": {"count": 41, "rank": 11, "next": {"name": "Mystara MC", "votesToPass": 2}}}
+   * @responseBody 404 - {"message": "Server not found"}
+   */
+  async ranks({ params, response, i18n }: HttpContext) {
+    const serverId = Number(params.server_id)
+    const ranks =
+      Number.isInteger(serverId) && serverId > 0
+        ? await CacheService.cacheOrFetch(CacheService.ranksKey(serverId), 300, () =>
+            ServerListingService.ranks(serverId)
+          )
+        : null
+    if (!ranks) {
+      return response.notFound({ message: i18n.t('messages.servers.notFound') })
+    }
+    return ranks
+  }
+
+  /**
    * @updateServer
    * @operationId updateServer
    * @tag SERVERS
