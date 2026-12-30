@@ -119,7 +119,7 @@
     "usernameErrorTitle": "Erreur lors de la modification du nom d'utilisateur",
     "preferredLanguage": "Langue des courriels",
     "preferredLanguagePlaceholder": "Pas encore choisie",
-    "preferredLanguageEmailNote": "Les e-mails n'existent pas encore en espagnol : vous les recevrez en anglais.",
+    "preferredLanguageEmailNote": "Les courriels n’existent pas encore en espagnol : vous les recevrez en anglais.",
     "localeSuccessTitle": "Langue enregistrée",
     "localeErrorTitle": "Impossible d'enregistrer la langue",
     "usernameUnchanged": "C'est déjà votre nom d'utilisateur.",

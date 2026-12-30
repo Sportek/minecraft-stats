@@ -10,12 +10,12 @@ import { createApiToken, getApiTokens, revokeApiToken } from "@/http/api-token";
 import { inputClass, labelClass } from "@/lib/form-classes";
 import { ApiToken, CreatedApiToken } from "@/types/api-token";
 import { useFormatter, useTranslations } from "next-intl";
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import useSWR from "swr";
 
 const ApiTokensPage = () => {
   const t = useTranslations("Account");
-  const { getToken } = useAuth();
+  const { user, getToken } = useAuth();
   const { toast } = useToast();
   const formatter = useFormatter();
   const formatDate = (value: string | null) =>
@@ -28,13 +28,13 @@ const ApiTokensPage = () => {
   const [isCopied, setCopied] = useState(false);
 
   const accessToken = getToken();
+  // The pressed button leaves with its token: focus goes back to the top of the page.
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const showError = (error: unknown, fallback: string) =>
     toast({ title: t("common.error"), description: error instanceof Error ? error.message : fallback, variant: "error" });
 
-  const { data: tokens = [], mutate } = useSWR(
-    accessToken ? (["api-tokens", accessToken] as const) : null,
-    ([, token]) => getApiTokens(token),
-    { onError: (error) => showError(error, t("apiTokens.loadError")) }
+  const { data: tokens, error, mutate } = useSWR(accessToken ? (["api-tokens", accessToken] as const) : null, ([, token]) =>
+    getApiTokens(token)
   );
 
   const create = async (event: FormEvent) => {
@@ -66,6 +66,7 @@ const ApiTokensPage = () => {
       await revokeApiToken(id, accessToken ?? "");
       toast({ title: t("apiTokens.revoked"), variant: "success" });
       await mutate();
+      titleRef.current?.focus();
     } catch (error) {
       showError(error, t("apiTokens.revokeError"));
     } finally {
@@ -73,10 +74,20 @@ const ApiTokensPage = () => {
     }
   };
 
+  if (!user) {
+    return <div className="text-ink-muted">{t("common.loading")}</div>;
+  }
+
+  const listStatus = () => {
+    if (tokens) return tokens.length === 0 ? t("apiTokens.empty") : null;
+    return error ? t("apiTokens.loadError") : t("common.loading");
+  };
+  const status = listStatus();
+
   return (
     <DashboardLayout>
       <div>
-        <h1 className="text-3xl font-extrabold tracking-tight">{t("apiTokens.title")}</h1>
+        <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("apiTokens.title")}</h1>
         <p className="text-ink-muted">{t("apiTokens.subtitle")}</p>
       </div>
 
@@ -121,11 +132,11 @@ const ApiTokensPage = () => {
         </SettingsRow>
 
         <SettingsRow title={t("apiTokens.yourTokens")}>
-          {tokens.length === 0 ? (
-            <p className="text-sm text-ink-muted">{t("apiTokens.empty")}</p>
+          {status ? (
+            <p className="text-sm text-ink-muted">{status}</p>
           ) : (
             <ul className="divide-y divide-line">
-              {tokens.map((token) => (
+              {tokens?.map((token) => (
                 <li key={token.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <p className="font-bold break-words">{token.name}</p>

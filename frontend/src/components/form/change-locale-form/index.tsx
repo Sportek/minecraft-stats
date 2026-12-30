@@ -48,7 +48,7 @@ const ChangeLocaleForm = () => {
         </SelectContent>
       </Select>
       {user?.locale === "es" && (
-        <p className="text-sm text-muted-foreground">{t("settings.preferredLanguageEmailNote")}</p>
+        <p className="text-sm text-ink-muted">{t("settings.preferredLanguageEmailNote")}</p>
       )}
     </div>
   );

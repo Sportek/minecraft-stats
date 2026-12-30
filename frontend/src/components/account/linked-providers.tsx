@@ -8,7 +8,7 @@ import { useAuth } from "@/contexts/auth";
 import { getLinkedProviders, unlinkProvider } from "@/http/auth";
 import { OAuthProvider } from "@/types/auth";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useSWR from "swr";
 
 const PROVIDERS: { id: OAuthProvider; name: string; glyph: React.ReactNode }[] = [
@@ -28,6 +28,7 @@ const LinkedProviders = () => {
   const [unlinking, setUnlinking] = useState<OAuthProvider | null>(null);
 
   const token = getToken();
+  const listRef = useRef<HTMLUListElement>(null);
   const { data: linked, mutate } = useSWR(
     token ? (["account-providers", token] as const) : null,
     ([, accessToken]) => getLinkedProviders(accessToken)
@@ -48,6 +49,7 @@ const LinkedProviders = () => {
     try {
       await unlinkProvider(provider, token);
       await mutate();
+      listRef.current?.focus();
       toast({
         title: t("signInMethods.unlinkedTitle"),
         description: t("signInMethods.unlinkedDescription", { provider: name }),
@@ -67,7 +69,7 @@ const LinkedProviders = () => {
   if (linked === undefined) return <p className="text-sm text-ink-muted">{t("common.loading")}</p>;
 
   return (
-    <ul className="divide-y divide-line">
+    <ul ref={listRef} tabIndex={-1} className="divide-y divide-line outline-none">
       {PROVIDERS.map(({ id, name, glyph }) => {
         const link = linked.find((candidate) => candidate.provider === id);
         return (

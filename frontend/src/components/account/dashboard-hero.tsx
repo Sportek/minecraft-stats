@@ -1,17 +1,13 @@
 import { cn } from "@/lib/utils";
 import { AvatarTile } from "@/components/ui/avatar-tile";
-import { EditableAvatar } from "@/components/account/editable-avatar";
 
 interface DashboardHeroProps {
   title: string;
   subtitle?: string;
   badge?: string;
   action?: React.ReactNode;
-  /**
-   * When provided, a square avatar tile floats over the gradient band. Set
-   * `editable` to let the user upload a new picture by clicking the tile.
-   */
-  avatar?: { name: string; src?: string | null; editable?: boolean };
+  /** A square avatar tile floating over the gradient band. */
+  avatar?: { name: string; src?: string | null };
   tile?: React.ReactNode;
 }
 
@@ -31,13 +27,7 @@ const DashboardHero = ({ title, subtitle, badge, action, avatar, tile }: Dashboa
     </div>
     <div className="relative z-10 px-6 pb-5">
       {tile}
-      {!tile &&
-        avatar &&
-        (avatar.editable ? (
-          <EditableAvatar name={avatar.name} className={HERO_TILE_CLASSES} />
-        ) : (
-          <AvatarTile name={avatar.name} src={avatar.src} className={HERO_TILE_CLASSES} />
-        ))}
+      {!tile && avatar && <AvatarTile name={avatar.name} src={avatar.src} className={HERO_TILE_CLASSES} />}
       <div
         className={cn(
           "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
