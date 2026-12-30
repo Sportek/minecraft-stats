@@ -109,6 +109,7 @@ export function CompareTable({ entries, now }: Readonly<{ entries: Omit<ServerDa
                   initialVoteCount={server.voteCount}
                   onVoted={() => void mutate()}
                   className="sm:w-full"
+                  hideCount
                 />
               </td>
             ))}

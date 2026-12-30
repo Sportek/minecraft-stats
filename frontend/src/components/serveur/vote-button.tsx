@@ -26,9 +26,11 @@ interface VoteButtonProps {
   initialVoteCount: number;
   onVoted: () => void;
   className?: string;
+  /** Where the count is already shown beside the button. */
+  hideCount?: boolean;
 }
 
-const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className }: VoteButtonProps) => {
+const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className, hideCount }: VoteButtonProps) => {
   const t = useTranslations("Vote");
   const format = useFormatter();
   const vote = useVote(serverId, initialVoteCount, onVoted);
@@ -43,7 +45,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className
         <BlockButton variant="gold" size="lg" onClick={() => vote.setOpen(true)} className="w-full">
           <Image src="/images/icons/votes.webp" alt="" width={22} height={22} className="[image-rendering:pixelated]" />
           {t("button")}
-          {monthly && (
+          {monthly && !hideCount && (
             <span className="absolute right-3 rounded-sm bg-black/15 px-2 py-1 text-sm tabular-nums" title={t("votesThisMonth")}>
               {monthly}
             </span>
