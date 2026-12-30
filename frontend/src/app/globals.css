@@ -316,7 +316,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-canvas text-foreground antialiased;
+    @apply bg-page text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 

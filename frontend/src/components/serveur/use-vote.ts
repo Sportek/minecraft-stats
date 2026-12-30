@@ -137,7 +137,6 @@ export function useVote(serverId: number, initialVoteCount: number, onVoted: () 
       setMonthly(voteResult.monthlyVoteCount);
       setCanVote(false);
       setNextVoteAt(voteResult.nextVoteAt);
-      toast({ variant: "success", description: t("success.toast") });
       onVoted();
     } catch (error) {
       setToken(null);

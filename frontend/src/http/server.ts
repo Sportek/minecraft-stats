@@ -110,7 +110,8 @@ export const getServerStats = (
   });
 };
 
-export const getServerRanks = (serverId: number) => apiFetch<ServerRanks>(`/servers/${serverId}/ranks`);
+// Skips the browser cache: a vote has to move the ranks straight away.
+export const getServerRanks = (serverId: number) => apiFetch<ServerRanks>(`/servers/${serverId}/ranks`, { cache: "no-cache" });
 
 /** URL de téléchargement de l'export — le jeton part en en-tête, pas dans l'URL. */
 export const serverStatsExportPath = (

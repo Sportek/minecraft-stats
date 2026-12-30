@@ -42,7 +42,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteBut
           <Image src="/images/icons/votes.webp" alt="" width={22} height={22} className="[image-rendering:pixelated]" />
           {t("button")}
           {monthly && (
-            <span className="ml-auto rounded-sm bg-black/15 px-2 py-1 text-sm tabular-nums" title={t("votesThisMonth")}>
+            <span className="absolute right-3 rounded-sm bg-black/15 px-2 py-1 text-sm tabular-nums" title={t("votesThisMonth")}>
               {monthly}
             </span>
           )}
@@ -52,7 +52,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteBut
           <span
             aria-hidden="true"
             className="absolute inset-y-0 left-0 bg-[#ffc52b] transition-[width] duration-700"
-            style={{ width: `${vote.cooldownProgress * 100}%` }}
+            style={{ width: `max(10px, ${vote.cooldownProgress * 100}%)` }}
           />
           <span className="relative">
             {t("alreadyVoted")}
@@ -97,9 +97,9 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteBut
                   {t("nextVoteIn", { time: vote.countdownFor(vote.result.nextVoteAt) })}
                 </span>
               )}
-              <Button variant="secondary" onClick={() => vote.setOpen(false)} className="w-full">
+              <BlockButton variant="stone" size="sm" onClick={() => vote.setOpen(false)} className="w-full">
                 {t("success.close")}
-              </Button>
+              </BlockButton>
             </div>
           ) : (
             <>

@@ -1,7 +1,7 @@
 "use client";
 
 import { getBaseUrl } from "@/app/_cheatcode";
-import { linkClass } from "@/components/serveur/page/panel";
+import { quietLinkClass } from "@/components/serveur/page/panel";
 import { useToast } from "@/components/ui/use-toast";
 import { LockIcon, useUnlock } from "@/components/upsell/unlock";
 import { useAuth } from "@/contexts/auth";
@@ -38,7 +38,7 @@ export const StatsExportButton = ({ serverId, period, entitlements }: StatsExpor
     if (!entitlements.upgrade?.canExportStats) return null;
 
     return (
-      <button type="button" className={cn(linkClass, "inline-flex items-center gap-1.5")} title={tUpsell("note.statsExport")} onClick={() => unlock("statsExport")}>
+      <button type="button" className={cn(quietLinkClass, "inline-flex items-center gap-1.5")} title={tUpsell("note.statsExport")} onClick={() => unlock("statsExport")}>
         <LockIcon />
         {t("export.data")}
       </button>
@@ -69,7 +69,7 @@ export const StatsExportButton = ({ serverId, period, entitlements }: StatsExpor
   };
 
   return (
-    <button type="button" className={cn(linkClass, "disabled:opacity-50")} disabled={isExporting} onClick={download}>
+    <button type="button" className={cn(quietLinkClass, "disabled:opacity-50")} disabled={isExporting} onClick={download}>
       {t("export.data")}
     </button>
   );

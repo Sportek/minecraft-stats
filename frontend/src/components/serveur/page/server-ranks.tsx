@@ -20,16 +20,17 @@ export function ServerRankings({ server, players, ranks }: Readonly<{ server: Se
   return (
     <section className={cn(panelClass, "flex flex-col gap-3 p-4 sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
-      <ul className="space-y-2">
+      <ul className="space-y-2 md:[section:only-child>&]:grid md:[section:only-child>&]:grid-cols-3 md:[section:only-child>&]:gap-3 md:[section:only-child>&]:space-y-0">
         {rows.flatMap(({ sort, rank, note }) =>
           rank === null ? [] : [
             <li key={sort}>
               <Link href={`/rankings/${sort}`} className="flex items-center gap-3 rounded-md py-1 hover:bg-panel">
                 <span
                   className={cn(
-                    "flex h-8 min-w-8 shrink-0 items-center justify-center rounded px-1.5 text-sm font-extrabold",
-                    MEDALS[rank - 1] ? cn(MEDALS[rank - 1].face, "text-navy") : "bg-panel"
+                    "flex h-8 w-12 shrink-0 items-center justify-center rounded text-sm font-extrabold tabular-nums",
+                    MEDALS[rank - 1] ? cn(MEDALS[rank - 1].face, "border-2 border-navy text-navy") : "bg-panel"
                   )}
+                  style={MEDALS[rank - 1] && { boxShadow: `inset 0 3px 0 ${MEDALS[rank - 1].light}, inset 0 -3px 0 ${MEDALS[rank - 1].shade}` }}
                 >
                   {rank}
                 </span>

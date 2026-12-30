@@ -75,7 +75,8 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
   const drawSeries = (entry: ChartSeries, index: number) => {
     const faded = focused !== undefined && entry !== focused;
     const last = entry.points.at(-1);
-    const isLast = last && to - last.time < bucketMs * 2;
+    // The hourly rollup trails the clock by up to a few hours.
+    const isLast = last && to - last.time < Math.max(bucketMs * 2, 3 * 60 * 60_000);
     return (
       <g key={entry.id} opacity={faded ? 0.28 : 1} style={{ color: entry.color }}>
         <linearGradient id={`${gradientId}-${index}`} x1="0" x2="0" y1="0" y2="1">

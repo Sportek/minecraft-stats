@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { linkClass } from "@/components/serveur/page/panel";
+import { quietLinkClass } from "@/components/serveur/page/panel";
 import {
   Select,
   SelectContent,
@@ -59,7 +59,7 @@ const ReportServerButton = ({ serverId, serverName }: ReportServerButtonProps) =
 
   return (
     <>
-      <button type="button" onClick={handleClick} className={linkClass}>
+      <button type="button" onClick={handleClick} className={quietLinkClass}>
         {t("button")}
       </button>
 
