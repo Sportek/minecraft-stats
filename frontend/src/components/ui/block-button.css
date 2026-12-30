@@ -1,0 +1,232 @@
+@layer theme, base, components, utilities;
+
+@property --press {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer components {
+  .block-btn {
+    --edge: 3px;
+    --depth: 8px;
+    --press: 0px;
+    position: relative;
+    display: inline-block;
+    vertical-align: bottom;
+    max-width: 100%;
+    padding: 0;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: --press 0.3s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  /* Pressing only moves transform and clip-path, so the page is never laid out again. */
+  .block-btn-outline {
+    position: absolute;
+    inset: -6px 0 0;
+    clip-path: inset(calc(6px + var(--press)) 0 0 round 6px);
+    background: var(--navy);
+  }
+
+  .block-btn-side {
+    position: absolute;
+    inset: -3px var(--edge) var(--edge);
+    clip-path: inset(calc(var(--edge) + 3px + var(--press)) 0 0 round 3px);
+    background: var(--shade);
+  }
+
+  .block-btn-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    margin: var(--edge) var(--edge) calc(var(--edge) + var(--depth));
+    padding: 4px 22px 2px;
+    transform: translateY(var(--press));
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--face);
+    box-shadow: inset 0 3px 0 var(--highlight);
+    text-align: center;
+    line-height: 1.15;
+    transition: background 0.15s, filter 0.15s;
+  }
+
+  .block-btn-face svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .block-btn-sm {
+    --depth: 6px;
+    font-size: 15px;
+  }
+
+  .block-btn-sm .block-btn-face {
+    min-height: 36px;
+    gap: 8px;
+    padding-inline: 14px;
+  }
+
+  .block-btn-sm .block-btn-face svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .block-btn-lg {
+    --depth: 10px;
+    font-size: 22px;
+  }
+
+  .block-btn-lg .block-btn-face {
+    min-height: 60px;
+    gap: 14px;
+    padding-inline: 32px;
+  }
+
+  .block-btn-lg .block-btn-face svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .block-btn-icon .block-btn-face {
+    width: 46px;
+    padding-inline: 0;
+  }
+
+  .block-btn-icon.block-btn-sm .block-btn-face {
+    width: 36px;
+  }
+
+  .block-btn-icon.block-btn-lg .block-btn-face {
+    width: 60px;
+  }
+
+  .block-btn-blue {
+    --face: var(--block-blue);
+    --highlight: var(--block-blue-highlight);
+    --shade: var(--block-blue-shade);
+    --text: #fff;
+  }
+
+  .block-btn-gold {
+    --face: #ffc52b;
+    --highlight: #ffe79a;
+    --shade: #c47f00;
+    --text: #3b2300;
+  }
+
+  .block-btn-green {
+    --face: #2f8f2c;
+    --highlight: #7cd05f;
+    --shade: #1c5c1d;
+    --text: #fff;
+  }
+
+  .block-btn-red {
+    --face: #d5333c;
+    --highlight: #ff8f8a;
+    --shade: #8a1620;
+    --text: #fff;
+  }
+
+  .block-btn-stone {
+    --face: #c6cbd3;
+    --highlight: #f1f3f6;
+    --shade: #868d99;
+    --text: #10141c;
+  }
+
+  @media (hover: hover) {
+    .block-btn:hover {
+      --press: -3px;
+    }
+
+    .block-btn:hover .block-btn-face {
+      filter: brightness(1.07);
+    }
+  }
+
+  .block-btn:is(:active, [aria-pressed="true"], [aria-current="page"]) {
+    --press: calc(var(--depth) - 2px);
+  }
+
+  .block-btn:is([aria-pressed="true"], [aria-current="page"]) {
+    --face: var(--block-blue);
+    --highlight: var(--block-blue-shade);
+    --shade: var(--block-blue-shade);
+    --text: #fff;
+  }
+
+  .block-btn:active {
+    transition-duration: 0.05s;
+    transition-timing-function: linear;
+  }
+
+  .block-btn:active .block-btn-face {
+    filter: brightness(0.92);
+  }
+
+  .block-btn:focus-visible {
+    outline: 3px solid var(--block-focus);
+    outline-offset: 4px;
+  }
+
+  .block-btn:disabled {
+    --press: calc(var(--depth) - 2px);
+    filter: grayscale(1);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .block-btn-group .block-btn {
+    transition: --press 0.12s ease-out;
+  }
+
+  .block-btn-group .block-btn:hover:not([aria-pressed="true"], [aria-current="page"], :active, :disabled) {
+    --press: 0px;
+  }
+
+  .block-btn-glint .block-btn-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(255 255 255 / 0.6) 0 0) 0 0 / 34px 100% no-repeat;
+    pointer-events: none;
+    transform: translateX(-70px) skewX(-24deg);
+    animation: block-btn-glint 5s ease-in-out infinite;
+  }
+
+  @keyframes block-btn-glint {
+    0%,
+    86% {
+      transform: translateX(-70px) skewX(-24deg);
+    }
+
+    100% {
+      transform: translateX(calc(100% + 40px)) skewX(-24deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block-btn,
+    .block-btn * {
+      transition: none !important;
+    }
+
+    .block-btn-glint .block-btn-face::after {
+      animation: none;
+    }
+  }
+}

@@ -45,6 +45,56 @@
     "peak": "Pico",
     "peakGlobal": "Pico (suma por servidor)"
   },
+  "rhythm": {
+    "title": "Día típico",
+    "subtitle": "El historial reunido en 24 h, para ver cuándo está activo este servidor.",
+    "window": {
+      "ariaLabel": "Periodo de observación"
+    },
+    "dayType": {
+      "ariaLabel": "Días incluidos",
+      "all": "Todos los días",
+      "weekday": "Entre semana",
+      "weekend": "Fin de semana",
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "summary": {
+      "lead": "El servidor alcanza su máximo de <b>{from}</b> a <b>{to}</b>.",
+      "detailAverage": "<b>{peak}</b> jugadores de media hacia las {peakAt}, frente a <b>{low}</b> en el mínimo de las {lowAt}.",
+      "detailPeak": "<b>{peak}</b> jugadores como máximo hacia las {peakAt}, frente a <b>{low}</b> en el mínimo de las {lowAt}.",
+      "flatLead": "Este servidor no tiene una hora punta marcada.",
+      "flatDetail": "La afluencia se mantiene similar durante las 24 h."
+    },
+    "slot": {
+      "leadAverage": "<b>{time}</b> · <b>{count}</b> jugadores de media",
+      "leadPeak": "<b>{time}</b> · <b>{count}</b> jugadores como máximo",
+      "detailAverage": "Hasta <b>{other}</b> como máximo, en {days, plural, one {# día registrado} other {# días registrados}}.",
+      "detailPeak": "<b>{other}</b> de media, en {days, plural, one {# día registrado} other {# días registrados}}.",
+      "emptyLead": "<b>{time}</b> · sin datos",
+      "emptyDetail": "El servidor no respondió a ningún ping en esta franja."
+    },
+    "bracket": "Hora punta {from} – {to}",
+    "now": "ahora",
+    "footnote": "{days, plural, one {# día observado} other {# días observados}} · franjas de {minutes} min · {timezone}",
+    "stripAria": "Afluencia por franja. Flechas izquierda y derecha para recorrer el día.",
+    "table": {
+      "caption": "Afluencia por franja",
+      "slot": "Franja",
+      "average": "Media",
+      "peak": "Máximo registrado"
+    },
+    "empty": {
+      "title": "Todavía no hay un día típico",
+      "description": "Se necesitan al menos {min} días de datos para dibujarlo. Este servidor tiene {count, plural, =0 {ninguno} one {uno} other {#}}."
+    },
+    "error": "No se pudo cargar el día típico. Volverá a aparecer en la próxima actualización."
+  },
   "export": {
     "label": "Exportar",
     "failed": "No se pudo descargar la exportación. Inténtalo de nuevo en un momento."

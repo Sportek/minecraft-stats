@@ -456,7 +456,7 @@ const ServerPage = () => {
                 bottom: X_AXIS_THICKNESS + WATERMARK_INSET,
               }}
             >
-              <Image src={BRAND_LOGO} alt="" width={14} height={14} className="dark:brightness-0 dark:invert" />
+              <Image src={BRAND_LOGO} alt="" width={14} height={14} />
               <span className="text-[11px] font-bold tracking-tight text-muted-foreground">Minecraft Stats</span>
             </div>
           </div>
