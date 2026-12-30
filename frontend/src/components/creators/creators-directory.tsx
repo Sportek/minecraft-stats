@@ -1,27 +1,13 @@
 "use client";
 
 import { CreatorCard } from "@/components/creators/creator-card";
+import { PlatformGlyph } from "@/components/link-page/platform-icon";
+import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
+import { LanguageFlag } from "@/components/ui/language-flag";
 import { cn } from "@/lib/utils";
 import type { Creator } from "@/types/link-page";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-
-function Chip({ active, color, label, onClick }: Readonly<{ active: boolean; color?: string; label: string; onClick: () => void }>) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-        active ? "border-accent bg-accent/10 text-accent" : "border-border bg-card hover:border-accent",
-      )}
-    >
-      {color && <span className="size-2 rounded-full ring-1 ring-border" style={{ backgroundColor: color }} />}
-      {label}
-    </button>
-  );
-}
 
 export function CreatorsDirectory({ creators }: Readonly<{ creators: Creator[] }>) {
   const t = useTranslations("Creators.directory");
@@ -35,40 +21,59 @@ export function CreatorsDirectory({ creators }: Readonly<{ creators: Creator[] }
   const shown = creators.filter(
     (creator) =>
       (platform === null || creator.platforms.some((entry) => entry.id === platform)) &&
-      (language === null || creator.locale === language),
+      (language === null || creator.locale === language)
   );
 
   return (
     <section className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <Chip active={platform === null} label={t("allPlatforms")} onClick={() => setPlatform(null)} />
-        {[...platforms.values()].map(({ id, name, color }) => (
-          <Chip key={id} active={platform === id} color={color} label={name} onClick={() => setPlatform(id)} />
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <BlockButtonGroup>
+          <BlockButton size="sm" variant="stone" aria-pressed={platform === null} onClick={() => setPlatform(null)}>
+            {t("allPlatforms")}
+          </BlockButton>
+          {[...platforms.values()].map((entry) => (
+            <BlockButton
+              key={entry.id}
+              size="sm"
+              variant="stone"
+              aria-pressed={platform === entry.id}
+              onClick={() => setPlatform(entry.id)}
+            >
+              <PlatformGlyph item={{ url: "", platform: entry }} className="size-4" />
+              {entry.name}
+            </BlockButton>
+          ))}
+        </BlockButtonGroup>
         {languages.length > 1 && (
-          <>
-            <span className="mx-1 hidden h-6 w-px bg-border sm:block" />
-            <Chip active={language === null} label={t("allLanguages")} onClick={() => setLanguage(null)} />
+          <div className="flex rounded-md border border-line bg-tile">
             {languages.map((code) => (
-              <Chip
+              <button
                 key={code}
-                active={language === code}
-                label={languageNames.of(code) ?? code}
-                onClick={() => setLanguage(code)}
-              />
+                type="button"
+                aria-pressed={language === code}
+                aria-label={languageNames.of(code)}
+                title={languageNames.of(code)}
+                onClick={() => setLanguage(language === code ? null : code)}
+                className={cn(
+                  "flex size-11 cursor-pointer items-center justify-center first:rounded-l-md last:rounded-r-md hover:bg-panel",
+                  language === code && "bg-sky hover:bg-sky"
+                )}
+              >
+                <LanguageFlag code={code} />
+              </button>
             ))}
-          </>
+          </div>
         )}
       </div>
-      <p className="text-xs text-muted-foreground">{t("count", { count: shown.length })}</p>
+      <p role="status" className="sr-only">
+        {t("count", { count: shown.length })}
+      </p>
       {shown.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
-          {t("noMatch")}
-        </p>
+        <p className="rounded-lg border border-line bg-tile px-6 py-10 text-center text-sm text-ink-muted">{t("noMatch")}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((creator) => (
-            <li key={creator.handle}>
+            <li key={creator.handle} className="min-w-0">
               <CreatorCard creator={creator} />
             </li>
           ))}

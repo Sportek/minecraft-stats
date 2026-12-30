@@ -29,18 +29,18 @@ export const BRAND_ICONS: Record<string, { path: string }> = {
 
 type IconItem = Partial<LinkItem> & Pick<LinkItem, "url" | "platform">;
 
-function Glyph({ item }: Readonly<{ item: IconItem }>) {
+export function PlatformGlyph({ item, className = "size-1/2" }: Readonly<{ item: IconItem; className?: string }>) {
   const brand = BRAND_ICONS[item.platform?.name.toLowerCase() ?? ""];
   if (brand) {
     return (
-      <svg viewBox="0 0 24 24" className="size-1/2 fill-current" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className={cn(className, "fill-current")} aria-hidden="true">
         <path d={brand.path} />
       </svg>
     );
   }
-  if (item.url.startsWith("mailto:")) return <Mail className="size-1/2" aria-hidden="true" />;
-  if (item.platform?.name === "Shop") return <ShoppingBag className="size-1/2" aria-hidden="true" />;
-  return <Link2 className="size-1/2" aria-hidden="true" />;
+  if (item.url.startsWith("mailto:")) return <Mail className={className} aria-hidden="true" />;
+  if (item.platform?.name === "Shop") return <ShoppingBag className={className} aria-hidden="true" />;
+  return <Link2 className={className} aria-hidden="true" />;
 }
 
 export function PlatformIcon({ item, className }: Readonly<{ item: IconItem; className?: string }>) {
@@ -59,7 +59,7 @@ export function PlatformIcon({ item, className }: Readonly<{ item: IconItem; cla
       {iconUrl ? (
         <Image src={resolveAssetUrl(iconUrl)} alt="" fill sizes="48px" className="object-contain p-2" />
       ) : (
-        <Glyph item={item} />
+        <PlatformGlyph item={item} />
       )}
     </span>
   );

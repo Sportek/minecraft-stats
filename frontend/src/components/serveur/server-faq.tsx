@@ -3,6 +3,7 @@
 import { useDayName } from "@/components/serveur/page/when-to-play";
 import { buildWeek, summarizeWeek } from "@/components/serveur/page/week-grid";
 import { toJsonLd } from "@/components/seo/structured-data";
+import { FaqList } from "@/components/ui/faq-list";
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
 import type { Server, ServerStat } from "@/types/server";
 import { useLocale, useTranslations } from "next-intl";
@@ -33,19 +34,7 @@ export default function ServerFAQ({ server, weekStats, players }: Readonly<Serve
     <section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
       <h2 className="mb-2 text-xl font-extrabold tracking-tight">{t("heading")}</h2>
-      <div className="divide-y divide-line border-y border-line">
-        {items.map((item) => (
-          <details key={item.question} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-              {item.question}
-              <span aria-hidden="true" className="shrink-0 text-lg leading-none text-data transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <p className="pb-4 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
-          </details>
-        ))}
-      </div>
+      <FaqList items={items} />
     </section>
   );
 }

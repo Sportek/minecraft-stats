@@ -65,6 +65,7 @@ export default class LinkDirectoryService {
           .whereNull('archived_at')
           .where('visible', true)
           .orderBy('position')
+          .preload('server')
           .preload('items', (items) =>
             items.whereNull('archived_at').orderBy('position').preload('platform')
           )
@@ -104,6 +105,7 @@ export default class LinkDirectoryService {
       .flatMap((block) => block.items)
       .flatMap((item) => (item.platform ? [item.platform] : []))
     const unique = new Map(platforms.map((platform) => [platform.id, platform]))
+    const server = page.blocks.map((block) => block.server).find((shown) => shown?.isPublic)
     return {
       handle: page.handles[0].handle,
       displayName: page.displayName,
@@ -112,6 +114,7 @@ export default class LinkDirectoryService {
       locale: page.locale,
       listed: page.listedInDirectory,
       updatedAt: page.updatedAt,
+      server: server ? { id: server.id, name: server.name, imageUrl: server.imageUrl } : null,
       platforms: [...unique.values()].map(({ id, name, iconUrl, color }) => ({
         id,
         name,
