@@ -58,7 +58,8 @@
     },
     "offline": "Hors ligne",
     "players": "joueurs",
-    "historyTitle": "Historique du nombre de joueurs"
+    "historyTitle": "Historique du nombre de joueurs",
+    "compare": "Comparer avec un autre serveur"
   },
   "faq": {
     "heading": "Questions fréquentes",

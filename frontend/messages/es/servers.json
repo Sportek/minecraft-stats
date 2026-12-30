@@ -58,7 +58,8 @@
     },
     "offline": "Sin conexión",
     "players": "jugadores",
-    "historyTitle": "Historial del número de jugadores"
+    "historyTitle": "Historial del número de jugadores",
+    "compare": "Comparar con otro servidor"
   },
   "faq": {
     "heading": "Preguntas frecuentes",

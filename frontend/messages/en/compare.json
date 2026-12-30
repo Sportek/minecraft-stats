@@ -1,0 +1,59 @@
+{
+  "question": "{names}?",
+  "meta": {
+    "title": "Compare Minecraft servers",
+    "description": "Compare players, records and votes of Minecraft servers side by side.",
+    "pairTitle": "{names} Player comparison",
+    "pairDescription": "Players, records, trends, votes and busiest hours of {names}, side by side."
+  },
+  "empty": {
+    "title": "Compare servers",
+    "text": "Pick two servers to see their players, records and votes side by side."
+  },
+  "picker": {
+    "first": "First server",
+    "second": "Second server",
+    "submit": "Compare"
+  },
+  "search": {
+    "none": "No server found."
+  },
+  "slots": {
+    "add": "Add a server",
+    "remove": "Remove {name}"
+  },
+  "view": {
+    "breadcrumbAria": "Breadcrumb",
+    "home": "Home",
+    "compare": "Compare",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "chart": "Players over time",
+    "table": "Side by side"
+  },
+  "table": {
+    "players": "Players",
+    "average": "30-day average",
+    "record": "Record",
+    "week": "Over a week",
+    "month": "Over a month",
+    "votes": "Votes this month",
+    "version": "Version",
+    "categories": "Categories",
+    "since": "Tracked since",
+    "best": "Best value"
+  },
+  "hours": {
+    "title": "When to play?",
+    "subtitle": "Average players per hour over 30 days, in local time.",
+    "cell": "{from}: {players} players",
+    "best": "{from} to {to}, {players} players",
+    "empty": "No data yet",
+    "error": "The hours could not be loaded.",
+    "retry": "Try again"
+  },
+  "popular": {
+    "title": "Popular comparisons",
+    "pair": "{first} or {second}"
+  }
+}

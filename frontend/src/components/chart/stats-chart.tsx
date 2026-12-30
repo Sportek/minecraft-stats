@@ -36,9 +36,11 @@ interface StatsChartProps {
   /** Set when the request failed. */
   onRetry?: () => void;
   peakLabel?: string;
+  /** Lets the caller draw its own legend: the built-in one is left out. */
+  focus?: { id: ChartSeries["id"] | undefined };
 }
 
-export function StatsChart({ series, period, onPeriodChange, allowance, since, previous, onInspect, isLoading, onRetry, peakLabel }: StatsChartProps) {
+export function StatsChart({ series, period, onPeriodChange, allowance, since, previous, onInspect, isLoading, onRetry, peakLabel, focus }: StatsChartProps) {
   const t = useTranslations("Stats.chart");
   const now = useNow();
   const [focusedId, setFocusedId] = useState<ChartSeries["id"]>();
@@ -58,13 +60,14 @@ export function StatsChart({ series, period, onPeriodChange, allowance, since, p
     points: entry.points.filter((point) => point.time >= from - bucketMs && point.time <= to + bucketMs),
   }));
   const isEmpty = visible.every((entry) => entry.points.length === 0);
-  const focused = series.some((entry) => entry.id === focusedId) ? focusedId : undefined;
+  const wantedId = focus ? focus.id : focusedId;
+  const focused = series.some((entry) => entry.id === wantedId) ? wantedId : undefined;
 
   return (
     <div className="space-y-4">
       <PeriodToolbar period={period} from={from} to={to} earliest={min} now={now} allowance={allowance} onChange={onPeriodChange} />
 
-      {series.length > 1 && (
+      {series.length > 1 && !focus && (
         <ul className="flex flex-wrap gap-2">
           {series.map((entry) => (
             <li key={entry.id} className="max-w-full">

@@ -4,9 +4,11 @@ import { SERIES_COLORS, StatsChart, toChartPoints } from "@/components/chart/sta
 import { SeriesMode, SeriesModeToggle } from "@/components/stats/series-mode-toggle";
 import type { Server } from "@/types/server";
 import { cn } from "@/lib/utils";
+import { Link } from "@/i18n/navigation";
+import { comparePath } from "@/lib/compare-url";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { panelClass } from "./panel";
+import { linkClass, panelClass } from "./panel";
 import type { usePlayerHistory } from "./use-player-history";
 
 export function HistoryCard({ server, history }: Readonly<{ server: Server; history: ReturnType<typeof usePlayerHistory> }>) {
@@ -28,7 +30,10 @@ export function HistoryCard({ server, history }: Readonly<{ server: Server; hist
         isLoading={history.isLoading}
         onRetry={history.retry}
       />
-      <div className="mt-2 flex justify-end">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <Link href={comparePath([server])} prefetch={false} className={linkClass}>
+          {t("compare")}
+        </Link>
         <SeriesModeToggle value={seriesMode} onChange={setSeriesMode} />
       </div>
     </section>

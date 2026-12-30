@@ -1,5 +1,6 @@
 import AdSlot from "@/components/ads/ad-slot";
 import { AddServerBand } from "@/components/home/add-server-band";
+import { CompareBand } from "@/components/home/compare-band";
 import { Categories } from "@/components/home/categories";
 import { DiscordBand } from "@/components/home/discord-band";
 import { FavoritesSection } from "@/components/home/favorites-section";
@@ -76,6 +77,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         {movers.length > 0 && <Movers lists={movers} />}
         <AddServerBand locale={locale} />
         <GlobalChartSection playersOnline={stats?.playersOnline} />
+        <CompareBand />
         {categories.length > 0 && <Categories categories={categories} counts={stats?.categoryCounts ?? {}} />}
         {linkPagesOpen && <LinkPagesBand creator={stats?.topCreator ?? null} />}
         <LatestArticlesSection posts={posts?.data ?? []} />

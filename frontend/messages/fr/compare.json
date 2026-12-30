@@ -1,0 +1,59 @@
+{
+  "question": "{names} ?",
+  "meta": {
+    "title": "Comparer des serveurs Minecraft",
+    "description": "Comparer les joueurs, les records et les votes de serveurs Minecraft côte à côte.",
+    "pairTitle": "{names} Comparaison des joueurs",
+    "pairDescription": "Joueurs, records, tendances, votes et meilleures heures de {names}, côte à côte."
+  },
+  "empty": {
+    "title": "Comparer des serveurs",
+    "text": "Choisir deux serveurs pour voir leurs joueurs, leurs records et leurs votes côte à côte."
+  },
+  "picker": {
+    "first": "Premier serveur",
+    "second": "Deuxième serveur",
+    "submit": "Comparer"
+  },
+  "search": {
+    "none": "Aucun serveur trouvé."
+  },
+  "slots": {
+    "add": "Ajouter un serveur",
+    "remove": "Retirer {name}"
+  },
+  "view": {
+    "breadcrumbAria": "Fil d’Ariane",
+    "home": "Accueil",
+    "compare": "Comparer",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "chart": "Joueurs au fil du temps",
+    "table": "Côte à côte"
+  },
+  "table": {
+    "players": "Joueurs",
+    "average": "Moyenne sur 30 jours",
+    "record": "Record",
+    "week": "Sur une semaine",
+    "month": "Sur un mois",
+    "votes": "Votes ce mois-ci",
+    "version": "Version",
+    "categories": "Catégories",
+    "since": "Suivi depuis",
+    "best": "Meilleure valeur"
+  },
+  "hours": {
+    "title": "Quand jouer ?",
+    "subtitle": "Joueurs moyens par heure sur 30 jours, à l’heure locale.",
+    "cell": "{from} : {players} joueurs",
+    "best": "{from} à {to}, {players} joueurs",
+    "empty": "Pas encore de données",
+    "error": "Impossible de charger les heures.",
+    "retry": "Réessayer"
+  },
+  "popular": {
+    "title": "Comparaisons populaires",
+    "pair": "{first} ou {second}"
+  }
+}

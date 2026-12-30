@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ServerStat } from "@/types/server";
-import { buildWeek, shadeOf, summarizeWeek } from "./week-grid";
+import { buildDay, buildWeek, shadeOf, summarizeWeek } from "./week-grid";
 
 // 2026-03-02 is a Monday.
 const stat = (day: number, hour: number, playerCount: number) =>
@@ -43,5 +43,15 @@ describe("shadeOf", () => {
   it("spreads values between the extremes", () => {
     expect([10, 30, 50].map((value) => shadeOf(value, 10, 50, 5))).toEqual([0, 2, 4]);
     expect(shadeOf(10, 10, 10, 5)).toBe(4);
+  });
+});
+
+describe("buildDay", () => {
+  it("averages the same hours across days", () => {
+    const at = (day: number, hour: number, playerCount: number) =>
+      ({ createdAt: new Date(2024, 0, day, hour), playerCount }) as unknown as ServerStat;
+    const day = buildDay([at(1, 20, 10), at(2, 21, 30)], 2);
+    expect(day[10]).toBe(20);
+    expect(day[0]).toBeNull();
   });
 });

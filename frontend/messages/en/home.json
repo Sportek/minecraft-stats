@@ -79,5 +79,8 @@
     "text": "Players, rankings and alerts right in the channels.",
     "addBot": "Add the bot",
     "join": "Join the Discord"
+  },
+  "compare": {
+    "title": "Compare two servers"
   }
 }

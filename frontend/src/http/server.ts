@@ -15,8 +15,7 @@ import {
   ServerRanks,
   ServerOwnershipClaim,
   ServerStat,
-  ServerType,
-} from "@/types/server";
+  ServerType, ServerData } from "@/types/server";
 import { localeHeaders } from "@/app/_cheatcode";
 import { apiFetch, ApiError } from "./client";
 
@@ -87,8 +86,8 @@ export interface MyServerItem {
 export const getMyServers = (token: string) =>
   apiFetch<MyServerItem[]>("/servers/mine", { token });
 
-export const getServer = (serverId: number) =>
-  apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
+export const getServer = (serverId: number, next?: { revalidate: number }) =>
+  apiFetch<ServerData>(`/servers/${serverId}`, { next });
 
 const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
   const params = new URLSearchParams({ toDate: String(toDate) });
