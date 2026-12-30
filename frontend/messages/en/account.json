@@ -44,13 +44,6 @@
   "dangerZone": {
     "heading": "Danger zone"
   },
-  "addServer": {
-    "title": "Add Server",
-    "badge": "New",
-    "subtitle": "Track a new Minecraft server's live player count and uptime.",
-    "detailsTitle": "Server details",
-    "detailsSubtitle": "We'll ping the address every 10 minutes to keep stats fresh."
-  },
   "apiTokens": {
     "loadError": "Could not load tokens",
     "createError": "Could not create token",

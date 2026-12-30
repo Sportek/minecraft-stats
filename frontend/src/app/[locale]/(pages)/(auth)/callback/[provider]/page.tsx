@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import useSWR from "swr";
+import { takeReturnPath } from "@/lib/return-to";
 
 type CallbackResponse =
   | { user: User; accessToken: AccessToken }
@@ -51,7 +52,7 @@ const CallbackPage = () => {
       setUser(data.user);
       saveToken(data.accessToken.token);
       setIsLoggedIn(true);
-      router.push("/");
+      router.push(takeReturnPath());
       return;
     }
     if (data && "status" in data) {

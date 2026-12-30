@@ -56,6 +56,14 @@ export class DuplicateServerError extends Error {
   }
 }
 
+export type ServerPreview =
+  | { status: "unreachable" }
+  | { status: "tracked"; server: Pick<Server, "id" | "name" | "address" | "imageUrl" | "lastPlayerCount"> | null }
+  | { status: "found"; version: string | null; players: number; maxPlayers: number };
+
+export const previewServer = (data: { address: string; port: number; type: ServerType }, token: string) =>
+  apiFetch<ServerPreview>("/servers/preview", { method: "POST", token, body: data });
+
 export const addMinecraftServer = async (data: ServerPayload, token: string) => {
   try {
     return await apiFetch<Server>("/servers", { method: "POST", token, body: data });
