@@ -15,7 +15,6 @@
     "generic": "El voto falló. Inténtalo de nuevo."
   },
   "success": {
-    "toast": "¡Gracias por tu voto!",
     "title": "¡Gracias por tu voto!",
     "body": "{username}, tu apoyo ha sido registrado.",
     "close": "Cerrar"

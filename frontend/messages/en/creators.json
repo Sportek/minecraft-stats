@@ -80,7 +80,8 @@
     }
   },
   "server": {
-    "title": "Creators featuring this server"
+    "title": "Creators featuring this server",
+    "create": "Create a link page"
   },
   "preview": {
     "bio": "Builds, survival and concepts",

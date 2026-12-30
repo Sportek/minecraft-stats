@@ -1,5 +1,6 @@
 import { HttpError } from "@/app/_cheatcode";
 import { ServerCreators } from "@/components/creators/server-creators";
+import { CreatorsProvider } from "@/components/serveur/page/creators-slot";
 import { getServer } from "@/http/server";
 import { getLastStat } from "@/utils/stats";
 import { Metadata } from "next";
@@ -160,10 +161,7 @@ const Layout = async ({
   }
 
   return (
-    <>
-      {children}
-      {canonicalPath && <ServerCreators serverId={Number(serverId)} />}
-    </>
+    <CreatorsProvider creators={canonicalPath && <ServerCreators serverId={Number(serverId)} />}>{children}</CreatorsProvider>
   );
 };
 

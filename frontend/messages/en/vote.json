@@ -15,7 +15,6 @@
     "generic": "The vote failed. Please try again."
   },
   "success": {
-    "toast": "Thanks for your vote!",
     "title": "Thanks for your vote!",
     "body": "{username}, your support has been counted.",
     "close": "Close"

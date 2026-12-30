@@ -1,6 +1,7 @@
 import Server from '#models/server'
 import Visitor from '#models/visitor'
 import AnalyticsService from '#services/analytics_service'
+import CacheService from '#services/cache_service'
 import MinecraftSkinService from '#services/minecraft_skin_service'
 import TurnstileService from '#services/turnstile_service'
 import VoteRewardService from '#services/vote_reward_service'
@@ -99,6 +100,8 @@ export default class ServerVotesController {
         nextVoteAt: result.nextVoteAt?.toISO() ?? null,
       })
     }
+
+    await CacheService.invalidate(CacheService.ranksKey(server.id))
 
     // Sans `await` : le votant n'attend pas le serveur Minecraft.
     void VoteRewardService.dispatch(server, {
