@@ -11,8 +11,10 @@
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you are looking for doesn't exist or has been moved.",
-    "backHome": "Back to home"
+    "description": "This page does not exist or has moved.",
+    "backHome": "Back to home",
+    "seeServers": "See the servers",
+    "allBroken": "No blocks left. The page is still missing."
   },
   "imageCrop": {
     "zoom": "Zoom",
