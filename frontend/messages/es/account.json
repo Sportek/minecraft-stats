@@ -84,7 +84,7 @@
     "toVerify": "La propiedad no está verificada",
     "hideConfirmMessage": "¿Ocultar {name}? Desaparece de Minecraft Stats (clasificaciones, ficha, estadísticas y votos), su seguimiento se detiene y nadie podrá volver a añadirlo. Se puede mostrar de nuevo en cualquier momento.",
     "deleteConfirmMessage": "¿Eliminar {name} y su seguimiento? Esta acción no se puede deshacer.",
-    "hideNote": "Ocultar retira un servidor del sitio y detiene su seguimiento hasta que se vuelva a mostrar.",
+    "hideNote": "Ocultar retira el servidor del sitio y detiene las mediciones. El historial se conserva.",
     "view": "Ver la página",
     "verifiedBadge": "Propiedad verificada",
     "chart": "Jugadores en las últimas 24 horas",

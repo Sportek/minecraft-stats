@@ -84,7 +84,7 @@
     "toVerify": "La propriété n’est pas vérifiée",
     "hideConfirmMessage": "Masquer {name} ? Il disparaît de Minecraft Stats (classements, fiche, statistiques et votes), son suivi s’arrête et personne ne pourra le référencer à nouveau. Il pourra être réaffiché à tout moment.",
     "deleteConfirmMessage": "Supprimer {name} et son suivi ? Cette action est irréversible.",
-    "hideNote": "Masquer retire un serveur du site et arrête son suivi, jusqu’à ce qu’il soit réaffiché.",
+    "hideNote": "Masquer retire le serveur du site et arrête les relevés. L'historique est gardé.",
     "view": "Voir la page",
     "verifiedBadge": "Propriété vérifiée",
     "chart": "Joueurs des dernières 24 heures",

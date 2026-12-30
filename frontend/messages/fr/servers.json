@@ -109,7 +109,6 @@
       "resetDone": "L'icône en jeu est de nouveau utilisée",
       "resetFailed": "Impossible de revenir à l'icône en jeu"
     },
-    "title": "Gérer {name}",
     "imageTitle": "Image",
     "ownership": "Propriété",
     "rewardsLocked": "Disponible une fois la propriété vérifiée.",

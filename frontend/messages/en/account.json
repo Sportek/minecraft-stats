@@ -84,7 +84,7 @@
     "toVerify": "Ownership is not verified",
     "hideConfirmMessage": "Hide {name}? It disappears from Minecraft Stats (rankings, server page, statistics and votes), tracking stops and nobody will be able to list it again. It can be shown again at any time.",
     "deleteConfirmMessage": "Delete {name} and its tracking? This cannot be undone.",
-    "hideNote": "Hiding removes a server from the site and stops its tracking, until it is shown again.",
+    "hideNote": "Hiding removes the server from the site and stops tracking. History is kept.",
     "view": "View page",
     "verifiedBadge": "Verified ownership",
     "chart": "Players over the last 24 hours",

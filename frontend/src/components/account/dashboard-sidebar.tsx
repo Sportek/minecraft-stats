@@ -106,7 +106,9 @@ const DashboardSidebar = () => {
     ),
   })).filter((group) => group.items.length > 0);
   const items = groups.flatMap((group) => group.items);
-  const active = activeHref(pathname, items);
+  // Managing a server lives outside /account but belongs to "My servers".
+  const section = /^\/servers\/\d+\/edit/.test(pathname ?? "") ? "/account/my-servers" : pathname;
+  const active = activeHref(section, items);
   const current = items.find((item) => item.href === active);
   // On phones the list is folded behind one button; choosing a page closes it.
   const [isOpen, setOpen] = useState(false);

@@ -109,7 +109,6 @@
       "resetDone": "The in-game icon is used again",
       "resetFailed": "Could not restore the in-game icon"
     },
-    "title": "Manage {name}",
     "imageTitle": "Image",
     "ownership": "Ownership",
     "rewardsLocked": "Available once ownership is verified.",

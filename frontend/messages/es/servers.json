@@ -109,7 +109,6 @@
       "resetDone": "Se vuelve a usar el icono del juego",
       "resetFailed": "No se pudo volver al icono del juego"
     },
-    "title": "Gestionar {name}",
     "imageTitle": "Imagen",
     "ownership": "Propiedad",
     "rewardsLocked": "Disponible una vez verificada la propiedad.",
