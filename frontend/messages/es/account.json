@@ -44,13 +44,6 @@
   "dangerZone": {
     "heading": "Zona de peligro"
   },
-  "addServer": {
-    "title": "Añadir servidor",
-    "badge": "Nuevo",
-    "subtitle": "Haz seguimiento en directo del número de jugadores y de la disponibilidad de un nuevo servidor de Minecraft.",
-    "detailsTitle": "Detalles del servidor",
-    "detailsSubtitle": "Consultaremos la dirección cada 10 minutos para mantener las estadísticas actualizadas."
-  },
   "apiTokens": {
     "loadError": "No se pudieron cargar los tokens",
     "createError": "No se pudo crear el token",

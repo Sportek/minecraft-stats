@@ -8,6 +8,7 @@ export type ScannedRoutes = {
     'servers.paginate': { paramsTuple?: []; params?: {} }
     'servers.ranks': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'servers.mine': { paramsTuple?: []; params?: {} }
+    'servers.preview': { paramsTuple?: []; params?: {} }
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.store': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -286,6 +287,7 @@ export type ScannedRoutes = {
     'advertisements.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
+    'servers.preview': { paramsTuple?: []; params?: {} }
     'servers.store': { paramsTuple?: []; params?: {} }
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

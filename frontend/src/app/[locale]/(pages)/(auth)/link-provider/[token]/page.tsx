@@ -48,7 +48,6 @@ const LinkProvider = () => {
 
   return (
     <AuthCard
-      icon={<Icon icon="lucide:link" className="h-[18px] w-[18px]" />}
       title={t("linkProvider.title")}
       subtitle={t("linkProvider.subtitle")}
     >

@@ -2,6 +2,7 @@ import ServerStat from '#models/server_stat'
 import ServerPolicy from '#policies/server_policy'
 import {
   CreateServerValidator,
+  PreviewServerValidator,
   UpdateServerValidator,
   UpdateServerVisibilityValidator,
 } from '#validators/server'
@@ -78,6 +79,33 @@ export default class ServersController {
   }
 
   /**
+   * @preview
+   * @operationId previewServer
+   * @tag SERVERS
+   * @summary Check an address before adding it
+   * @description Pings the address without storing anything. `tracked` means the server is already listed; `server` is null when its page is not public. Addresses resolving to a private network are reported as unreachable. Requires authentication.
+   * @requestBody {"address": "mc.hypixel.net", "port": 25565, "type": "java"}
+   * @responseBody 200 - {"status": "found", "version": "1.21", "players": 128, "maxPlayers": 500}
+   */
+  async preview({ request }: HttpContext) {
+    const data = await request.validateUsing(PreviewServerValidator)
+    const result = await ServerRegistrationService.preview(data)
+    if (result.status !== 'tracked') return result
+
+    const { server } = result
+    return {
+      status: result.status,
+      server: server && {
+        id: server.id,
+        name: server.name,
+        address: server.address,
+        imageUrl: server.imageUrl,
+        lastPlayerCount: server.lastPlayerCount,
+      },
+    }
+  }
+
+  /**
    * @createServer
    * @operationId createServer
    * @tag SERVERS
@@ -115,9 +143,9 @@ export default class ServersController {
       case 'unreachable':
         return response.badRequest({ message: i18n.t('messages.servers.notReachable') })
       case 'duplicate':
-        // Serveur masqué par son propriétaire : on refuse l'ajout sans révéler
+        // Serveur masqué ou pas encore approuvé : on refuse l'ajout sans révéler
         // lequel des serveurs référencés correspond (ni nom, ni id, ni signaux).
-        if (result.duplicate.server.hiddenAt) {
+        if (!result.duplicate.server.isPublic) {
           return response.conflict({
             message: i18n.t('messages.servers.duplicateHidden'),
             hidden: true,

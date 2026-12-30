@@ -44,13 +44,6 @@
   "dangerZone": {
     "heading": "Zone de danger"
   },
-  "addServer": {
-    "title": "Ajouter un serveur",
-    "badge": "Nouveau",
-    "subtitle": "Suivez le nombre de joueurs en direct et la disponibilité d'un nouveau serveur Minecraft.",
-    "detailsTitle": "Détails du serveur",
-    "detailsSubtitle": "Nous interrogerons l'adresse toutes les 10 minutes pour garder les statistiques à jour."
-  },
   "apiTokens": {
     "loadError": "Impossible de charger les jetons",
     "createError": "Impossible de créer le jeton",

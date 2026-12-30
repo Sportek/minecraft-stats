@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import useSWR from "swr";
+import { takeReturnPath } from "@/lib/return-to";
 
 type CallbackResponse =
   | { user: User; accessToken: AccessToken }
@@ -51,7 +52,7 @@ const CallbackPage = () => {
       setUser(data.user);
       saveToken(data.accessToken.token);
       setIsLoggedIn(true);
-      router.push("/");
+      router.push(takeReturnPath());
       return;
     }
     if (data && "status" in data) {
@@ -77,7 +78,6 @@ const CallbackPage = () => {
   if (isLinkEmailSent) {
     return (
       <AuthCard
-        icon={<Icon icon="lucide:mail-check" className="h-4.5 w-4.5" />}
         title={t("callback.linkEmailSentTitle")}
         subtitle={t("callback.linkEmailSentSubtitle", { provider: providerName })}
       >

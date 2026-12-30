@@ -1,3 +1,4 @@
+import { DEFAULT_PORTS } from "@/types/server";
 import { CopyAddressButton } from "@/components/link-page/copy-address-button";
 import { Sparkline } from "@/components/link-page/sparkline";
 import { buttonVariants } from "@/components/ui/button";
@@ -9,8 +10,6 @@ import { cn } from "@/lib/utils";
 import type { LinkBlock, LinkServer } from "@/types/link-page";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-
-const DEFAULT_PORTS = { java: 25565, bedrock: 19132 };
 
 export function ServerCard({
   block,

@@ -34,7 +34,6 @@ const VerifyEmail = () => {
 
   return (
     <AuthCard
-      icon={<Icon icon="lucide:mail-check" className="h-[18px] w-[18px]" />}
       title={t("verifyEmail.title")}
       subtitle={t("verifyEmail.subtitle")}
     >

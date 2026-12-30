@@ -9,6 +9,8 @@ export interface Language {
   updatedAt: Date;
 }
 
+export const DEFAULT_PORTS: Record<"java" | "bedrock", number> = { java: 25565, bedrock: 19132 };
+
 export type ServerType = "java" | "bedrock";
 
 export interface Server {

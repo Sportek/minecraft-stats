@@ -1,9 +1,10 @@
 "use client";
 import EmailDivider from "@/components/form/auth-card/email-divider";
 import OAuthButtons from "@/components/form/auth-card/oauth-buttons";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/use-toast";
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
@@ -82,7 +83,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.email")}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
+                  <Input className={inputClass} type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -95,7 +96,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.username")}</FormLabel>
                 <FormControl>
-                  <Input autoComplete="username" placeholder={t("fields.usernamePlaceholder")} {...field} />
+                  <Input className={inputClass} autoComplete="username" placeholder={t("fields.usernamePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -108,7 +109,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.password")}</FormLabel>
                 <FormControl>
-                  <Input
+                  <Input className={inputClass}
                     type="password"
                     autoComplete="new-password"
                     placeholder={t("fields.passwordHint")}
@@ -122,9 +123,8 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
 
           <Turnstile key={captchaKey} onToken={setCaptchaToken} className="flex justify-center" />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton
+            className="w-full"
             type="submit"
             disabled={loading || captchaMissing}
           >
@@ -136,7 +136,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
             ) : (
               t("signUpForm.submit")
             )}
-          </Button>
+          </BlockButton>
 
           <p className="text-center text-xs text-muted-foreground">
             {t.rich("signUpForm.terms", {

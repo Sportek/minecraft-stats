@@ -1,4 +1,5 @@
 "use client";
+import { takeReturnPath } from "@/lib/return-to";
 import { getBaseUrl, HttpError } from "@/app/_cheatcode";
 import {
   changeUsername as changeUsernameRequest,
@@ -141,7 +142,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setUser(response.user);
         saveToken(response.accessToken.token);
         setIsLoggedIn(true);
-        router.push("/");
+        router.push(takeReturnPath());
       } catch (error) {
         setUser(null);
         setIsLoggedIn(false);

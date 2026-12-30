@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { useTranslations } from "next-intl";
 
 interface OAuthButtonsProps {
   onDiscord: () => void;
@@ -6,8 +7,8 @@ interface OAuthButtonsProps {
 }
 
 /** Discord brand glyph (single-color). */
-export const DiscordGlyph = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true">
+export const DiscordGlyph = ({ className = "text-(--discord)" }: { className?: string }) => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M19.27 5.33A16.6 16.6 0 0 0 15.1 4l-.2.4a15.4 15.4 0 0 1 3.71 1.2 13.3 13.3 0 0 0-11.22 0A15.4 15.4 0 0 1 11.1 4.4L10.9 4a16.6 16.6 0 0 0-4.17 1.33C3.4 9.3 2.5 13.16 2.95 16.96a16.7 16.7 0 0 0 5.1 2.58l.4-.56a11 11 0 0 1-1.62-.78l.13-.1a11.9 11.9 0 0 0 10.1 0l.13.1c-.5.3-1.05.56-1.62.78l.4.56a16.7 16.7 0 0 0 5.1-2.58c.5-4.4-.86-8.23-3.13-11.63zM9.3 14.84c-.8 0-1.45-.74-1.45-1.65s.64-1.66 1.45-1.66c.81 0 1.46.75 1.45 1.66 0 .91-.65 1.65-1.45 1.65zm5.4 0c-.8 0-1.45-.74-1.45-1.65s.64-1.66 1.45-1.66c.81 0 1.46.75 1.45 1.66 0 .91-.64 1.65-1.45 1.65z" />
   </svg>
 );
@@ -31,18 +32,19 @@ export const GoogleGlyph = () => (
   </svg>
 );
 
-/** OAuth provider row: two outline buttons in a responsive 2-col grid. */
 const OAuthButtons = ({ onDiscord, onGoogle }: OAuthButtonsProps) => {
+  const t = useTranslations("Auth.oauth");
+
   return (
-    <div className="grid grid-cols-2 gap-2.5">
-      <Button type="button" variant="outline" className="h-11 gap-2 border-input hover:bg-secondary" onClick={onDiscord}>
-        <DiscordGlyph />
-        Discord
-      </Button>
-      <Button type="button" variant="outline" className="h-11 gap-2 border-input hover:bg-secondary" onClick={onGoogle}>
+    <div className="grid gap-2.5">
+      <BlockButton variant="discord" className="w-full" onClick={onDiscord}>
+        <DiscordGlyph className="text-white" />
+        {t("discord")}
+      </BlockButton>
+      <BlockButton variant="white" className="w-full" onClick={onGoogle}>
         <GoogleGlyph />
-        Google
-      </Button>
+        {t("google")}
+      </BlockButton>
     </div>
   );
 };

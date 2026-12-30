@@ -1,32 +1,25 @@
+import { BRAND_LOGO } from "@/lib/brand";
+import Image from "next/image";
 import { ReactNode } from "react";
 
 interface AuthCardProps {
-  /** Neutral icon tile rendered in the card header. */
-  icon: ReactNode;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children: ReactNode;
 }
 
-/**
- * Shared shell for the authentication screens: a centered card with a neutral
- * icon tile, a bold title and a muted subtitle, followed by the body.
- */
-const AuthCard = ({ icon, title, subtitle, children }: AuthCardProps) => {
+/** Shared shell for the authentication screens: the mark and title above a panel. */
+const AuthCard = ({ title, subtitle, children }: AuthCardProps) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-      <div className="px-7 pt-7">
-        <div className="mb-2 flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-muted-foreground">
-            {icon}
-          </span>
-          <h1 className="text-xl font-extrabold tracking-tight text-foreground">{title}</h1>
-        </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+    <>
+      <div className="mb-5 flex flex-col items-center text-center">
+        <Image src={BRAND_LOGO} alt="" width={64} height={64} priority />
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{title}</h1>
+        {subtitle && <p className="text-sm text-ink-muted">{subtitle}</p>}
       </div>
 
-      <div className="px-7 pb-7 pt-6">{children}</div>
-    </div>
+      <div className="rounded-lg border border-line bg-tile p-5 sm:p-6">{children}</div>
+    </>
   );
 };
 
