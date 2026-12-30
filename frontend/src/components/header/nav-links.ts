@@ -1,14 +1,13 @@
 export interface NavLink {
   href: string;
-  key: "servers" | "rankings" | "creators" | "community" | "blog";
+  key: "servers" | "creators" | "community" | "blog";
   icon: string;
-  prefix?: string;
+  prefixes?: string[];
 }
 
 export const navLinks = (linkPages: boolean): NavLink[] => [
-  { href: "/", key: "servers", icon: "tracked-servers", prefix: "/servers" },
-  { href: "/rankings/players", key: "rankings", icon: "records", prefix: "/rankings" },
-  ...(linkPages ? [{ href: "/creators", key: "creators", icon: "online-players", prefix: "/creators" } as const] : []),
-  { href: "/community", key: "community", icon: "community", prefix: "/community" },
-  { href: "/blog", key: "blog", icon: "blog", prefix: "/blog" },
+  { href: "/rankings/players", key: "servers", icon: "tracked-servers", prefixes: ["/rankings", "/servers"] },
+  ...(linkPages ? [{ href: "/creators", key: "creators", icon: "online-players", prefixes: ["/creators"] } as NavLink] : []),
+  { href: "/community", key: "community", icon: "community", prefixes: ["/community"] },
+  { href: "/blog", key: "blog", icon: "blog", prefixes: ["/blog"] },
 ];

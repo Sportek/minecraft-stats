@@ -51,8 +51,7 @@ const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
     : "https://status.minecraft-stats.fr";
 
   const product = [
-    { href: "/", label: t("links.servers") },
-    { href: "/rankings/players", label: t("links.rankings") },
+    { href: "/rankings/players", label: t("links.servers") },
     ...(linkPages
       ? [
           { href: "/creators", label: t("links.creators") },

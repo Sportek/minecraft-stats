@@ -1,4 +1,4 @@
-import { Category, Server, ServerGrowthStat, ServerStat } from "@/types/server";
+import { Category, Language, Server, ServerGrowthStat, ServerStat } from "@/types/server";
 import { apiFetch } from "./client";
 
 /**
@@ -44,6 +44,12 @@ export interface RankingResponse {
  * pour éviter les problèmes de loopback NAT. ISR : revalidation toutes les 10 min,
  * alignée sur le TTL du cache backend.
  */
+export const getFilterOptions = () =>
+  Promise.all([
+    apiFetch<Category[]>("/categories", { next: { revalidate: 600 } }),
+    apiFetch<Language[]>("/languages", { next: { revalidate: 600 } }),
+  ]);
+
 export const getRanking = (sort: RankingSort, limit = 15): Promise<RankingResponse> =>
   apiFetch<RankingResponse>(`/servers/paginate?sort=${sort}&limit=${limit}`, {
     next: { revalidate: 600 },

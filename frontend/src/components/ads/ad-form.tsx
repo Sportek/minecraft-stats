@@ -40,6 +40,7 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
   const [weight, setWeight] = useState(initial?.weight ?? 1);
   const [showOnHome, setShowOnHome] = useState(initial?.showOnHome ?? false);
   const [showOnServer, setShowOnServer] = useState(initial?.showOnServer ?? false);
+  const [showOnRankings, setShowOnRankings] = useState(initial?.showOnRankings ?? false);
   const [startsAt, setStartsAt] = useState(toLocalInput(initial?.startsAt));
   const [endsAt, setEndsAt] = useState(toLocalInput(initial?.endsAt));
   const [categoryIds, setCategoryIds] = useState<number[]>(
@@ -65,7 +66,7 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
       setError(t("adForm.errorHtml"));
       return;
     }
-    if (!showOnHome && !showOnServer) {
+    if (!showOnHome && !showOnServer && !showOnRankings) {
       setError(t("adForm.errorPlacement"));
       return;
     }
@@ -77,6 +78,7 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
       weight,
       showOnHome,
       showOnServer,
+      showOnRankings,
       startsAt: startsAt || null,
       endsAt: endsAt || null,
       categoryIds,
@@ -153,6 +155,13 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
               onCheckedChange={(checked) => setShowOnServer(checked === true)}
             />
             {t("adForm.serverPages")}
+          </Label>
+          <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+            <Checkbox
+              checked={showOnRankings}
+              onCheckedChange={(checked) => setShowOnRankings(checked === true)}
+            />
+            {t("adForm.rankingPages")}
           </Label>
         </div>
       </div>

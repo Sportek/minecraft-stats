@@ -11,7 +11,13 @@ import { parseEpochMs } from '#validators/helpers'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 
-type Placement = 'home' | 'server'
+const PLACEMENT_COLUMNS = {
+  home: 'show_on_home',
+  server: 'show_on_server',
+  rankings: 'show_on_rankings',
+} as const
+
+type Placement = keyof typeof PLACEMENT_COLUMNS
 
 /**
  * Convertit une chaîne ISO en DateTime, ou null si vide/invalide.
@@ -26,7 +32,9 @@ function parseDate(value: string | null | undefined): DateTime | null {
  * Normalise un placement reçu en requête.
  */
 function normalizePlacement(value: unknown): Placement | null {
-  return value === 'home' || value === 'server' ? value : null
+  return typeof value === 'string' && Object.hasOwn(PLACEMENT_COLUMNS, value)
+    ? (value as Placement)
+    : null
 }
 
 /**
@@ -44,8 +52,8 @@ export default class AdvertisementsController {
    * @operationId listAdvertisements
    * @tag ADVERTISEMENTS
    * @summary List advertisements eligible for a given placement
-   * @description Returns the lightweight list of advertisements currently eligible for the requested placement (`home` or `server`). Only enabled ads inside their scheduling window are returned. For the `server` placement the result is additionally filtered by the supplied `categoryIds` (an ad without any category targets every category). The frontend handles the weighted rotation among the returned items. Publicly accessible.
-   * @paramQuery placement - Placement target. Either `home` or `server`. - @type(string) @example(home) @required
+   * @description Returns the lightweight list of advertisements currently eligible for the requested placement (`home`, `server` or `rankings`). Only enabled ads inside their scheduling window are returned. For the `server` placement the result is additionally filtered by the supplied `categoryIds` (an ad without any category targets every category). The frontend handles the weighted rotation among the returned items. Publicly accessible.
+   * @paramQuery placement - Placement target. One of `home`, `server` or `rankings`. - @type(string) @example(home) @required
    * @paramQuery categoryIds - Comma-separated list of category ids used to filter ads when `placement=server` (ignored otherwise). - @type(string) @example(1,3,5)
    * @responseBody 200 - [{"id": 1, "name": "Summer promo", "type": "custom", "htmlContent": "<a href=\"https://example.com\">Click</a>", "weight": 10}]
    * @responseBody 400 - {"error": "Invalid or missing placement"}
@@ -57,11 +65,9 @@ export default class AdvertisementsController {
     }
 
     const now = new Date()
-    const placementColumn = placement === 'home' ? 'show_on_home' : 'show_on_server'
-
     const ads = await Advertisement.query()
       .where('enabled', true)
-      .where(placementColumn, true)
+      .where(PLACEMENT_COLUMNS[placement], true)
       .where((q) => q.whereNull('starts_at').orWhere('starts_at', '<=', now))
       .where((q) => q.whereNull('ends_at').orWhere('ends_at', '>=', now))
       .preload('categories')
@@ -132,7 +138,7 @@ export default class AdvertisementsController {
    * @description Records a `click` event for the advertisement identified by `:id` and then issues an HTTP 302 redirect to the requested `to` URL. To prevent open-redirect and header-injection attacks, the target URL must (a) be a valid `http(s)` URL and (b) appear as an `href` inside the ad's stored HTML content. When the advertisement does not exist, or when the supplied target URL is missing/invalid/not allow-listed, the user is silently redirected to `/`. The optional `placement` and `serverId` query parameters are persisted on the click event for analytics. Publicly accessible.
    * @paramPath id - Identifier of the advertisement. - @type(number) @example(42) @required
    * @paramQuery to - Target URL to redirect to. Must be an `http(s)` link present in the ad's HTML `href` attributes. - @type(string) @example(https://example.com) @required
-   * @paramQuery placement - Placement where the click originated (`home` or `server`). - @type(string) @example(home)
+   * @paramQuery placement - Placement where the click originated (`home`, `server` or `rankings`). - @type(string) @example(home)
    * @paramQuery serverId - Identifier of the server the ad was displayed next to, when applicable. - @type(number) @example(134)
    * @responseBody 302 - HTML 302 redirect to the advertisement target URL (or to `/` when the ad or target is invalid). The destination is provided in the `Location` response header.
    */
@@ -173,7 +179,7 @@ export default class AdvertisementsController {
    * @tag ADVERTISEMENTS_ADMIN
    * @summary List every advertisement with impression and click counters (admin)
    * @description Returns the complete list of advertisements (ordered by `created_at` desc) together with their preloaded categories and aggregated `impressionsCount` / `clicksCount`. Requires authentication and the administrator policy.
-   * @responseBody 200 - [{"id": 1, "name": "Summer promo", "type": "custom", "htmlContent": "<a href=\"https://example.com\">Click</a>", "enabled": true, "weight": 10, "showOnHome": true, "showOnServer": false, "startsAt": "", "endsAt": "", "createdAt": "2026-05-01T00:00:00.000Z", "updatedAt": "2026-05-01T00:00:00.000Z", "categories": [], "impressionsCount": 1234, "clicksCount": 56}]
+   * @responseBody 200 - [{"id": 1, "name": "Summer promo", "type": "custom", "htmlContent": "<a href=\"https://example.com\">Click</a>", "enabled": true, "weight": 10, "showOnHome": true, "showOnServer": false, "showOnRankings": false, "startsAt": "", "endsAt": "", "createdAt": "2026-05-01T00:00:00.000Z", "updatedAt": "2026-05-01T00:00:00.000Z", "categories": [], "impressionsCount": 1234, "clicksCount": 56}]
    * @responseBody 401 - {"message": "Unauthorized"}
    * @responseBody 403 - {"error": "Access denied. Administrator privileges required."}
    */

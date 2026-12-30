@@ -3,7 +3,7 @@
   "aboutTitle": "Comment est calculé ce classement ?",
   "sections": {
     "players": {
-      "nav": "Top joueurs",
+      "nav": "Joueurs",
       "title": "Meilleurs serveurs Minecraft, classés par joueurs en ligne",
       "description": "Les meilleurs serveurs Minecraft en ce moment, classés par joueurs connectés. Le top serveurs de référence, en temps réel.",
       "empty": "Aucune donnée de joueurs disponible pour l'instant.",
@@ -53,11 +53,61 @@
       "about": "Les serveurs sont classés selon le nombre de votes reçus depuis le 1er du mois en cours, et le classement repart à zéro au début de chaque mois. Chacun peut voter toutes les 90 minutes avec son pseudo Minecraft, sans créer de compte."
     }
   },
-  "metrics": {
-    "playersOnline": "en ligne",
-    "weeklyGrowth": "cette semaine",
-    "allTimePeak": "pic all-time",
-    "added": "ajouté le",
-    "votesThisMonth": "votes ce mois-ci"
+  "breadcrumb": {
+    "home": "Accueil",
+    "servers": "Serveurs"
+  },
+  "filters": {
+    "search": "Nom ou adresse d'un serveur",
+    "more": "Filtres",
+    "edition": "Édition",
+    "allEditions": "Toutes",
+    "language": "Langue",
+    "languageCount": "{count} langues",
+    "categories": "Catégories",
+    "count": "{count, plural, one {# serveur} other {# serveurs}}",
+    "remove": "Retirer le filtre {name}",
+    "clear": "Tout effacer"
+  },
+  "empty": {
+    "title": "Aucun serveur trouvé",
+    "clear": "Effacer les filtres",
+    "addServer": "Ajouter un serveur"
+  },
+  "error": "Impossible de charger la liste.",
+  "retry": "Réessayer",
+  "row": {
+    "offline": "Hors ligne",
+    "stable": "stable",
+    "overMonth": "Sur un mois",
+    "chart": "Joueurs des dernières 24 heures",
+    "copy": "Copier l'adresse {address}",
+    "copied": "Adresse copiée",
+    "votes": "{count, plural, one {vote} other {votes}}",
+    "players": "{count, plural, one {# joueur} other {# joueurs}}",
+    "thisWeek": "cette semaine",
+    "votesThisMonth": "{count, plural, one {vote ce mois-ci} other {votes ce mois-ci}}",
+    "added": "ajout"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page}",
+    "position": "Page {page} sur {lastPage}"
+  },
+  "categories": {
+    "survival": "Survie",
+    "pvpfaction": "PvP et factions",
+    "minigames": "Mini-jeux",
+    "skyblock": "Skyblock",
+    "roleplay": "Jeu de rôle",
+    "mmorpg": "MMORPG",
+    "creative": "Créatif",
+    "boxed": "Boxed",
+    "oneblock": "OneBlock",
+    "prison": "Prison",
+    "genstycoon": "Tycoon",
+    "other": "Autres"
   }
 }

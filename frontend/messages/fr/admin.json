@@ -32,6 +32,7 @@
     "placements": {
       "home": "Accueil",
       "servers": "Serveurs",
+      "rankings": "Classements",
       "none": "Aucun"
     },
     "viewsClicks": "{views} vues / {clicks} clics",
@@ -84,6 +85,7 @@
     "placements": "Emplacements",
     "homePage": "Page d'accueil",
     "serverPages": "Pages serveur",
+    "rankingPages": "Classements",
     "categoryTargeting": "Ciblage par catégorie (pages serveur)",
     "categoryTargetingHelp": "Aucune catégorie sélectionnée = la publicité est affichée sur toutes les pages serveur.",
     "weight": "Poids (rotation)",

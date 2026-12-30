@@ -1,12 +1,14 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates, getOpenGraphLocales } from "@/lib/domain-server";
 import { serverPath } from "@/lib/server-url";
-import { getRanking, isRankingSort, RANKING_LIMIT, RANKING_SORTS } from "@/http/rankings";
-import { buildMetric } from "@/components/rankings/metric";
-import RankingList from "@/components/rankings/ranking-list";
-import { PodiumRow } from "@/components/rankings/podium";
+import { getFilterOptions, getRanking, isRankingSort, RANKING_LIMIT, RANKING_SORTS } from "@/http/rankings";
+import AdSlot from "@/components/ads/ad-slot";
+import { RankingExplorer } from "@/components/rankings/explorer";
+import { toRankingPage } from "@/components/rankings/server-row";
+import { Link } from "@/i18n/navigation";
+import type { Category, Language } from "@/types/server";
 import { RankingsStructuredData } from "@/components/seo/structured-data";
 
 // ISR : la page est régénérée au plus toutes les 10 min, aligné sur le cache backend.
@@ -74,44 +76,51 @@ const Ranking = async ({ params }: Props) => {
   }
 
   const t = await getTranslations("Rankings");
-  const format = await getFormatter();
 
-  const response = await getRanking(sort, RANKING_LIMIT).catch(() => null);
-  const rows: PodiumRow[] = (response?.data ?? []).map((entry, i) => ({
-    rank: i + 1,
-    entry,
-    metric: buildMetric(sort, entry, format, t),
-  }));
+  const [initial, [categories, languages]] = await Promise.all([
+    getRanking(sort, RANKING_LIMIT)
+      .then(toRankingPage)
+      .catch(() => null),
+    getFilterOptions().catch((): [Category[], Language[]] => [[], []]),
+  ]);
 
   const title = t(`sections.${sort}.title`);
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300 motion-reduce:animate-none">
+    <>
       <RankingsStructuredData
         name={title}
         description={t(`sections.${sort}.metaDescription`)}
         pageUrl={buildAlternates(locale, `/rankings/${sort}`).canonical}
         homeUrl={buildAlternates(locale).canonical}
-        items={rows.map(({ rank, entry }) => ({
-          rank,
-          name: entry.server.name,
-          url: buildAlternates(locale, serverPath(entry.server.id, entry.server.name)).canonical,
+        items={(initial?.rows ?? []).map((row, i) => ({
+          rank: i + 1,
+          name: row.name,
+          url: buildAlternates(locale, serverPath(row.id, row.name)).canonical,
         }))}
         locale={locale}
       />
 
+      <p className="text-sm text-ink-muted">
+        <Link href="/" className="underline underline-offset-3 hover:text-ink">
+          {t("breadcrumb.home")}
+        </Link>{" "}
+        / <b className="text-ink">{t("breadcrumb.servers")}</b>
+      </p>
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h1>
-        <p className="max-w-2xl text-muted-foreground">{t(`sections.${sort}.description`)}</p>
+        <h1 className="text-[clamp(26px,4vw,38px)] leading-tight font-extrabold tracking-tight text-balance">{title}</h1>
+        <p className="max-w-[75ch] text-ink-muted">{t(`sections.${sort}.description`)}</p>
       </div>
 
-      <RankingList rows={rows} emptyLabel={t(`sections.${sort}.empty`)} />
+      <RankingExplorer sort={sort} initial={initial} categories={categories} languages={languages} />
 
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">{t("aboutTitle")}</h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t(`sections.${sort}.about`)}</p>
+      <AdSlot placement="rankings" />
+
+      <section className="space-y-1.5 pt-4">
+        <h2 className="text-[21px] font-bold tracking-tight">{t("aboutTitle")}</h2>
+        <p className="max-w-[85ch] text-[15.5px] text-ink-muted">{t(`sections.${sort}.about`)}</p>
       </section>
-    </div>
+    </>
   );
 };
 

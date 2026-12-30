@@ -3,7 +3,7 @@
   "aboutTitle": "How is this ranking calculated?",
   "sections": {
     "players": {
-      "nav": "Top players",
+      "nav": "Players",
       "title": "Best Minecraft servers, ranked by players online",
       "description": "The best Minecraft servers right now, ranked by players connected. The reference top servers list, updated in real time.",
       "empty": "No player data available yet.",
@@ -33,7 +33,7 @@
       "about": "Servers are ranked by the highest number of players ever recorded on them since Minecraft Stats started tracking them, from pings taken every 10 minutes. Servers reviewed and confirmed as inflating their player count are demoted to the end of the ranking."
     },
     "newest": {
-      "nav": "Newest",
+      "nav": "New",
       "title": "New Minecraft servers",
       "description": "The latest servers added to Minecraft Stats. Discover them before everyone else.",
       "empty": "No recent servers to show yet.",
@@ -53,11 +53,61 @@
       "about": "Servers are ranked by the number of votes received since the 1st of the current month, and the ranking resets at the start of each month. Anyone can vote every 90 minutes with their Minecraft username, no account required."
     }
   },
-  "metrics": {
-    "playersOnline": "online",
-    "weeklyGrowth": "this week",
-    "allTimePeak": "all-time peak",
-    "added": "added on",
-    "votesThisMonth": "votes this month"
+  "breadcrumb": {
+    "home": "Home",
+    "servers": "Servers"
+  },
+  "filters": {
+    "search": "Server name or address",
+    "more": "Filters",
+    "edition": "Edition",
+    "allEditions": "All",
+    "language": "Language",
+    "languageCount": "{count} languages",
+    "categories": "Categories",
+    "count": "{count, plural, one {# server} other {# servers}}",
+    "remove": "Remove filter {name}",
+    "clear": "Clear all"
+  },
+  "empty": {
+    "title": "No server found",
+    "clear": "Clear filters",
+    "addServer": "Add a server"
+  },
+  "error": "Could not load the list.",
+  "retry": "Try again",
+  "row": {
+    "offline": "Offline",
+    "stable": "stable",
+    "overMonth": "Over one month",
+    "chart": "Players over the last 24 hours",
+    "copy": "Copy address {address}",
+    "copied": "Address copied",
+    "votes": "{count, plural, one {vote} other {votes}}",
+    "players": "{count, plural, one {# player} other {# players}}",
+    "thisWeek": "this week",
+    "votesThisMonth": "{count, plural, one {vote this month} other {votes this month}}",
+    "added": "added"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}",
+    "position": "Page {page} of {lastPage}"
+  },
+  "categories": {
+    "survival": "Survival",
+    "pvpfaction": "PvP and factions",
+    "minigames": "Minigames",
+    "skyblock": "Skyblock",
+    "roleplay": "Roleplay",
+    "mmorpg": "MMORPG",
+    "creative": "Creative",
+    "boxed": "Boxed",
+    "oneblock": "OneBlock",
+    "prison": "Prison",
+    "genstycoon": "Tycoon",
+    "other": "Other"
   }
 }

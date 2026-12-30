@@ -8,6 +8,7 @@ import { Language } from "@/types/server";
 interface ServerLanguagesProps {
   languages: Language[]
   className?: string
+  max?: number
 }
 
 // Leaves time to move the pointer from the flags to the list without it closing.
@@ -20,14 +21,14 @@ const preventNavigation = (e: MouseEvent) => {
   e.stopPropagation();
 };
 
-const ServerLanguages = ({ languages, className }: ServerLanguagesProps) => {
+const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps) => {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   if (languages.length === 0) return null;
 
-  const displayedFlags = languages.slice(0, 3);
-  const remainingCount = languages.length - 3;
+  const displayedFlags = languages.slice(0, max);
+  const remainingCount = languages.length - max;
 
   // Touch has no hover: there the list opens on tap and closes on an outside tap.
   const openOnHover = (e: PointerEvent) => {
