@@ -46,6 +46,9 @@ router
       .use([middleware.auth(), throttleLight('servers.mine', 30), NO_STORE])
 
     router
+      .post('servers/preview', '#controllers/servers_controller.preview')
+      .use([middleware.auth(), throttleLight('servers.preview', 10), NO_STORE])
+    router
       .resource('servers', '#controllers/servers_controller')
       .except(['create', 'edit'])
       .middleware(['destroy', 'store', 'update'], middleware.auth())

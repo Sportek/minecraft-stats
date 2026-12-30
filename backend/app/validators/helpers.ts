@@ -1,4 +1,5 @@
 import vine from '@vinejs/vine'
+import dns from 'node:dns'
 import { isIP } from 'node:net'
 
 const PRIVATE_V4_RANGES = [
@@ -35,6 +36,16 @@ function isPrivateOrReservedIp(host: string): boolean {
     )
   }
   return false
+}
+
+/** Whether every address a host name resolves to is on the public internet. */
+export async function resolvesToPublicIp(host: string): Promise<boolean> {
+  try {
+    const addresses = await dns.promises.lookup(host, { all: true })
+    return addresses.every(({ address }) => !isPrivateOrReservedIp(address))
+  } catch {
+    return false
+  }
 }
 
 /**

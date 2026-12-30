@@ -2,6 +2,7 @@ import ServerStat from '#models/server_stat'
 import ServerPolicy from '#policies/server_policy'
 import {
   CreateServerValidator,
+  PreviewServerValidator,
   UpdateServerValidator,
   UpdateServerVisibilityValidator,
 } from '#validators/server'
@@ -90,6 +91,33 @@ export default class ServersController {
    * @responseBody 409 - {"message": "This server appears to already be listed on Minecraft Stats.", "existingServer": {"id": 1, "name": "Hypixel"}, "score": 95, "matchedSignals": ["faviconHash", "motdHash"]}
    * @responseBody 422 - {"errors": [{"message": "Validation failed", "field": "address"}]}
    */
+  /**
+   * @preview
+   * @operationId previewServer
+   * @tag SERVERS
+   * @summary Check an address before adding it
+   * @description Pings the address without storing anything. `tracked` means the server is already listed; `server` is null when its page is not public. Addresses resolving to a private network are reported as unreachable. Requires authentication.
+   * @requestBody {"address": "mc.hypixel.net", "port": 25565, "type": "java"}
+   * @responseBody 200 - {"status": "found", "version": "1.21", "players": 128, "maxPlayers": 500}
+   */
+  async preview({ request }: HttpContext) {
+    const data = await request.validateUsing(PreviewServerValidator)
+    const result = await ServerRegistrationService.preview(data)
+    if (result.status !== 'tracked') return result
+
+    const { server } = result
+    return {
+      status: result.status,
+      server: server && {
+        id: server.id,
+        name: server.name,
+        address: server.address,
+        imageUrl: server.imageUrl,
+        lastPlayerCount: server.lastPlayerCount,
+      },
+    }
+  }
+
   async store({ request, auth, response, i18n }: HttpContext) {
     const data = request.only([
       'name',

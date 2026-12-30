@@ -31,6 +31,14 @@ export const CreateServerValidator = vine.compile(
   })
 )
 
+export const PreviewServerValidator = vine.compile(
+  vine.object({
+    address: publicHostField(),
+    port: vine.number().max(65535).min(1),
+    type: vine.enum(SERVER_TYPES),
+  })
+)
+
 export const UpdateServerValidator = vine.compile(
   vine.object({
     name: vine.string().optional(),
