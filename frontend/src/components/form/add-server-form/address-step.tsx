@@ -141,13 +141,13 @@ function Found({ image, title, detail, players }: Readonly<{ image: ReactNode; t
   const format = useFormatter();
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex items-center gap-3">
       {image}
       <div className="min-w-0 flex-1">
         <p className="font-bold break-words">{title}</p>
         <p className="text-sm break-words text-ink-muted">{detail}</p>
+        {players !== null && <p className="text-sm font-bold">{t("players", { count: format.number(players) })}</p>}
       </div>
-      {players !== null && <p className="text-sm font-bold">{t("players", { count: format.number(players) })}</p>}
     </div>
   );
 }

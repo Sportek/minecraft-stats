@@ -1,7 +1,7 @@
 "use client";
 import EmailDivider from "@/components/form/auth-card/email-divider";
 import OAuthButtons from "@/components/form/auth-card/oauth-buttons";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -103,16 +103,15 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
           />
 
           <div className="flex justify-end">
-            <Link href="/forgot-password" className="text-sm font-medium text-accent hover:underline">
+            <Link href="/forgot-password" className="text-sm font-medium underline underline-offset-4">
               {t("login.forgotPassword")}
             </Link>
           </div>
 
           <Turnstile key={captchaKey} onToken={setCaptchaToken} className="flex justify-center" />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton
+            className="w-full"
             type="submit"
             disabled={isSubmitting || captchaMissing}
           >
@@ -124,7 +123,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
             ) : (
               t("loginForm.submit")
             )}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
     </div>

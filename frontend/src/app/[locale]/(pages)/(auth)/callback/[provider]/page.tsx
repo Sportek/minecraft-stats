@@ -78,7 +78,6 @@ const CallbackPage = () => {
   if (isLinkEmailSent) {
     return (
       <AuthCard
-        icon={<Icon icon="lucide:mail-check" className="h-4.5 w-4.5" />}
         title={t("callback.linkEmailSentTitle")}
         subtitle={t("callback.linkEmailSentSubtitle", { provider: providerName })}
       >

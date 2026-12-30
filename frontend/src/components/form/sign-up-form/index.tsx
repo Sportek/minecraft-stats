@@ -1,7 +1,7 @@
 "use client";
 import EmailDivider from "@/components/form/auth-card/email-divider";
 import OAuthButtons from "@/components/form/auth-card/oauth-buttons";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -122,9 +122,8 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
 
           <Turnstile key={captchaKey} onToken={setCaptchaToken} className="flex justify-center" />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton
+            className="w-full"
             type="submit"
             disabled={loading || captchaMissing}
           >
@@ -136,7 +135,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
             ) : (
               t("signUpForm.submit")
             )}
-          </Button>
+          </BlockButton>
 
           <p className="text-center text-xs text-muted-foreground">
             {t.rich("signUpForm.terms", {

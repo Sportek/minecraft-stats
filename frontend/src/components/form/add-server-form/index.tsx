@@ -126,7 +126,7 @@ export default function AddServerForm() {
           </>
         )}
         {!sent && step > 0 && (
-          <div className="flex flex-wrap justify-between gap-2">
+          <div className="flex justify-between gap-2 max-sm:flex-col-reverse">
             <BlockButton variant="stone" onClick={() => setStep(step - 1)}>
               {t("back")}
             </BlockButton>
