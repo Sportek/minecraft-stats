@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/domain-server";
 import { LegalPage } from "@/components/content/legal-page";
 import { Link } from "@/i18n/navigation";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({
   params,
@@ -20,6 +21,7 @@ export const generateMetadata = async ({
     keywords: t("cgu.meta.keywords"),
     openGraph: {
       title: t("cgu.meta.ogTitle"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       description: t("cgu.meta.ogDescription"),
       type: "website",
       url: canonical,

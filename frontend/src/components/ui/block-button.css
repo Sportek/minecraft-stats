@@ -121,10 +121,10 @@
   }
 
   .block-btn-gold {
-    --face: var(--block-gold);
-    --highlight: var(--block-gold-highlight);
-    --shade: var(--block-gold-shade);
-    --text: var(--block-gold-text);
+    --face: var(--medal-gold);
+    --highlight: var(--medal-gold-light);
+    --shade: var(--medal-gold-shade);
+    --text: var(--medal-gold-ink);
   }
 
   .block-btn-green {

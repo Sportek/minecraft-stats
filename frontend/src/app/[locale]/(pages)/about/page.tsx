@@ -5,6 +5,7 @@ import { buildAlternates } from "@/lib/domain-server";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { getWebsiteStats } from "@/http/website-stats";
 import { cn } from "@/lib/utils";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({
   params,
@@ -21,6 +22,7 @@ export const generateMetadata = async ({
     keywords: t("about.meta.keywords"),
     openGraph: {
       title: t("about.meta.ogTitle"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       description: t("about.meta.ogDescription"),
       type: "website",
       url: canonical,
@@ -52,7 +54,7 @@ const DATA_PATH = [
 const FIGURES = [
   { key: "totalServers", icon: "tracked-servers", color: "bg-(--block-blue) text-(--block-on-color) [--top:var(--block-blue-highlight)] [--bottom:var(--block-blue-shade)]" },
   { key: "playersOnline", icon: "online-players", color: "bg-(--block-green) text-(--block-on-color) [--top:var(--block-green-highlight)] [--bottom:var(--block-green-shade)]" },
-  { key: "totalRecords", icon: "records", color: "bg-(--block-gold) text-(--block-gold-text) [--top:var(--block-gold-highlight)] [--bottom:var(--block-gold-shade)]" },
+  { key: "totalRecords", icon: "records", color: "bg-(--medal-gold) text-(--medal-gold-ink) [--top:var(--medal-gold-light)] [--bottom:var(--medal-gold-shade)]" },
 ] as const;
 
 const PixelIcon = ({ name, className }: { name: string; className?: string }) => (

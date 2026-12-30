@@ -10,7 +10,7 @@ interface ServerTileProps {
 export const ServerTile = ({ name, icon, className }: ServerTileProps) =>
   icon ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={icon} alt="" className={cn("shrink-0 rounded-md object-cover", className)} />
+    <img src={icon} alt="" className={cn("shrink-0 rounded-[10px] object-cover [image-rendering:pixelated]", className)} />
   ) : (
-    <LetterTile name={name} className={cn("rounded-md", className)} />
+    <LetterTile name={name} className={cn("rounded-[10px]", className)} />
   );

@@ -18,3 +18,20 @@ const darkRoot = {
 // The Discord cards are rendered outside the site, so they need the stylesheet as a file.
 const result = await postcss([tailwindcss({ optimize: true }), darkRoot]).process(await readFile(from, "utf8"), { from, to });
 await writeFile(to, result.css);
+
+// The link preview renderer reads no CSS: it gets the same variables as data.
+const variables = (css, selectors) => {
+  const found = {};
+  css.walkRules((rule) => {
+    if (selectors.includes(rule.selector.replace(/\s+/g, ""))) {
+      rule.walkDecls(/^--/, (decl) => void (found[decl.prop.slice(2)] = decl.value));
+    }
+  });
+  return found;
+};
+const source = postcss.parse(await readFile(from, "utf8"));
+const tokens = {
+  light: variables(source, [":root", ":root,.light"]),
+  staging: variables(source, ['[data-env="staging"]']),
+};
+await writeFile("src/lib/theme-tokens.json", `${JSON.stringify(tokens, null, 2)}\n`);

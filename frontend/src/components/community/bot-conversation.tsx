@@ -42,7 +42,7 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
       </div>
 
       <div className="mt-4 rounded-[9px] bg-(--discord-chat) px-3 pb-5 text-[15px] text-(--discord-text) sm:px-5 md:min-h-[26rem]">
-        <p className="mb-4 border-b border-(--discord-line) py-3.5 font-bold text-(--discord-strong)">
+        <p className="mb-4 border-b border-(--discord-line) py-3.5 font-bold text-(--discord-ink)">
           <span aria-hidden="true" className="mr-2 text-lg text-(--discord-muted)">#</span>
           {labels.channel}
         </p>
@@ -56,7 +56,7 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
             className="size-[42px] shrink-0 rounded-full bg-(--discord-avatar) p-1.5"
           />
           <div className="min-w-0">
-            <strong className="text-(--discord-strong)">Alex</strong>
+            <strong className="text-(--discord-ink)">Alex</strong>
             <p className="mt-0.5">
               <code key={command.name} className="bot-typed font-semibold wrap-anywhere text-(--discord-code)">
                 {command.input}
@@ -70,10 +70,10 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
             <Image src={BRAND_LOGO} alt="" width={28} height={28} unoptimized />
           </span>
           <div className="min-w-0 flex-1">
-            <strong className="text-(--discord-strong)">
+            <strong className="text-(--discord-ink)">
               Minecraft Stats <span className="ml-1 rounded-[3px] bg-(--discord) px-1.5 py-0.5 text-[11px] text-(--block-on-color)">APP</span>
             </strong>
-            <div key={command.name} className="bot-reply dark theme-scope mt-2 max-w-[38rem] overflow-hidden rounded-lg">
+            <div key={command.name} className="bot-reply mt-2 max-w-[38rem] overflow-hidden rounded-lg bg-(--discord-bg) p-2">
               {command.reply}
             </div>
           </div>

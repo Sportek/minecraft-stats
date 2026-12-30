@@ -6,6 +6,7 @@ import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
 import { BOT_INVITE_URL, DISCORD_INVITE_URL } from "@/lib/discord";
 import { buildAlternates } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
@@ -14,7 +15,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
   const title = t("meta.title");
   const description = t("meta.description");
 
-  const images = ["/images/minecraft-stats/og-image.webp"];
+  const images = [ogImage(locale, "site", title)];
 
   return {
     title,
@@ -76,7 +77,7 @@ const Community = async ({ params }: { params: Promise<{ locale: string }> }) =>
           <li key={key} className="flex items-start gap-3.5 rounded-lg border border-line bg-tile p-4 md:flex-col md:p-6">
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-[5px] border-[3px] border-navy bg-(--block-gold) pb-[3px] text-[17px] font-extrabold text-(--block-gold-text) shadow-[inset_0_3px_var(--block-gold-highlight),inset_0_-4px_var(--block-gold-shade)]"
+              className="grid size-9 shrink-0 place-items-center rounded-[5px] border-[3px] border-navy bg-(--medal-gold) pb-[3px] text-[17px] font-extrabold text-(--medal-gold-ink) shadow-[inset_0_3px_var(--medal-gold-light),inset_0_-4px_var(--medal-gold-shade)]"
             >
               {index + 1}
             </span>

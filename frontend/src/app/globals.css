@@ -203,10 +203,6 @@
     --block-blue-shade: #005c99;
     --block-focus: #0099ff;
 
-    --block-gold: #ffc52b;
-    --block-gold-highlight: #ffe79a;
-    --block-gold-shade: #c47f00;
-    --block-gold-text: #3b2300;
     --block-green: #2f8f2c;
     --block-green-highlight: #7cd05f;
     --block-green-shade: #1c5c1d;
@@ -216,11 +212,8 @@
     --discord-highlight: #98a1ff;
     --discord-shade: #343da8;
     --discord-chat: #313338;
-    --discord-line: #26272b;
     --discord-avatar: #41434a;
     --discord-text: #dbdee1;
-    --discord-strong: #f2f3f5;
-    --discord-muted: #80848e;
     --discord-code: #c9cdfb;
   }
 
@@ -277,6 +270,43 @@
     --chart-grid: #1f2026;
   }
 
+  /* Images leaving the site (link previews, Discord cards). The brand colours come from
+     --data and --block-blue*, which staging overrides below. */
+  :root {
+    --medal-gold: #ffc52b;
+    --medal-gold-ink: #3b2300;
+    --medal-gold-light: #ffe79a;
+    --medal-gold-shade: #c47f00;
+    --medal-silver: #c6cbd3;
+    --medal-silver-ink: #10141c;
+    --medal-silver-light: #f1f3f6;
+    --medal-silver-shade: #868d99;
+    --medal-bronze: #d98a4e;
+    --medal-bronze-ink: #3a1b05;
+    --medal-bronze-light: #f3bd91;
+    --medal-bronze-shade: #96541f;
+
+    --discord-bg: #2b2d31;
+    --discord-ink: #f2f3f5;
+    --discord-muted: #a9afbc;
+    --discord-label: #b5bac1;
+    --discord-line: #3b3e45;
+    --discord-track: #1e1f22;
+    --discord-shine: rgba(255, 255, 255, 0.35);
+    --discord-online: #5fbf3a;
+    --discord-offline: #ff8f8a;
+
+    --og-paper: #ffffff;
+    --og-ink: #071b3f;
+    --og-muted: #4a5870;
+    --og-slot: #dde3ec;
+    --og-slot-ink: #10141c;
+    --og-slot-light: #ffffff;
+    --og-slot-shade: #a9b3c4;
+    --og-tile-light: rgba(255, 255, 255, 0.35);
+    --og-tile-shade: rgba(0, 0, 0, 0.35);
+  }
+
   [data-env="staging"] {
     --accent: 36 100% 30%;
     --ring: 36 100% 30%;
@@ -285,6 +315,11 @@
     --hero-to: 24 90% 18%;
     --sky: #ffebc7;
     --data: #b36b00;
+    --navy: #3b2300;
+    --og-ink: #2b1a02;
+    --og-muted: #6a5a3d;
+    --og-slot: #eee7da;
+    --og-slot-shade: #bcae92;
     --chart-2: #0072c6;
     --block-blue: #b36b00;
     --block-blue-highlight: #ffc266;

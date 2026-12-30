@@ -16,6 +16,7 @@ import ArticleViewTracker from "@/components/blog/article-view-tracker";
 import { resolveAssetUrl } from "@/lib/domain";
 import { buildAlternatesForSlugs, getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { renderMarkdown } from "@/lib/markdown";
+import { ogImage } from "@/lib/og/image";
 import { PostLocale } from "@/types/post";
 
 // ISR — chaque page d'article est rebuild en arrière-plan toutes les 10 minutes (P.4.3)
@@ -45,10 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const post = await loadPost(slug, locale as PostLocale);
 
     const { canonical, languages } = buildAlternatesForSlugs(locale, post.slugs);
-    // Fall back to the site OG image so cover-less posts still get a social card.
-    const image = post.coverImage
-      ? resolveAssetUrl(post.coverImage)
-      : `${origin}/images/minecraft-stats/og-image.webp`;
+    const image = ogImage(locale, `blog/${post.slug}`, post.title);
 
     return {
       title: post.title,

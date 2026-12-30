@@ -18,9 +18,9 @@
   }
 
   .blocks-404-digit:nth-child(2) {
-    --face: var(--block-gold);
-    --highlight: var(--block-gold-highlight);
-    --shade: var(--block-gold-shade);
+    --face: var(--medal-gold);
+    --highlight: var(--medal-gold-light);
+    --shade: var(--medal-gold-shade);
   }
 
   .blocks-404-block,

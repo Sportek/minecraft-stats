@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og/image";
 
 export const metadata: Metadata = {
   title: "Reset password",
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
+    images: [ogImage("en", "site", "Minecraft Stats")],
     title: "Reset password - Minecraft Stats",
     description: "Choose a new password for your Minecraft Stats account",
     type: "website",
