@@ -35,4 +35,4 @@ const STAGING = {
 }
 
 export const emailTheme = (websiteUrl: string) =>
-  new URL(websiteUrl).hostname.startsWith('staging.') ? STAGING : PRODUCTION
+  websiteUrl.includes('//staging.') ? STAGING : PRODUCTION

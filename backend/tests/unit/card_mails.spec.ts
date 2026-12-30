@@ -28,7 +28,17 @@ const mails = (locale: string) => ({
   declined: new OwnershipClaimReviewedNotification(user, server, 'rejected', null, locale),
 })
 
-test.group('Card emails', () => {
+test.group('Card emails', (group) => {
+  group.each.setup(() => {
+    const websiteUrl = process.env.WEBSITE_URL
+    process.env.WEBSITE_URL = 'https://minecraft-stats.com'
+
+    return () => {
+      if (websiteUrl === undefined) delete process.env.WEBSITE_URL
+      else process.env.WEBSITE_URL = websiteUrl
+    }
+  })
+
   test('every email renders as the card, with its button and no missing text')
     .with(['fr', 'en'])
     .run(async ({ assert }, locale) => {
