@@ -50,9 +50,9 @@ const DATA_PATH = [
 ] as const;
 
 const FIGURES = [
-  { key: "totalServers", icon: "tracked-servers", color: "bg-[#0086e0] text-white [--top:#66c2ff] [--bottom:#005c99]" },
-  { key: "playersOnline", icon: "online-players", color: "bg-[#2f8f2c] text-white [--top:#7cd05f] [--bottom:#1c5c1d]" },
-  { key: "totalRecords", icon: "records", color: "bg-[#ffc52b] text-[#3b2300] [--top:#ffe79a] [--bottom:#c47f00]" },
+  { key: "totalServers", icon: "tracked-servers", color: "bg-(--block-blue) text-(--block-on-color) [--top:var(--block-blue-highlight)] [--bottom:var(--block-blue-shade)]" },
+  { key: "playersOnline", icon: "online-players", color: "bg-(--block-green) text-(--block-on-color) [--top:var(--block-green-highlight)] [--bottom:var(--block-green-shade)]" },
+  { key: "totalRecords", icon: "records", color: "bg-(--block-gold) text-(--block-gold-text) [--top:var(--block-gold-highlight)] [--bottom:var(--block-gold-shade)]" },
 ] as const;
 
 const PixelIcon = ({ name, className }: { name: string; className?: string }) => (

@@ -26,13 +26,12 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
 
   return (
     <div data-nosnippet>
-      <div role="group" aria-label={labels.commands} className="grid grid-cols-4 gap-[3px] rounded-[7px] bg-[#03205c] p-[3px]">
-        {commands.map(({ name, icon, description }) => (
+      <div role="group" aria-label={labels.commands} className="grid grid-cols-4 gap-[3px] rounded-[7px] bg-navy p-[3px]">
+        {commands.map(({ name, icon }) => (
           <button
             key={name}
             type="button"
             aria-pressed={name === command.name}
-            title={description}
             onClick={() => setSelected(name)}
             className="bot-slot"
           >
@@ -42,9 +41,9 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
         ))}
       </div>
 
-      <div className="mt-4 rounded-[9px] bg-[#313338] px-3 pb-5 text-[15px] text-[#dbdee1] sm:px-5 md:min-h-[26rem]">
-        <p className="mb-4 border-b border-[#26272b] py-3.5 font-bold text-[#f2f3f5]">
-          <span aria-hidden="true" className="mr-2 text-lg text-[#80848e]">#</span>
+      <div className="mt-4 rounded-[9px] bg-(--discord-chat) px-3 pb-5 text-[15px] text-(--discord-text) sm:px-5 md:min-h-[26rem]">
+        <p className="mb-4 border-b border-(--discord-line) py-3.5 font-bold text-(--discord-strong)">
+          <span aria-hidden="true" className="mr-2 text-lg text-(--discord-muted)">#</span>
           {labels.channel}
         </p>
 
@@ -54,12 +53,12 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
             alt=""
             width={42}
             height={42}
-            className="size-[42px] shrink-0 rounded-full bg-[#41434a] p-1.5"
+            className="size-[42px] shrink-0 rounded-full bg-(--discord-avatar) p-1.5"
           />
           <div className="min-w-0">
-            <strong className="text-[#f2f3f5]">Alex</strong>
+            <strong className="text-(--discord-strong)">Alex</strong>
             <p className="mt-0.5">
-              <code key={command.name} className="bot-typed font-semibold wrap-anywhere text-[#c9cdfb]">
+              <code key={command.name} className="bot-typed font-semibold wrap-anywhere text-(--discord-code)">
                 {command.input}
               </code>
             </p>
@@ -67,12 +66,12 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
         </div>
 
         <div className="flex gap-3.5">
-          <span className="hidden size-[42px] shrink-0 place-items-center rounded-full bg-white sm:grid">
+          <span className="hidden size-[42px] shrink-0 place-items-center rounded-full bg-(--block-on-color) sm:grid">
             <Image src={BRAND_LOGO} alt="" width={28} height={28} unoptimized />
           </span>
           <div className="min-w-0 flex-1">
-            <strong className="text-[#f2f3f5]">
-              Minecraft Stats <span className="ml-1 rounded-[3px] bg-[#5865f2] px-1.5 py-0.5 text-[11px] text-white">APP</span>
+            <strong className="text-(--discord-strong)">
+              Minecraft Stats <span className="ml-1 rounded-[3px] bg-(--discord) px-1.5 py-0.5 text-[11px] text-(--block-on-color)">APP</span>
             </strong>
             <div key={command.name} className="bot-reply dark theme-scope mt-2 max-w-[38rem] overflow-hidden rounded-lg">
               {command.reply}
@@ -80,7 +79,9 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
           </div>
         </div>
       </div>
-      <p className="mt-2 text-xs text-ink-muted">{labels.example}</p>
+      <p aria-live="polite" className="mt-2 text-sm text-ink-muted">
+        <span className="font-semibold text-ink">{command.description}.</span> {labels.example}
+      </p>
     </div>
   );
 };

@@ -45,7 +45,7 @@ const CHANNELS = [
     external: true,
     button: "discord",
     icon: (
-      <span className="grid size-10 place-items-center rounded-lg bg-[#5865f2] text-white">
+      <span className="grid size-10 place-items-center rounded-lg bg-(--discord) text-(--block-on-color)">
         <Icon icon="mdi:discord" className="size-6" />
       </span>
     ),
@@ -56,7 +56,7 @@ const CHANNELS = [
     external: true,
     button: "stone",
     icon: (
-      <span className="grid size-10 place-items-center rounded-lg bg-[#24292f] text-white">
+      <span className="grid size-10 place-items-center rounded-lg bg-ink text-page">
         <Icon icon="mdi:github" className="size-6" />
       </span>
     ),

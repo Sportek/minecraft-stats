@@ -7,12 +7,7 @@ import { fetcher } from "@/app/_cheatcode";
 import useSWR from "swr";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getClientApiUrl } from "@/lib/domain";
-
-interface WebsiteStats {
-  totalRecords: number;
-  totalServers: number;
-  playersOnline: number;
-}
+import type { WebsiteStats } from "@/http/website-stats";
 
 const StatsSection = () => {
   const apiUrl = getClientApiUrl();

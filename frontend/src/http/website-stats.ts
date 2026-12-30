@@ -6,8 +6,13 @@ export interface WebsiteStats {
   playersOnline: number;
 }
 
-/** `null` when the API cannot be reached, so the page still renders (and builds) without the figures. */
+/**
+ * Throwing at run time makes ISR keep the last good page; during the build, where no API may be
+ * reachable, `null` lets the page render without the figures.
+ */
 export const getWebsiteStats = async (): Promise<WebsiteStats | null> => {
-  const response = await fetch(`${getBaseUrl()}/website-stats`, { next: { revalidate: 3600 } }).catch(() => null);
-  return response?.ok ? response.json() : null;
+  const response = await fetch(`${getBaseUrl()}/website-stats`, { next: { revalidate: 600 } }).catch(() => null);
+  if (response?.ok) return response.json();
+  if (process.env.NEXT_PHASE === "phase-production-build") return null;
+  throw new Error(`Website stats unavailable (${response?.status ?? "network error"})`);
 };

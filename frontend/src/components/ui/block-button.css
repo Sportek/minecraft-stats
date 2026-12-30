@@ -121,17 +121,17 @@
   }
 
   .block-btn-gold {
-    --face: #ffc52b;
-    --highlight: #ffe79a;
-    --shade: #c47f00;
-    --text: #3b2300;
+    --face: var(--block-gold);
+    --highlight: var(--block-gold-highlight);
+    --shade: var(--block-gold-shade);
+    --text: var(--block-gold-text);
   }
 
   .block-btn-green {
-    --face: #2f8f2c;
-    --highlight: #7cd05f;
-    --shade: #1c5c1d;
-    --text: #fff;
+    --face: var(--block-green);
+    --highlight: var(--block-green-highlight);
+    --shade: var(--block-green-shade);
+    --text: var(--block-on-color);
   }
 
   .block-btn-red {
@@ -149,10 +149,10 @@
   }
 
   .block-btn-discord {
-    --face: #5865f2;
-    --highlight: #98a1ff;
-    --shade: #343da8;
-    --text: #fff;
+    --face: var(--discord);
+    --highlight: var(--discord-highlight);
+    --shade: var(--discord-shade);
+    --text: var(--block-on-color);
   }
 
   @media (hover: hover) {

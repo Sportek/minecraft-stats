@@ -212,6 +212,26 @@
     --block-blue-highlight: #66c2ff;
     --block-blue-shade: #005c99;
     --block-focus: #0099ff;
+
+    --block-gold: #ffc52b;
+    --block-gold-highlight: #ffe79a;
+    --block-gold-shade: #c47f00;
+    --block-gold-text: #3b2300;
+    --block-green: #2f8f2c;
+    --block-green-highlight: #7cd05f;
+    --block-green-shade: #1c5c1d;
+    --block-on-color: #fff;
+
+    --discord: #5865f2;
+    --discord-highlight: #98a1ff;
+    --discord-shade: #343da8;
+    --discord-chat: #313338;
+    --discord-line: #26272b;
+    --discord-avatar: #41434a;
+    --discord-text: #dbdee1;
+    --discord-strong: #f2f3f5;
+    --discord-muted: #80848e;
+    --discord-code: #c9cdfb;
   }
 
   .dark {

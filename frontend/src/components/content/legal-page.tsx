@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { PageTitle } from "@/components/content/headings";
+import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { TableOfContents } from "@/components/content/table-of-contents";
 import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
 import { Link } from "@/i18n/navigation";
@@ -48,9 +48,9 @@ export const LegalPage = async ({ current, title, lastUpdated, sections }: Legal
           <p className="mt-1 text-base">{lastUpdated}</p>
           {sections.map((section) => (
             <section key={section.id} aria-labelledby={section.id}>
-              <h2 id={section.id} className="mt-9 mb-2.5 scroll-mt-24 text-2xl font-extrabold tracking-[-0.03em] text-ink">
+              <SectionTitle id={section.id} className="mt-9 mb-2.5 scroll-mt-24">
                 {section.title}
-              </h2>
+              </SectionTitle>
               {section.content}
             </section>
           ))}

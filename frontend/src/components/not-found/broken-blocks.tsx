@@ -4,6 +4,8 @@ import "./broken-blocks.css";
 
 import { type CSSProperties, type MouseEvent, useState } from "react";
 
+import { PageTitle } from "@/components/content/headings";
+
 const HITS_TO_BREAK = 3;
 const PARTICLES = 7;
 
@@ -70,7 +72,7 @@ export const BrokenBlocks = ({ title, description, allBroken }: BrokenBlocksProp
           </div>
         ))}
       </div>
-      <h1 className="mt-7 text-3xl font-extrabold tracking-[-0.035em] text-ink md:text-4xl">{title}</h1>
+      <PageTitle className="mt-7">{title}</PageTitle>
       <p aria-live="polite" className="mx-auto mt-2 max-w-md text-[17px] text-ink-muted">
         {broken === BLOCK_COUNT ? allBroken : description}
       </p>

@@ -76,7 +76,7 @@ const Community = async ({ params }: { params: Promise<{ locale: string }> }) =>
           <li key={key} className="flex items-start gap-3.5 rounded-lg border border-line bg-tile p-4 md:flex-col md:p-6">
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-[5px] border-[3px] border-navy bg-[#ffc52b] pb-[3px] text-[17px] font-extrabold text-[#3b2300] shadow-[inset_0_3px_#ffe79a,inset_0_-4px_#c47f00]"
+              className="grid size-9 shrink-0 place-items-center rounded-[5px] border-[3px] border-navy bg-(--block-gold) pb-[3px] text-[17px] font-extrabold text-(--block-gold-text) shadow-[inset_0_3px_var(--block-gold-highlight),inset_0_-4px_var(--block-gold-shade)]"
             >
               {index + 1}
             </span>

@@ -66,23 +66,19 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
     {
       id: "overview",
       title: t("privacy.overview.title"),
-      content: (
-        <>
-            <p>{t.rich("privacy.overview.body", { link: termsLink })}</p>
-        </>
-      ),
+      content: <p>{t.rich("privacy.overview.body", { link: termsLink })}</p>,
     },
     {
       id: "dataCollect",
       title: t("privacy.dataCollect.title"),
       content: (
         <>
-            <h3>{t("privacy.dataCollect.accountTitle")}</h3>
-            <p>{t("privacy.dataCollect.accountBody")}</p>
-            <h3>{t("privacy.dataCollect.contentTitle")}</h3>
-            <p>{t("privacy.dataCollect.contentBody")}</p>
-            <h3>{t("privacy.dataCollect.usageTitle")}</h3>
-            <p>{t("privacy.dataCollect.usageBody")}</p>
+          <h3>{t("privacy.dataCollect.accountTitle")}</h3>
+          <p>{t("privacy.dataCollect.accountBody")}</p>
+          <h3>{t("privacy.dataCollect.contentTitle")}</h3>
+          <p>{t("privacy.dataCollect.contentBody")}</p>
+          <h3>{t("privacy.dataCollect.usageTitle")}</h3>
+          <p>{t("privacy.dataCollect.usageBody")}</p>
         </>
       ),
     },
@@ -91,54 +87,50 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
       title: t("privacy.howWeUse.title"),
       content: (
         <>
-            <ul>
-              <li>{t("privacy.howWeUse.item1")}</li>
-              <li>{t("privacy.howWeUse.item2")}</li>
-              <li>{t("privacy.howWeUse.item3")}</li>
-              <li>{t("privacy.howWeUse.item4")}</li>
-              <li>{t("privacy.howWeUse.item5")}</li>
-            </ul>
+          <ul>
+            <li>{t("privacy.howWeUse.item1")}</li>
+            <li>{t("privacy.howWeUse.item2")}</li>
+            <li>{t("privacy.howWeUse.item3")}</li>
+            <li>{t("privacy.howWeUse.item4")}</li>
+            <li>{t("privacy.howWeUse.item5")}</li>
+          </ul>
         </>
       ),
     },
     {
       id: "cookies",
       title: t("privacy.cookies.title"),
-      content: (
-        <>
-            <p>{t("privacy.cookies.body")}</p>
-        </>
-      ),
+      content: <p>{t("privacy.cookies.body")}</p>,
     },
     {
       id: "firstParty",
       title: t("privacy.firstParty.title"),
       content: (
         <>
-            <p>{t("privacy.firstParty.intro")}</p>
+          <p>{t("privacy.firstParty.intro")}</p>
 
-            <h3>{t("privacy.firstParty.anonymousTitle")}</h3>
-            <p>{t("privacy.firstParty.anonymousBody")}</p>
+          <h3>{t("privacy.firstParty.anonymousTitle")}</h3>
+          <p>{t("privacy.firstParty.anonymousBody")}</p>
 
-            <h3>{t("privacy.firstParty.detailedTitle")}</h3>
-            <p>{t("privacy.firstParty.detailedBody")}</p>
+          <h3>{t("privacy.firstParty.detailedTitle")}</h3>
+          <p>{t("privacy.firstParty.detailedBody")}</p>
 
-            <h3>{t("privacy.firstParty.whatTitle")}</h3>
-            <ul>
-              <li>{t("privacy.firstParty.whatItem1")}</li>
-              <li>{t("privacy.firstParty.whatItem2")}</li>
-              <li>{t("privacy.firstParty.whatItem3")}</li>
-              <li>{t("privacy.firstParty.whatItem4")}</li>
-            </ul>
+          <h3>{t("privacy.firstParty.whatTitle")}</h3>
+          <ul>
+            <li>{t("privacy.firstParty.whatItem1")}</li>
+            <li>{t("privacy.firstParty.whatItem2")}</li>
+            <li>{t("privacy.firstParty.whatItem3")}</li>
+            <li>{t("privacy.firstParty.whatItem4")}</li>
+          </ul>
 
-            <h3>{t("privacy.firstParty.consentTitle")}</h3>
-            <p>{t("privacy.firstParty.consentBody")}</p>
+          <h3>{t("privacy.firstParty.consentTitle")}</h3>
+          <p>{t("privacy.firstParty.consentBody")}</p>
 
-            <h3>{t("privacy.firstParty.linkTitle")}</h3>
-            <p>{t("privacy.firstParty.linkBody")}</p>
+          <h3>{t("privacy.firstParty.linkTitle")}</h3>
+          <p>{t("privacy.firstParty.linkBody")}</p>
 
-            <h3>{t("privacy.firstParty.retentionTitle")}</h3>
-            <p>{t("privacy.firstParty.retentionBody")}</p>
+          <h3>{t("privacy.firstParty.retentionTitle")}</h3>
+          <p>{t("privacy.firstParty.retentionBody")}</p>
         </>
       ),
     },
@@ -147,19 +139,19 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
       title: t("privacy.linkPages.title"),
       content: (
         <>
-            <p>{t("privacy.linkPages.intro")}</p>
+          <p>{t("privacy.linkPages.intro")}</p>
 
-            <h3>{t("privacy.linkPages.countedTitle")}</h3>
-            <p>{t("privacy.linkPages.countedBody")}</p>
+          <h3>{t("privacy.linkPages.countedTitle")}</h3>
+          <p>{t("privacy.linkPages.countedBody")}</p>
 
-            <h3>{t("privacy.linkPages.identityTitle")}</h3>
-            <p>{t("privacy.linkPages.identityBody")}</p>
+          <h3>{t("privacy.linkPages.identityTitle")}</h3>
+          <p>{t("privacy.linkPages.identityBody")}</p>
 
-            <h3>{t("privacy.linkPages.safetyTitle")}</h3>
-            <p>{t("privacy.linkPages.safetyBody")}</p>
+          <h3>{t("privacy.linkPages.safetyTitle")}</h3>
+          <p>{t("privacy.linkPages.safetyBody")}</p>
 
-            <h3>{t("privacy.linkPages.sharingTitle")}</h3>
-            <p>{t("privacy.linkPages.sharingBody")}</p>
+          <h3>{t("privacy.linkPages.sharingTitle")}</h3>
+          <p>{t("privacy.linkPages.sharingBody")}</p>
         </>
       ),
     },
@@ -168,83 +160,70 @@ const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {
       title: t("privacy.thirdParty.title"),
       content: (
         <>
+          <h3>{t("privacy.thirdParty.umamiTitle")}</h3>
+          <p>{t("privacy.thirdParty.umamiBody")}</p>
+          <p>{t.rich("privacy.thirdParty.umamiMore", { link: extLink("https://umami.is/privacy") })}</p>
 
-            <h3>{t("privacy.thirdParty.umamiTitle")}</h3>
-            <p>{t("privacy.thirdParty.umamiBody")}</p>
-            <p>{t.rich("privacy.thirdParty.umamiMore", { link: extLink("https://umami.is/privacy") })}</p>
+          <h3>{t("privacy.thirdParty.gtmTitle")}</h3>
+          <p>{t("privacy.thirdParty.gtmBody")}</p>
+          <p>
+            {t.rich("privacy.thirdParty.gtmMore", { link: extLink("https://policies.google.com/privacy") })}
+          </p>
 
-            <h3>{t("privacy.thirdParty.gtmTitle")}</h3>
-            <p>{t("privacy.thirdParty.gtmBody")}</p>
-            <p>
-              {t.rich("privacy.thirdParty.gtmMore", { link: extLink("https://policies.google.com/privacy") })}
-            </p>
+          <h3>{t("privacy.thirdParty.clarityTitle")}</h3>
+          <p>{t("privacy.thirdParty.clarityBody")}</p>
+          <p>
+            {t.rich("privacy.thirdParty.clarityMore", {
+              link: extLink("https://privacy.microsoft.com/privacystatement"),
+            })}
+          </p>
 
-            <h3>{t("privacy.thirdParty.clarityTitle")}</h3>
-            <p>{t("privacy.thirdParty.clarityBody")}</p>
-            <p>
-              {t.rich("privacy.thirdParty.clarityMore", {
-                link: extLink("https://privacy.microsoft.com/privacystatement"),
-              })}
-            </p>
+          <h3>{t("privacy.thirdParty.adsenseTitle")}</h3>
+          <p>{t("privacy.thirdParty.adsenseBody")}</p>
+          <p>
+            {t.rich("privacy.thirdParty.adsenseMore", {
+              link1: extLink("https://adssettings.google.com/"),
+              link2: extLink("https://policies.google.com/technologies/ads"),
+            })}
+          </p>
 
-            <h3>{t("privacy.thirdParty.adsenseTitle")}</h3>
-            <p>{t("privacy.thirdParty.adsenseBody")}</p>
-            <p>
-              {t.rich("privacy.thirdParty.adsenseMore", {
-                link1: extLink("https://adssettings.google.com/"),
-                link2: extLink("https://policies.google.com/technologies/ads"),
-              })}
-            </p>
-
-            <h3>{t("privacy.thirdParty.authTitle")}</h3>
-            <p>{t("privacy.thirdParty.authBody")}</p>
+          <h3>{t("privacy.thirdParty.authTitle")}</h3>
+          <p>{t("privacy.thirdParty.authBody")}</p>
         </>
       ),
     },
     {
       id: "storage",
       title: t("privacy.storage.title"),
-      content: (
-        <>
-            <p>{t("privacy.storage.body")}</p>
-        </>
-      ),
+      content: <p>{t("privacy.storage.body")}</p>,
     },
     {
       id: "retention",
       title: t("privacy.retention.title"),
-      content: (
-        <>
-            <p>{t("privacy.retention.body")}</p>
-        </>
-      ),
+      content: <p>{t("privacy.retention.body")}</p>,
     },
     {
       id: "rights",
       title: t("privacy.rights.title"),
       content: (
         <>
-            <p>{t("privacy.rights.intro")}</p>
-            <ul>
-              <li>{t("privacy.rights.item1")}</li>
-              <li>{t("privacy.rights.item2")}</li>
-              <li>{t("privacy.rights.item3")}</li>
-              <li>{t("privacy.rights.item4")}</li>
-              <li>{t("privacy.rights.item5")}</li>
-              <li>{t("privacy.rights.item6")}</li>
-            </ul>
-            <p>{t.rich("privacy.rights.outro", { mail })}</p>
+          <p>{t("privacy.rights.intro")}</p>
+          <ul>
+            <li>{t("privacy.rights.item1")}</li>
+            <li>{t("privacy.rights.item2")}</li>
+            <li>{t("privacy.rights.item3")}</li>
+            <li>{t("privacy.rights.item4")}</li>
+            <li>{t("privacy.rights.item5")}</li>
+            <li>{t("privacy.rights.item6")}</li>
+          </ul>
+          <p>{t.rich("privacy.rights.outro", { mail })}</p>
         </>
       ),
     },
     {
       id: "contact",
       title: t("privacy.contact.title"),
-      content: (
-        <>
-            <p>{t.rich("privacy.contact.body", { mail, link: contactLink })}</p>
-        </>
-      ),
+      content: <p>{t.rich("privacy.contact.body", { mail, link: contactLink })}</p>,
     },
   ];
 
