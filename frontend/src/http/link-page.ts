@@ -17,8 +17,11 @@ export const getLinkPage = cache(async (handle: string): Promise<LinkPage | null
 });
 
 // `null` when link pages are closed on this environment.
-export async function getCreators(serverId?: number): Promise<Creator[] | null> {
-  const query = serverId ? `?serverId=${serverId}` : "";
+export async function getCreators({ serverId, limit }: { serverId?: number; limit?: number } = {}): Promise<Creator[] | null> {
+  const params = new URLSearchParams();
+  if (serverId) params.set("serverId", String(serverId));
+  if (limit) params.set("limit", String(limit));
+  const query = params.size ? `?${params}` : "";
   const response = await fetch(`${getBaseUrl()}/link-pages${query}`, { next: { revalidate: 300 } }).catch(() => null);
   if (response?.status === 404) return null;
   if (response?.ok) return response.json();

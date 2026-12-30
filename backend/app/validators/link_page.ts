@@ -81,4 +81,5 @@ export const TwitchChannelValidator = vine.create({
 
 export const LinkDirectoryValidator = vine.create({
   serverId: vine.number().positive().withoutDecimals().optional(),
+  limit: vine.number().positive().withoutDecimals().max(50).optional(),
 })

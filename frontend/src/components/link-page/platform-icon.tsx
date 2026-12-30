@@ -31,6 +31,10 @@ type IconItem = Partial<LinkItem> & Pick<LinkItem, "url" | "platform">;
 
 export function PlatformGlyph({ item, className = "size-1/2" }: Readonly<{ item: IconItem; className?: string }>) {
   const brand = BRAND_ICONS[item.platform?.name.toLowerCase() ?? ""];
+  const iconUrl = item.platform?.iconUrl;
+  if (iconUrl) {
+    return <Image src={resolveAssetUrl(iconUrl)} alt="" width={20} height={20} className={cn(className, "object-contain")} />;
+  }
   if (brand) {
     return (
       <svg viewBox="0 0 24 24" className={cn(className, "fill-current")} aria-hidden="true">

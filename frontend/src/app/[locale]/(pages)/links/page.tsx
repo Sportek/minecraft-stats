@@ -23,6 +23,7 @@ const FEATURES = [
   { key: "stats", icon: "chart" },
   { key: "directory", icon: "online-players" },
 ] as const;
+const EXAMPLES = 3;
 const QUESTIONS = ["free", "who", "tracking", "indexing"] as const;
 
 type Props = { params: Promise<{ locale: string }> };
@@ -39,10 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LinksLandingPage({ params }: Props) {
   setRequestLocale((await params).locale);
-  const creators = await getCreators();
-  if (!creators) notFound();
+  const examples = await getCreators({ limit: EXAMPLES });
+  if (!examples) notFound();
   const t = await getTranslations("Creators.links");
-  const examples = creators.filter((creator) => creator.listed).slice(0, 3);
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 py-10 md:py-14">

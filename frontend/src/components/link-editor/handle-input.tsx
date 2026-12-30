@@ -32,7 +32,7 @@ export function HandleInput({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex h-12 items-center rounded-md border-2 border-navy bg-tile pl-3 text-sm focus-within:ring-2 focus-within:ring-block-focus">
+      <div className="flex h-12 items-center rounded-md border-2 border-navy bg-tile pl-3 text-sm focus-within:ring-2 focus-within:ring-(--block-focus) dark:border-[#41588a]">
         <span className="shrink-0 whitespace-nowrap text-ink-muted">
           {linkPageShareUrl({ handle: "", locale }).replace("https://", "")}
         </span>
@@ -44,7 +44,7 @@ export function HandleInput({
           autoCapitalize="none"
           spellCheck={false}
           onChange={(event) => onChange(event.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
-          className="min-w-0 border-0 pl-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="min-w-0 border-0 bg-transparent pl-0 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </div>
       {check && (

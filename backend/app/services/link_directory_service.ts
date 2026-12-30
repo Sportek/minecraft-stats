@@ -8,8 +8,8 @@ export default class LinkDirectoryService {
     return found !== null
   }
 
-  /** Every indexable page, or only the listed ones showing `serverId` on a visible block. */
-  static async list(serverId?: number) {
+  /** Every indexable page; `serverId` or `limit` keep only the listed ones. */
+  static async list(serverId?: number, limit?: number) {
     const query = this.withProfile(this.indexable()).orderBy('updated_at', 'desc')
     if (serverId) {
       query
@@ -22,6 +22,7 @@ export default class LinkDirectoryService {
             .where('server_id', serverId)
         )
     }
+    if (limit) query.where('listed_in_directory', true).limit(limit)
     const pages = await query
     return pages.map((page) => this.serialize(page))
   }
