@@ -9,13 +9,17 @@ import type { Creator } from "@/types/link-page";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
+// Stores and code hosting are not channels: they stay on the cards only.
+const NOT_FILTERS = new Set(["Shop", "GitHub"]);
+
 export function CreatorsDirectory({ creators }: Readonly<{ creators: Creator[] }>) {
   const t = useTranslations("Creators.directory");
   const locale = useLocale();
   const [platform, setPlatform] = useState<number | null>(null);
   const [language, setLanguage] = useState<string | null>(null);
 
-  const platforms = new Map(creators.flatMap((creator) => creator.platforms).map((entry) => [entry.id, entry]));
+  const channels = creators.flatMap((creator) => creator.platforms).filter((entry) => !NOT_FILTERS.has(entry.name));
+  const platforms = new Map(channels.map((entry) => [entry.id, entry]));
   const languages = [...new Set(creators.map((creator) => creator.locale))];
   const languageNames = new Intl.DisplayNames([locale], { type: "language" });
   const shown = creators.filter(
@@ -27,7 +31,7 @@ export function CreatorsDirectory({ creators }: Readonly<{ creators: Creator[] }
   return (
     <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <BlockButtonGroup>
+        <BlockButtonGroup className="max-sm:-mx-2 max-sm:max-w-[calc(100%+1rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-2 max-sm:py-2 [&>*]:shrink-0">
           <BlockButton size="sm" variant="stone" aria-pressed={platform === null} onClick={() => setPlatform(null)}>
             {t("allPlatforms")}
           </BlockButton>

@@ -47,7 +47,7 @@ export default async function LinksLandingPage({ params }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 py-10 md:py-14">
       <section className="flex flex-col items-center gap-4 text-center">
-        <PageTitle className="max-w-xl">{t("title")}</PageTitle>
+        <PageTitle className="max-w-2xl md:text-5xl">{t("title")}</PageTitle>
         <p className="max-w-md text-ink-muted">{t("intro")}</p>
         <ClaimHandleForm />
       </section>
@@ -66,13 +66,13 @@ export default async function LinksLandingPage({ params }: Props) {
 
       {examples.length > 0 && (
         <section>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <SectionTitle>{t("examples")}</SectionTitle>
+          <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-3">
+            <SectionTitle className="mb-0">{t("examples")}</SectionTitle>
             <Link href="/creators" className="text-sm font-semibold text-data underline underline-offset-4">
               {t("allCreators")}
             </Link>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 md:grid-cols-3">
             {examples.map((creator) => (
               <li key={creator.handle} className="min-w-0">
                 <CreatorCard creator={creator} />
