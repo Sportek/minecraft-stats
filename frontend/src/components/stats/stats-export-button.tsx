@@ -1,13 +1,13 @@
 "use client";
 
 import { getBaseUrl } from "@/app/_cheatcode";
-import { Button } from "@/components/ui/button";
+import { linkClass } from "@/components/serveur/page/panel";
 import { useToast } from "@/components/ui/use-toast";
 import { LockIcon, useUnlock } from "@/components/upsell/unlock";
 import { useAuth } from "@/contexts/auth";
 import { serverStatsExportPath } from "@/http/server";
+import { cn } from "@/lib/utils";
 import { Entitlements } from "@/types/entitlements";
-import { Icon } from "@iconify/react/dist/iconify.js";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Period, toStatsQuery } from "./period";
@@ -38,16 +38,10 @@ export const StatsExportButton = ({ serverId, period, entitlements }: StatsExpor
     if (!entitlements.upgrade?.canExportStats) return null;
 
     return (
-      <Button
-        variant="secondary"
-        size="sm"
-        className="h-9 gap-1.5 border-dashed"
-        title={tUpsell("note.statsExport")}
-        onClick={() => unlock("statsExport")}
-      >
+      <button type="button" className={cn(linkClass, "inline-flex items-center gap-1.5")} title={tUpsell("note.statsExport")} onClick={() => unlock("statsExport")}>
         <LockIcon />
-        {t("export.label")}
-      </Button>
+        {t("export.data")}
+      </button>
     );
   }
 
@@ -75,15 +69,8 @@ export const StatsExportButton = ({ serverId, period, entitlements }: StatsExpor
   };
 
   return (
-    <Button
-      variant="secondary"
-      size="sm"
-      className="h-9 gap-1.5"
-      disabled={isExporting}
-      onClick={download}
-    >
-      <Icon icon="material-symbols:download" className="h-4 w-4 shrink-0" />
-      {t("export.label")}
-    </Button>
+    <button type="button" className={cn(linkClass, "disabled:opacity-50")} disabled={isExporting} onClick={download}>
+      {t("export.data")}
+    </button>
   );
 };

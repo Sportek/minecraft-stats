@@ -6,6 +6,7 @@ export type ScannedRoutes = {
   ALL: {
     'prometheus.metrics': { paramsTuple?: []; params?: {} }
     'servers.paginate': { paramsTuple?: []; params?: {} }
+    'servers.ranks': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'servers.mine': { paramsTuple?: []; params?: {} }
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.store': { paramsTuple?: []; params?: {} }
@@ -155,6 +156,7 @@ export type ScannedRoutes = {
   GET: {
     'prometheus.metrics': { paramsTuple?: []; params?: {} }
     'servers.paginate': { paramsTuple?: []; params?: {} }
+    'servers.ranks': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'servers.mine': { paramsTuple?: []; params?: {} }
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -220,6 +222,7 @@ export type ScannedRoutes = {
   HEAD: {
     'prometheus.metrics': { paramsTuple?: []; params?: {} }
     'servers.paginate': { paramsTuple?: []; params?: {} }
+    'servers.ranks': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'servers.mine': { paramsTuple?: []; params?: {} }
     'servers.index': { paramsTuple?: []; params?: {} }
     'servers.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

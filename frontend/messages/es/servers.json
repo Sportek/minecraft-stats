@@ -45,14 +45,9 @@
     }
   },
   "detail": {
-    "playersOnline": "Jugadores en línea",
     "breadcrumbAria": "Ruta de navegación",
     "breadcrumb": "Servidores",
     "loading": "Cargando los datos del servidor…",
-    "history": {
-      "title": "Historial del número de jugadores",
-      "subtitle": "Jugadores en línea a lo largo del tiempo."
-    },
     "notFound": {
       "title": "Servidor no encontrado",
       "description": "El servidor que buscas no existe o ha sido eliminado.",
@@ -68,7 +63,11 @@
     "hidden": {
       "title": "Servidor no listado",
       "description": "El propietario de este servidor ha decidido no hacerlo visible en Minecraft Stats."
-    }
+    },
+    "offline": "Sin conexión",
+    "players": "jugadores",
+    "monthlyGrowth": "Cambio en un mes",
+    "historyTitle": "Historial del número de jugadores"
   },
   "faq": {
     "heading": "Preguntas frecuentes",
@@ -92,6 +91,14 @@
     "statistics": {
       "question": "¿Puedo ver las estadísticas de jugadores de {name}?",
       "answer": "Sí, esta página ofrece estadísticas completas de {name}, incluido el número actual de jugadores, el número máximo de jugadores, las tendencias históricas de jugadores, las estadísticas de crecimiento diarias y semanales, y la supervisión de la disponibilidad del servidor. Las estadísticas se actualizan cada 10 minutos."
+    },
+    "record": {
+      "question": "¿Cuál es el récord de jugadores de {name}?",
+      "answer": "El récord de {name} es de {count} jugadores, alcanzado el {date}."
+    },
+    "busiest": {
+      "question": "¿Cuándo hay más gente en {name}?",
+      "answer": "En los últimos 30 días, el momento con más gente es el {day} hacia las {hour}, hora local, con {count} jugadores de media."
     }
   },
   "edit": {
@@ -189,8 +196,8 @@
       "auto": "Verificando automáticamente…"
     },
     "banner": {
-      "title": "Este servidor no está reclamado, ¿es tuyo?",
-      "subtitle": "Verifica la propiedad para gestionar su ficha y obtener una insignia verificada."
+      "title": "¿Es tu servidor?",
+      "subtitle": "Reclámalo para gestionar su ficha y obtener la marca de verificado."
     },
     "back": "Volver",
     "close": "Cerrar",
@@ -261,5 +268,41 @@
       "invalid_greeting": "no es un receptor Votifier v2",
       "http": "respuesta HTTP {status}"
     }
+  },
+  "voteRank": {
+    "rank": "<b>{rank}.º</b> en la clasificación de votos este mes.",
+    "next": "<b>{count, plural, one {# voto más} other {# votos más}}</b> para superar a {name}."
+  },
+  "week": {
+    "title": "¿Cuándo jugar?",
+    "subtitle": "Media de jugadores por hora en 30 días, en hora local.",
+    "empty": "Todavía no hay suficientes datos.",
+    "noReading": "sin datos",
+    "players": "{count} jugadores",
+    "vsAverage": "Respecto a la media",
+    "rank": "Puesto en la semana",
+    "quiet": "Tranquilo",
+    "full": "Lleno",
+    "best": "Mejor momento: {day}, {hour}"
+  },
+  "figures": {
+    "record": "Récord",
+    "month": "Media de 30 días",
+    "week": "Esta semana",
+    "since": "Seguido desde",
+    "players": "jugadores",
+    "overAWeek": "en una semana"
+  },
+  "ranks": {
+    "title": "Clasificaciones",
+    "names": {
+      "players": "Jugadores",
+      "peak": "Récords",
+      "votes": "Votos"
+    },
+    "online": "{count} en línea",
+    "record": "{count} jugadores",
+    "votes": "{count} este mes",
+    "all": "Ver las clasificaciones"
   }
 }

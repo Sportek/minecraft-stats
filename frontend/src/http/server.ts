@@ -5,13 +5,13 @@ import {
   BoostStatus,
   Category,
   ClaimStatus,
-  DailyRhythm,
   DnsInstructions,
   ModerationVerdict,
   MotdInstructions,
   ReportReason,
   Server,
   ServerGrowthStat,
+  ServerRanks,
   ServerOwnershipClaim,
   ServerStat,
   ServerType,
@@ -110,19 +110,7 @@ export const getServerStats = (
   });
 };
 
-/** Journée type : l'historique replié sur 24 h, découpé dans le fuseau du lecteur. */
-export const getServerDailyRhythm = (
-  serverId: number,
-  days: number,
-  timezone: string,
-  token?: string | null
-) => {
-  const params = new URLSearchParams({ days: String(days), timezone });
-
-  return apiFetch<DailyRhythm>(`/servers/${serverId}/stats/daily-rhythm?${params}`, {
-    token: token ?? undefined,
-  });
-};
+export const getServerRanks = (serverId: number) => apiFetch<ServerRanks>(`/servers/${serverId}/ranks`);
 
 /** URL de téléchargement de l'export — le jeton part en en-tête, pas dans l'URL. */
 export const serverStatsExportPath = (

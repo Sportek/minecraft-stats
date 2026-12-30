@@ -209,3 +209,9 @@ export interface Category {
   name: string;
   createdAt: Date;
 }
+
+export interface ServerRanks {
+  players: number;
+  peak: number | null;
+  votes: { count: number; rank: number | null; next: { name: string; votesToPass: number } | null };
+}

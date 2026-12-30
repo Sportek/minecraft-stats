@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { linkClass } from "@/components/serveur/page/panel";
 import {
   Select,
   SelectContent,
@@ -21,7 +21,7 @@ import { useAuth } from "@/contexts/auth";
 import { NOTE_MAX_LENGTH } from "@/lib/admin-note";
 import { useRouter } from "@/i18n/navigation";
 import type { ReportReason } from "@/types/server";
-import { Flag, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useReportServer } from "./use-report-server";
 
@@ -59,22 +59,9 @@ const ReportServerButton = ({ serverId, serverName }: ReportServerButtonProps) =
 
   return (
     <>
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleClick}
-              aria-label={t("button")}
-              className="h-7 w-7 shrink-0 text-muted-foreground/60 hover:text-destructive"
-            >
-              <Flag className="h-3.5 w-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>{t("button")}</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <button type="button" onClick={handleClick} className={linkClass}>
+        {t("button")}
+      </button>
 
       <Dialog
         open={report.open}

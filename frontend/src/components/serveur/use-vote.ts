@@ -10,6 +10,9 @@ import { useEffect, useState } from "react";
 
 const USERNAME_KEY = "mcstats_vote_username";
 const TERMS_KEY = "mcstats_vote_terms";
+// Mirrors VoteService.COOLDOWN_MINUTES.
+const COOLDOWN_MS = 90 * 60_000;
+const SUCCESS_MS = 3500;
 
 /** Formats a remaining duration as "1h 23m" / "23m" / "<1m". */
 function formatCountdown(untilIso: string | null, now: number): string {
@@ -84,6 +87,16 @@ export function useVote(serverId: number, initialVoteCount: number) {
     }, 30000);
     return () => clearInterval(id);
   }, [canVote, nextVoteAt]);
+
+  useEffect(() => {
+    if (!result) return;
+    const id = setTimeout(() => {
+      setOpen(false);
+      setResult(null);
+      setToken(null);
+    }, SUCCESS_MS);
+    return () => clearTimeout(id);
+  }, [result]);
 
   const submit = async () => {
     const acceptedTerms = !needsTerms || termsChecked;
@@ -166,6 +179,7 @@ export function useVote(serverId: number, initialVoteCount: number) {
     total,
     monthly,
     canVote,
+    cooldownProgress: nextVoteAt ? Math.min(1, Math.max(0, 1 - (new Date(nextVoteAt).getTime() - now) / COOLDOWN_MS)) : 0,
     countdown: formatCountdown(nextVoteAt, now),
     countdownFor: (iso: string | null) => formatCountdown(iso, now),
     headSrc,
