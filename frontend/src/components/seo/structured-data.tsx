@@ -228,7 +228,7 @@ export function BlogPostStructuredData({ post, locale }: Readonly<BlogPostStruct
     description: post.excerpt || post.content.substring(0, 160),
     image: post.coverImage
       ? resolveAssetUrl(post.coverImage)
-      : `${baseUrl}/images/minecraft-stats/og-image.webp`,
+      : `${baseUrl}/og/${locale ?? "en"}/site`,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
     author: {

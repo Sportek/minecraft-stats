@@ -1,40 +1,31 @@
 import type User from '#models/user'
-import { BaseMail } from '@adonisjs/mail'
-import i18nManager from '@adonisjs/i18n/services/main'
+import CardMail from './card_mail.js'
 
-export default class ResetPasswordNotification extends BaseMail {
-  from = 'no-reply@minecraft-stats.fr'
+export default class ResetPasswordNotification extends CardMail {
   subject: string
-
-  private readonly t: ReturnType<typeof i18nManager.locale>
 
   constructor(
     public user: User,
     public resetToken: string,
     public locale: string = 'en'
   ) {
-    super()
-    this.t = i18nManager.locale(i18nManager.getSupportedLocaleFor(locale) ?? 'en')
+    super(locale)
     this.subject = this.t.t('emails.resetPassword.subject')
   }
 
-  /**
-   * The "prepare" method is called automatically when
-   * the email is sent or queued.
-   */
   prepare() {
-    this.message.to(this.user.email)
-    this.message.htmlView('emails/reset_password_html', {
-      reset_url: `${process.env.WEBSITE_URL}/reset-password/${this.resetToken}`,
-      title: this.t.t('emails.resetPassword.title'),
-      greeting: this.t.t('emails.resetPassword.greeting', { username: this.user.username }),
-      intro: this.t.t('emails.resetPassword.intro'),
-      cta: this.t.t('emails.resetPassword.cta'),
-      expiry: this.t.t('emails.resetPassword.expiry'),
-      ignore: this.t.t('emails.resetPassword.ignore'),
-      viewInBrowser: this.t.t('emails.resetPassword.viewInBrowser'),
-      footerReason: this.t.t('emails.resetPassword.footerReason'),
-      copyright: this.t.t('emails.resetPassword.copyright'),
+    const tr = (name: string) =>
+      this.t.t(`emails.resetPassword.${name}`, { username: this.user.username })
+
+    this.card('emails/reset_password_html', this.user.email, {
+      icon: 'key',
+      title: tr('title'),
+      greeting: tr('greeting'),
+      intro: tr('intro'),
+      cta: tr('cta'),
+      url: this.link(`/reset-password/${this.resetToken}`),
+      hint: tr('hint'),
+      footer: tr('footerReason'),
     })
   }
 }

@@ -1,70 +1,63 @@
 {
   "verifyEmail": {
-    "subject": "Verify your email address",
-    "title": "Confirm your registration to Minecraft-Stats.fr",
+    "subject": "Confirm the email address",
+    "title": "Confirm the registration",
     "greeting": "Hi {username},",
-    "intro": "There is only one step left to register with our services, you must confirm your email address by pressing the button below. In case you are not the originator of this account creation on Minecraft-Stats.fr, you can simply do nothing.",
-    "cta": "Confirm You Registration",
-    "viewInBrowser": "View this email in your browser",
-    "footerReason": "You are receiving this email advertisement because you registered with Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, All Rights Reserved."
+    "intro": "One last step: confirm the email address of the account.",
+    "cta": "Confirm the address",
+    "ignore": "If you did not create this account, this email can be ignored.",
+    "footerReason": "Sent automatically by Minecraft Stats after a registration."
   },
   "resetPassword": {
-    "subject": "Reset your password",
-    "title": "Reset your Minecraft-Stats.fr password",
+    "subject": "New password",
+    "title": "Choose a new password",
     "greeting": "Hi {username},",
-    "intro": "We received a request to reset the password for your account. Click the button below to choose a new password.",
-    "cta": "Reset my password",
-    "expiry": "This link will expire in 1 hour for your security.",
-    "ignore": "If you didn't request a password reset, you can safely ignore this email — your password won't change.",
-    "viewInBrowser": "View this email in your browser",
-    "footerReason": "You are receiving this email because a password reset was requested for your Minecraft-Stats.fr account.",
-    "copyright": "© Minecraft-Stats.fr, All Rights Reserved."
+    "intro": "A new password was requested for this account.",
+    "cta": "Choose a password",
+    "hint": "The link is valid for 1 hour. If you did not ask for it, nothing changes.",
+    "footerReason": "Sent automatically by Minecraft Stats after a new password request."
   },
   "providerLink": {
-    "subject": "Confirm adding {provider} to your account",
-    "title": "Add {provider} to your Minecraft-Stats.fr account",
+    "subject": "Add {provider} to the account",
+    "title": "Add {provider} to the account",
     "greeting": "Hi {username},",
-    "intro": "Someone tried to sign in to your account using {provider}. If it was you, click the button below to add {provider} as a sign-in method — you'll then be able to sign in with it at any time.",
-    "cta": "Add {provider} to my account",
-    "expiry": "This link will expire in 1 hour for your security.",
-    "ignore": "If you didn't try to sign in with {provider}, you can safely ignore this email — nothing will change on your account.",
-    "footerReason": "You are receiving this email because a sign-in with a new provider was attempted on your Minecraft-Stats.fr account.",
-    "copyright": "© Minecraft-Stats.fr, All Rights Reserved."
+    "intro": "A sign-in with {provider} was attempted on this account. Confirming adds {provider} as a sign-in method.",
+    "cta": "Add {provider}",
+    "hint": "The link is valid for 1 hour. If this was not you, nothing changes.",
+    "footerReason": "Sent automatically by Minecraft Stats after a sign-in with a new provider."
   },
   "ownershipApproved": {
-    "subject": "You now own {server}",
-    "title": "Ownership request approved",
-    "greeting": "Hello {username},",
-    "intro": "Our team approved your request: you are now the verified owner of this server on Minecraft-Stats.",
+    "subject": "Ownership of {server} confirmed",
+    "title": "Ownership confirmed",
+    "greeting": "Hi {username},",
+    "intro": "The server can now be managed from the account.",
     "noteLabel": "Message from the team",
-    "cta": "Manage my server",
-    "footerReason": "You are receiving this email because you requested ownership of a server on Minecraft-Stats."
+    "cta": "Manage the server",
+    "footerReason": "Sent automatically by Minecraft Stats after an ownership request."
   },
   "ownershipRejected": {
-    "subject": "Your ownership request for {server}",
-    "title": "Ownership request declined",
-    "greeting": "Hello {username},",
-    "intro": "Our team could not approve your ownership request for this server. You can send a new one with stronger proof, or use the MOTD or DNS verification instead.",
+    "subject": "Ownership of {server} declined",
+    "title": "Ownership declined",
+    "greeting": "Hi {username},",
+    "intro": "The request could not be approved. A new one with stronger proof can be sent, or the MOTD or DNS verification can be used instead.",
     "noteLabel": "Reason",
     "cta": "View the server",
-    "footerReason": "You are receiving this email because you requested ownership of a server on Minecraft-Stats."
+    "footerReason": "Sent automatically by Minecraft Stats after an ownership request."
   },
   "serverModeration": {
     "greeting": "Hi {username},",
     "approved": {
-      "subject": "Your server {server} has been approved",
-      "title": "Your server is live!",
-      "intro": "Good news: our moderation team approved {server}. It is now listed on Minecraft-Stats.fr and its statistics are collected every 10 minutes.",
-      "cta": "View my server"
+      "subject": "{server} is live on Minecraft Stats",
+      "title": "Server approved",
+      "intro": "The server is now visible, and its statistics are recorded every 10 minutes.",
+      "cta": "View the server"
     },
     "blocked": {
-      "subject": "Your server {server} has been rejected",
-      "title": "Your server was not approved",
-      "intro": "Our moderation team rejected {server}. It is not listed on Minecraft-Stats.fr and its statistics are no longer collected. If you think this is a mistake, please contact us.",
-      "cta": "Contact us"
+      "subject": "{server} was not approved",
+      "title": "Server declined",
+      "intro": "The server is not listed on the site and its statistics are no longer recorded. If this is a mistake, the team can review the decision.",
+      "cta": "Contact the team"
     },
-    "footerReason": "You are receiving this email because you added this server on Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, All Rights Reserved."
+    "footerReason": "Sent automatically by Minecraft Stats because a server was added."
   }
 }

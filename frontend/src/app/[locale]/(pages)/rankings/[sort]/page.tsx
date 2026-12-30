@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates, getOpenGraphLocales } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 import { serverPath } from "@/lib/server-url";
 import { getFilterOptions, getRanking, isRankingSort, RANKING_LIMIT, RANKING_SORTS } from "@/http/rankings";
 import AdSlot from "@/components/ads/ad-slot";
@@ -16,8 +17,6 @@ export const revalidate = 600;
 // Un tri inconnu doit répondre un vrai 404 : avec le loading.tsx, le `notFound()` du
 // rendu arriverait après l'envoi du statut 200 (soft-404).
 export const dynamicParams = false;
-
-const OG_IMAGE = "/images/minecraft-stats/og-image.webp";
 
 type Props = {
   params: Promise<{ locale: string; sort: string }>;
@@ -54,13 +53,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       locale: og.locale,
       alternateLocale: og.alternateLocale,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title, type: "image/webp" }],
+      images: [ogImage(locale, `rankings/${sort}`, title)],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage(locale, `rankings/${sort}`, title)],
       creator: "@MinecraftStats",
     },
     alternates: { canonical, languages },

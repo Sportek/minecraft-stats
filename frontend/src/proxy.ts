@@ -24,6 +24,6 @@ export const config = {
   // like a domain (e.g. /servers/12/penguin.gg) still reach the locale handling
   // and the canonical-slug redirect instead of 404ing.
   matcher: [
-    "/((?!api|_next|_vercel|.*\\.(?:xml|txt|webmanifest|ico|png|jpe?g|svg|webp|gif|json|js|css|woff2?|ttf|eot|map|pdf)$).*)",
+    "/((?!api|og/|_next|_vercel|.*\\.(?:xml|txt|webmanifest|ico|png|jpe?g|svg|webp|gif|json|js|css|woff2?|ttf|eot|map|pdf)$).*)",
   ],
 };

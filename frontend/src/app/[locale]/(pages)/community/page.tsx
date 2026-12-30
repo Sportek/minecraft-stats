@@ -5,6 +5,7 @@ import { BotPreviews } from "@/components/community/bot-previews";
 import { Button } from "@/components/ui/button";
 import { BOT_INVITE_URL, DISCORD_INVITE_URL } from "@/lib/discord";
 import { buildAlternates } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
@@ -13,7 +14,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
   const title = t("meta.title");
   const description = t("meta.description");
 
-  const images = ["/images/minecraft-stats/og-image.webp"];
+  const images = [ogImage(locale, "site", title)];
 
   return {
     title,

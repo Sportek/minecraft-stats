@@ -1,70 +1,63 @@
 {
   "verifyEmail": {
-    "subject": "Vérifiez votre adresse e-mail",
-    "title": "Confirmez votre inscription à Minecraft-Stats.fr",
+    "subject": "Confirmer l'adresse courriel",
+    "title": "Confirmer l'inscription",
     "greeting": "Bonjour {username},",
-    "intro": "Il ne reste qu'une étape pour vous inscrire à nos services : vous devez confirmer votre adresse e-mail en cliquant sur le bouton ci-dessous. Si vous n'êtes pas à l'origine de la création de ce compte sur Minecraft-Stats.fr, vous pouvez simplement ignorer cet e-mail.",
-    "cta": "Confirmer mon inscription",
-    "viewInBrowser": "Afficher cet e-mail dans votre navigateur",
-    "footerReason": "Vous recevez cet e-mail car vous vous êtes inscrit sur Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, Tous droits réservés."
+    "intro": "Une dernière étape : confirmer l'adresse courriel du compte.",
+    "cta": "Confirmer l'adresse",
+    "ignore": "Si ce compte n'a pas été créé par vous, ce courriel peut être ignoré.",
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite d'une inscription."
   },
   "resetPassword": {
-    "subject": "Réinitialisez votre mot de passe",
-    "title": "Réinitialisez votre mot de passe Minecraft-Stats.fr",
+    "subject": "Nouveau mot de passe",
+    "title": "Choisir un nouveau mot de passe",
     "greeting": "Bonjour {username},",
-    "intro": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.",
-    "cta": "Réinitialiser mon mot de passe",
-    "expiry": "Ce lien expirera dans 1 heure pour votre sécurité.",
-    "ignore": "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail : votre mot de passe ne sera pas modifié.",
-    "viewInBrowser": "Afficher cet e-mail dans votre navigateur",
-    "footerReason": "Vous recevez cet e-mail car une réinitialisation de mot de passe a été demandée pour votre compte Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, Tous droits réservés."
+    "intro": "Une demande de nouveau mot de passe a été reçue pour ce compte.",
+    "cta": "Choisir un mot de passe",
+    "hint": "Le lien est valable 1 heure. Sans demande de votre part, rien ne change.",
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite d'une demande de nouveau mot de passe."
   },
   "providerLink": {
-    "subject": "Confirmez l'ajout de {provider} à votre compte",
-    "title": "Ajoutez {provider} à votre compte Minecraft-Stats.fr",
+    "subject": "Ajouter {provider} au compte",
+    "title": "Ajouter {provider} au compte",
     "greeting": "Bonjour {username},",
-    "intro": "Quelqu'un a tenté de se connecter à votre compte via {provider}. Si c'était vous, cliquez sur le bouton ci-dessous pour ajouter {provider} comme méthode de connexion — vous pourrez ensuite l'utiliser à tout moment.",
-    "cta": "Ajouter {provider} à mon compte",
-    "expiry": "Ce lien expirera dans 1 heure pour votre sécurité.",
-    "ignore": "Si vous n'êtes pas à l'origine de cette tentative, vous pouvez ignorer cet e-mail : rien ne changera sur votre compte.",
-    "footerReason": "Vous recevez cet e-mail car une connexion avec un nouveau fournisseur a été tentée sur votre compte Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, Tous droits réservés."
+    "intro": "Une connexion avec {provider} a été tentée sur ce compte. Une confirmation ajoute {provider} comme méthode de connexion.",
+    "cta": "Ajouter {provider}",
+    "hint": "Le lien est valable 1 heure. Sans tentative de votre part, rien ne change.",
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite d'une connexion avec un nouveau fournisseur."
   },
   "ownershipApproved": {
-    "subject": "Vous êtes propriétaire de {server}",
-    "title": "Demande de propriété acceptée",
+    "subject": "Propriété de {server} confirmée",
+    "title": "Propriété confirmée",
     "greeting": "Bonjour {username},",
-    "intro": "Notre équipe a validé votre demande : vous êtes maintenant le propriétaire confirmé de ce serveur sur Minecraft-Stats.fr.",
+    "intro": "Le serveur peut maintenant être géré depuis le compte.",
     "noteLabel": "Message de l'équipe",
-    "cta": "Gérer mon serveur",
-    "footerReason": "Vous recevez cet e-mail car vous avez demandé la propriété d'un serveur sur Minecraft-Stats.fr."
+    "cta": "Gérer le serveur",
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite d'une demande de propriété."
   },
   "ownershipRejected": {
-    "subject": "Votre demande de propriété pour {server}",
-    "title": "Demande de propriété refusée",
+    "subject": "Propriété de {server} refusée",
+    "title": "Propriété refusée",
     "greeting": "Bonjour {username},",
-    "intro": "Notre équipe n'a pas pu valider votre demande de propriété pour ce serveur. Vous pouvez en envoyer une nouvelle avec une preuve plus complète, ou utiliser la vérification par MOTD ou par DNS.",
+    "intro": "La demande n'a pas pu être validée. Il reste possible d'en envoyer une nouvelle avec une preuve plus complète, ou d'utiliser la vérification par MOTD ou par DNS.",
     "noteLabel": "Motif",
     "cta": "Voir le serveur",
-    "footerReason": "Vous recevez cet e-mail car vous avez demandé la propriété d'un serveur sur Minecraft-Stats.fr."
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite d'une demande de propriété."
   },
   "serverModeration": {
     "greeting": "Bonjour {username},",
     "approved": {
-      "subject": "Votre serveur {server} a été approuvé",
-      "title": "Votre serveur est en ligne !",
-      "intro": "Bonne nouvelle : notre équipe de modération a approuvé {server}. Il est désormais visible sur Minecraft-Stats.fr et ses statistiques sont collectées toutes les 10 minutes.",
-      "cta": "Voir mon serveur"
+      "subject": "{server} est en ligne sur Minecraft Stats",
+      "title": "Serveur accepté",
+      "intro": "Le serveur est maintenant visible, et ses statistiques sont enregistrées toutes les 10 minutes.",
+      "cta": "Voir le serveur"
     },
     "blocked": {
-      "subject": "Votre serveur {server} a été refusé",
-      "title": "Votre serveur n'a pas été retenu",
-      "intro": "Notre équipe de modération a refusé {server}. Il n'apparaît pas sur Minecraft-Stats.fr et ses statistiques ne sont plus collectées. Si vous pensez qu'il s'agit d'une erreur, contactez-nous.",
-      "cta": "Nous contacter"
+      "subject": "{server} n'a pas été accepté",
+      "title": "Serveur refusé",
+      "intro": "Le serveur n'apparaît pas sur le site et ses statistiques ne sont plus enregistrées. En cas d'erreur, l'équipe peut revoir la décision.",
+      "cta": "Contacter l'équipe"
     },
-    "footerReason": "Vous recevez cet e-mail car vous avez ajouté ce serveur sur Minecraft-Stats.fr.",
-    "copyright": "© Minecraft-Stats.fr, Tous droits réservés."
+    "footerReason": "Courriel envoyé automatiquement par Minecraft Stats à la suite de l'ajout d'un serveur."
   }
 }

@@ -16,7 +16,7 @@ import {
 } from "simple-icons";
 
 // Built-in icons for the seeded link types, until an admin uploads one.
-const BRAND_ICONS: Record<string, { path: string }> = {
+export const BRAND_ICONS: Record<string, { path: string }> = {
   discord: siDiscord,
   github: siGithub,
   instagram: siInstagram,

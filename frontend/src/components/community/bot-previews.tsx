@@ -1,4 +1,3 @@
-import { BRAND_LOGO } from "@/lib/brand";
 import { getTranslations } from "next-intl/server";
 import { CompareCard } from "@/components/discord/compare-card";
 import { GraphCard } from "@/components/discord/graph-card";
@@ -37,31 +36,27 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
   const previews = {
     server: (
       <ServerCard
-        logo={BRAND_LOGO}
         icon={null}
-        server={{ name: "Nova Survival", type: "java", version: "1.21" }}
-        categories={[{ id: 1, name: "Survival", createdAt: new Date(0) }]}
+        name="Nova Survival"
         online
         history={dailyCurve(48, 48, 2600, 700)}
-        labels={{ status: discord("online"), players: discord("players"), lastDay: discord("lastDay") }}
+        labels={{ status: discord("online"), players: discord("players") }}
         playerCount={format(3185)}
         stats={[
           { label: discord("record"), value: format(4096) },
-          { label: discord("weekly"), value: formatGrowth(0.08), positive: true },
+          { label: discord("weekly"), value: formatGrowth(0.08) },
           { label: discord("monthlyVotes"), value: format(214) },
         ]}
       />
     ),
     compare: (
       <CompareCard
-        logo={BRAND_LOGO}
         period={discord("compare.period")}
-        locale={locale}
         from={0}
         to={(WEEK_HOURS - 1) * HOUR_MS}
         servers={[
-          { name: "Nova Survival", icon: null, status: discord("online"), points: weekPoints(2600, 700) },
-          { name: "SkyRealm", icon: null, status: discord("online"), points: weekPoints(3300, 1000) },
+          { name: "Nova Survival", icon: null, online: true, status: discord("online"), points: weekPoints(2600, 700) },
+          { name: "SkyRealm", icon: null, online: true, status: discord("online"), points: weekPoints(3300, 1000) },
         ]}
         rows={[
           { label: discord("compare.players"), values: [{ text: format(3185), best: false }, { text: format(4210), best: true }] },
@@ -72,7 +67,6 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
     top: (
       <RankingCard
-        logo={BRAND_LOGO}
         title={discord("top.players")}
         rows={RANKING.map(([name, players], index) => ({
           id: index,
@@ -85,7 +79,6 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
     graph: (
       <GraphCard
-        logo={BRAND_LOGO}
         icon={null}
         name="SkyRealm"
         period={discord("graph.periods.7d")}
@@ -104,7 +97,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     <div data-nosnippet className="grid gap-4 md:grid-cols-2">
       {(["server", "graph", "compare", "top"] as const).map((command) => (
         <figure key={command} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-          <div className="dark flex-1 bg-background">
+          <div className="flex-1 bg-[#2b2d31]">
             <ScaledCard>{previews[command]}</ScaledCard>
           </div>
           <figcaption className="flex items-center gap-3 border-t border-border px-4 py-3 text-sm text-muted-foreground">

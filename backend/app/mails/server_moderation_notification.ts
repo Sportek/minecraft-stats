@@ -1,14 +1,11 @@
 import type Server from '#models/server'
 import type User from '#models/user'
-import { BaseMail } from '@adonisjs/mail'
-import i18nManager from '@adonisjs/i18n/services/main'
+import { displayAddress, serverIconUrl } from '#utils/server_presentation'
 import type { ModerationVerdict } from '../constants/server_moderation.js'
+import CardMail from './card_mail.js'
 
-export default class ServerModerationNotification extends BaseMail {
-  from = 'no-reply@minecraft-stats.fr'
+export default class ServerModerationNotification extends CardMail {
   subject: string
-
-  private readonly t: ReturnType<typeof i18nManager.locale>
 
   constructor(
     public owner: User,
@@ -16,26 +13,28 @@ export default class ServerModerationNotification extends BaseMail {
     public verdict: ModerationVerdict,
     public locale: string = 'en'
   ) {
-    super()
-    this.t = i18nManager.locale(i18nManager.getSupportedLocaleFor(locale) ?? 'en')
-    this.subject = this.t.t(`emails.serverModeration.${verdict}.subject`, {
-      server: server.name,
-    })
+    super(locale)
+    this.subject = this.t.t(`emails.serverModeration.${verdict}.subject`, { server: server.name })
   }
 
   prepare() {
-    const key = `emails.serverModeration.${this.verdict}`
-    const linkPath = this.verdict === 'approved' ? `/servers/${this.server.id}` : '/contact'
+    const approved = this.verdict === 'approved'
+    const tr = (name: string) => this.t.t(`emails.serverModeration.${this.verdict}.${name}`)
 
-    this.message.to(this.owner.email)
-    this.message.htmlView('emails/server_moderation_html', {
-      link_url: `${process.env.WEBSITE_URL}/${this.t.locale}${linkPath}`,
-      title: this.t.t(`${key}.title`),
+    this.card('emails/server_moderation_html', this.owner.email, {
+      icon: approved ? 'verified' : 'flag',
+      title: tr('title'),
       greeting: this.t.t('emails.serverModeration.greeting', { username: this.owner.username }),
-      intro: this.t.t(`${key}.intro`, { server: this.server.name }),
-      cta: this.t.t(`${key}.cta`),
-      footerReason: this.t.t('emails.serverModeration.footerReason'),
-      copyright: this.t.t('emails.serverModeration.copyright'),
+      intro: tr('intro'),
+      server: {
+        name: this.server.name,
+        address: displayAddress(this.server),
+        icon: serverIconUrl(this.server),
+      },
+      cta: tr('cta'),
+      button: approved ? 'green' : 'stone',
+      url: this.localizedLink(approved ? `/servers/${this.server.id}` : '/contact'),
+      footer: this.t.t('emails.serverModeration.footerReason'),
     })
   }
 }

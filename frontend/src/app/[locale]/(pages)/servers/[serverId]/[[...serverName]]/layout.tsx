@@ -4,8 +4,8 @@ import { getServer } from "@/http/server";
 import { getLastStat } from "@/utils/stats";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getClientAssetsUrl } from "@/lib/domain";
 import { buildAlternates, getOpenGraphLocales } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
 import { isServerIndexable, serverPath } from "@/lib/server-url";
 import { getPathname } from "@/i18n/navigation";
 import { permanentRedirect } from "next/navigation";
@@ -25,7 +25,6 @@ export const generateMetadata = async (props: {
   params: Promise<{ locale: string; serverId: string; serverName: string[] }>;
 }): Promise<Metadata> => {
   const params = await props.params;
-  const assetsBase = getClientAssetsUrl();
   const t = await getTranslations({ locale: params.locale, namespace: "Servers" });
   try {
     const server = await getServer(Number(params.serverId));
@@ -33,13 +32,13 @@ export const generateMetadata = async (props: {
     const playerCount = lastStat?.playerCount ?? 0;
     const categories = server.categories.map((c) => c.name).join(", ");
     const languages = server.server.languages.map((l) => l.name).join(", ");
-    const imageUrl = `${assetsBase}${server.server.imageUrl}.webp`;
 
     // Dead servers (no successful ping for a month) are thin pages Google drops as
     // "crawled, currently not indexed". Tell it explicitly rather than letting it guess.
     const indexable = isServerIndexable(server.server.lastStatsAt);
 
     const title = t("meta.title", { name: server.server.name });
+    const image = ogImage(params.locale, `servers/${server.server.id}`, server.server.name);
     const description = t("meta.description", {
       name: server.server.name,
       categories,
@@ -72,14 +71,7 @@ export const generateMetadata = async (props: {
         description,
         type: "website",
         url: canonical,
-        images: [
-          {
-            url: imageUrl,
-            width: 1200,
-            height: 630,
-            alt: `${server.server.name} Minecraft Server Statistics`,
-          },
-        ],
+        images: [image],
         siteName: "Minecraft Stats",
         locale: og.locale,
         alternateLocale: og.alternateLocale,
@@ -88,7 +80,7 @@ export const generateMetadata = async (props: {
         card: "summary_large_image",
         title,
         description,
-        images: [imageUrl],
+        images: [image],
         creator: "@MinecraftStats",
       },
       alternates: {
