@@ -122,7 +122,7 @@ test.group('Langue du compte — e-mails', (group) => {
 
     mails.assertQueued(
       ResetPasswordNotification,
-      (message) => message.locale === 'fr' && message.subject !== 'Reset your password'
+      (message) => message.locale === 'fr' && message.subject !== 'New password'
     )
   })
 
