@@ -1,14 +1,17 @@
 "use client";
+
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import DashboardLayout from "@/components/account/dashboard-layout";
+import { settingsCardClass, SettingsRow } from "@/components/account/settings-row";
 import ServerBoostVerdict from "@/components/admin/server-boost-verdict";
-import EditServerForm from "@/components/form/edit-server-form";
 import Loader from "@/components/loader";
-import ServerEditHero from "@/components/serveur/server-edit-hero";
-import VoteRewardsCard from "@/components/serveur/vote-rewards-card";
+import { DetailsForm } from "@/components/server-manage/details-form";
+import { ImageField } from "@/components/server-manage/image-field";
+import { Ownership } from "@/components/server-manage/ownership";
+import { Removal } from "@/components/server-manage/removal";
+import VoteRewards from "@/components/serveur/vote-rewards";
 import { useAuth } from "@/contexts/auth";
-import { Category, Server, ServerStat } from "@/types/server";
-import { Icon } from "@iconify/react/dist/iconify.js";
+import { Category, Server } from "@/types/server";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
@@ -18,7 +21,7 @@ const ServerEditPage = () => {
   const { serverId } = useParams();
   const { user } = useAuth();
 
-  const { data: server, isLoading, mutate } = useSWR<{ server: Server; stats: ServerStat[]; categories: Category[] }>(
+  const { data, isLoading, mutate } = useSWR<{ server: Server; categories: Category[] }>(
     `${getBaseUrl()}/servers/${serverId}`,
     fetcher
   );
@@ -26,40 +29,44 @@ const ServerEditPage = () => {
   if (isLoading) {
     return (
       <DashboardLayout>
-        <div className="flex flex-1 flex-col items-center justify-center py-10">
-          <Loader message={t("edit.loading")} />
-        </div>
+        <Loader message={t("edit.loading")} />
       </DashboardLayout>
     );
   }
 
-  if (!server) {
-    return null;
-  }
+  if (!data) return null;
+
+  const { server, categories } = data;
+  const isAdmin = user?.role === "admin";
+  const isOwner = user !== null && server.user?.id === user.id;
+  const isVerified = server.ownerVerifiedAt !== null;
+  const isVerifiedOwner = isOwner && isVerified;
+
+  const ownership = !isVerified && (
+    <SettingsRow title={t("edit.ownership")}>
+      <Ownership serverId={server.id} onVerified={() => void mutate()} />
+    </SettingsRow>
+  );
 
   return (
     <DashboardLayout>
-      <ServerEditHero server={server.server} onChange={mutate} />
+      <h1 className="text-3xl font-extrabold tracking-tight break-words">{t("edit.title", { name: server.name })}</h1>
 
-      {/* Server details */}
-      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="flex items-center gap-3 border-b border-border px-6 py-4">
-          <Icon icon="material-symbols:edit-outline" className="h-5 w-5 shrink-0 text-foreground" />
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">{t("edit.detailsTitle")}</h2>
-            <p className="text-sm text-muted-foreground">{t("edit.detailsSubtitle")}</p>
-          </div>
-        </div>
-        <div className="px-6 py-5">
-          <EditServerForm server={server.server} serverCategories={server.categories} updateServer={mutate} />
-        </div>
-      </section>
+      <div className={settingsCardClass}>
+        {ownership}
+        <SettingsRow title={t("edit.imageTitle")}>
+          <ImageField server={server} canEdit={isAdmin || isVerifiedOwner} onChange={() => void mutate()} />
+        </SettingsRow>
+        <SettingsRow title={t("edit.detailsTitle")}>
+          <DetailsForm key={server.id} server={server} serverCategories={categories} onSaved={() => void mutate()} />
+        </SettingsRow>
+        <SettingsRow title={t("voteRewards.title")}>
+          {isVerifiedOwner ? <VoteRewards serverId={server.id} /> : <p className="text-sm text-ink-muted">{t("edit.rewardsLocked")}</p>}
+        </SettingsRow>
+        <Removal server={server} canChangeVisibility={isAdmin || isVerifiedOwner} canDelete={isAdmin} onChange={() => void mutate()} />
+      </div>
 
-      {user && server.server.user?.id === user.id && server.server.ownerVerifiedAt !== null && (
-        <VoteRewardsCard serverId={server.server.id} />
-      )}
-
-      {user?.role === "admin" && <ServerBoostVerdict server={server.server} onSaved={mutate} />}
+      {isAdmin && <ServerBoostVerdict server={server} onSaved={mutate} />}
     </DashboardLayout>
   );
 };

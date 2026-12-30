@@ -95,16 +95,11 @@
   },
   "edit": {
     "loading": "Loading server...",
-    "heroTitle": "Edit Server",
-    "heroBadge": "Edit",
-    "heroSubtitle": "Update your server's details and tracking settings.",
-    "detailsTitle": "Server details",
-    "detailsSubtitle": "Update your server's details, categories, and languages.",
+    "detailsTitle": "Listing",
     "image": {
       "change": "Change image",
       "reset": "Use the in-game icon",
       "requiresVerification": "Verify that you own this server to change its image.",
-      "verify": "Verify ownership",
       "cropTitle": "Crop the server image",
       "cropDescription": "The image is shown as a square.",
       "tooLargeTitle": "Image too large",
@@ -112,9 +107,14 @@
       "updated": "Server image updated",
       "uploadFailed": "Upload failed",
       "resetDone": "The in-game icon is used again",
-      "resetFailed": "Could not restore the in-game icon",
-      "hint": "Click the image to replace it. It is cropped to a square."
-    }
+      "resetFailed": "Could not restore the in-game icon"
+    },
+    "title": "Manage {name}",
+    "imageTitle": "Image",
+    "ownership": "Ownership",
+    "rewardsLocked": "Available once ownership is verified.",
+    "visibility": "Visibility",
+    "deletion": "Deletion"
   },
   "admin": {
     "label": "Admin",
