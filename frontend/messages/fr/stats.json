@@ -1,11 +1,6 @@
 {
   "period": {
     "ariaLabel": "Période affichée",
-    "customRange": "{from} → {to}",
-    "tabs": {
-      "presets": "Raccourcis",
-      "custom": "Personnalisé"
-    },
     "presets": {
       "24h": "24 h",
       "7d": "7 jours",
@@ -25,19 +20,12 @@
       "1 week": "1 sem."
     },
     "auto": "Auto · {resolution}",
-    "points": "{count, plural, one {# point} other {# points}}",
-    "wholeHistory": "Tout l'historique",
     "unavailable": {
       "tooManyPoints": "Trop de points pour cette plage",
       "rangeTooShort": "Plage trop courte pour ce pas",
       "beyondHistory": "Historique hors de portée sur cette plage",
       "needsAccount": "Réservé aux membres — clique pour créer un compte"
-    },
-    "from": "Du",
-    "to": "Au",
-    "previous": "Période précédente",
-    "next": "Période suivante",
-    "pointsOfMax": "{count} / {max} points"
+    }
   },
   "seriesMode": {
     "ariaLabel": "Valeur mise en avant",
@@ -98,5 +86,25 @@
   "export": {
     "label": "Exporter",
     "failed": "L'export n'a pas pu être téléchargé. Réessaie dans un instant."
+  },
+  "chart": {
+    "average": "Moy.",
+    "peak": "Pic",
+    "vsAverage": "Face à la moyenne",
+    "vsPrevious": "Face à la période d'avant",
+    "bucketPeak": "Pic du relevé",
+    "now": "maintenant",
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "previousPeriod": "Période précédente",
+    "nextPeriod": "Période suivante",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "chooseStart": "Choisir la date de début",
+    "chooseEnd": "Choisir la date de fin",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "label": "Joueurs en ligne dans le temps : {names}",
+    "moreRanges": "Autres durées",
+    "empty": "Aucune donnée sur cette période"
   }
 }

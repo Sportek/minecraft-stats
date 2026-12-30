@@ -177,14 +177,6 @@ export function earliestSelectable(allowance: Allowance, now: number): number | 
   return maxDays === null ? null : now - maxDays * DAY;
 }
 
-/**
- * Format d'étiquette de l'axe temporel. Au-delà du pas journalier, afficher
- * l'heure ne dit plus rien — et sur deux ans, « 01/11 00:00 » se répète.
- */
-export function axisTimeFormat(resolution: Resolution): string {
-  return RESOLUTION_MS[resolution] >= DAY ? "%d/%m/%y" : "%d/%m %H:%M";
-}
-
 export interface StatsQuery {
   /** Absent = depuis la première donnée connue. */
   fromDate?: number;
@@ -209,14 +201,29 @@ export function toStatsQuery(period: Period, now: number): StatsQuery {
   return { fromDate: now - PRESET_RANGE_MS[period.preset], toDate: now, interval };
 }
 
-/**
- * Décale une période custom d'une durée entière vers le passé ou le futur, sans
- * jamais dépasser maintenant — c'est ce qui permet de comparer mai à avril d'un clic.
- */
-export function shiftPeriod(period: Period, direction: -1 | 1, now: number): Period {
-  if (period.kind !== "custom") return period;
+export function periodBounds(period: Period, now: number, earliest: number) {
+  if (period.kind === "custom") return { from: period.from, to: period.to };
+  if (period.preset === "all") return { from: earliest, to: now };
+  return { from: now - PRESET_RANGE_MS[period.preset], to: now };
+}
 
-  const span = period.to - period.from;
-  const to = Math.min(period.to + direction * span, now);
-  return { ...period, from: to - span, to };
+/** The oldest date the date bar and the calendar may reach. */
+export function historyStart(allowance: Allowance, now: number, since: number | undefined): number {
+  const oldest = since ?? now - PRESET_RANGE_MS["2y"];
+  return Math.max(oldest, earliestSelectable(allowance, now) ?? oldest);
+}
+
+/** A custom range kept inside what exists, never shorter than a day. */
+export function rangePeriod(from: number, to: number, earliest: number, now: number, resolution: Period["resolution"]): Period {
+  const end = Math.min(now, Math.max(to, earliest + DAY));
+  const start = Math.max(earliest, Math.min(from, end - DAY));
+  return { kind: "custom", from: start, to: end, resolution };
+}
+
+/** Moves the range by its own length, without leaving the available history. */
+export function movePeriod(period: Period, direction: -1 | 1, now: number, earliest: number): Period {
+  const { from, to } = periodBounds(period, now, earliest);
+  const span = to - from;
+  const end = Math.max(earliest + span, Math.min(now, to + direction * span));
+  return rangePeriod(end - span, end, earliest, now, period.resolution);
 }
