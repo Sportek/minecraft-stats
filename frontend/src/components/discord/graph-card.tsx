@@ -18,7 +18,7 @@ export const GraphCard = ({ icon, name, period, values, empty, stats }: GraphCar
     {values.length > 1 ? (
       <Sparkline values={values} height={240} />
     ) : (
-      <span className="text-2xl text-[#a9afbc]">{empty}</span>
+      <span className="text-2xl text-(--discord-muted)">{empty}</span>
     )}
     {stats.length > 0 && <CardStats stats={stats} />}
   </CardFrame>

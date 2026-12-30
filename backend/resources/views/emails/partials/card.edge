@@ -10,17 +10,17 @@
     <mj-font name="Inter" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" />
     <mj-attributes>
       <mj-all font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"></mj-all>
-      <mj-text color="#2b3443" font-size="16px" line-height="25px" align="center" padding="0 0 10px"></mj-text>
+      <mj-text color="{{ theme.text }}" font-size="16px" line-height="25px" align="center" padding="0 0 10px"></mj-text>
     </mj-attributes>
   </mj-head>
-  <mj-body background-color="#eef2f8" width="600px">
+  <mj-body background-color="{{ theme.page }}" width="600px">
     <mj-section padding="30px 0 22px">
       <mj-column>
         <mj-text padding="0">
           <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
             <tr>
-              <td style="padding-right:10px;"><img src="{{ assetsUrl }}/logo.png" alt="" width="32" height="32" style="display:block;" /></td>
-              <td style="color:#10141c;font-size:18px;font-weight:700;letter-spacing:-0.02em;">Minecraft Stats</td>
+              <td style="padding-right:10px;"><img src="{{ assetsUrl }}/{{ theme.logo }}" alt="" width="32" height="32" style="display:block;" /></td>
+              <td style="color:{{ theme.heading }};font-size:18px;font-weight:700;letter-spacing:-0.02em;">Minecraft Stats</td>
             </tr>
           </table>
         </mj-text>
@@ -28,24 +28,24 @@
     </mj-section>
 
     <mj-wrapper padding="0 12px">
-    <mj-section background-color="#ffffff" border="1px solid #dce1ea" border-radius="10px" padding="32px 34px">
+    <mj-section background-color="{{ theme.card }}" border="1px solid {{ theme.line }}" border-radius="10px" padding="32px 34px">
       <mj-column>
         <mj-image src="{{ assetsUrl }}/{{ icon }}.png" alt="" width="60px" padding="0 0 14px" />
-        <mj-text color="#10141c" font-size="25px" font-weight="800" line-height="30px" letter-spacing="-0.03em" padding="0 0 14px">
+        <mj-text color="{{ theme.heading }}" font-size="25px" font-weight="800" line-height="30px" letter-spacing="-0.03em" padding="0 0 14px">
           {{ title }}
         </mj-text>
         <mj-text>{{ greeting }}</mj-text>
         <mj-text>{{ intro }}</mj-text>
         @if(server)
           <mj-text align="left" padding="6px 0 10px">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #dce1ea;border-radius:8px;border-collapse:separate;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid {{ theme.line }};border-radius:8px;border-collapse:separate;">
               <tr>
                 @if(server.icon)
                   <td width="40" style="width:40px;padding:13px 0 13px 16px;"><img src="{{ server.icon }}" alt="" width="40" height="40" style="display:block;border-radius:5px;" /></td>
                 @end
                 <td style="padding:13px 16px 13px 13px;word-break:break-word;">
-                  <div style="color:#10141c;font-size:17px;font-weight:700;line-height:22px;">{{ server.name }}</div>
-                  <div style="color:#5b6678;font-size:14px;line-height:20px;word-break:break-all;">{{ server.address }}</div>
+                  <div style="color:{{ theme.heading }};font-size:17px;font-weight:700;line-height:22px;">{{ server.name }}</div>
+                  <div style="color:{{ theme.muted }};font-size:14px;line-height:20px;word-break:break-all;">{{ server.address }}</div>
                 </td>
               </tr>
             </table>
@@ -53,8 +53,8 @@
         @end
         @if(note)
           <mj-text align="left" padding="6px 0 10px">
-            <div style="border-left:4px solid #0086e0;padding:4px 0 4px 14px;">
-              <div style="color:#5b6678;font-size:14px;">{{ noteLabel }}</div>
+            <div style="border-left:4px solid {{ theme.buttons.brand.face }};padding:4px 0 4px 14px;">
+              <div style="color:{{ theme.muted }};font-size:14px;">{{ noteLabel }}</div>
               <div style="white-space:pre-line;word-break:break-word;">{{ note }}</div>
             </div>
           </mj-text>
@@ -62,7 +62,7 @@
         <mj-text padding="14px 0 6px">
           <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
             <tr>
-              <td bgcolor="#03205C" style="background-color:#03205c;border-radius:6px;padding:3px;">
+              <td bgcolor="{{ theme.navy }}" style="background-color:{{ theme.navy }};border-radius:6px;padding:3px;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
                   <tr>
                     <td align="center" bgcolor="{{ button.face }}" style="background-color:{{ button.face }};border-top:4px solid {{ button.highlight }};border-bottom:5px solid {{ button.shade }};border-radius:3px;padding:9px 24px 10px;">
@@ -75,7 +75,7 @@
           </table>
         </mj-text>
         @if(hint)
-          <mj-text color="#5b6678" font-size="14px" line-height="21px" padding="12px 0 0">{{ hint }}</mj-text>
+          <mj-text color="{{ theme.muted }}" font-size="14px" line-height="21px" padding="12px 0 0">{{ hint }}</mj-text>
         @end
       </mj-column>
     </mj-section>
@@ -83,7 +83,7 @@
 
     <mj-section padding="22px 24px">
       <mj-column>
-        <mj-text color="#5b6678" font-size="13px" line-height="19px" padding="0">{{ footer }}</mj-text>
+        <mj-text color="{{ theme.muted }}" font-size="13px" line-height="19px" padding="0">{{ footer }}</mj-text>
       </mj-column>
     </mj-section>
   </mj-body>

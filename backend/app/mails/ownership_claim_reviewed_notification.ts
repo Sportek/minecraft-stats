@@ -39,7 +39,7 @@ export default class OwnershipClaimReviewedNotification extends CardMail {
       note: this.note,
       noteLabel: tr('noteLabel'),
       cta: tr('cta'),
-      button: approved ? 'blue' : 'stone',
+      button: approved ? 'brand' : 'stone',
       url: this.localizedLink(`/servers/${this.server.id}${approved ? '/edit' : ''}`),
       footer: tr('footerReason'),
     })

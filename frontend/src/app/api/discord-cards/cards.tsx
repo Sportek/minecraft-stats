@@ -109,7 +109,7 @@ export async function votersCard(id: number, locale: string) {
     share: votes / highest,
   }));
 
-  return <RankingCard title={t("voters", { name: server.name })} rows={rows} />;
+  return <RankingCard title={t("voters", { name: server.name })} rows={rows} empty={t("noVotes")} />;
 }
 
 async function comparedServer(id: number, from: number, to: number) {

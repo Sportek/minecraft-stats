@@ -47,15 +47,30 @@ export const Slots = ({ slots }: { slots: { value: string; label: string }[] }) 
           flexDirection: "column",
           flex: 1,
           padding: "17px 24px 18px",
-          background: "#dde3ec",
+          background: OG_COLORS.slot,
           borderRadius: 4,
-          ...bevel("#fff", "#a9b3c4"),
-          color: "#10141c",
+          ...bevel(OG_COLORS.slotLight, OG_COLORS.slotShade),
+          color: OG_COLORS.slotInk,
         }}
       >
         <div style={{ fontSize: 50, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.035em" }}>{value}</div>
         <div style={{ fontSize: 28 }}>{label}</div>
       </div>
     ))}
+  </div>
+);
+
+interface TileProps {
+  size: number;
+  outline: number;
+  face: CSSProperties;
+  children: ReactNode;
+}
+
+export const Tile = ({ size, outline, face, children }: TileProps) => (
+  <div style={{ display: "flex", width: size, height: size, padding: outline, background: OG_COLORS.navy, borderRadius: outline * 2 }}>
+    <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", borderRadius: outline, ...face }}>
+      {children}
+    </div>
   </div>
 );

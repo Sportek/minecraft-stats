@@ -6,7 +6,8 @@ import ResetPasswordNotification from '#mails/reset_password_notification'
 import ServerModerationNotification from '#mails/server_moderation_notification'
 import VerifyENotification from '#mails/verify_e_notification'
 import { test } from '@japa/runner'
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { emailTheme } from '../../app/constants/email_theme.js'
 
 const user = new User().merge({ username: 'Sportek_', email: 'sportek@example.com' })
 const server = new Server().merge({
@@ -45,4 +46,24 @@ test.group('Card emails', () => {
         assert.notInclude(html, '.svg', name)
       }
     })
+
+  test('the brand colours are those of the site, orange on staging', async ({ assert }) => {
+    const css = await readFile('../frontend/src/app/globals.css', 'utf8')
+    const block = (selector: string) => css.split(`\n  ${selector} {`)[1].split('\n  }')[0]
+    const read = (source: string, name: string) =>
+      source.match(new RegExp(`--${name}: (#\\w+);`))![1]
+
+    const themes = [
+      { url: 'https://minecraft-stats.com', source: block(':root,\n  .light') },
+      { url: 'https://staging.minecraft-stats.com', source: block('[data-env="staging"]') },
+    ]
+    for (const { url, source } of themes) {
+      const { navy, buttons } = emailTheme(url)
+      const { brand } = buttons
+      if (url.includes('staging')) assert.equal(navy, read(source, 'navy'), url)
+      assert.equal(brand.face, read(source, 'block-blue'), url)
+      assert.equal(brand.highlight, read(source, 'block-blue-highlight'), url)
+      assert.equal(brand.shade, read(source, 'block-blue-shade'), url)
+    }
+  })
 })

@@ -5,9 +5,9 @@ import { CardHeader } from "./card-header";
 export type AlertKind = "offline" | "online" | "record";
 
 const TONES: Record<AlertKind, string> = {
-  offline: "text-[#ff8f8a]",
-  online: "text-[#5fbf3a]",
-  record: "text-[#ffc52b]",
+  offline: "text-(--discord-offline)",
+  online: "text-(--discord-online)",
+  record: "text-gold",
 };
 
 interface AlertCardProps {

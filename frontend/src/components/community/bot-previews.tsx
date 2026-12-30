@@ -97,7 +97,7 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     <div data-nosnippet className="grid gap-4 md:grid-cols-2">
       {(["server", "graph", "compare", "top"] as const).map((command) => (
         <figure key={command} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-          <div className="flex-1 bg-[#2b2d31]">
+          <div className="flex-1 bg-(--discord-bg) p-4">
             <ScaledCard>{previews[command]}</ScaledCard>
           </div>
           <figcaption className="flex items-center gap-3 border-t border-border px-4 py-3 text-sm text-muted-foreground">

@@ -7,11 +7,11 @@ import type { Server, ServerGrowthStat } from "@/types/server";
 import type { PostLocale } from "@/types/post";
 import { isRecentlyPinged } from "@/utils/server-freshness";
 import { getTranslations } from "next-intl/server";
-import { Body, ellipsis, Header, Slots } from "./parts";
+import { Body, Header, Slots, Tile } from "./parts";
 import { loadPicture } from "./picture";
 import { ogResponse } from "./response";
 import { printable } from "./text";
-import { bevel, OG_COLORS } from "./theme";
+import { MEDALS, OG_COLORS } from "./theme";
 
 export const OG_REVALIDATE_SECONDS = 600;
 const get = <T,>(path: string) => apiFetch<T>(path, { next: { revalidate: OG_REVALIDATE_SECONDS } });
@@ -27,7 +27,7 @@ const Letter = ({ name, size }: { name: string; size: number }) => (
       height: size,
       borderRadius: size / 9,
       background: OG_COLORS.navy,
-      color: "#fff",
+      color: OG_COLORS.paper,
       fontSize: size / 2,
       fontWeight: 800,
     }}
@@ -106,12 +106,6 @@ export async function serverImage(locale: string, id: number) {
   ));
 }
 
-const MEDALS = [
-  { background: "#ffc52b", color: "#3b2300", ...bevel("#ffe79a", "#c47f00") },
-  { background: "#c6cbd3", color: "#10141c", ...bevel("#f1f3f6", "#868d99") },
-  { background: "#d98a4e", color: "#3a1b05", ...bevel("#f3bd91", "#96541f") },
-];
-
 export async function rankingImage(locale: string, sort: RankingSort) {
   const [t, { data }] = await Promise.all([
     getTranslations({ locale, namespace: "Discord" }),
@@ -137,24 +131,11 @@ export async function rankingImage(locale: string, sort: RankingSort) {
       <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: "auto" }}>
         {rows.map((row, index) => (
           <div key={row.id} style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 46, fontWeight: 800 }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 63,
-                height: 63,
-                borderLeft: `4px solid ${OG_COLORS.outline}`,
-                borderRight: `4px solid ${OG_COLORS.outline}`,
-                borderRadius: 8,
-                fontSize: 33,
-                ...MEDALS[index],
-              }}
-            >
+            <Tile size={63} outline={4} face={{ ...MEDALS[index], fontSize: 33 }}>
               {index + 1}
-            </div>
+            </Tile>
             <ServerIcon name={row.name} icon={row.icon} size={72} />
-            <div style={{ ...ellipsis, flex: 1, minWidth: 0 }}>{printable(row.name)}</div>
+            <div style={{ display: "block", lineClamp: 1, flex: 1, minWidth: 0, paddingRight: 16 }}>{printable(row.name)}</div>
             <div style={{ display: "flex", letterSpacing: "-0.03em" }}>{row.value}</div>
           </div>
         ))}

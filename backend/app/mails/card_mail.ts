@@ -1,11 +1,6 @@
 import { BaseMail } from '@adonisjs/mail'
 import i18nManager from '@adonisjs/i18n/services/main'
-
-const BUTTONS = {
-  blue: { face: '#0086e0', highlight: '#66c2ff', shade: '#005c99', text: '#ffffff' },
-  green: { face: '#2f8f2c', highlight: '#7cd05f', shade: '#1c5c1d', text: '#ffffff' },
-  stone: { face: '#c6cbd3', highlight: '#f1f3f6', shade: '#868d99', text: '#10141c' },
-}
+import { emailTheme } from '../constants/email_theme.js'
 
 export interface Card {
   icon: 'mail' | 'key' | 'verified' | 'flag' | 'moderation'
@@ -15,7 +10,7 @@ export interface Card {
   cta: string
   url: string
   footer: string
-  button?: keyof typeof BUTTONS
+  button?: keyof ReturnType<typeof emailTheme>['buttons']
   hint?: string
   server?: { name: string; address: string; icon: string | null }
   note?: string | null
@@ -41,14 +36,17 @@ export default abstract class CardMail extends BaseMail {
     return this.link(`/${this.t.locale}${path}`)
   }
 
-  protected card(view: string, recipient: string, { button = 'blue', ...card }: Card) {
+  protected card(view: string, recipient: string, { button = 'brand', ...card }: Card) {
+    const theme = emailTheme(this.link(''))
+
     this.message.to(recipient)
     this.message.htmlView(view, {
       server: null,
       note: null,
       hint: null,
       ...card,
-      button: BUTTONS[button],
+      button: theme.buttons[button],
+      theme,
       assetsUrl: this.link('/images/email'),
     })
   }

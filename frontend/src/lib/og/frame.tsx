@@ -30,15 +30,15 @@ export const OgFrame = ({ logo, domain, children }: { logo: string; domain: stri
         flexDirection: "column",
         height: 462,
         overflow: "hidden",
-        background: "#fff",
+        background: OG_COLORS.paper,
         border: `6px solid ${OG_COLORS.navy}`,
         borderRadius: 12,
       }}
     >
       {children}
     </div>
-    <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: "auto", color: "#fff", fontSize: 28, fontWeight: 700 }}>
-      <div style={{ display: "flex", background: "#fff", borderRadius: 6, padding: 4 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: "auto", color: OG_COLORS.paper, fontSize: 28, fontWeight: 700 }}>
+      <div style={{ display: "flex", background: OG_COLORS.paper, borderRadius: 6, padding: 4 }}>
         <img src={logo} alt="" width={32} height={32} />
       </div>
       {domain}

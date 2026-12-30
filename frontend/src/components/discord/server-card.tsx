@@ -20,7 +20,7 @@ export const ServerCard = ({ icon, name, online, history, labels, stats, playerC
       icon={icon}
       subtitle={
         <>
-          {online && <span className="mr-[0.45em] inline-block size-[0.62em] rounded-[2px] bg-[#5fbf3a]" />}
+          {online && <span className="mr-[0.45em] inline-block size-[0.62em] rounded-[2px] bg-(--discord-online)" />}
           {labels.status}
         </>
       }

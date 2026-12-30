@@ -1,7 +1,7 @@
 import { BRAND_ICONS } from "@/components/link-page/platform-icon";
 import { readableOn } from "@/lib/link-page";
 import type { LinkPage } from "@/types/link-page";
-import { ellipsis } from "./parts";
+import { ellipsis, Tile } from "./parts";
 import { printable } from "./text";
 import { loadPicture } from "./picture";
 import { ogResponse } from "./response";
@@ -57,19 +57,13 @@ export async function creatorImage(page: LinkPage) {
           const brand = BRAND_ICONS[name.toLowerCase()];
           const icon = icons[index];
           return (
-            <div
+            <Tile
               key={id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 104,
-                height: 104,
-                borderLeft: `5px solid ${OG_COLORS.outline}`,
-                borderRight: `5px solid ${OG_COLORS.outline}`,
-                borderRadius: 12,
+              size={104}
+              outline={5}
+              face={{
                 background: color,
-                ...bevel("rgba(255,255,255,0.35)", "rgba(0,0,0,0.35)"),
+                ...bevel(OG_COLORS.tileLight, OG_COLORS.tileShade),
                 color: readableOn(color),
                 fontSize: 44,
                 fontWeight: 800,
@@ -84,7 +78,7 @@ export async function creatorImage(page: LinkPage) {
               ) : (
                 name.charAt(0).toUpperCase()
               )}
-            </div>
+            </Tile>
           );
         })}
       </div>
