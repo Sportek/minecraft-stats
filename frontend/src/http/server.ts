@@ -289,6 +289,7 @@ export const resolveServerReport = (reportId: number, token: string) =>
   });
 
 export interface WebsiteStats {
+  totalRecords: number;
   totalServers: number;
   playersOnline: number;
   totalVotes: number;

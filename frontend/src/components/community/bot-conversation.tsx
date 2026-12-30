@@ -41,7 +41,7 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
         ))}
       </div>
 
-      <div className="mt-4 rounded-[9px] bg-(--discord-chat) px-3 pb-5 text-[15px] text-(--discord-text) sm:px-5 md:min-h-[26rem]">
+      <div className="mt-4 rounded-[9px] bg-(--discord-chat) px-1.5 pb-4 text-[15px] text-(--discord-text) sm:px-5 sm:pb-5 md:min-h-[26rem]">
         <p className="mb-4 border-b border-(--discord-line) py-3.5 font-bold text-(--discord-ink)">
           <span aria-hidden="true" className="mr-2 text-lg text-(--discord-muted)">#</span>
           {labels.channel}
@@ -73,7 +73,7 @@ export const BotConversation = ({ commands, labels }: BotConversationProps) => {
             <strong className="text-(--discord-ink)">
               Minecraft Stats <span className="ml-1 rounded-[3px] bg-(--discord) px-1.5 py-0.5 text-[11px] text-(--block-on-color)">APP</span>
             </strong>
-            <div key={command.name} className="bot-reply mt-2 max-w-[38rem] overflow-hidden rounded-lg bg-(--discord-bg) p-2">
+            <div key={command.name} className="bot-reply mt-2 max-w-[38rem] overflow-hidden rounded-lg bg-(--discord-bg) sm:p-2">
               {command.reply}
             </div>
           </div>
