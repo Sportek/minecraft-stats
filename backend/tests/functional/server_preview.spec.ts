@@ -1,4 +1,5 @@
 import User from '#models/user'
+import { resolvesToPublicIp } from '#validators/helpers'
 import ServerRegistrationService from '#services/server_registration_service'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { test } from '@japa/runner'
@@ -21,12 +22,9 @@ const preview = (address: string) =>
 test.group('Server preview', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
 
-  const { pingServer, resolvesPublicly } = ServerRegistrationService
-  group.each.setup(() => {
-    ServerRegistrationService.resolvesPublicly = async () => true
-  })
+  const { pingServer } = ServerRegistrationService
   group.each.teardown(() => {
-    Object.assign(ServerRegistrationService, { pingServer, resolvesPublicly })
+    ServerRegistrationService.pingServer = pingServer
   })
 
   test('describes a server that can be added', async ({ assert }) => {
@@ -37,10 +35,7 @@ test.group('Server preview', (group) => {
     assert.containsSubset(result, { status: 'found', players: 12, maxPlayers: 100 })
   })
 
-  test('never pings an address resolving to a private network', async ({ assert }) => {
-    ServerRegistrationService.resolvesPublicly = resolvesPublicly
-    ServerRegistrationService.pingServer = async () => assert.fail('pinged a private address')
-
+  test('reports an address resolving to a private network as unreachable', async ({ assert }) => {
     assert.deepEqual(await preview('localhost'), { status: 'unreachable' })
   })
 
@@ -61,6 +56,13 @@ test.group('Server preview', (group) => {
     )
 
     assert.deepEqual(await preview(address), { status: 'tracked', server: null })
+  })
+
+  test('treats private addresses written any way as private', async ({ assert }) => {
+    for (const host of ['::ffff:7f00:1', '::ffff:a9fe:a9fe', '0:0:0:0:0:0:0:1', '10.0.0.5']) {
+      assert.isFalse(await resolvesToPublicIp(host, false), host)
+    }
+    assert.isTrue(await resolvesToPublicIp('1.1.1.1', false))
   })
 
   test('requires a session', async ({ client }) => {

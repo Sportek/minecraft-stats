@@ -180,6 +180,11 @@ export default class Server extends BaseModel {
   @column({ columnName: 'moderation_status' })
   declare moderationStatus: ModerationStatus
 
+  /** Whether anyone may know the server is listed. */
+  get isPublic(): boolean {
+    return !this.hiddenAt && this.moderationStatus === 'approved'
+  }
+
   @column.dateTime({ columnName: 'moderation_reviewed_at' })
   declare moderationReviewedAt: DateTime | null
 

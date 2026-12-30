@@ -57,19 +57,19 @@ export default class ServerRegistrationService {
    * doublon sont établies (cf. host_providers).
    */
   static pingServer: (type: ServerType, address: string, port: number) => Promise<NormalizedPing> =
-    (type, address, port) =>
-      pingMinecraftServer(type, address, port, INTERACTIVE_PING_TIMEOUT, { detailed: true })
-
-  static resolvesPublicly: (host: string) => Promise<boolean> = resolvesToPublicIp
+    async (type, address, port) => {
+      // Sent on behalf of a visitor: a name pointing inside the network must not be probed.
+      if (!(await resolvesToPublicIp(address, type === 'java'))) {
+        throw new Error(`${address} does not resolve to a public address`)
+      }
+      return pingMinecraftServer(type, address, port, INTERACTIVE_PING_TIMEOUT, { detailed: true })
+    }
 
   /**
    * What registering this address would meet, without storing anything. A tracked server is
    * only named when its page is public: hidden and unapproved ones must stay unknown.
    */
   static async preview(data: PreviewServerData): Promise<ServerPreviewResult> {
-    // The ping is sent on behalf of a visitor: a name pointing inside the network must not be probed.
-    if (!(await this.resolvesPublicly(data.address))) return { status: 'unreachable' }
-
     const pingData = await this.tryPing(data.type, data.address, data.port)
     if (!pingData) return { status: 'unreachable' }
 
@@ -81,8 +81,7 @@ export default class ServerRegistrationService {
     const duplicate = await DuplicateDetectionService.findDuplicate(fingerprint)
     if (duplicate) {
       const { server } = duplicate
-      const isPublic = !server.hiddenAt && server.moderationStatus === 'approved'
-      return { status: 'tracked', server: isPublic ? server : null }
+      return { status: 'tracked', server: server.isPublic ? server : null }
     }
 
     return {

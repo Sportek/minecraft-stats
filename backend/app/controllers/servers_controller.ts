@@ -79,19 +79,6 @@ export default class ServersController {
   }
 
   /**
-   * @createServer
-   * @operationId createServer
-   * @tag SERVERS
-   * @summary Create a new server
-   * @description Creates a new Minecraft server entry owned by the authenticated user. The controller first performs an interactive ping that doubles as a reachability check and as the source for duplicate-detection fingerprints (favicon, MOTD, version). If the server cannot be reached the request is rejected with 400. If the fingerprint matches an existing server the request is rejected with 409 and includes the duplicate metadata — unless that server was hidden by its owner, in which case the 409 carries `hidden: true` and no server details. Requires authentication.
-   * @requestBody <CreateServerValidator>
-   * @responseBody 200 - <Server>
-   * @responseBody 400 - {"message": "Server is not reachable"}
-   * @responseBody 401 - {"message": "Unauthorized"}
-   * @responseBody 409 - {"message": "This server appears to already be listed on Minecraft Stats.", "existingServer": {"id": 1, "name": "Hypixel"}, "score": 95, "matchedSignals": ["faviconHash", "motdHash"]}
-   * @responseBody 422 - {"errors": [{"message": "Validation failed", "field": "address"}]}
-   */
-  /**
    * @preview
    * @operationId previewServer
    * @tag SERVERS
@@ -118,6 +105,19 @@ export default class ServersController {
     }
   }
 
+  /**
+   * @createServer
+   * @operationId createServer
+   * @tag SERVERS
+   * @summary Create a new server
+   * @description Creates a new Minecraft server entry owned by the authenticated user. The controller first performs an interactive ping that doubles as a reachability check and as the source for duplicate-detection fingerprints (favicon, MOTD, version). If the server cannot be reached the request is rejected with 400. If the fingerprint matches an existing server the request is rejected with 409 and includes the duplicate metadata — unless that server was hidden by its owner, in which case the 409 carries `hidden: true` and no server details. Requires authentication.
+   * @requestBody <CreateServerValidator>
+   * @responseBody 200 - <Server>
+   * @responseBody 400 - {"message": "Server is not reachable"}
+   * @responseBody 401 - {"message": "Unauthorized"}
+   * @responseBody 409 - {"message": "This server appears to already be listed on Minecraft Stats.", "existingServer": {"id": 1, "name": "Hypixel"}, "score": 95, "matchedSignals": ["faviconHash", "motdHash"]}
+   * @responseBody 422 - {"errors": [{"message": "Validation failed", "field": "address"}]}
+   */
   async store({ request, auth, response, i18n }: HttpContext) {
     const data = request.only([
       'name',
@@ -143,9 +143,9 @@ export default class ServersController {
       case 'unreachable':
         return response.badRequest({ message: i18n.t('messages.servers.notReachable') })
       case 'duplicate':
-        // Serveur masqué par son propriétaire : on refuse l'ajout sans révéler
+        // Serveur masqué ou pas encore approuvé : on refuse l'ajout sans révéler
         // lequel des serveurs référencés correspond (ni nom, ni id, ni signaux).
-        if (result.duplicate.server.hiddenAt) {
+        if (!result.duplicate.server.isPublic) {
           return response.conflict({
             message: i18n.t('messages.servers.duplicateHidden'),
             hidden: true,

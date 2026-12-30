@@ -1,16 +1,26 @@
 import vine from '@vinejs/vine'
 import dns from 'node:dns'
-import { isIP } from 'node:net'
+import { BlockList, isIP } from 'node:net'
 
-const PRIVATE_V4_RANGES = [
-  /^127\./, // loopback
-  /^10\./, // RFC1918
-  /^192\.168\./, // RFC1918
-  /^172\.(1[6-9]|2\d|3[01])\./, // RFC1918 172.16/12
-  /^169\.254\./, // link-local / cloud metadata (169.254.169.254)
-  /^0\./, // "this" network
-  /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./, // CGNAT 100.64/10
-]
+const PRIVATE_SUBNETS = [
+  ['127.0.0.0', 8, 'ipv4'], // loopback
+  ['10.0.0.0', 8, 'ipv4'], // RFC1918
+  ['192.168.0.0', 16, 'ipv4'], // RFC1918
+  ['172.16.0.0', 12, 'ipv4'], // RFC1918
+  ['169.254.0.0', 16, 'ipv4'], // link-local / cloud metadata
+  ['0.0.0.0', 8, 'ipv4'], // "this" network
+  ['100.64.0.0', 10, 'ipv4'], // CGNAT
+  ['::', 127, 'ipv6'], // unspecified and loopback
+  ['fe80::', 10, 'ipv6'], // link-local
+  ['fc00::', 7, 'ipv6'], // unique-local
+  ['64:ff9b::', 96, 'ipv6'], // NAT64
+] as const
+
+// BlockList also matches the IPv4 rules against IPv4-mapped IPv6 addresses.
+const privateAddresses = new BlockList()
+for (const [network, prefix, family] of PRIVATE_SUBNETS) {
+  privateAddresses.addSubnet(network, prefix, family)
+}
 
 /**
  * Indique si `host` est une IP littérale dans une plage privée/loopback/
@@ -19,30 +29,24 @@ const PRIVATE_V4_RANGES = [
  */
 function isPrivateOrReservedIp(host: string): boolean {
   const version = isIP(host)
-  if (version === 4) {
-    return PRIVATE_V4_RANGES.some((re) => re.test(host))
-  }
-  if (version === 6) {
-    const h = host.toLowerCase()
-    // IPv4-mapped (::ffff:a.b.c.d) → on teste la partie IPv4 embarquée.
-    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(h)
-    if (mapped) return isPrivateOrReservedIp(mapped[1])
-    return (
-      h === '::1' || // loopback
-      h === '::' || // unspecified
-      h.startsWith('fe80:') || // link-local
-      h.startsWith('fc') || // unique-local fc00::/7
-      h.startsWith('fd')
-    )
-  }
-  return false
+  return version !== 0 && privateAddresses.check(host, version === 6 ? 'ipv6' : 'ipv4')
 }
 
-/** Whether every address a host name resolves to is on the public internet. */
-export async function resolvesToPublicIp(host: string): Promise<boolean> {
+/** The hosts a client would connect to: Java follows the SRV record when there is one. */
+async function connectionHosts(host: string, followSrv: boolean): Promise<string[]> {
+  if (!followSrv || isIP(host)) return [host]
+  const records = await dns.promises.resolveSrv(`_minecraft._tcp.${host}`).catch(() => [])
+  return records.length > 0 ? records.map((record) => record.name) : [host]
+}
+
+/** Whether every address the client would connect to is on the public internet. */
+export async function resolvesToPublicIp(host: string, followSrv: boolean): Promise<boolean> {
   try {
-    const addresses = await dns.promises.lookup(host, { all: true })
-    return addresses.every(({ address }) => !isPrivateOrReservedIp(address))
+    const hosts = await connectionHosts(host, followSrv)
+    const lookups = await Promise.all(
+      hosts.map((target) => dns.promises.lookup(target, { all: true }))
+    )
+    return lookups.flat().every(({ address }) => !isPrivateOrReservedIp(address))
   } catch {
     return false
   }
