@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useSWR from "swr";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -8,6 +8,8 @@ import { useAuth } from "@/contexts/auth";
 import { deleteServer, getMyServers, MyServerItem, setServerVisibility } from "@/http/server";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { ServerRow } from "@/components/account/server-row";
+import { toServerRow } from "@/components/rankings/server-row";
+import { getServersByIds } from "@/http/rankings";
 import ClaimServerDialog from "@/components/serveur/claim-server-dialog";
 import { BlockButton } from "@/components/ui/block-button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,6 +29,8 @@ const MyServersPage = () => {
   } = useSWR<MyServerItem[]>(token ? ["my-servers", token] : null, () => getMyServers(token ?? ""));
 
   const [isBusy, setBusy] = useState(false);
+  // The pressed button leaves with the action: focus goes back to the top of the list.
+  const titleRef = useRef<HTMLHeadingElement>(null);
   // Serveur dont on ouvre la modale de vérification de propriété.
   const [claimTarget, setClaimTarget] = useState<MyServerItem | null>(null);
 
@@ -42,6 +46,7 @@ const MyServersPage = () => {
         variant: "success",
       });
       await mutate();
+      titleRef.current?.focus();
     } catch (error) {
       toast({
         title: t("myServers.visibilityErrorTitle"),
@@ -59,6 +64,7 @@ const MyServersPage = () => {
       await deleteServer(item.server.id, token ?? "");
       toast({ title: t("myServers.removedTitle"), description: t("myServers.removedDescription", { name: item.server.name }), variant: "success" });
       await mutate();
+      titleRef.current?.focus();
     } catch (error) {
       toast({
         title: t("myServers.removeErrorTitle"),
@@ -71,12 +77,17 @@ const MyServersPage = () => {
   };
 
   const list = servers ?? [];
+  const [now] = useState(() => Date.now());
+  // Votes and curves only exist for public servers: the others keep their player count alone.
+  const ids = list.map((item) => item.server.id);
+  const { data: rankings } = useSWR(ids.length ? ["my-server-figures", ids.join()] : null, () => getServersByIds(ids));
+  const figures = new Map(rankings?.data.map((entry) => [entry.server.id, toServerRow(entry, now)]));
 
   return (
     <DashboardLayout>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold tracking-tight">{t("myServers.title")}</h1>
-        <BlockButton asChild size="sm">
+        <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("myServers.title")}</h1>
+        <BlockButton asChild size="sm" className="max-sm:w-full">
           <Link href="/account/add-server">{t("myServers.addServer")}</Link>
         </BlockButton>
       </div>
@@ -90,12 +101,18 @@ const MyServersPage = () => {
         </div>
       )}
 
+      {list.some((item) => item.server.hiddenAt === null && (item.server.ownerVerifiedAt !== null || isAdmin)) && (
+        <p className="text-sm text-ink-muted">{t("myServers.hideNote")}</p>
+      )}
+
       {list.length > 0 && (
         <ul className="divide-y divide-line rounded-lg border border-line bg-tile">
           {list.map((item) => (
             <ServerRow
               key={item.server.id}
               server={item.server}
+              figures={figures.get(item.server.id)}
+              now={now}
               canChangeVisibility={item.server.ownerVerifiedAt !== null || isAdmin}
               canDelete={isAdmin}
               isBusy={isBusy}

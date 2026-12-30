@@ -2,7 +2,7 @@
 
 import { BlockButton } from "@/components/ui/block-button";
 import { useTranslations } from "next-intl";
-import { ComponentProps, KeyboardEvent, useState } from "react";
+import { ComponentProps, KeyboardEvent, useEffect, useRef, useState } from "react";
 
 const CRACKS = [
   "M50 20 43 17 38 19 30 12 22 13 15 6 6 0",
@@ -13,18 +13,50 @@ const CRACKS = [
   "M50 20 53 28 60 31 62 40",
 ];
 
+const HOLD_MS = 1200;
+// Shorter than this is a tap, not an abandoned hold.
+const TAP_MS = 200;
+
 type HoldButtonProps = Pick<ComponentProps<"button">, "className" | "children" | "aria-label"> & {
   size?: "sm" | "default";
   disabled?: boolean;
+  /** Asked instead when the button is only tapped, or by assistive technologies that cannot hold. */
+  confirmMessage: string;
   onConfirm: () => void;
 };
 
-/** A destructive button that acts only once held: the block cracks, then breaks. */
-export function HoldButton({ onConfirm, children, ...props }: Readonly<HoldButtonProps>) {
+export function HoldButton({ onConfirm, confirmMessage, children, ...props }: Readonly<HoldButtonProps>) {
   const t = useTranslations("Common");
   const [isHolding, setHolding] = useState(false);
-  const release = () => setHolding(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const pressedAt = useRef<number>(undefined);
+  const wasHeld = useRef(false);
   const isActivationKey = (event: KeyboardEvent) => event.key === "Enter" || event.key === " ";
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const release = () => {
+    clearTimeout(timer.current);
+    setHolding(false);
+  };
+
+  const hold = () => {
+    release();
+    pressedAt.current = Date.now();
+    wasHeld.current = false;
+    setHolding(true);
+    timer.current = setTimeout(() => {
+      wasHeld.current = true;
+      setHolding(false);
+      onConfirm();
+    }, HOLD_MS);
+  };
+
+  const askOnTap = () => {
+    const heldFor = pressedAt.current === undefined ? 0 : Date.now() - pressedAt.current;
+    pressedAt.current = undefined;
+    if (!wasHeld.current && heldFor < TAP_MS && window.confirm(confirmMessage)) onConfirm();
+  };
 
   return (
     <BlockButton
@@ -33,7 +65,7 @@ export function HoldButton({ onConfirm, children, ...props }: Readonly<HoldButto
       title={t("holdToConfirm")}
       aria-description={t("holdToConfirm")}
       data-holding={isHolding || undefined}
-      onPointerDown={(event) => event.button === 0 && setHolding(true)}
+      onPointerDown={(event) => event.button === 0 && hold()}
       onPointerUp={release}
       onPointerLeave={release}
       onPointerCancel={release}
@@ -42,26 +74,17 @@ export function HoldButton({ onConfirm, children, ...props }: Readonly<HoldButto
       onKeyDown={(event) => {
         if (!isActivationKey(event)) return;
         event.preventDefault();
-        if (!event.repeat) setHolding(true);
+        if (!event.repeat) hold();
       }}
       onKeyUp={(event) => {
         if (!isActivationKey(event)) return;
         event.preventDefault();
         release();
+        askOnTap();
       }}
-      // Assistive technologies send a click with no pointer and no key, and cannot hold.
-      onClick={(event) => event.detail === 0 && window.confirm(t("confirmAction")) && onConfirm()}
+      onClick={askOnTap}
     >
-      <svg
-        className="hold-cracks"
-        viewBox="0 0 100 40"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        onAnimationEnd={() => {
-          release();
-          onConfirm();
-        }}
-      >
+      <svg className="hold-cracks" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
         {CRACKS.map((path) => (
           <path key={path} d={path} />
         ))}

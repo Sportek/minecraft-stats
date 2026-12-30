@@ -30,13 +30,6 @@ const WRITERS = ["admin", "writer"];
 
 const GROUPS: NavGroup[] = [
   {
-    key: "account",
-    items: [
-      { href: "/account/settings", key: "profile", icon: "profile" },
-      { href: "/account/api-tokens", key: "apiTokens", icon: "settings" },
-    ],
-  },
-  {
     key: "servers",
     items: [
       { href: "/account/my-servers", key: "myServers", icon: "tracked-servers" },
@@ -48,6 +41,13 @@ const GROUPS: NavGroup[] = [
     items: [
       { href: "/account/links", key: "linkPage", icon: "links" },
       { href: "/account/links/stats", key: "linkStats", icon: "chart" },
+    ],
+  },
+  {
+    key: "account",
+    items: [
+      { href: "/account/settings", key: "profile", icon: "profile" },
+      { href: "/account/api-tokens", key: "apiTokens", icon: "settings" },
     ],
   },
   {
@@ -109,21 +109,20 @@ const DashboardSidebar = () => {
   const active = activeHref(pathname, items);
   const current = items.find((item) => item.href === active);
   // On phones the list is folded behind one button; choosing a page closes it.
-  const [openedOn, setOpenedOn] = useState<string>();
-  const isOpen = openedOn === pathname;
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <aside>
       <BlockButton
-        variant="stone"
-        className="w-full lg:hidden"
+        variant="white"
+        className="w-full lg:hidden [&_.block-btn-face]:justify-start"
         aria-expanded={isOpen}
         aria-controls="dashboard-nav"
-        onClick={() => setOpenedOn(isOpen ? undefined : pathname)}
+        onClick={() => setOpen(!isOpen)}
       >
         {current && <NavIcon name={current.icon} />}
         {current ? t(`nav.${current.key}`) : t("nav.dashboard")}
-        <ChevronDown className={cn("transition-transform", isOpen && "rotate-180")} aria-hidden />
+        <ChevronDown className={cn("ml-auto transition-transform", isOpen && "rotate-180")} aria-hidden />
       </BlockButton>
 
       <nav
@@ -157,7 +156,8 @@ const DashboardSidebar = () => {
                     key={item.href}
                     href={item.href}
                     aria-current={item.href === active ? "page" : undefined}
-                    className="flex min-h-10 items-center gap-2.5 rounded-md border-2 border-transparent px-2 py-1 text-sm font-semibold leading-tight hover:bg-panel aria-[current=page]:border-navy aria-[current=page]:bg-page aria-[current=page]:font-bold"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-10 items-center gap-2.5 rounded-md px-2 py-1 text-sm font-semibold leading-tight hover:bg-panel aria-[current=page]:bg-sky aria-[current=page]:font-bold"
                   >
                     <NavIcon name={item.icon} />
                     {t(`nav.${item.key}`)}
