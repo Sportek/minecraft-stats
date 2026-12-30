@@ -48,7 +48,7 @@ export function ServerRow(props: Readonly<ServerRowProps>) {
         )}
         {!server.ownerVerifiedAt && <State action={<TextAction onClick={onClaim}>{t("verify")}</TextAction>}>{t("toVerify")}</State>}
       </div>
-      <p className="text-right">
+      <p className="max-sm:w-full max-sm:pl-14 sm:text-right">
         <span className="block font-extrabold tabular-nums">{format.number(server.lastPlayerCount ?? 0)}</span>
         <span className="block text-xs text-ink-muted">{t("peak", { count: format.number(server.peakPlayerCount ?? 0) })}</span>
       </p>
