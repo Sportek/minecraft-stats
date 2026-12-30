@@ -1,14 +1,15 @@
+import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { BlockButton } from "@/components/ui/block-button";
 import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
 import { linkPageShareUrl } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
-import type { Creator } from "@/types/link-page";
+import type { FeaturedCreator } from "@/types/link-page";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { bandClass } from "./section";
 
-export function LinkPagesBand({ creator }: Readonly<{ creator: Creator | null }>) {
+export function LinkPagesBand({ creator }: Readonly<{ creator: FeaturedCreator | null }>) {
   const t = useTranslations("Home.linkPages");
 
   return (
@@ -17,10 +18,10 @@ export function LinkPagesBand({ creator }: Readonly<{ creator: Creator | null }>
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("title")}</h2>
         <p className="mt-2 mb-4 text-sm text-ink-muted">{t("text")}</p>
         <div className="flex flex-wrap gap-2">
-          <BlockButton asChild>
+          <BlockButton asChild className="max-sm:w-full">
             <Link href="/links">{t("create")}</Link>
           </BlockButton>
-          <BlockButton asChild variant="stone">
+          <BlockButton asChild variant="stone" className="max-sm:w-full">
             <Link href="/creators">{t("directory")}</Link>
           </BlockButton>
         </div>
@@ -36,6 +37,12 @@ export function LinkPagesBand({ creator }: Readonly<{ creator: Creator | null }>
           )}
           <span className="mt-2 block truncate font-extrabold">{creator.displayName}</span>
           <span className="line-clamp-2 text-sm text-ink-muted">{creator.bio}</span>
+          {creator.links.map((link) => (
+            <span key={link.id} className="mt-2 flex items-center gap-2.5 rounded-md border border-line px-3 py-2 text-left text-sm font-bold">
+              <PlatformIcon item={link} className="size-6.5 rounded-sm" />
+              <span className="truncate">{link.label ?? link.platform?.name ?? link.url}</span>
+            </span>
+          ))}
         </a>
       )}
     </section>

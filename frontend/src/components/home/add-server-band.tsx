@@ -18,7 +18,7 @@ export async function AddServerBand({ locale }: Readonly<{ locale: string }>) {
           name="address"
           aria-label={t("address")}
           placeholder="play.example.net"
-          className="h-11 min-w-0 flex-1 rounded-md border-2 border-navy bg-tile px-3 text-sm focus:outline-[3px] focus:outline-offset-1 focus:outline-(--block-focus)"
+          className="h-11.5 min-w-0 shrink-0 sm:flex-1 rounded-md border-2 border-navy bg-tile px-3 text-sm focus:outline-[3px] focus:outline-offset-1 focus:outline-(--block-focus)"
         />
         <BlockButton type="submit">{t("button")}</BlockButton>
       </form>

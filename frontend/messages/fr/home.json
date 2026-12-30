@@ -53,7 +53,10 @@
   },
   "globalChart": {
     "title": "Tous les joueurs suivis",
-    "series": "Tous les serveurs"
+    "series": "Tous les serveurs",
+    "period": "30 derniers jours",
+    "error": "Impossible de charger ce graphique.",
+    "retry": "Réessayer"
   },
   "categories": {
     "title": "Catégories",

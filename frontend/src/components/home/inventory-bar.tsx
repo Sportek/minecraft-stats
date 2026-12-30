@@ -3,14 +3,14 @@
 import type { ServerRow } from "@/components/rankings/server-row";
 import ServerImage from "@/components/serveur/card/server-image";
 import { Link } from "@/i18n/navigation";
+import { slotClass } from "@/components/rankings/slot";
 import { serverPath } from "@/lib/server-url";
 import { cn } from "@/lib/utils";
 import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
-const slotClass =
-  "relative flex size-12 shrink-0 items-center justify-center border-2 border-navy bg-panel focus-visible:outline-3 focus-visible:outline-(--block-focus) sm:size-14";
+const buttonClass = cn(slotClass, "relative flex h-13 w-full items-center justify-center sm:size-14");
 
 /** The busiest servers as hotbar slots, the last one adds a server. Phones keep four. */
 export function InventoryBar({ servers }: Readonly<{ servers: ServerRow[] }>) {
@@ -25,16 +25,16 @@ export function InventoryBar({ servers }: Readonly<{ servers: ServerRow[] }>) {
         <b>{shown.name}</b>{" "}
         {shown.players !== null && <span className="text-ink-muted">{t("players", { count: format.number(shown.players) })}</span>}
       </p>
-      <ul className="flex">
+      <ul className="flex gap-1 rounded-[7px] bg-navy p-1 sm:w-fit">
         {servers.map((server, index) => (
-          <li key={server.id} className={cn("-mr-0.5", index >= 4 && "max-sm:hidden")}>
+          <li key={server.id} className={cn("min-w-0 flex-1 sm:flex-none", index >= 4 && "max-sm:hidden")}>
             <Link
               href={serverPath(server.id, server.name)}
               prefetch={false}
               aria-label={server.name}
               onPointerEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
-              className={cn(slotClass, index === active && "z-10 ring-2 ring-gold")}
+              className={cn(buttonClass, index === active && "outline-4 -outline-offset-4 outline-gold outline-solid")}
             >
               <ServerImage imageUrl={server.imageUrl} name={server.name} className="size-9 rounded-sm sm:size-10" />
               {server.players !== null && (
@@ -45,8 +45,8 @@ export function InventoryBar({ servers }: Readonly<{ servers: ServerRow[] }>) {
             </Link>
           </li>
         ))}
-        <li>
-          <Link href="/account/add-server" aria-label={t("addServer")} title={t("addServer")} className={slotClass}>
+        <li className="min-w-0 flex-1 sm:flex-none">
+          <Link href="/account/add-server" aria-label={t("addServer")} title={t("addServer")} className={buttonClass}>
             <Image src="/images/icons/plus.webp" alt="" width={32} height={32} className="[image-rendering:pixelated]" />
           </Link>
         </li>

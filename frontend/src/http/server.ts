@@ -1,4 +1,4 @@
-import type { Creator } from "@/types/link-page";
+import type { FeaturedCreator } from "@/types/link-page";
 import {
   AdminBoostReport,
   AdminOwnershipClaim,
@@ -293,7 +293,7 @@ export interface WebsiteStats {
   playersOnline: number;
   totalVotes: number;
   categoryCounts: Record<string, number>;
-  topCreator: Creator | null;
+  topCreator: FeaturedCreator | null;
 }
 
 export const getWebsiteStats = () => apiFetch<WebsiteStats>("/website-stats", { next: { revalidate: 300 } });

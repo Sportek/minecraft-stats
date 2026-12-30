@@ -1,48 +1,53 @@
 "use client";
 
-import { SERIES_COLORS, StatsChart, toChartPoints } from "@/components/chart/stats-chart";
-import { clampPeriod, Period, toAllowance, toStatsQuery } from "@/components/stats/period";
-import { useAuth } from "@/contexts/auth";
-import { useEntitlements } from "@/hooks/use-entitlements";
+import { SERIES_COLORS, toChartPoints } from "@/components/chart/stats-chart";
+import { TimeChart } from "@/components/chart/time-chart";
+import { RESOLUTION_MS } from "@/components/stats/period";
+import { BlockButton } from "@/components/ui/block-button";
 import { useNow } from "@/hooks/use-now";
 import { getGlobalStats } from "@/http/server";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import useSWR from "swr";
 
-const MONTH: Period = { kind: "preset", preset: "30d", resolution: "auto" };
+const RESOLUTION = "6 hours";
+const MONTH_MS = 30 * 24 * 60 * 60_000;
 
-export function GlobalChartSection() {
+export function GlobalChartSection({ playersOnline }: Readonly<{ playersOnline: number | undefined }>) {
   const t = useTranslations("Home.globalChart");
-  const tStats = useTranslations("Stats");
-  const { getToken } = useAuth();
-  const entitlements = useEntitlements();
-  const allowance = toAllowance(entitlements);
+  const format = useFormatter();
   const now = useNow();
-  const [selected, setPeriod] = useState<Period>(MONTH);
-  const period = clampPeriod(selected, allowance, now);
-
-  const { data, error, isLoading, mutate } = useSWR(
-    ["global-stats", period, entitlements.tier],
-    () => {
-      const { fromDate, toDate, interval } = toStatsQuery(period, Date.now());
-      return getGlobalStats(fromDate, toDate, interval, getToken());
-    },
-    { keepPreviousData: true }
+  const { data, error, mutate } = useSWR("global-stats-month", () =>
+    getGlobalStats(Date.now() - MONTH_MS, Date.now(), RESOLUTION, null)
   );
 
   return (
     <section className="rounded-lg border border-line bg-tile p-3 sm:p-5">
-      <h2 className="mb-3 text-xl font-extrabold tracking-tight">{t("title")}</h2>
-      <StatsChart
-        series={[{ id: "all", label: t("series"), color: SERIES_COLORS[0], points: toChartPoints(error ? [] : (data ?? []), "average") }]}
-        period={period}
-        onPeriodChange={setPeriod}
-        allowance={allowance}
-        isLoading={isLoading}
-        peakLabel={tStats("seriesMode.peakGlobal")}
-        onRetry={error ? () => void mutate() : undefined}
-      />
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
+        <div>
+          <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
+          <p className="text-sm text-ink-muted">{t("period")}</p>
+        </div>
+        {playersOnline !== undefined && <b className="text-2xl font-extrabold tabular-nums">{format.number(playersOnline)}</b>}
+      </div>
+      {error && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 text-sm">
+          <p>{t("error")}</p>
+          <BlockButton size="sm" variant="stone" onClick={() => void mutate()}>
+            {t("retry")}
+          </BlockButton>
+        </div>
+      )}
+      {now === null || !data ? (
+        !error && <div className="h-90 animate-pulse rounded-md bg-panel" />
+      ) : (
+        <TimeChart
+          series={[{ id: "all", label: t("series"), color: SERIES_COLORS[0], points: toChartPoints(data, "average") }]}
+          from={now - MONTH_MS}
+          to={now}
+          bucketMs={RESOLUTION_MS[RESOLUTION]}
+          isLive
+        />
+      )}
     </section>
   );
 }

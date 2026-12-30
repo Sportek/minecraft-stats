@@ -27,7 +27,9 @@ const BRAND_ICONS: Record<string, { path: string }> = {
   youtube: siYoutube,
 };
 
-function Glyph({ item }: Readonly<{ item: LinkItem }>) {
+type IconItem = Partial<LinkItem> & Pick<LinkItem, "url" | "platform">;
+
+function Glyph({ item }: Readonly<{ item: IconItem }>) {
   const brand = BRAND_ICONS[item.platform?.name.toLowerCase() ?? ""];
   if (brand) {
     return (
@@ -41,7 +43,7 @@ function Glyph({ item }: Readonly<{ item: LinkItem }>) {
   return <Link2 className="size-1/2" aria-hidden="true" />;
 }
 
-export function PlatformIcon({ item, className }: Readonly<{ item: LinkItem; className?: string }>) {
+export function PlatformIcon({ item, className }: Readonly<{ item: IconItem; className?: string }>) {
   const color = item.platform?.color;
   const iconUrl = item.platform?.iconUrl;
 

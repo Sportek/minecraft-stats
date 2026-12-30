@@ -12,12 +12,12 @@ export function DiscordBand() {
         <p className="text-sm text-white/85">{t("text")}</p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <BlockButton asChild variant="stone">
+        <BlockButton asChild variant="white" className="max-sm:w-full">
           <a href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">
             {t("addBot")}
           </a>
         </BlockButton>
-        <BlockButton asChild>
+        <BlockButton asChild variant="discord" className="max-sm:w-full">
           <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             {t("join")}
           </a>

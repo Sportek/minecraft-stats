@@ -118,6 +118,10 @@ export interface Creator {
   platforms: LinkPlatform[];
 }
 
+export interface FeaturedCreator extends Creator {
+  links: Pick<LinkItem, "id" | "label" | "url" | "platform">[];
+}
+
 export interface LinkCounts {
   views: number;
   clicks: number;

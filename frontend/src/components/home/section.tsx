@@ -28,3 +28,6 @@ export function HomeSection({ title, link, className, children }: Readonly<Secti
 
 /** Sky tinted box of the calls to action. */
 export const bandClass = "rounded-lg bg-sky p-4 sm:p-6";
+
+/** Same tint, stretched to both edges of the screen. */
+export const fullBandClass = "bg-sky py-6 shadow-[0_0_0_100vmax_var(--sky)] [clip-path:inset(0_-100vmax)] sm:py-10";

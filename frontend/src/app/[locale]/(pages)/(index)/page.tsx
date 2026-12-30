@@ -66,7 +66,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
     <>
       <WebsiteStructuredData locale={locale} />
       <OrganizationStructuredData />
-      <main className="flex w-full flex-1 flex-col gap-8 py-4 sm:gap-10 sm:py-6">
+      <main className="flex w-full flex-1 flex-col gap-8 pb-4 sm:gap-10 sm:pb-6">
         <Hero locale={locale} servers={players?.rows ?? []} totalServers={stats?.totalServers} />
         {stats && <Figures stats={stats} />}
         <AdSlot placement="home" />
@@ -75,7 +75,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         <FavoritesSection />
         {movers.length > 0 && <Movers lists={movers} />}
         <AddServerBand locale={locale} />
-        <GlobalChartSection />
+        <GlobalChartSection playersOnline={stats?.playersOnline} />
         {categories.length > 0 && <Categories categories={categories} counts={stats?.categoryCounts ?? {}} />}
         {linkPagesOpen && <LinkPagesBand creator={stats?.topCreator ?? null} />}
         <LatestArticlesSection posts={posts?.data ?? []} />

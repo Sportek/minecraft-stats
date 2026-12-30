@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/server";
 import { categoryIcon, useCategoryLabel } from "./categories";
+import { slotClass } from "./slot";
 
 const SINGLE_ROW_MAX = 12;
 
@@ -42,10 +43,8 @@ export function CategoryBar({ categories, selectedIds, onToggle }: Readonly<Cate
           onClick={() => onToggle(category.id)}
           className={cn(
             "grid min-w-0 cursor-pointer content-start justify-items-center gap-1 rounded-[3px] px-1 pt-2.5 max-sm:w-24 max-sm:shrink-0 pb-3.5 text-[13px] leading-tight font-semibold",
-            "bg-[#dde3ec] text-[#10141c] shadow-[inset_0_4px_#fff,inset_0_-5px_#a9b3c4] hover:bg-[#edf1f6]",
-            "dark:bg-[color-mix(in_srgb,var(--navy),black_20%)] dark:text-[#fafafa] dark:shadow-[inset_0_4px_rgb(255_255_255/0.15),inset_0_-5px_rgb(0_0_0/0.4)] dark:hover:bg-navy",
+            slotClass,
             "aria-pressed:z-10 aria-pressed:bg-white aria-pressed:outline-4 aria-pressed:-outline-offset-4 aria-pressed:outline-gold dark:aria-pressed:bg-[color-mix(in_srgb,var(--navy),white_40%)]",
-            "focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-(--block-focus)"
           )}
         >
           <Image src={`/images/icons/${categoryIcon(category.name)}.webp`} alt="" width={40} height={40} className="size-10 max-sm:size-8.5" />

@@ -53,7 +53,10 @@
   },
   "globalChart": {
     "title": "All tracked players",
-    "series": "All servers"
+    "series": "All servers",
+    "period": "Last 30 days",
+    "error": "This chart could not be loaded.",
+    "retry": "Try again"
   },
   "categories": {
     "title": "Categories",
