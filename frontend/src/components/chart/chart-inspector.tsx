@@ -76,10 +76,13 @@ export function ChartInspector(props: ChartInspectorProps) {
     if (!hovered) return null;
     const share = Math.max(0, Math.min(1, (x(hovered.time) - left) / Math.max(1, plotWidth)));
     const before = previous && pointAt(previous, hovered.time, bucketMs);
+    // Beside the cursor so that it does not hide the neighbouring readings; a narrow chart has no room for that.
+    const beside = share > 0.5 ? "translateX(calc(-100% - 14px))" : "translateX(14px)";
+    const shift = width < 500 ? `translateX(-${share * 100}%)` : beside;
     return (
       <div
         className="pointer-events-none absolute top-0 z-10 min-w-56 max-w-full rounded-lg border border-line bg-tile px-3 py-2.5 text-sm text-ink shadow-lg"
-        style={{ left: `${share * 100}%`, transform: `translateX(-${share * 100}%)` }}
+        style={{ left: width < 500 ? `${share * 100}%` : x(hovered.time), transform: shift }}
       >
         <p className="text-ink-muted">{date(hovered.time)}</p>
         {series.length === 1 ? (

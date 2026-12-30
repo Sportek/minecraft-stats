@@ -3,7 +3,7 @@
 import { BRAND_LOGO } from "@/lib/brand";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { ChartInspector } from "./chart-inspector";
 import {
   ChartPoint,
@@ -14,6 +14,7 @@ import {
   timeTicks,
 } from "./math";
 import { useLocalFormatter } from "./use-local-formatter";
+import { useWidth } from "./use-width";
 
 export interface ChartSeries {
   id: number | string;
@@ -38,17 +39,8 @@ interface TimeChartProps {
 const TOP = 36;
 const BOTTOM = 28;
 const PHONE_WIDTH = 500;
-
-const useWidth = () => {
-  const [width, setWidth] = useState(0);
-  const measure = (element: HTMLDivElement | null) => {
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  };
-  return [width, measure] as const;
-};
+const TAG_WIDTH = 140;
+const TAG_HEIGHT = 34;
 
 export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onInspect, isLive, peakLabel }: TimeChartProps) {
   const t = useTranslations("Stats.chart");
@@ -147,6 +139,16 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
     );
   };
 
+  // The logo tag moves to the top when a line would run through its text.
+  const isTagCovered = series.some((entry) =>
+    entry.points.some((point) => x(point.time) < left + TAG_WIDTH && y(point.value) > bottom - TAG_HEIGHT)
+  );
+  const isPeakOnTheRight = focus !== null && x(focus.peak.time) > width - right - TAG_WIDTH - 60;
+  const tagPosition = () => {
+    if (!isTagCovered) return { left: left + 8, bottom: BOTTOM + 6 };
+    return isPeakOnTheRight ? { left: left + 8, top: 0 } : { right: right, top: 0 };
+  };
+
   const steps = Array.from({ length: Math.round(scale.max / scale.step) + 1 }, (_, index) => index * scale.step);
 
   return (
@@ -187,7 +189,7 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
           <div
             aria-hidden="true"
             className="pointer-events-none absolute flex items-center gap-1.5 text-xs font-bold text-ink opacity-60"
-            style={{ left: left + 8, bottom: BOTTOM + 6 }}
+            style={tagPosition()}
           >
             <Image src={BRAND_LOGO} alt="" width={16} height={16} />
             Minecraft Stats
