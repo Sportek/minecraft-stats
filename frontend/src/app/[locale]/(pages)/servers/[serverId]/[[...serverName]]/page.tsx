@@ -19,9 +19,11 @@ import ServerFAQ from "@/components/serveur/server-faq";
 import { StatsExportButton } from "@/components/stats/stats-export-button";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/contexts/auth";
+import { useNow } from "@/hooks/use-now";
 import { getServerRanks } from "@/http/server";
 import { Link } from "@/i18n/navigation";
 import { isModerator as hasModeratorRole } from "@/lib/roles";
+import { isRecentlyPinged } from "@/utils/server-freshness";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
@@ -47,8 +49,11 @@ const ServerPage = () => {
     // Matches the 300 s Redis TTL of the backend.
     { refreshInterval: 1000 * 60 * 5 }
   );
-  const { data: ranks } = useSWR(["server-ranks", serverId], () => getServerRanks(serverId));
-  const weekStats = useWeekStats(serverId);
+  const { data: ranks, mutate: refreshRanks } = useSWR(["server-ranks", serverId], () => getServerRanks(serverId), {
+    refreshInterval: 1000 * 60 * 5,
+  });
+  const week = useWeekStats(serverId);
+  const now = useNow();
   const history = usePlayerHistory(serverId);
 
   if (isServerLoading) {
@@ -79,6 +84,8 @@ const ServerPage = () => {
   }
 
   const { server, categories, growthStat } = serverData;
+  // Until the clock is known the stored count is shown, as in the server rendered page.
+  const players = now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null;
 
   return (
     <main className="flex-1 space-y-4 py-4 sm:py-6">
@@ -102,19 +109,19 @@ const ServerPage = () => {
         locale={locale}
       />
 
-      <ServerCard server={server} categories={categories} growthStat={growthStat} ranks={ranks} />
+      <ServerCard server={server} categories={categories} growthStat={growthStat} ranks={ranks} players={players} onVoted={() => void refreshRanks()} />
       <ClaimServerBanner serverId={server.id} serverName={server.name} verified={server.ownerVerifiedAt !== null} />
       <HistoryCard server={server} history={history} />
       <KeyFigures server={server} growthStat={growthStat} />
       <AdSlot placement="server" serverId={serverId} serverCategoryIds={categories.map((category) => category.id)} />
-      <WhenToPlay stats={weekStats} />
+      <WhenToPlay stats={week.stats} onRetry={week.retry} />
 
       <div className="grid gap-4 empty:hidden md:grid-cols-2 [&>*:only-child]:md:col-span-2">
-        {ranks && <ServerRankings server={server} ranks={ranks} />}
+        {ranks && <ServerRankings server={server} players={players} ranks={ranks} />}
         {creators}
       </div>
 
-      <ServerFAQ server={server} weekStats={weekStats} />
+      <ServerFAQ server={server} weekStats={week.stats} players={players} />
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <StatsExportButton serverId={serverId} period={history.period} entitlements={history.entitlements} />

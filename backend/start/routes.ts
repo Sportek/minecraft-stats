@@ -40,7 +40,7 @@ router
 
     router
       .get('servers/:server_id/ranks', '#controllers/servers_controller.ranks')
-      .use([throttleLight('servers.ranks', 60), PUBLIC_STATS])
+      .use([throttleLight('servers.ranks', 60), PUBLIC_PAGINATE])
     router
       .get('servers/mine', '#controllers/servers_controller.mine')
       .use([middleware.auth(), throttleLight('servers.mine', 30), NO_STORE])

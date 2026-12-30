@@ -1,14 +1,16 @@
 import { cn } from "@/lib/utils";
 import type { Server, ServerGrowthStat } from "@/types/server";
-import { DateTimeFormatOptions, useFormatter, useTranslations } from "next-intl";
+import { Growth } from "@/components/rankings/values";
+import { useLocalFormatter } from "@/components/chart/use-local-formatter";
+import { useTranslations } from "next-intl";
 import { panelClass } from "./panel";
 
 export function KeyFigures({ server, growthStat }: Readonly<{ server: Server; growthStat: ServerGrowthStat | null }>) {
   const t = useTranslations("Servers.figures");
-  const format = useFormatter();
+  const format = useLocalFormatter();
   const count = (value: number | null | undefined) => (value == null ? "—" : format.number(Math.round(value)));
-  const date = (value: Date | null, options: DateTimeFormatOptions) =>
-    value ? format.dateTime(new Date(value), { ...options, timeZone: "UTC" }) : undefined;
+  const date = (value: Date | null, options: Parameters<typeof format.date>[1]) =>
+    value ? format.date(new Date(value).getTime(), options) : undefined;
   const weekly = growthStat?.weeklyGrowth;
 
   const figures = [
@@ -19,9 +21,7 @@ export function KeyFigures({ server, growthStat }: Readonly<{ server: Server; gr
       value: count(growthStat?.lastWeekAverage),
       note: weekly == null ? undefined : (
         <>
-          <b className={weekly < 0 ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"}>
-            {weekly < 0 ? "▼" : "▲"} {format.number(Math.abs(weekly), { maximumFractionDigits: 1 })} %
-          </b>{" "}
+          <Growth value={weekly} title={t("overAWeek")} />{" "}
           {t("overAWeek")}
         </>
       ),

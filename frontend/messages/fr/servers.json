@@ -66,7 +66,6 @@
     },
     "offline": "Hors ligne",
     "players": "joueurs",
-    "monthlyGrowth": "Évolution sur un mois",
     "historyTitle": "Historique du nombre de joueurs"
   },
   "faq": {
@@ -283,7 +282,9 @@
     "rank": "Rang dans la semaine",
     "quiet": "Calme",
     "full": "Plein",
-    "best": "Meilleur moment : {day}, {hour}"
+    "best": "Meilleur moment : {day}, {hour}",
+    "error": "Impossible de charger les relevés.",
+    "retry": "Réessayer"
   },
   "figures": {
     "record": "Record",

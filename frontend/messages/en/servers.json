@@ -66,7 +66,6 @@
     },
     "offline": "Offline",
     "players": "players",
-    "monthlyGrowth": "Change over a month",
     "historyTitle": "Player count history"
   },
   "faq": {
@@ -283,7 +282,9 @@
     "rank": "Rank in the week",
     "quiet": "Quiet",
     "full": "Full",
-    "best": "Best time: {day}, {hour}"
+    "best": "Best time: {day}, {hour}",
+    "error": "The readings could not be loaded.",
+    "retry": "Try again"
   },
   "figures": {
     "record": "Record",

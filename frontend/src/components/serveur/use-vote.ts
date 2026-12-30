@@ -12,7 +12,7 @@ const USERNAME_KEY = "mcstats_vote_username";
 const TERMS_KEY = "mcstats_vote_terms";
 // Mirrors VoteService.COOLDOWN_MINUTES.
 const COOLDOWN_MS = 90 * 60_000;
-const SUCCESS_MS = 3500;
+const SUCCESS_MS = 5000;
 
 /** Formats a remaining duration as "1h 23m" / "23m" / "<1m". */
 function formatCountdown(untilIso: string | null, now: number): string {
@@ -30,7 +30,7 @@ function formatCountdown(untilIso: string | null, now: number): string {
  * Toute la logique du contrôle de vote (statut visiteur, cooldown, soumission avec
  * captcha + resync), isolée hors du composant de présentation `VoteButton`.
  */
-export function useVote(serverId: number, initialVoteCount: number) {
+export function useVote(serverId: number, initialVoteCount: number, onVoted: () => void) {
   const t = useTranslations("Vote");
   const { toast } = useToast();
 
@@ -88,12 +88,17 @@ export function useVote(serverId: number, initialVoteCount: number) {
     return () => clearInterval(id);
   }, [canVote, nextVoteAt]);
 
+  // Réinitialise l'état de la modale à sa fermeture (jette le token périmé + le résultat).
+  const resetDialog = () => {
+    setResult(null);
+    setToken(null);
+  };
+
   useEffect(() => {
     if (!result) return;
     const id = setTimeout(() => {
       setOpen(false);
-      setResult(null);
-      setToken(null);
+      resetDialog();
     }, SUCCESS_MS);
     return () => clearTimeout(id);
   }, [result]);
@@ -133,6 +138,7 @@ export function useVote(serverId: number, initialVoteCount: number) {
       setCanVote(false);
       setNextVoteAt(voteResult.nextVoteAt);
       toast({ variant: "success", description: t("success.toast") });
+      onVoted();
     } catch (error) {
       setToken(null);
       setCaptchaKey((key) => key + 1);
@@ -156,12 +162,6 @@ export function useVote(serverId: number, initialVoteCount: number) {
     result?.player.headPath && !headError
       ? resolveAssetUrl(`${result.player.headPath}.webp`)
       : null;
-
-  // Réinitialise l'état de la modale à sa fermeture (jette le token périmé + le résultat).
-  const resetDialog = () => {
-    setResult(null);
-    setToken(null);
-  };
 
   return {
     open,

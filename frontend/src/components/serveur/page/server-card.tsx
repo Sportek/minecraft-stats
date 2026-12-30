@@ -4,16 +4,15 @@ import { categoryIcon, useCategoryLabel } from "@/components/rankings/categories
 import { CopyAddress } from "@/components/rankings/copy-address";
 import { EDITION_LABELS } from "@/components/rankings/filters";
 import { versionRange } from "@/components/rankings/server-row";
+import { Growth } from "@/components/rankings/values";
 import { useFavoriteToggle } from "@/components/serveur/card/use-favorite-toggle";
 import ServerImage from "@/components/serveur/card/server-image";
 import ServerLanguages from "@/components/serveur/card/server-languages";
 import VoteButton from "@/components/serveur/vote-button";
 import { PixelTick } from "@/components/ui/pixel-tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
 import type { Category, Server, ServerGrowthStat, ServerRanks } from "@/types/server";
-import { isRecentlyPinged } from "@/utils/server-freshness";
 import { cleanWebsiteHost, toWebsiteHref } from "@/utils/server-website";
 import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -23,13 +22,15 @@ interface ServerCardProps {
   server: Server;
   categories: Category[];
   growthStat: ServerGrowthStat | null;
+  players: number | null;
   ranks: ServerRanks | undefined;
+  onVoted: () => void;
 }
 
 const tagClass = "rounded border border-line bg-tile px-2 py-1.5 text-[13px] leading-none font-semibold text-ink-muted";
 const badgeClass = "rounded border px-2 py-1 text-xs font-semibold";
 
-export function ServerCard({ server, categories, growthStat, ranks }: Readonly<ServerCardProps>) {
+export function ServerCard({ server, categories, growthStat, players, ranks, onVoted }: Readonly<ServerCardProps>) {
   const t = useTranslations("Servers");
   const categoryLabel = useCategoryLabel();
   const host = cleanWebsiteHost(server.website);
@@ -83,36 +84,26 @@ export function ServerCard({ server, categories, growthStat, ranks }: Readonly<S
       </div>
 
       <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-        <PlayerCount server={server} monthlyGrowth={growthStat?.monthlyGrowth ?? null} />
-        <VoteButton serverId={server.id} serverName={server.name} initialVoteCount={server.voteCount} />
+        <PlayerCount players={players} monthlyGrowth={growthStat?.monthlyGrowth ?? null} />
+        <VoteButton serverId={server.id} serverName={server.name} initialVoteCount={server.voteCount} onVoted={onVoted} />
       </div>
     </section>
   );
 }
 
-function PlayerCount({ server, monthlyGrowth }: Readonly<{ server: Server; monthlyGrowth: number | null }>) {
+function PlayerCount({ players, monthlyGrowth }: Readonly<{ players: number | null; monthlyGrowth: number | null }>) {
   const t = useTranslations("Servers.detail");
   const format = useFormatter();
-  const now = useNow();
-  // Until the clock is known the stored count is shown, as in the server rendered page.
-  const online = server.lastPlayerCount != null && (now === null || isRecentlyPinged(server.lastStatsAt, now));
 
-  if (!online) return <p className="text-3xl font-extrabold text-ink-muted">{t("offline")}</p>;
+  if (players === null) return <p className="text-3xl font-extrabold text-ink-muted">{t("offline")}</p>;
 
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 sm:flex-col sm:items-end sm:gap-0">
-      <p className="text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">{format.number(server.lastPlayerCount!)}</p>
+      <p className="text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">{format.number(players)}</p>
       <p className="flex items-center gap-1.5 text-sm text-ink-muted">
         <span aria-hidden="true" className="size-2.5 bg-green-600" />
         {t("players")}
-        {monthlyGrowth !== null && (
-          <span
-            title={t("monthlyGrowth")}
-            className={cn("font-bold tabular-nums", monthlyGrowth < 0 ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400")}
-          >
-            {monthlyGrowth < 0 ? "▼" : "▲"} {format.number(Math.abs(monthlyGrowth), { maximumFractionDigits: 1 })} %
-          </span>
-        )}
+        <Growth value={monthlyGrowth} />
       </p>
     </div>
   );

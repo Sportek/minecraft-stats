@@ -6,7 +6,7 @@ import useSWR from "swr";
 /** Hourly readings of the last 30 days, what the weekly heat map is built from. */
 export function useWeekStats(serverId: number) {
   const { getToken } = useAuth();
-  const { data } = useSWR(
+  const { data, error, mutate } = useSWR(
     ["server-week", serverId],
     () => {
       const { fromDate, toDate, interval } = toStatsQuery({ kind: "preset", preset: "30d", resolution: "1 hour" }, Date.now());
@@ -14,5 +14,5 @@ export function useWeekStats(serverId: number) {
     },
     { revalidateOnFocus: false }
   );
-  return data;
+  return { stats: data, retry: error ? () => void mutate() : undefined };
 }

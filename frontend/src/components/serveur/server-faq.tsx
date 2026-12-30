@@ -10,12 +10,13 @@ import { useLocale, useTranslations } from "next-intl";
 interface ServerFAQProps {
   server: Server;
   weekStats: ServerStat[] | undefined;
+  players: number | null;
 }
 
-export default function ServerFAQ({ server, weekStats }: Readonly<ServerFAQProps>) {
+export default function ServerFAQ({ server, weekStats, players }: Readonly<ServerFAQProps>) {
   const t = useTranslations("Servers.faq");
   const locale = useLocale();
-  const items = useFaqItems(server, weekStats);
+  const items = useFaqItems(server, weekStats, players ?? 0);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -49,12 +50,11 @@ export default function ServerFAQ({ server, weekStats }: Readonly<ServerFAQProps
   );
 }
 
-function useFaqItems(server: Server, weekStats: ServerStat[] | undefined) {
+function useFaqItems(server: Server, weekStats: ServerStat[] | undefined, players: number) {
   const t = useTranslations("Servers.faq");
   const format = useLocalFormatter();
   const dayName = useDayName();
   const { name, version } = server;
-  const players = server.lastPlayerCount ?? 0;
   const address = `${server.address}${server.port == 25565 ? "" : `:${server.port}`}`;
   const best = weekStats && summarizeWeek(buildWeek(weekStats, 1))?.best;
 

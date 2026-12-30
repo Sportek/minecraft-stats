@@ -23,12 +23,13 @@ interface VoteButtonProps {
   serverId: number;
   serverName: string;
   initialVoteCount: number;
+  onVoted: () => void;
 }
 
-const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps) => {
+const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted }: VoteButtonProps) => {
   const t = useTranslations("Vote");
   const format = useFormatter();
-  const vote = useVote(serverId, initialVoteCount);
+  const vote = useVote(serverId, initialVoteCount, onVoted);
   const monthly = typeof vote.monthly === "number" ? format.number(vote.monthly) : null;
   const title = [t("totalVotes", { count: format.number(vote.total) }), vote.countdown && t("nextVoteIn", { time: vote.countdown })]
     .filter(Boolean)
@@ -104,7 +105,9 @@ const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps)
             <>
               <DialogHeader>
                 <DialogTitle>{t("dialogTitle", { name: serverName })}</DialogTitle>
-                <DialogDescription>{t("dialogDescription")}</DialogDescription>
+                <DialogDescription>
+                  {t("dialogDescription")} {t("totalVotes", { count: format.number(vote.total) })}.
+                </DialogDescription>
               </DialogHeader>
 
               <div className="flex flex-col gap-4">

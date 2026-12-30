@@ -1,5 +1,6 @@
 "use client";
 
+import { BlockButton } from "@/components/ui/block-button";
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useNow } from "@/hooks/use-now";
@@ -19,7 +20,7 @@ export const useDayName = () => {
   return (day: number, weekday: "short" | "long") => format.date(new Date(2024, 0, 1 + day).getTime(), { weekday });
 };
 
-export function WhenToPlay({ stats }: Readonly<{ stats: ServerStat[] | undefined }>) {
+export function WhenToPlay({ stats, onRetry }: Readonly<{ stats: ServerStat[] | undefined; onRetry?: () => void }>) {
   const t = useTranslations("Servers.week");
   const now = useNow();
 
@@ -27,11 +28,16 @@ export function WhenToPlay({ stats }: Readonly<{ stats: ServerStat[] | undefined
     <section className={cn(panelClass, "p-4 sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
       <p className="text-sm text-ink-muted">{t("subtitle")}</p>
-      {!stats || now === null ? (
-        <div className="mt-4 h-52 animate-pulse rounded-md bg-panel" />
-      ) : (
-        <WeekMap stats={stats} now={now} />
+      {stats && now !== null && <WeekMap stats={stats} now={now} />}
+      {!stats && onRetry && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+          <p className="text-ink-muted">{t("error")}</p>
+          <BlockButton variant="stone" size="sm" onClick={onRetry}>
+            {t("retry")}
+          </BlockButton>
+        </div>
       )}
+      {(now === null || (!stats && !onRetry)) && <div className="mt-4 h-52 animate-pulse rounded-md bg-panel" />}
     </section>
   );
 }
@@ -46,7 +52,9 @@ function WeekMap({ stats, now }: Readonly<{ stats: ServerStat[]; now: number }>)
 
   const week = buildWeek(stats, hours);
   const summary = summarizeWeek(week);
-  if (!summary) return <p className="mt-4 text-sm text-ink-muted">{t("empty")}</p>;
+  // Always read on the hourly grid, so phones and the FAQ name the same moment.
+  const best = summarizeWeek(buildWeek(stats, 1))?.best;
+  if (!summary || !best) return <p className="mt-4 text-sm text-ink-muted">{t("empty")}</p>;
 
   const columns = 24 / hours;
   const today = { day: (new Date(now).getDay() + 6) % 7, column: Math.floor(new Date(now).getHours() / hours) };
@@ -82,7 +90,7 @@ function WeekMap({ stats, now }: Readonly<{ stats: ServerStat[]; now: number }>)
               {dayName(day, "short")}
             </span>
             {cells.map((cell, column) => {
-              const isBest = cell.day === summary.best.day && cell.hour === summary.best.hour;
+              const isBest = cell.day === best.day && cell.hour <= best.hour && best.hour < cell.hour + hours;
               const isNow = day === today.day && column === today.column;
               return (
                 <button
@@ -153,7 +161,7 @@ function WeekMap({ stats, now }: Readonly<{ stats: ServerStat[]; now: number }>)
         </span>
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="size-2.5 rounded-[2px] ring-2 ring-gold" />
-          {t("best", { day: dayName(summary.best.day, "long"), hour: hourLabel(summary.best.hour) })}
+          {t("best", { day: dayName(best.day, "long"), hour: hourLabel(best.hour) })}
         </span>
       </p>
     </div>

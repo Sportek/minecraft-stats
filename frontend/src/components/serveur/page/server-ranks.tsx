@@ -5,13 +5,14 @@ import type { Server, ServerRanks } from "@/types/server";
 import { useFormatter, useTranslations } from "next-intl";
 import { linkClass, panelClass } from "./panel";
 
-export function ServerRankings({ server, ranks }: Readonly<{ server: Server; ranks: ServerRanks }>) {
+export function ServerRankings({ server, players, ranks }: Readonly<{ server: Server; players: number | null; ranks: ServerRanks }>) {
   const t = useTranslations("Servers.ranks");
   const format = useFormatter();
+  const tDetail = useTranslations("Servers.detail");
   const count = (value: number) => format.number(value);
 
   const rows = [
-    { sort: "players", rank: ranks.players, note: t("online", { count: count(server.lastPlayerCount ?? 0) }) },
+    { sort: "players", rank: ranks.players, note: players === null ? tDetail("offline") : t("online", { count: count(players) }) },
     { sort: "peak", rank: ranks.peak, note: t("record", { count: count(server.peakPlayerCount ?? 0) }) },
     { sort: "votes", rank: ranks.votes.rank, note: t("votes", { count: count(ranks.votes.count) }) },
   ] as const;
