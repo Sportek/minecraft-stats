@@ -11,7 +11,7 @@
   "hero": {
     "title": "La popularité des serveurs Minecraft, en temps réel",
     "subtitle": "{count, plural, one {# serveur suivi} other {# serveurs suivis}} toutes les 10 minutes, avec tout leur historique.",
-    "searchPlaceholder": "Nom ou adresse d’un serveur",
+    "searchPlaceholder": "Nom ou adresse",
     "search": "Rechercher",
     "players": "{count} joueurs",
     "addServer": "Ajouter un serveur"

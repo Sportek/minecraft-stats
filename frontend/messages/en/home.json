@@ -11,7 +11,7 @@
   "hero": {
     "title": "Minecraft server popularity, in real time",
     "subtitle": "{count, plural, one {# server} other {# servers}} tracked every 10 minutes, with their full history.",
-    "searchPlaceholder": "Server name or address",
+    "searchPlaceholder": "Name or address",
     "search": "Search",
     "players": "{count} players",
     "addServer": "Add a server"
