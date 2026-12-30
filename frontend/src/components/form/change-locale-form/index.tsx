@@ -5,6 +5,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { updateUserLocale } from "@/http/auth";
 import { Locale, routing } from "@/i18n/routing";
+import { inputClass } from "@/lib/form-classes";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -33,9 +34,9 @@ const ChangeLocaleForm = () => {
 
   return (
     <div className="space-y-2">
-      <Label htmlFor="preferred-locale">{t("settings.preferredLanguage")}</Label>
+      <Label htmlFor="preferred-locale" className="sr-only">{t("settings.preferredLanguage")}</Label>
       <Select value={user?.locale ?? undefined} onValueChange={onChange} disabled={isSaving}>
-        <SelectTrigger id="preferred-locale">
+        <SelectTrigger id="preferred-locale" className={inputClass}>
           <SelectValue placeholder={t("settings.preferredLanguagePlaceholder")} />
         </SelectTrigger>
         <SelectContent>

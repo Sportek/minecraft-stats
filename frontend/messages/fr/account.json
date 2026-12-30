@@ -1,7 +1,7 @@
 {
   "nav": {
     "dashboard": "Tableau de bord",
-    "profile": "Profil",
+    "profile": "Réglages",
     "myServers": "Mes serveurs",
     "addServer": "Ajouter un serveur",
     "apiTokens": "Jetons d'API",
@@ -41,9 +41,6 @@
     "uploadFailed": "Échec de l'envoi",
     "cropTitle": "Recadrer votre photo de profil"
   },
-  "dangerZone": {
-    "heading": "Zone de danger"
-  },
   "apiTokens": {
     "loadError": "Impossible de charger les jetons",
     "createError": "Impossible de créer le jeton",
@@ -55,12 +52,15 @@
     "nameLabel": "Nom",
     "namePlaceholder": "Bot de blog SEO",
     "expiryLabel": "Expire (jours)",
-    "creating": "Création…",
     "create": "Créer le jeton",
     "copyWarning": "Copiez ce jeton maintenant — il ne sera plus affiché.",
     "yourTokens": "Vos jetons",
     "empty": "Vous n'avez pas encore de jetons d'API.",
-    "meta": "Créé {created} · Dernière utilisation {lastUsed} · Expire {expires}"
+    "meta": "Créé {created} · Dernière utilisation {lastUsed} · Expire {expires}",
+    "newToken": "Nouveau jeton",
+    "copy": "Copier",
+    "copied": "Copié",
+    "revoke": "Révoquer"
   },
   "myServers": {
     "removedTitle": "Serveur supprimé",
@@ -97,54 +97,37 @@
   },
   "signInMethods": {
     "title": "Méthodes de connexion",
-    "subtitle": "Liez Google ou Discord pour vous connecter en un clic.",
     "linkedSince": "Connecté depuis le {date}",
     "notLinked": "Non connecté",
     "link": "Connecter",
     "unlink": "Déconnecter",
-    "unlinking": "Déconnexion…",
     "unlinkConfirm": "Déconnecter {provider} ? Vous ne pourrez plus vous connecter avec.",
     "unlinkedTitle": "Méthode de connexion supprimée",
     "unlinkedDescription": "{provider} a été déconnecté de votre compte.",
     "lastMethodHint": "Impossible de supprimer votre seule méthode de connexion."
   },
   "settings": {
-    "roles": {
-      "user": "Membre",
-      "writer": "Rédacteur",
-      "admin": "Admin"
-    },
     "logoutAllConfirm": "Se déconnecter de tous les appareils ? Cela révoque toutes les sessions actives, y compris celle-ci.",
     "sessionsRevokedTitle": "Toutes les sessions ont été révoquées",
     "sessionsRevokedDescription": "Vous avez été déconnecté de tous les appareils.",
-    "memberSince": "{email} · Membre depuis {date}",
-    "yourInformation": "Vos informations",
-    "readOnly": "Lecture seule",
     "username": "Nom d'utilisateur",
-    "email": "E-mail",
-    "role": "Rôle",
-    "registeredAt": "Inscrit le",
-    "manageUsername": "Gérer le nom d'utilisateur",
-    "manageUsernameSubtitle": "Modifiez la façon dont votre nom apparaît sur Minecraft Stats.",
+    "email": "Courriel",
     "usernameSubmit": "Modifier le nom d'utilisateur",
     "usernameSubmitting": "Modification…",
     "usernameSuccessTitle": "Nom d'utilisateur modifié",
     "usernameSuccessDescription": "Votre nom d'utilisateur a été modifié avec succès.",
     "usernameErrorTitle": "Erreur lors de la modification du nom d'utilisateur",
-    "preferredLanguage": "Langue des communications",
-    "preferredLanguageSubtitle": "La langue des e-mails que nous vous envoyons : vérification, mot de passe, modération de vos serveurs…",
+    "preferredLanguage": "Langue des courriels",
     "preferredLanguagePlaceholder": "Pas encore choisie",
     "preferredLanguageEmailNote": "Les e-mails n'existent pas encore en espagnol : vous les recevrez en anglais.",
     "localeSuccessTitle": "Langue enregistrée",
     "localeErrorTitle": "Impossible d'enregistrer la langue",
     "usernameUnchanged": "C'est déjà votre nom d'utilisateur.",
-    "managePassword": "Gérer le mot de passe",
-    "managePasswordSubtitle": "Choisissez un mot de passe fort que vous n'utilisez nulle part ailleurs.",
-    "setPassword": "Définir un mot de passe",
-    "setPasswordSubtitle": "Ajoutez un mot de passe pour pouvoir aussi vous connecter avec votre e-mail.",
-    "dangerTitle": "Se déconnecter de tous les appareils",
-    "dangerDescription": "Déconnectez-vous de toutes les sessions actives, y compris celle-ci. Utilisez cette option si vous pensez que votre compte a été compromis.",
-    "loggingOut": "Déconnexion…",
-    "logoutEverywhere": "Se déconnecter partout"
+    "logoutEverywhere": "Tout déconnecter",
+    "title": "Réglages",
+    "photo": "Photo",
+    "password": "Mot de passe",
+    "devices": "Appareils",
+    "devicesNote": "Ferme toutes les sessions, y compris celle-ci."
   }
 }

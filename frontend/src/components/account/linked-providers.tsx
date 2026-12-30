@@ -1,12 +1,12 @@
 "use client";
 
 import { DiscordGlyph, GoogleGlyph } from "@/components/form/auth-card/oauth-buttons";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { getLinkedProviders, unlinkProvider } from "@/http/auth";
 import { OAuthProvider } from "@/types/auth";
-import { Link2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import useSWR from "swr";
@@ -44,7 +44,6 @@ const LinkedProviders = () => {
 
   const handleUnlink = async (provider: OAuthProvider, name: string) => {
     if (!token) return;
-    if (!window.confirm(t("signInMethods.unlinkConfirm", { provider: name }))) return;
     setUnlinking(provider);
     try {
       await unlinkProvider(provider, token);
@@ -65,64 +64,46 @@ const LinkedProviders = () => {
     }
   };
 
-  return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-      <div className="flex items-center gap-2.5 border-b border-border px-6 py-4">
-        <Link2 className="h-5 w-5 shrink-0 text-muted-foreground" />
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold tracking-tight text-foreground">
-            {t("signInMethods.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {t("signInMethods.subtitle")}
-          </p>
-        </div>
-      </div>
+  if (linked === undefined) return <p className="text-sm text-ink-muted">{t("common.loading")}</p>;
 
-      {linked === undefined ? (
-        <p className="px-6 py-5 text-sm text-muted-foreground">{t("common.loading")}</p>
-      ) : (
-        <div className="divide-y divide-border px-6">
-          {PROVIDERS.map(({ id, name, glyph }) => {
-            const link = linked.find((candidate) => candidate.provider === id);
-            return (
-              <div key={id} className="flex items-center justify-between gap-4 py-4">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-secondary/50">
-                    {glyph}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-foreground">{name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {link
-                        ? t("signInMethods.linkedSince", {
-                            date: format.dateTime(new Date(link.linkedAt), { dateStyle: "medium" }),
-                          })
-                        : t("signInMethods.notLinked")}
-                    </p>
-                  </div>
-                </div>
-                {link ? (
-                  <Button
-                    variant="outline"
-                    className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    disabled={!canUnlink || unlinking === id}
-                    title={canUnlink ? undefined : t("signInMethods.lastMethodHint")}
-                    onClick={() => handleUnlink(id, name)}
-                  >
-                    {unlinking === id ? t("signInMethods.unlinking") : t("signInMethods.unlink")}
-                  </Button>
-                ) : (
-                  <Button variant="outline" onClick={connect[id]}>
-                    {t("signInMethods.link")}
-                  </Button>
-                )}
+  return (
+    <ul className="divide-y divide-line">
+      {PROVIDERS.map(({ id, name, glyph }) => {
+        const link = linked.find((candidate) => candidate.provider === id);
+        return (
+          <li key={id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+            <div className="flex min-w-0 items-center gap-3">
+              {glyph}
+              <div className="min-w-0">
+                <p className="font-bold">{name}</p>
+                <p className="text-sm text-ink-muted">
+                  {link
+                    ? t("signInMethods.linkedSince", { date: format.dateTime(new Date(link.linkedAt), { dateStyle: "medium" }) })
+                    : t("signInMethods.notLinked")}
+                </p>
               </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
+            </div>
+            {!link && (
+              <BlockButton variant="stone" size="sm" onClick={connect[id]}>
+                {t("signInMethods.link")}
+              </BlockButton>
+            )}
+            {link && canUnlink && (
+              <HoldButton
+                size="sm"
+                disabled={unlinking === id}
+                aria-label={`${t("signInMethods.unlink")} ${name}`}
+                confirmMessage={t("signInMethods.unlinkConfirm", { provider: name })}
+                onConfirm={() => void handleUnlink(id, name)}
+              >
+                {t("signInMethods.unlink")}
+              </HoldButton>
+            )}
+            {link && !canUnlink && <p className="text-sm text-ink-muted">{t("signInMethods.lastMethodHint")}</p>}
+          </li>
+        );
+      })}
+    </ul>
   );
 };
 

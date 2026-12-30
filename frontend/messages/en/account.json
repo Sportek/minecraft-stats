@@ -1,7 +1,7 @@
 {
   "nav": {
     "dashboard": "Dashboard",
-    "profile": "Profile",
+    "profile": "Settings",
     "myServers": "My Servers",
     "addServer": "Add Server",
     "apiTokens": "API Tokens",
@@ -41,9 +41,6 @@
     "uploadFailed": "Upload failed",
     "cropTitle": "Crop your profile picture"
   },
-  "dangerZone": {
-    "heading": "Danger zone"
-  },
   "apiTokens": {
     "loadError": "Could not load tokens",
     "createError": "Could not create token",
@@ -55,12 +52,15 @@
     "nameLabel": "Name",
     "namePlaceholder": "SEO blog bot",
     "expiryLabel": "Expires (days)",
-    "creating": "Creating…",
     "create": "Create token",
     "copyWarning": "Copy this token now — it won't be shown again.",
     "yourTokens": "Your tokens",
     "empty": "You don't have any API tokens yet.",
-    "meta": "Created {created} · Last used {lastUsed} · Expires {expires}"
+    "meta": "Created {created} · Last used {lastUsed} · Expires {expires}",
+    "newToken": "New token",
+    "copy": "Copy",
+    "copied": "Copied",
+    "revoke": "Revoke"
   },
   "myServers": {
     "removedTitle": "Server removed",
@@ -97,54 +97,37 @@
   },
   "signInMethods": {
     "title": "Sign-in methods",
-    "subtitle": "Link Google or Discord to sign in with one click.",
     "linkedSince": "Connected since {date}",
     "notLinked": "Not connected",
     "link": "Connect",
     "unlink": "Disconnect",
-    "unlinking": "Disconnecting…",
     "unlinkConfirm": "Disconnect {provider}? You will no longer be able to sign in with it.",
     "unlinkedTitle": "Sign-in method removed",
     "unlinkedDescription": "{provider} has been disconnected from your account.",
     "lastMethodHint": "You can't remove your only sign-in method."
   },
   "settings": {
-    "roles": {
-      "user": "Member",
-      "writer": "Writer",
-      "admin": "Admin"
-    },
     "logoutAllConfirm": "Log out of all devices? This revokes every active session, including this one.",
     "sessionsRevokedTitle": "All sessions revoked",
     "sessionsRevokedDescription": "You have been logged out of every device.",
-    "memberSince": "{email} · Member since {date}",
-    "yourInformation": "Your information",
-    "readOnly": "Read-only",
     "username": "Username",
     "email": "Email",
-    "role": "Role",
-    "registeredAt": "Registered at",
-    "manageUsername": "Manage username",
-    "manageUsernameSubtitle": "Update how your name appears across Minecraft Stats.",
     "usernameSubmit": "Update username",
     "usernameSubmitting": "Updating…",
     "usernameSuccessTitle": "Username updated",
     "usernameSuccessDescription": "Your username has been changed successfully.",
     "usernameErrorTitle": "Error while updating username",
-    "preferredLanguage": "Communication language",
-    "preferredLanguageSubtitle": "The language of the emails we send you: verification, password, moderation of your servers…",
+    "preferredLanguage": "Email language",
     "preferredLanguagePlaceholder": "Not chosen yet",
     "preferredLanguageEmailNote": "Emails aren't available in Spanish yet: you'll receive them in English.",
     "localeSuccessTitle": "Language saved",
     "localeErrorTitle": "Couldn't save the language",
     "usernameUnchanged": "This is already your username.",
-    "managePassword": "Manage password",
-    "managePasswordSubtitle": "Choose a strong password you don't use anywhere else.",
-    "setPassword": "Set a password",
-    "setPasswordSubtitle": "Add a password so you can also sign in with your email.",
-    "dangerTitle": "Log out of all devices",
-    "dangerDescription": "Sign out of every active session, including this one. Use this if you suspect your account has been compromised.",
-    "loggingOut": "Logging out…",
-    "logoutEverywhere": "Log out everywhere"
+    "logoutEverywhere": "Sign out everywhere",
+    "title": "Settings",
+    "photo": "Photo",
+    "password": "Password",
+    "devices": "Devices",
+    "devicesNote": "Closes every session, including this one."
   }
 }
