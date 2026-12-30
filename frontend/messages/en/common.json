@@ -21,5 +21,6 @@
     "hint": "Drag the image to position it, and use the slider to zoom.",
     "cancel": "Cancel",
     "save": "Save"
-  }
+  },
+  "holdToConfirm": "Hold to confirm"
 }

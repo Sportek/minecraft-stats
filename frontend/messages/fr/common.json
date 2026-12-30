@@ -21,5 +21,6 @@
     "hint": "Faites glisser l'image pour la placer, et utilisez le curseur pour zoomer.",
     "cancel": "Annuler",
     "save": "Enregistrer"
-  }
+  },
+  "holdToConfirm": "Maintenir pour confirmer"
 }
