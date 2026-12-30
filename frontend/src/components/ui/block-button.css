@@ -234,6 +234,40 @@
     }
   }
 
+  .block-btn-face .hold-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(40 0 6 / 0.65);
+    stroke-width: 2px;
+    clip-path: circle(0);
+    pointer-events: none;
+  }
+
+  .hold-cracks path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .block-btn[data-holding] .hold-cracks {
+    animation: hold-crack 1.2s steps(10) forwards;
+  }
+
+  .block-btn[data-holding] {
+    --press: calc(var(--depth) - 2px);
+  }
+
+  @keyframes hold-crack {
+    to {
+      clip-path: circle(75%);
+    }
+  }
+
+  .block-btn[aria-description] {
+    -webkit-touch-callout: none;
+  }
+
   .block-btn-glint .block-btn-face::after {
     content: "";
     position: absolute;
@@ -261,7 +295,41 @@
       transition: none !important;
     }
 
-    .block-btn-glint .block-btn-face::after {
+    .block-btn-face .hold-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(40 0 6 / 0.65);
+    stroke-width: 2px;
+    clip-path: circle(0);
+    pointer-events: none;
+  }
+
+  .hold-cracks path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .block-btn[data-holding] .hold-cracks {
+    animation: hold-crack 1.2s steps(10) forwards;
+  }
+
+  .block-btn[data-holding] {
+    --press: calc(var(--depth) - 2px);
+  }
+
+  @keyframes hold-crack {
+    to {
+      clip-path: circle(75%);
+    }
+  }
+
+  .block-btn[aria-description] {
+    -webkit-touch-callout: none;
+  }
+
+  .block-btn-glint .block-btn-face::after {
       animation: none;
     }
   }
