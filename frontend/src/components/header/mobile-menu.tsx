@@ -5,9 +5,12 @@ import { Link, usePathname } from "@/i18n/navigation";
 import type { User } from "@/types/auth";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
-import { accountLinks, isActivePath, MenuIdentity, MenuLink, MenuPreferences, SignOutButton } from "./menu";
+import { useEffect, useRef, useState } from "react";
+import { AccountLinks, closeOnLink, focusClass, isActivePath, MenuIdentity, MenuLink, MenuPreferences, SignOutButton } from "./menu";
+import { cn } from "@/lib/utils";
 import type { NavLink } from "./nav-links";
+
+const sheetLinkClass = "gap-2.5 pr-1 pl-3 text-[15px]";
 
 const PixelIcon = ({ path }: Readonly<{ path: string }>) => (
   <svg viewBox="0 0 9 9" aria-hidden="true" shapeRendering="crispEdges" className="size-[22px] fill-current">
@@ -32,12 +35,21 @@ export const MobileMenu = ({ links, user, linkPages, onSignOut }: Readonly<Mobil
   const close = () => setOpen(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
+  // The sheet is only hidden by CSS on wide screens: left open, it would keep the page locked.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => desktop.matches && setOpen(false);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [open]);
+
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
         ref={triggerRef}
         aria-label={t(open ? "a11y.closeMenu" : "a11y.openMenu")}
-        className="pointer-events-auto -mr-3 p-3 text-ink focus-visible:outline-solid focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-data lg:hidden"
+        className={cn("pointer-events-auto -mr-3 p-3 text-ink focus-visible:-outline-offset-3 lg:hidden", focusClass)}
       >
         <PixelIcon path={open ? CLOSE_ICON : OPEN_ICON} />
       </Dialog.Trigger>
@@ -47,11 +59,11 @@ export const MobileMenu = ({ links, user, linkPages, onSignOut }: Readonly<Mobil
           aria-describedby={undefined}
           // The trigger stays on screen as the close button: without this it would close, then reopen.
           onPointerDownOutside={(event) => triggerRef.current?.contains(event.target as Node) && event.preventDefault()}
-          onClick={(event) => (event.target as HTMLElement).closest("a") && close()}
+          onClick={closeOnLink(close)}
           className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-t-[14px] bg-page pb-2.5 shadow-[0_-14px_40px_rgb(3_14_34/0.35)] data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none lg:hidden"
         >
           <Dialog.Title className="sr-only">{t("a11y.navigationMenu")}</Dialog.Title>
-          <Dialog.Close className="sr-only">{t("a11y.closeMenu")}</Dialog.Close>
+          <Dialog.Close className={cn("sr-only focus-visible:not-sr-only focus-visible:mx-3.5 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-ink", focusClass)}>{t("a11y.closeMenu")}</Dialog.Close>
           <div aria-hidden="true" className="mx-auto mt-2.5 mb-2 h-[5px] w-11 rounded-full bg-line" />
           {user && <MenuIdentity user={user} />}
           <nav aria-label={t("a11y.mainNav")} className="grid grid-cols-2">
@@ -62,13 +74,10 @@ export const MobileMenu = ({ links, user, linkPages, onSignOut }: Readonly<Mobil
                 icon={link.icon}
                 label={t(`nav.${link.key}`)}
                 active={isActivePath(pathname, link.href, link.prefix)}
-                className="gap-2.5 pr-1 pl-3 text-[15px]"
+                className={sheetLinkClass}
               />
             ))}
-            {user &&
-              accountLinks(linkPages).map((link) => (
-                <MenuLink key={link.href} href={link.href} icon={link.icon} label={t(`menu.${link.key}`)} className="gap-2.5 pr-1 pl-3 text-[15px]" />
-              ))}
+            {user && <AccountLinks linkPages={linkPages} className={sheetLinkClass} />}
           </nav>
           <div className="space-y-2 px-3.5 py-3">
             <BlockButton asChild className="w-full">

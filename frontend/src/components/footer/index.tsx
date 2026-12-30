@@ -1,10 +1,11 @@
 "use client";
 
 import { DISCORD_INVITE_URL } from "@/lib/discord";
-import { getClientBackendUrl } from "@/lib/domain";
+import { DEFAULT_DOMAIN, DOMAIN_CONFIG, getClientBackendUrl } from "@/lib/domain";
 import { Icon } from "@iconify/react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { useSyncExternalStore } from "react";
 import BrandLogo from "../brand-logo";
 import RestrictedWidthLayout from "../restricted-width-layout";
 
@@ -13,6 +14,12 @@ const GITHUB_URL = "https://github.com/Sportek/minecraft-stats";
 const linkClass = "hover:underline underline-offset-4 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-[#66c2ff]";
 const socialClass = `inline-flex size-9 items-center justify-center rounded-md hover:bg-white/10 ${linkClass}`;
 const externalProps = { target: "_blank", rel: "noopener noreferrer" };
+
+// The page is static for every domain: host-dependent values are only read once hydrated.
+const subscribeToNothing = () => () => {};
+const getHostname = () => window.location.hostname;
+const getServerHostname = () => "";
+const getServerBackendUrl = () => process.env.NEXT_PUBLIC_BACKEND_URL || DOMAIN_CONFIG[DEFAULT_DOMAIN].backendUrl;
 
 interface FooterColumnProps {
   title: string;
@@ -36,8 +43,9 @@ const FooterColumn = ({ title, links }: Readonly<FooterColumnProps>) => (
 
 const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   const t = useTranslations("Footer");
-  const isMinecraftStatsDomain =
-    typeof window !== "undefined" && window.location.hostname.endsWith("minecraft-stats.com");
+  const hostname = useSyncExternalStore(subscribeToNothing, getHostname, getServerHostname);
+  const backendUrl = useSyncExternalStore(subscribeToNothing, getClientBackendUrl, getServerBackendUrl);
+  const isMinecraftStatsDomain = hostname.endsWith("minecraft-stats.com");
   const statusUrl = isMinecraftStatsDomain
     ? "https://status.minecraft-stats.com"
     : "https://status.minecraft-stats.fr";
@@ -55,7 +63,7 @@ const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   ];
   const resources = [
     { href: "/blog", label: t("links.blog") },
-    { href: `${getClientBackendUrl()}/docs`, label: t("links.api") },
+    { href: `${backendUrl}/docs`, label: t("links.api") },
     { href: "/community", label: t("links.community") },
     { href: GITHUB_URL, label: t("links.github"), external: true },
     { href: statusUrl, label: t("links.status"), external: true },

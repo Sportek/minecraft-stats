@@ -14,8 +14,10 @@ import { useTransition } from "react";
 
 const THEMES = ["light", "dark", "system"] as const;
 
-export const menuItemClass =
-  "flex min-h-12 w-full items-center gap-3 px-3.5 py-2 text-left text-base font-semibold tracking-[-0.01em] text-ink hover:bg-panel aria-[current=page]:bg-panel focus-visible:outline-solid focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-data";
+export const focusClass = "focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-data";
+
+const menuItemClass =
+  "flex min-h-12 w-full items-center gap-3 px-3.5 py-2 text-left text-base font-semibold tracking-[-0.01em] text-ink hover:bg-panel aria-[current=page]:bg-panel focus-visible:-outline-offset-3";
 
 export const isActivePath = (pathname: string, href: string, prefix?: string) =>
   pathname === href || (prefix !== undefined && pathname.startsWith(prefix));
@@ -33,7 +35,7 @@ interface MenuLinkProps {
 }
 
 export const MenuLink = ({ href, icon, label, active, className }: Readonly<MenuLinkProps>) => (
-  <Link href={href} aria-current={active ? "page" : undefined} className={cn(menuItemClass, className)}>
+  <Link href={href} aria-current={active ? "page" : undefined} className={cn(menuItemClass, focusClass, className)}>
     <MenuIcon name={icon} />
     <span className="min-w-0">{label}</span>
   </Link>
@@ -55,13 +57,32 @@ export const MenuIdentity = ({ user }: Readonly<{ user: User }>) => (
   </div>
 );
 
-export const accountLinks = (linkPages: boolean) => [
-  { href: "/account/my-servers", key: "myServers", icon: "tracked-servers" },
-  ...(linkPages ? [{ href: "/account/links", key: "linkPage", icon: "links" }] : []),
-  { href: "/account/settings", key: "settings", icon: "settings" },
-];
+export const closeOnLink = (close: () => void) => (event: React.MouseEvent) => {
+  if ((event.target as HTMLElement).closest("a")) close();
+};
 
-interface SegmentedProps<T extends string> {
+export const AccountLinks = ({ linkPages, className }: Readonly<{ linkPages: boolean; className?: string }>) => {
+  const t = useTranslations("Header.menu");
+  const pathname = usePathname();
+  const links = [
+    { href: "/account/my-servers", key: "myServers", icon: "tracked-servers" },
+    ...(linkPages ? [{ href: "/account/links", key: "linkPage", icon: "links" }] : []),
+    { href: "/account/settings", key: "settings", icon: "settings" },
+  ];
+
+  return links.map((link) => (
+    <MenuLink
+      key={link.href}
+      href={link.href}
+      icon={link.icon}
+      label={t(link.key)}
+      active={isActivePath(pathname, link.href, link.href)}
+      className={className}
+    />
+  ));
+};
+
+interface PreferenceRowProps<T extends string> {
   label: string;
   value: string | undefined;
   options: readonly { value: T; name?: string; content: React.ReactNode }[];
@@ -69,7 +90,7 @@ interface SegmentedProps<T extends string> {
   pressedClass: string;
 }
 
-function Segmented<T extends string>({ label, value, options, onSelect, pressedClass }: Readonly<SegmentedProps<T>>) {
+function PreferenceRow<T extends string>({ label, value, options, onSelect, pressedClass }: Readonly<PreferenceRowProps<T>>) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2 text-[14.5px] font-medium text-ink-muted">
       <span>{label}</span>
@@ -83,7 +104,8 @@ function Segmented<T extends string>({ label, value, options, onSelect, pressedC
             aria-pressed={value === option.value}
             onClick={() => onSelect(option.value)}
             className={cn(
-              "grid min-h-9 place-items-center border-line px-2.5 text-[13.5px] font-semibold text-ink not-first:border-l focus-visible:outline-solid focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-data",
+              "grid min-h-9 place-items-center border-line px-2.5 text-[13.5px] font-semibold text-ink not-first:border-l focus-visible:-outline-offset-3",
+              focusClass,
               value === option.value && pressedClass
             )}
           >
@@ -112,7 +134,7 @@ export const MenuPreferences = () => {
 
   return (
     <div>
-      <Segmented
+      <PreferenceRow
         label={t("language")}
         value={locale}
         options={routing.locales.map((code) => ({
@@ -123,7 +145,7 @@ export const MenuPreferences = () => {
         onSelect={switchLocale}
         pressedClass="bg-sky shadow-[inset_0_-3px_0_var(--data)]"
       />
-      <Segmented
+      <PreferenceRow
         label={t("theme")}
         value={theme}
         options={THEMES.map((value) => ({ value, content: t(value) }))}
@@ -138,7 +160,7 @@ export const SignOutButton = ({ onClick }: Readonly<{ onClick: () => void }>) =>
   const t = useTranslations("Header");
 
   return (
-    <button type="button" onClick={onClick} className={menuItemClass}>
+    <button type="button" onClick={onClick} className={cn(menuItemClass, focusClass)}>
       <MenuIcon name="logout" />
       {t("actions.signOut")}
     </button>

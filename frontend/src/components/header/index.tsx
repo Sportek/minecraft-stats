@@ -2,17 +2,18 @@
 
 import { BlockButton } from "@/components/ui/block-button";
 import { useAuth } from "@/contexts/auth";
+import { cn } from "@/lib/utils";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import BrandLogo from "../brand-logo";
 import RestrictedWidthLayout from "../restricted-width-layout";
 import { AccountMenu } from "./account-menu";
-import { isActivePath } from "./menu";
+import { focusClass, isActivePath } from "./menu";
 import { MobileMenu } from "./mobile-menu";
 import { navLinks } from "./nav-links";
 
 const textLinkClass =
-  "whitespace-nowrap rounded-[5px] px-1.5 py-2 text-sm font-semibold text-ink hover:bg-panel aria-[current=page]:bg-panel focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-data xl:p-2.5 xl:text-[15px]";
+  "whitespace-nowrap rounded-[5px] px-1.5 py-2 text-sm font-semibold text-ink hover:bg-panel aria-[current=page]:bg-panel xl:p-2.5 xl:text-[15px]";
 
 const Header = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   const t = useTranslations("Header");
@@ -31,7 +32,7 @@ const Header = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
                 key={link.href}
                 href={link.href}
                 aria-current={isActivePath(pathname, link.href, link.prefix) ? "page" : undefined}
-                className={textLinkClass}
+                className={cn(textLinkClass, focusClass)}
               >
                 {t(`nav.${link.key}`)}
               </Link>
@@ -41,7 +42,7 @@ const Header = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
 
         <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2.5">
           {!user && (
-            <Link href="/login" className={textLinkClass}>
+            <Link href="/login" className={cn(textLinkClass, focusClass)}>
               {t("actions.signIn")}
             </Link>
           )}
