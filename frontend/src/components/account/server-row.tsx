@@ -4,7 +4,6 @@ import { Sparkline } from "@/components/rankings/sparkline";
 import type { ServerRow as ServerFigures } from "@/components/rankings/server-row";
 import ServerImage from "@/components/serveur/card/server-image";
 import { BlockButton } from "@/components/ui/block-button";
-import { HoldButton } from "@/components/ui/hold-button";
 import type { MyServerItem } from "@/http/server";
 import { Link } from "@/i18n/navigation";
 import { serverPath } from "@/lib/server-url";
@@ -30,15 +29,13 @@ interface ServerRowProps {
   figures: ServerFigures | undefined;
   now: number;
   canChangeVisibility: boolean;
-  canDelete: boolean;
   isBusy: boolean;
   onClaim: () => void;
-  onVisibility: (hidden: boolean) => void;
-  onDelete: () => void;
+  onUnhide: () => void;
 }
 
 export function ServerRow(props: Readonly<ServerRowProps>) {
-  const { server, figures, now, canChangeVisibility, canDelete, isBusy, onClaim, onVisibility, onDelete } = props;
+  const { server, figures, now, canChangeVisibility, isBusy, onClaim, onUnhide } = props;
   const t = useTranslations("Account.myServers");
   const format = useFormatter();
   const isHidden = server.hiddenAt !== null;
@@ -47,7 +44,7 @@ export function ServerRow(props: Readonly<ServerRowProps>) {
 
   let action: { label: string; run: () => void } | undefined;
   if (state?.key === "toVerify") action = { label: t("verify"), run: onClaim };
-  if (state?.key === "hiddenBadge" && canChangeVisibility) action = { label: t("unhide"), run: () => onVisibility(false) };
+  if (state?.key === "hiddenBadge" && canChangeVisibility) action = { label: t("unhide"), run: onUnhide };
 
   return (
     <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-3 p-4 lg:flex lg:gap-x-4">
@@ -87,28 +84,6 @@ export function ServerRow(props: Readonly<ServerRowProps>) {
             {t("edit")}
           </Link>
         </BlockButton>
-        {canChangeVisibility && !isHidden && (
-          <HoldButton
-            size="sm"
-            disabled={isBusy}
-            aria-label={`${t("hide")} ${server.name}`}
-            confirmMessage={t("hideConfirmMessage", { name: server.name })}
-            onConfirm={() => onVisibility(true)}
-          >
-            {t("hide")}
-          </HoldButton>
-        )}
-        {canDelete && (
-          <HoldButton
-            size="sm"
-            disabled={isBusy}
-            aria-label={`${t("delete")} ${server.name}`}
-            confirmMessage={t("deleteConfirmMessage", { name: server.name })}
-            onConfirm={onDelete}
-          >
-            {t("delete")}
-          </HoldButton>
-        )}
       </div>
     </li>
   );

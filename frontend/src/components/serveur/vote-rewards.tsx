@@ -1,8 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { BlockButton } from "@/components/ui/block-button";
+import { inputClass, labelClass } from "@/lib/form-classes";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import {
@@ -11,7 +10,6 @@ import {
   updateVoteRewards,
   type VoteRewardSettings,
 } from "@/http/vote";
-import { Gift } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import useSWR from "swr";
@@ -31,14 +29,14 @@ const DeliveryLine = ({ status }: { status: Status }) => {
     timeStyle: "short",
   });
   if (!status.lastError) {
-    return <p className="text-xs text-muted-foreground">{t("statusOk", { date })}</p>;
+    return <p className="text-xs text-ink-muted">{t("statusOk", { date })}</p>;
   }
 
   const known = ERROR_KEYS.find((key) => key === status.lastError);
   const error = known
     ? t(`errors.${known}`)
     : t("errors.http", { status: status.lastError.replace("http_", "") });
-  return <p className="text-xs text-destructive">{t("statusError", { date, error })}</p>;
+  return <p className="text-xs text-red-700 dark:text-red-400">{t("statusError", { date, error })}</p>;
 };
 
 interface RewardsFormProps {
@@ -100,45 +98,44 @@ const RewardsForm = ({ serverId, settings, onChange }: RewardsFormProps) => {
       }}
     >
       <div className="flex flex-col gap-2">
-        <Label htmlFor="reward-webhook">{t("webhookLabel")}</Label>
-        <Input
+        <label className={labelClass} htmlFor="reward-webhook">{t("webhookLabel")}</label>
+        <input className={inputClass}
           id="reward-webhook"
           type="url"
           value={webhookUrl}
           onChange={(event) => setWebhookUrl(event.target.value)}
           placeholder="https://"
         />
-        <p className="text-xs text-muted-foreground">{t("webhookHelp")}</p>
+        <p className="text-xs text-ink-muted">{t("webhookHelp")}</p>
         <DeliveryLine status={settings.webhook} />
         {secret && (
-          <div className="rounded-md border border-accent/30 bg-accent/10 p-3">
+          <div className="rounded-md border border-line bg-panel p-3">
             <p className="text-sm font-semibold">{t("secretTitle")}</p>
             <code className="block break-all text-sm">{secret}</code>
-            <p className="text-xs text-muted-foreground">{t("secretOnce")}</p>
+            <p className="text-xs text-ink-muted">{t("secretOnce")}</p>
           </div>
         )}
         {settings.webhook && (
-          <Button
-            type="button"
-            variant="ghost"
+          <BlockButton
+            variant="stone"
             size="sm"
             className="self-start"
             disabled={busy}
             onClick={() => save(true)}
           >
             {t("regenerate")}
-          </Button>
+          </BlockButton>
         )}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-[1fr_7rem]">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="reward-host">{t("votifierHost")}</Label>
-          <Input id="reward-host" value={host} onChange={(event) => setHost(event.target.value)} />
+          <label className={labelClass} htmlFor="reward-host">{t("votifierHost")}</label>
+          <input className={inputClass} id="reward-host" value={host} onChange={(event) => setHost(event.target.value)} />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="reward-port">{t("votifierPort")}</Label>
-          <Input
+          <label className={labelClass} htmlFor="reward-port">{t("votifierPort")}</label>
+          <input className={inputClass}
             id="reward-port"
             type="number"
             min={1}
@@ -148,8 +145,8 @@ const RewardsForm = ({ serverId, settings, onChange }: RewardsFormProps) => {
           />
         </div>
         <div className="flex flex-col gap-2 sm:col-span-2">
-          <Label htmlFor="reward-token">{t("votifierToken")}</Label>
-          <Input
+          <label className={labelClass} htmlFor="reward-token">{t("votifierToken")}</label>
+          <input className={inputClass}
             id="reward-token"
             type="password"
             autoComplete="off"
@@ -161,23 +158,23 @@ const RewardsForm = ({ serverId, settings, onChange }: RewardsFormProps) => {
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground">{t("warning")}</p>
+      <p className="text-sm text-ink-muted">{t("warning")}</p>
 
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" variant="accent" disabled={busy}>
+        <BlockButton type="submit" size="sm" disabled={busy}>
           {t("save")}
-        </Button>
+        </BlockButton>
         {(settings.webhook || settings.votifier) && (
-          <Button type="button" variant="secondary" disabled={busy} onClick={test}>
+          <BlockButton variant="stone" size="sm" disabled={busy} onClick={test}>
             {t("test")}
-          </Button>
+          </BlockButton>
         )}
       </div>
     </form>
   );
 };
 
-const VoteRewardsCard = ({ serverId }: { serverId: number }) => {
+const VoteRewards = ({ serverId }: { serverId: number }) => {
   const t = useTranslations("Servers.voteRewards");
   const { getToken } = useAuth();
   const token = getToken();
@@ -188,30 +185,14 @@ const VoteRewardsCard = ({ serverId }: { serverId: number }) => {
     { revalidateOnFocus: false }
   );
 
-  const renderContent = () => {
-    if (error) return <p className="text-sm text-destructive">{t("loadError")}</p>;
-    if (!data) return <p className="text-sm text-muted-foreground">{t("loading")}</p>;
-    return (
-      <RewardsForm
-        serverId={serverId}
-        settings={data}
-        onChange={(settings) => mutate(settings, { revalidate: false })}
-      />
-    );
-  };
-
+  if (error) return <p className="text-sm text-red-700 dark:text-red-400">{t("loadError")}</p>;
+  if (!data) return <p className="text-sm text-ink-muted">{t("loading")}</p>;
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-      <div className="flex items-center gap-3 border-b border-border px-6 py-4">
-        <Gift className="h-5 w-5 shrink-0 text-foreground" />
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold tracking-tight">{t("title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
-      </div>
-      <div className="px-6 py-5">{renderContent()}</div>
-    </section>
+    <>
+      <p className="text-sm text-ink-muted">{t("subtitle")}</p>
+      <RewardsForm serverId={serverId} settings={data} onChange={(settings) => mutate(settings, { revalidate: false })} />
+    </>
   );
 };
 
-export default VoteRewardsCard;
+export default VoteRewards;

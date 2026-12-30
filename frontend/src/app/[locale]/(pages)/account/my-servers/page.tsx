@@ -5,7 +5,7 @@ import useSWR from "swr";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/contexts/auth";
-import { deleteServer, getMyServers, MyServerItem, setServerVisibility } from "@/http/server";
+import { getMyServers, MyServerItem, setServerVisibility } from "@/http/server";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { ServerRow } from "@/components/account/server-row";
 import { toServerRow } from "@/components/rankings/server-row";
@@ -34,41 +34,17 @@ const MyServersPage = () => {
   // Serveur dont on ouvre la modale de vérification de propriété.
   const [claimTarget, setClaimTarget] = useState<MyServerItem | null>(null);
 
-  const changeVisibility = async (item: MyServerItem, hidden: boolean) => {
+  const unhide = async (item: MyServerItem) => {
     setBusy(true);
     try {
-      await setServerVisibility(item.server.id, hidden, token ?? "");
-      toast({
-        title: hidden ? t("myServers.hiddenToastTitle") : t("myServers.shownToastTitle"),
-        description: hidden
-          ? t("myServers.hiddenToastDescription", { name: item.server.name })
-          : t("myServers.shownToastDescription", { name: item.server.name }),
-        variant: "success",
-      });
+      await setServerVisibility(item.server.id, false, token ?? "");
+      toast({ title: t("myServers.shownToastTitle"), variant: "success" });
       await mutate();
       titleRef.current?.focus();
     } catch (error) {
       toast({
         title: t("myServers.visibilityErrorTitle"),
-        description: error instanceof Error ? error.message : t("myServers.removeErrorDescription"),
-        variant: "error",
-      });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const remove = async (item: MyServerItem) => {
-    setBusy(true);
-    try {
-      await deleteServer(item.server.id, token ?? "");
-      toast({ title: t("myServers.removedTitle"), description: t("myServers.removedDescription", { name: item.server.name }), variant: "success" });
-      await mutate();
-      titleRef.current?.focus();
-    } catch (error) {
-      toast({
-        title: t("myServers.removeErrorTitle"),
-        description: error instanceof Error ? error.message : t("myServers.removeErrorDescription"),
+        description: error instanceof Error ? error.message : undefined,
         variant: "error",
       });
     } finally {
@@ -101,10 +77,6 @@ const MyServersPage = () => {
         </div>
       )}
 
-      {list.some((item) => item.server.hiddenAt === null && (item.server.ownerVerifiedAt !== null || isAdmin)) && (
-        <p className="text-sm text-ink-muted">{t("myServers.hideNote")}</p>
-      )}
-
       {list.length > 0 && (
         <ul className="divide-y divide-line rounded-lg border border-line bg-tile">
           {list.map((item) => (
@@ -114,11 +86,9 @@ const MyServersPage = () => {
               figures={figures.get(item.server.id)}
               now={now}
               canChangeVisibility={item.server.ownerVerifiedAt !== null || isAdmin}
-              canDelete={isAdmin}
               isBusy={isBusy}
               onClaim={() => setClaimTarget(item)}
-              onVisibility={(hidden) => void changeVisibility(item, hidden)}
-              onDelete={() => void remove(item)}
+              onUnhide={() => void unhide(item)}
             />
           ))}
         </ul>
