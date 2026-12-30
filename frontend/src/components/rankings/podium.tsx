@@ -31,7 +31,15 @@ const steps = [
 ];
 
 /** Top three of a ranking, for narrow screens. */
-export function Podium({ rows, sort, className }: Readonly<{ rows: ServerRow[]; sort: RankingSort; className?: string }>) {
+interface PodiumProps {
+  rows: ServerRow[];
+  sort: RankingSort;
+  className?: string;
+  /** Off where the heading already says what the values count. */
+  captions?: boolean;
+}
+
+export function Podium({ rows, sort, className, captions = true }: Readonly<PodiumProps>) {
   const t = useTranslations("Rankings");
   const format = useFormatter();
 
@@ -51,7 +59,7 @@ export function Podium({ rows, sort, className }: Readonly<{ rows: ServerRow[]; 
               ) : (
                 <b className={cn("leading-tight font-extrabold tracking-tight tabular-nums", step.value)}>{metric.value}</b>
               )}
-              {metric.caption && <small className="text-xs text-ink-muted">{metric.caption}</small>}
+              {captions && metric.caption && <small className="text-xs text-ink-muted">{metric.caption}</small>}
               <ServerImage imageUrl={row.imageUrl} name={row.name} className={cn("mt-2.5", step.image)} />
             </div>
             <div
