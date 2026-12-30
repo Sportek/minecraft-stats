@@ -1,8 +1,11 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/server";
 import { categoryIcon, useCategoryLabel } from "./categories";
+
+const SINGLE_ROW_MAX = 12;
 
 interface CategoryBarProps {
   categories: Category[];
@@ -21,11 +24,15 @@ export function CategoryBar({ categories, selectedIds, onToggle }: Readonly<Cate
     (a, b) => Number(categoryIcon(a.name) === "others") - Number(categoryIcon(b.name) === "others") || a.id - b.id
   );
 
+  const columns = sorted.length > SINGLE_ROW_MAX ? Math.ceil(sorted.length / 2) : sorted.length;
+
   return (
     <div
       role="group"
       aria-label={t("categories")}
-      className="flex gap-1 overflow-x-auto rounded-[7px] bg-navy p-1 [scrollbar-width:none] max-sm:-mx-4 max-sm:rounded-none max-sm:px-4"
+      // Equal slots: a swiped row on phones, then one or two full rows.
+      style={{ "--cols": columns, "--half": Math.ceil(sorted.length / 2) } as CSSProperties}
+      className="flex gap-1 overflow-x-auto rounded-[7px] bg-navy p-1 [scrollbar-width:none] max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:grid sm:grid-cols-[repeat(var(--half),minmax(0,1fr))] xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
     >
       {sorted.map((category) => (
         <button
@@ -34,7 +41,7 @@ export function CategoryBar({ categories, selectedIds, onToggle }: Readonly<Cate
           aria-pressed={selectedIds.includes(category.id)}
           onClick={() => onToggle(category.id)}
           className={cn(
-            "grid min-w-0 flex-[1_0_auto] cursor-pointer content-start justify-items-center gap-1 rounded-[3px] px-1.5 pt-2.5 pb-3.5 text-[13px] leading-tight font-semibold",
+            "grid min-w-0 cursor-pointer content-start justify-items-center gap-1 rounded-[3px] px-1 pt-2.5 max-sm:w-24 max-sm:shrink-0 pb-3.5 text-[13px] leading-tight font-semibold",
             "bg-[#dde3ec] text-[#10141c] shadow-[inset_0_4px_#fff,inset_0_-5px_#a9b3c4] hover:bg-[#edf1f6]",
             "dark:bg-[#1d2740] dark:text-[#fafafa] dark:shadow-[inset_0_4px_#34415f,inset_0_-5px_#121a2e] dark:hover:bg-[#283450]",
             "aria-pressed:z-10 aria-pressed:bg-white aria-pressed:outline-4 aria-pressed:-outline-offset-4 aria-pressed:outline-gold dark:aria-pressed:bg-[#2b3a5e]",

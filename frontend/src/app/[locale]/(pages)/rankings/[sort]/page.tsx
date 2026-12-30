@@ -108,7 +108,7 @@ const Ranking = async ({ params }: Props) => {
       </p>
       <div className="space-y-2">
         <h1 className="text-[clamp(26px,4vw,38px)] leading-tight font-extrabold tracking-tight text-balance">{title}</h1>
-        <p className="max-w-[75ch] text-ink-muted">{t(`sections.${sort}.description`)}</p>
+        <p className="max-w-[75ch] text-ink-muted">{t("subtitle")}</p>
       </div>
 
       <RankingExplorer sort={sort} initial={initial} categories={categories} languages={languages} />

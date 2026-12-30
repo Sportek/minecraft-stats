@@ -5,6 +5,8 @@ const categoryKey = (name: string) => name.toLowerCase().replaceAll(/[^a-z]/g, "
 const CATEGORY_ICONS: Record<string, string> = {
   survival: "survival",
   pvpfaction: "pvp-factions",
+  pvp: "pvp-factions",
+  factions: "pvp-factions",
   minigames: "minigames",
   skyblock: "skyblock",
   roleplay: "role-playing",

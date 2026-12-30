@@ -7,7 +7,7 @@ import { apiFetch } from "./client";
  * de classement standard : le serveur + ses stats 24h + ses relations.
  * Chaque tri est aussi le segment d'URL de sa page dédiée (/rankings/<sort>).
  */
-export const RANKING_SORTS = ["players", "trending", "peak", "newest", "votes"] as const;
+export const RANKING_SORTS = ["players", "trending", "votes", "peak", "newest"] as const;
 
 /** Taille d'un classement affiché : un podium de `PODIUM_SIZE` puis la liste des suivants. */
 export const RANKING_LIMIT = 25;

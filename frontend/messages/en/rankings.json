@@ -5,7 +5,6 @@
     "players": {
       "nav": "Players",
       "title": "Best Minecraft servers, ranked by players online",
-      "description": "The best Minecraft servers right now, ranked by players connected. The reference top servers list, updated in real time.",
       "empty": "No player data available yet.",
       "metaTitle": "Best Minecraft Servers: Top 25 Live Ranking",
       "metaDescription": "The best Minecraft servers right now: the top 25 ranked by players online, updated every 10 minutes from real data, with inflated counts demoted.",
@@ -15,7 +14,6 @@
     "trending": {
       "nav": "Trending",
       "title": "Trending Minecraft servers",
-      "description": "The fastest growing servers, ranked by player-count growth over the past week.",
       "empty": "Not enough growth data yet to build this ranking.",
       "metaTitle": "Top Trending Minecraft Servers This Week",
       "metaDescription": "The fastest growing Minecraft servers this week, ranked by player growth. Spot the next best server before everyone else — updated every 10 minutes.",
@@ -25,7 +23,6 @@
     "peak": {
       "nav": "Records",
       "title": "Biggest Minecraft servers: all-time player records",
-      "description": "The highest player peaks ever recorded on a Minecraft server. The biggest servers in the game's history, by attendance.",
       "empty": "No attendance records available yet.",
       "metaTitle": "Biggest Minecraft Servers: Player Records",
       "metaDescription": "The biggest Minecraft servers of all time, ranked by their highest recorded player count. All-time records measured from real data.",
@@ -35,7 +32,6 @@
     "newest": {
       "nav": "New",
       "title": "New Minecraft servers",
-      "description": "The latest servers added to Minecraft Stats. Discover them before everyone else.",
       "empty": "No recent servers to show yet.",
       "metaTitle": "New Minecraft Servers: Latest Additions",
       "metaDescription": "Discover new Minecraft servers, freshly added to Minecraft Stats. Follow their player growth from day one.",
@@ -45,7 +41,6 @@
     "votes": {
       "nav": "Votes",
       "title": "Top Minecraft servers by votes this month",
-      "description": "The servers most backed by the community this month. Anyone can vote every 90 minutes — the ranking resets at the start of each month.",
       "empty": "No votes yet this month. Be the first to back your server!",
       "metaTitle": "Top Voted Minecraft Servers This Month",
       "metaDescription": "The most voted Minecraft servers this month, chosen by the community. Vote for your favorite server — no account needed, just your Minecraft username.",
@@ -109,5 +104,6 @@
     "prison": "Prison",
     "genstycoon": "Tycoon",
     "other": "Other"
-  }
+  },
+  "subtitle": "Updated every 10 minutes."
 }

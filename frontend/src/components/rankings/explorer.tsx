@@ -155,13 +155,7 @@ function ExplorerView({ sort, initial, filters, ...options }: Readonly<ExplorerP
         {hasPodium && <Podium rows={rows.slice(0, PODIUM_SIZE)} sort={sort} className="@min-[760px]:hidden" />}
 
         {rows.length > 0 && (
-          <ol
-            start={firstRank}
-            className={cn(
-              "overflow-hidden rounded-lg border border-line",
-              hasPodium && "@max-[760px]:rounded-t-none @max-[760px]:border-t-[3px] @max-[760px]:border-t-navy"
-            )}
-          >
+          <ol start={firstRank} className={cn("overflow-hidden rounded-lg border border-line", hasPodium && "@max-[760px]:mt-3.5")}>
             {rows.map((row, i) => (
               <RankRow
                 key={row.id}

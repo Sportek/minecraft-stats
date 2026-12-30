@@ -46,7 +46,7 @@ export function RankRow({ rank, row, sort, className }: Readonly<RankRowProps>) 
   return (
     <li
       className={cn(
-        "relative isolate grid min-h-[68px] grid-cols-[42px_40px_minmax(0,1fr)_250px_150px_92px_126px] items-center gap-3.5 border-t border-line px-4.5 py-2.5 first:border-t-0 hover:bg-tile",
+        "relative isolate grid min-h-[68px] grid-cols-[42px_40px_minmax(0,1fr)_250px_150px_92px_126px] items-center gap-3.5 border-t border-line bg-tile px-4.5 py-2.5 first:border-t-0 hover:bg-panel",
         "@max-[1080px]:grid-cols-[42px_40px_minmax(0,1fr)_150px_126px] @max-[760px]:min-h-[57px] @max-[760px]:grid-cols-[30px_36px_minmax(0,1fr)_auto] @max-[760px]:gap-2.5 @max-[760px]:px-3",
         className
       )}
@@ -69,6 +69,9 @@ export function RankRow({ rank, row, sort, className }: Readonly<RankRowProps>) 
       <span className="justify-self-end text-[13.5px] whitespace-nowrap text-ink-muted @max-[1080px]:hidden">
         {sort !== "votes" && (
           <>
+            <svg viewBox="0 0 9 9" aria-hidden="true" className="mr-1 inline size-3 fill-data [shape-rendering:crispEdges]">
+              <path d="M4 0h1v1h1v1h1v1h1v1h1v1H6v4H3V5H0V4h1V3h1V2h1V1h1z" />
+            </svg>
             <b className="font-bold text-ink">{format.number(row.votes, { notation: "compact" })}</b>{" "}
             {t("row.votes", { count: row.votes })}
           </>
