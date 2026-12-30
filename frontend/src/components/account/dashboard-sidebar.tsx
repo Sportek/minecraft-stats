@@ -46,8 +46,8 @@ const GROUPS: NavGroup[] = [
   {
     key: "account",
     items: [
-      { href: "/account/settings", key: "profile", icon: "profile" },
-      { href: "/account/api-tokens", key: "apiTokens", icon: "settings" },
+      { href: "/account/settings", key: "profile", icon: "settings" },
+      { href: "/account/api-tokens", key: "apiTokens", icon: "tokens" },
     ],
   },
   {

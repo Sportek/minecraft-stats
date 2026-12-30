@@ -60,7 +60,9 @@
     "newToken": "New token",
     "copy": "Copy",
     "copied": "Copied",
-    "revoke": "Revoke"
+    "revoke": "Revoke",
+    "holdToRevoke": "Hold to revoke",
+    "neverUsed": "never"
   },
   "myServers": {
     "removedTitle": "Server removed",
@@ -104,7 +106,8 @@
     "unlinkConfirm": "Disconnect {provider}? You will no longer be able to sign in with it.",
     "unlinkedTitle": "Sign-in method removed",
     "unlinkedDescription": "{provider} has been disconnected from your account.",
-    "lastMethodHint": "You can't remove your only sign-in method."
+    "lastMethodHint": "You can't remove your only sign-in method.",
+    "holdToUnlink": "Hold to unlink"
   },
   "settings": {
     "logoutAllConfirm": "Log out of all devices? This revokes every active session, including this one.",
@@ -112,7 +115,7 @@
     "sessionsRevokedDescription": "You have been logged out of every device.",
     "username": "Username",
     "email": "Email",
-    "usernameSubmit": "Update username",
+    "usernameSubmit": "Save",
     "usernameSubmitting": "Updating…",
     "usernameSuccessTitle": "Username updated",
     "usernameSuccessDescription": "Your username has been changed successfully.",
@@ -123,11 +126,11 @@
     "localeSuccessTitle": "Language saved",
     "localeErrorTitle": "Couldn't save the language",
     "usernameUnchanged": "This is already your username.",
-    "logoutEverywhere": "Sign out everywhere",
     "title": "Settings",
     "photo": "Photo",
     "password": "Password",
     "devices": "Devices",
-    "devicesNote": "Closes every session, including this one."
+    "devicesNote": "Closes every session, including this one.",
+    "holdToLogoutAll": "Hold to sign out everywhere"
   }
 }

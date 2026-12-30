@@ -98,7 +98,7 @@ const LinkedProviders = () => {
                 confirmMessage={t("signInMethods.unlinkConfirm", { provider: name })}
                 onConfirm={() => void handleUnlink(id, name)}
               >
-                {t("signInMethods.unlink")}
+                {t("signInMethods.holdToUnlink")}
               </HoldButton>
             )}
             {link && !canUnlink && <p className="text-sm text-ink-muted">{t("signInMethods.lastMethodHint")}</p>}

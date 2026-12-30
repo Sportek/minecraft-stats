@@ -143,7 +143,7 @@ const ApiTokensPage = () => {
                     <p className="text-xs text-ink-muted">
                       {t("apiTokens.meta", {
                         created: formatDate(token.createdAt),
-                        lastUsed: formatDate(token.lastUsedAt),
+                        lastUsed: token.lastUsedAt ? formatDate(token.lastUsedAt) : t("apiTokens.neverUsed"),
                         expires: formatDate(token.expiresAt),
                       })}
                     </p>
@@ -155,7 +155,7 @@ const ApiTokensPage = () => {
                     confirmMessage={t("apiTokens.revokeConfirm", { name: token.name })}
                     onConfirm={() => void revoke(token.id)}
                   >
-                    {t("apiTokens.revoke")}
+                    {t("apiTokens.holdToRevoke")}
                   </HoldButton>
                 </li>
               ))}

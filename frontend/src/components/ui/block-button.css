@@ -197,10 +197,14 @@
     outline-offset: 4px;
   }
 
+  /* Dark text on pale stone stays readable, whatever the variant. */
   .block-btn:disabled {
     --press: calc(var(--depth) - 2px);
-    filter: grayscale(1);
-    opacity: 0.45;
+    --face: #c6cbd3;
+    --highlight: #f1f3f6;
+    --shade: #868d99;
+    --text: #10141c;
+    opacity: 0.6;
     pointer-events: none;
   }
 

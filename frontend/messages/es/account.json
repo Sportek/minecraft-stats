@@ -60,7 +60,9 @@
     "newToken": "Nuevo token",
     "copy": "Copiar",
     "copied": "Copiado",
-    "revoke": "Revocar"
+    "revoke": "Revocar",
+    "holdToRevoke": "Mantener para revocar",
+    "neverUsed": "nunca"
   },
   "myServers": {
     "removedTitle": "Servidor eliminado",
@@ -104,7 +106,8 @@
     "unlinkConfirm": "¿Desconectar {provider}? Ya no podrás iniciar sesión con él.",
     "unlinkedTitle": "Método de inicio de sesión eliminado",
     "unlinkedDescription": "{provider} ha sido desconectado de tu cuenta.",
-    "lastMethodHint": "No puedes eliminar tu único método de inicio de sesión."
+    "lastMethodHint": "No puedes eliminar tu único método de inicio de sesión.",
+    "holdToUnlink": "Mantener para desvincular"
   },
   "settings": {
     "logoutAllConfirm": "¿Cerrar sesión en todos los dispositivos? Esto revoca todas las sesiones activas, incluida esta.",
@@ -112,7 +115,7 @@
     "sessionsRevokedDescription": "Se ha cerrado tu sesión en todos los dispositivos.",
     "username": "Nombre de usuario",
     "email": "Correo",
-    "usernameSubmit": "Actualizar nombre de usuario",
+    "usernameSubmit": "Guardar",
     "usernameSubmitting": "Actualizando…",
     "usernameSuccessTitle": "Nombre de usuario actualizado",
     "usernameSuccessDescription": "Tu nombre de usuario se ha cambiado correctamente.",
@@ -123,11 +126,11 @@
     "localeSuccessTitle": "Idioma guardado",
     "localeErrorTitle": "No se pudo guardar el idioma",
     "usernameUnchanged": "Ese ya es tu nombre de usuario.",
-    "logoutEverywhere": "Cerrar todas",
     "title": "Ajustes",
     "photo": "Foto",
     "password": "Contraseña",
     "devices": "Dispositivos",
-    "devicesNote": "Cierra todas las sesiones, incluida esta."
+    "devicesNote": "Cierra todas las sesiones, incluida esta.",
+    "holdToLogoutAll": "Mantener para cerrar todas"
   }
 }

@@ -70,7 +70,7 @@ const SettingsPage = () => {
         <SettingsRow title={t("settings.devices")}>
           <p className="text-sm text-ink-muted">{t("settings.devicesNote")}</p>
           <HoldButton size="sm" disabled={isLoggingOutAll} confirmMessage={t("settings.logoutAllConfirm")} onConfirm={() => void handleLogoutAll()}>
-            {t("settings.logoutEverywhere")}
+            {t("settings.holdToLogoutAll")}
           </HoldButton>
         </SettingsRow>
       </div>

@@ -60,7 +60,9 @@
     "newToken": "Nouveau jeton",
     "copy": "Copier",
     "copied": "Copié",
-    "revoke": "Révoquer"
+    "revoke": "Révoquer",
+    "holdToRevoke": "Maintenir pour révoquer",
+    "neverUsed": "jamais"
   },
   "myServers": {
     "removedTitle": "Serveur supprimé",
@@ -104,7 +106,8 @@
     "unlinkConfirm": "Déconnecter {provider} ? Vous ne pourrez plus vous connecter avec.",
     "unlinkedTitle": "Méthode de connexion supprimée",
     "unlinkedDescription": "{provider} a été déconnecté de votre compte.",
-    "lastMethodHint": "Impossible de supprimer votre seule méthode de connexion."
+    "lastMethodHint": "Impossible de supprimer votre seule méthode de connexion.",
+    "holdToUnlink": "Maintenir pour délier"
   },
   "settings": {
     "logoutAllConfirm": "Se déconnecter de tous les appareils ? Cela révoque toutes les sessions actives, y compris celle-ci.",
@@ -112,7 +115,7 @@
     "sessionsRevokedDescription": "Vous avez été déconnecté de tous les appareils.",
     "username": "Nom d'utilisateur",
     "email": "Courriel",
-    "usernameSubmit": "Modifier le nom d'utilisateur",
+    "usernameSubmit": "Enregistrer",
     "usernameSubmitting": "Modification…",
     "usernameSuccessTitle": "Nom d'utilisateur modifié",
     "usernameSuccessDescription": "Votre nom d'utilisateur a été modifié avec succès.",
@@ -123,11 +126,11 @@
     "localeSuccessTitle": "Langue enregistrée",
     "localeErrorTitle": "Impossible d'enregistrer la langue",
     "usernameUnchanged": "C'est déjà votre nom d'utilisateur.",
-    "logoutEverywhere": "Tout déconnecter",
     "title": "Réglages",
     "photo": "Photo",
     "password": "Mot de passe",
     "devices": "Appareils",
-    "devicesNote": "Ferme toutes les sessions, y compris celle-ci."
+    "devicesNote": "Ferme toutes les sessions, y compris celle-ci.",
+    "holdToLogoutAll": "Maintenir pour tout déconnecter"
   }
 }
