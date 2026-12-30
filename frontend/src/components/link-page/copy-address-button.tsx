@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -15,8 +15,8 @@ export function CopyAddressButton({ address }: Readonly<{ address: string }>) {
   };
 
   return (
-    <Button variant="accent" size="lg" className="flex-1" onClick={copy}>
+    <BlockButton size="sm" variant="stone" onClick={copy}>
       <span aria-live="polite">{copied ? t("copied") : t("copyAddress")}</span>
-    </Button>
+    </BlockButton>
   );
 }

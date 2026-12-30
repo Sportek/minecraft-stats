@@ -1,7 +1,7 @@
 "use client";
 
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { reportLinkPage, type LinkReportReason } from "@/http/link-report";
+import { inputClass } from "@/lib/form-classes";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -56,7 +58,7 @@ export function ReportButton({ handle }: Readonly<{ handle: string }>) {
               <select
                 value={reason}
                 onChange={(event) => setReason(event.target.value as LinkReportReason)}
-                className="h-10 rounded-md border border-border bg-background px-3"
+                className={inputClass}
               >
                 {REASONS.map((value) => (
                   <option key={value} value={value}>
@@ -72,14 +74,14 @@ export function ReportButton({ handle }: Readonly<{ handle: string }>) {
                 onChange={(event) => setDetails(event.target.value)}
                 rows={3}
                 maxLength={1000}
-                className="resize-none rounded-md border border-border bg-background px-3 py-2"
+                className={cn(inputClass, "h-auto resize-none py-2")}
               />
             </label>
             <Turnstile onToken={setToken} />
-            {error && <p className="text-destructive">{error}</p>}
-            <Button type="submit" disabled={status === "sending" || (isTurnstileEnabled && !token)}>
+            {error && <p className="text-red-700 dark:text-red-400">{error}</p>}
+            <BlockButton type="submit" disabled={status === "sending" || (isTurnstileEnabled && !token)}>
               {t("submit")}
-            </Button>
+            </BlockButton>
           </form>
         )}
       </DialogContent>

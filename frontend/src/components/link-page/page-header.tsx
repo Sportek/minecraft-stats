@@ -12,15 +12,15 @@ export function PageHeader({ page }: Readonly<{ page: Pick<LinkPage, "avatarUrl"
           width={96}
           height={96}
           priority
-          className="size-24 rounded-[22px] object-cover"
+          className="size-24 rounded-lg object-cover"
         />
       ) : (
-        <span className="flex size-24 items-center justify-center rounded-[22px] bg-accent text-4xl font-extrabold text-accent-foreground">
+        <span className="flex size-24 items-center justify-center rounded-lg bg-accent text-4xl font-extrabold text-accent-foreground">
           {page.displayName.charAt(0).toUpperCase()}
         </span>
       )}
-      <h1 className="mt-1 text-3xl font-bold tracking-tight">{page.displayName}</h1>
-      {page.bio && <p className="whitespace-pre-line text-sm text-muted-foreground">{page.bio}</p>}
+      <h1 className="mt-1 text-3xl font-extrabold tracking-tight break-words">{page.displayName}</h1>
+      {page.bio && <p className="whitespace-pre-line text-sm text-ink-muted">{page.bio}</p>}
     </header>
   );
 }

@@ -17,6 +17,8 @@ export function linkPageShareUrl(page: Pick<LinkPage, "handle" | "locale">): str
   return IS_STAGING ? url.replace("https://", "https://staging.") : url;
 }
 
+export const EXTERNAL_REL = "nofollow ugc noopener";
+
 export function accentStyle(accentColor: string | null): React.CSSProperties | undefined {
   if (!accentColor) return undefined;
   return {
@@ -24,6 +26,18 @@ export function accentStyle(accentColor: string | null): React.CSSProperties | u
     "--color-accent-foreground": readableOn(accentColor),
   } as React.CSSProperties;
 }
+
+/** Paints a `BlockButton` with any colour: a platform's or the one the creator picked. */
+export function blockColors(face: string, text: string = readableOn(face)): React.CSSProperties {
+  return {
+    "--face": face,
+    "--highlight": `color-mix(in srgb, ${face}, white 35%)`,
+    "--shade": `color-mix(in srgb, ${face}, black 35%)`,
+    "--text": text,
+  } as React.CSSProperties;
+}
+
+export const accentColors = () => blockColors("var(--color-accent)", "var(--color-accent-foreground)");
 
 export function itemName(item: LinkItem): string {
   if (item.label) return item.label;

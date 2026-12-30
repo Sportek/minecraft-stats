@@ -1,63 +1,32 @@
 import { CompactBlock } from "@/components/link-page/compact-block";
-import { PlatformIcon } from "@/components/link-page/platform-icon";
+import { ButtonTag, LinkButton } from "@/components/link-page/link-button";
+import { PlatformGlyph } from "@/components/link-page/platform-icon";
 import { TwitchBlock } from "@/components/link-page/twitch-block";
 import { YoutubeBlock } from "@/components/link-page/youtube-block";
-import { buttonVariants } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { resolveAssetUrl } from "@/lib/domain";
-import { itemName } from "@/lib/link-page";
+import { accentColors, blockColors, EXTERNAL_REL, itemName } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
 import type { LinkBlock, LinkItem, LinkServer } from "@/types/link-page";
-import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 
-const EXTERNAL_REL = "nofollow ugc noopener";
-
-const frame = (block: LinkBlock) =>
-  cn("rounded-xl border bg-card", block.highlighted ? "border-accent" : "border-border");
-
-function Badge({ text }: Readonly<{ text: string }>) {
-  return (
-    <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">{text}</span>
-  );
-}
+const frame = (block: LinkBlock) => cn("rounded-lg border bg-tile", block.highlighted ? "border-accent" : "border-line");
 
 function SectionBlock({ block }: Readonly<{ block: LinkBlock }>) {
-  return (
-    <div className="mt-2.5 flex items-center gap-3">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{block.title}</h2>
-      <span className="h-px flex-1 bg-border" />
-    </div>
-  );
+  return <h2 className="mt-3 text-sm font-bold break-words text-ink-muted">{block.title}</h2>;
 }
 
 function SingleLinkBlock({ block, item }: Readonly<{ block: LinkBlock; item: LinkItem }>) {
   return (
-    <a
-      href={item.url}
-      rel={EXTERNAL_REL}
-      data-item={item.id}
-      className={cn(frame(block), "flex items-center gap-3.5 px-3.5 py-3 transition-colors hover:border-accent")}
+    <LinkButton
+      item={item}
+      title={block.title ?? itemName(item)}
+      detail={block.description}
+      imageUrl={block.imageUrl}
+      highlighted={block.highlighted}
     >
-      {block.imageUrl ? (
-        <Image
-          src={resolveAssetUrl(block.imageUrl)}
-          alt=""
-          width={42}
-          height={42}
-          className="size-[42px] shrink-0 rounded-lg object-cover"
-        />
-      ) : (
-        <PlatformIcon item={item} className="size-[42px]" />
-      )}
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="flex flex-wrap items-center gap-2 text-[15px] font-semibold">
-          {block.title ?? itemName(item)}
-          {block.badge && <Badge text={block.badge} />}
-        </span>
-        {block.description && <span className="text-[13px] text-muted-foreground">{block.description}</span>}
-      </span>
-      <ChevronRight className="size-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
-    </a>
+      {block.badge && <ButtonTag text={block.badge} />}
+    </LinkButton>
   );
 }
 
@@ -76,23 +45,19 @@ function CardBlock({ block }: Readonly<{ block: LinkBlock }>) {
         </div>
       )}
       <div className="flex flex-col gap-2 p-3.5">
-        <h3 className="flex flex-wrap items-center gap-2 font-bold">
+        <h3 className="flex flex-wrap items-center gap-2 font-bold break-words">
           {block.title}
-          {block.badge && <Badge text={block.badge} />}
+          {block.badge && <span className="rounded bg-accent px-1.5 py-0.5 text-xs text-accent-foreground">{block.badge}</span>}
         </h3>
-        {block.description && <p className="text-[13px] text-muted-foreground">{block.description}</p>}
+        {block.description && <p className="text-[13px] text-ink-muted">{block.description}</p>}
         {block.items.length > 0 && (
           <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
             {block.items.map((item, index) => (
-              <a
-                key={item.id}
-                href={item.url}
-                rel={EXTERNAL_REL}
-                data-item={item.id}
-                className={buttonVariants({ variant: index === 0 ? "secondary" : "outline", size: "lg" })}
-              >
-                {itemName(item)}
-              </a>
+              <BlockButton key={item.id} asChild size="sm" variant="stone" style={index === 0 ? accentColors() : undefined}>
+                <a href={item.url} rel={EXTERNAL_REL} data-item={item.id}>
+                  {itemName(item)}
+                </a>
+              </BlockButton>
             ))}
           </div>
         )}
@@ -105,15 +70,17 @@ function IconsBlock({ block }: Readonly<{ block: LinkBlock }>) {
   return (
     <div className="flex flex-wrap justify-center gap-2.5">
       {block.items.map((item) => (
-        <a
+        <BlockButton
           key={item.id}
-          href={item.url}
-          rel={EXTERNAL_REL}
-          data-item={item.id}
-          aria-label={itemName(item)}
+          asChild
+          iconOnly
+          variant="stone"
+          style={item.platform?.color ? blockColors(item.platform.color) : undefined}
         >
-          <PlatformIcon item={item} className="size-11" />
-        </a>
+          <a href={item.url} rel={EXTERNAL_REL} data-item={item.id} aria-label={itemName(item)}>
+            <PlatformGlyph item={item} className="size-5" />
+          </a>
+        </BlockButton>
       ))}
     </div>
   );

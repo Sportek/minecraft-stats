@@ -1,15 +1,14 @@
 import { DEFAULT_PORTS } from "@/types/server";
 import { CopyAddressButton } from "@/components/link-page/copy-address-button";
 import { Sparkline } from "@/components/link-page/sparkline";
-import { buttonVariants } from "@/components/ui/button";
+import ServerImage from "@/components/serveur/card/server-image";
+import { BlockButton } from "@/components/ui/block-button";
 import { Link } from "@/i18n/navigation";
-import { resolveAssetUrl } from "@/lib/domain";
 import { isOnline } from "@/lib/link-page";
 import { serverPath } from "@/lib/server-url";
 import { cn } from "@/lib/utils";
 import type { LinkBlock, LinkServer } from "@/types/link-page";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
 
 export function ServerCard({
   block,
@@ -24,52 +23,34 @@ export function ServerCard({
   const path = serverPath(server.id, server.name);
 
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-2.5 rounded-xl border bg-card p-3.5",
-        block.highlighted ? "border-accent" : "border-border",
-      )}
-    >
+    <div className={cn("flex flex-col gap-2.5 rounded-lg border bg-tile p-3.5", block.highlighted ? "border-accent" : "border-line")}>
       <div className="flex items-center gap-3">
-        {server.imageUrl && (
-          <Image
-            src={resolveAssetUrl(`${server.imageUrl}.webp`)}
-            alt=""
-            width={44}
-            height={44}
-            className="size-11 rounded-lg"
-          />
-        )}
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <ServerImage imageUrl={server.imageUrl ?? ""} name={server.name} className="size-10 shrink-0 rounded-md" />
+        <span className="flex min-w-0 flex-1 flex-col">
           <Link href={path} className="truncate font-bold hover:underline">
             {block.title ?? server.name}
           </Link>
-          <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <span className={cn("size-2 rounded-full", online ? "bg-success" : "bg-muted-foreground")} />
-            {online ? t("online") : t("offline")}
-            {block.badge && (
-              <span className="rounded-full bg-accent px-2 py-0.5 font-bold text-accent-foreground">
-                {block.badge}
-              </span>
-            )}
-          </span>
+          <span className="truncate text-sm text-ink-muted">{address}</span>
         </span>
-        {online && server.lastPlayerCount !== null && (
-          <span className="text-right">
-            <span className="block text-2xl font-extrabold text-accent">
-              {server.lastPlayerCount.toLocaleString(locale)}
-            </span>
-            <span className="text-xs text-muted-foreground">{t("playersOnline")}</span>
-          </span>
-        )}
+        <span className="text-right">
+          {online && server.lastPlayerCount !== null ? (
+            <>
+              <span className="block text-2xl font-extrabold tracking-tight">{server.lastPlayerCount.toLocaleString(locale)}</span>
+              <span className="text-xs text-ink-muted">{t("playersOnline")}</span>
+            </>
+          ) : (
+            <span className="text-sm font-bold text-ink-muted">{t("offline")}</span>
+          )}
+        </span>
       </div>
-      {block.description && <p className="text-sm text-muted-foreground">{block.description}</p>}
+      {block.badge && <span className="self-start rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">{block.badge}</span>}
+      {block.description && <p className="text-sm text-ink-muted">{block.description}</p>}
       <Sparkline values={history} label={t("chartLabel")} />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2 [&>*]:flex-1">
         <CopyAddressButton address={address} />
-        <Link href={path} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "flex-1")}>
-          {t("vote")}
-        </Link>
+        <BlockButton asChild size="sm" variant="gold">
+          <Link href={path}>{t("vote")}</Link>
+        </BlockButton>
       </div>
     </div>
   );
