@@ -1,6 +1,5 @@
 "use client";
 
-import { useLocalFormatter } from "@/components/chart/use-local-formatter";
 import { useCategoryLabel } from "@/components/rankings/categories";
 import { EDITION_LABELS } from "@/components/rankings/filters";
 import { versionRange } from "@/components/rankings/server-row";
@@ -13,7 +12,7 @@ import { serverPath } from "@/lib/server-url";
 import { cn } from "@/lib/utils";
 import type { ServerData } from "@/types/server";
 import { isRecentlyPinged } from "@/utils/server-freshness";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import useSWR from "swr";
@@ -27,7 +26,7 @@ interface Row {
 
 export function CompareTable({ entries, now }: Readonly<{ entries: Omit<ServerData, "stats">[]; now: number | null }>) {
   const t = useTranslations("Compare.table");
-  const format = useLocalFormatter();
+  const format = useFormatter();
   const categoryLabel = useCategoryLabel();
   const ids = entries.map(({ server }) => server.id);
   const { data: ranks, mutate } = useSWR(["compare-ranks", ids.join()], () => Promise.all(ids.map((id) => getServerRanks(id))));
@@ -36,7 +35,7 @@ export function CompareTable({ entries, now }: Readonly<{ entries: Omit<ServerDa
   const players = entries.map(({ server }) =>
     now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null
   );
-  const monthly = entries.map(({ server }) => ranks?.[ids.indexOf(server.id)]?.votes.count);
+  const monthly = entries.map((_, column) => ranks?.[column]?.votes.count);
   const averages = entries.map(({ growthStat }) => growthStat?.lastMonthAverage);
   const records = entries.map(({ server }) => server.peakPlayerCount);
   const weekly = entries.map(({ growthStat }) => growthStat?.weeklyGrowth);
@@ -59,7 +58,7 @@ export function CompareTable({ entries, now }: Readonly<{ entries: Omit<ServerDa
     },
     {
       label: t("since"),
-      cells: entries.map(({ server }) => format.date(new Date(server.createdAt).getTime(), { month: "short", year: "numeric" })),
+      cells: entries.map(({ server }) => format.dateTime(new Date(server.createdAt), { month: "short", year: "numeric" })),
     },
   ];
 

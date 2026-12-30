@@ -86,8 +86,8 @@ export interface MyServerItem {
 export const getMyServers = (token: string) =>
   apiFetch<MyServerItem[]>("/servers/mine", { token });
 
-export const getServer = (serverId: number, next?: { revalidate: number }) =>
-  apiFetch<ServerData>(`/servers/${serverId}`, { next });
+export const getServer = (serverId: number) =>
+  apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
 
 const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
   const params = new URLSearchParams({ toDate: String(toDate) });

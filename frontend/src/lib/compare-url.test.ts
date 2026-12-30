@@ -10,16 +10,19 @@ describe("comparison addresses", () => {
 
   it("reads the ids back, even with vs in a name", () => {
     expect(parseCompareIds("12-hypixel-vs-34-donut-smp")).toEqual([12, 34]);
-    expect(parseCompareIds("12-us-vs-them-vs-7")).toEqual([12, 7]);
+    expect(comparePath([{ id: 12, name: "1 vs 1 PvP" }])).toBe("/compare/12-1-versus-1-pvp");
+    expect(parseCompareIds("12-1-versus-1-pvp-vs-7")).toEqual([12, 7]);
   });
 
   it("refuses unknown, repeated or too many servers", () => {
     expect(parseCompareIds("hypixel")).toBeNull();
     expect(parseCompareIds("1-a-vs-1-b")).toBeNull();
+    expect(parseCompareIds("99999999999")).toBeNull();
     expect(parseCompareIds("1-vs-2-vs-3-vs-4-vs-5-vs-6")).toBeNull();
   });
 
   it("pairs servers and drops the odd one out", () => {
-    expect(popularPairs([1, 2, 3, 4, 5])).toEqual([[1, 2], [3, 4]]);
+    const ids = (pairs: { id: number }[][]) => pairs.map((pair) => pair.map(({ id }) => id));
+    expect(ids(popularPairs([2, 1, 3, 4, 5].map((id) => ({ id }))))).toEqual([[1, 2], [3, 4]]);
   });
 });

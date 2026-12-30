@@ -1,16 +1,14 @@
 import { CompareView, CopyLinkButton } from "@/components/compare/compare-view";
 import { PopularComparisons } from "@/components/compare/popular-comparisons";
 import { toRankingPage } from "@/components/rankings/server-row";
-import { getRanking } from "@/http/rankings";
-import { getServer } from "@/http/server";
-import { Link } from "@/i18n/navigation";
+import { getRanking, getServersByIds } from "@/http/rankings";
+import { getPathname, Link } from "@/i18n/navigation";
 import { comparePath, parseCompareIds } from "@/lib/compare-url";
 import { buildAlternates } from "@/lib/domain-server";
 import { isServerIndexable } from "@/lib/server-url";
-import { HttpError } from "@/app/_cheatcode";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 
 export const revalidate = 600;
@@ -21,22 +19,17 @@ export function generateStaticParams() {
 
 type Props = Readonly<{ params: Promise<{ locale: string; pair: string }> }>;
 
-const getEntry = cache(async (id: number) => {
-  try {
-    const { server, categories, growthStat } = await getServer(id, { revalidate });
-    return { server, categories, growthStat };
-  } catch (error) {
-    // Unknown or hidden server: there is nothing to compare at this address.
-    if (error instanceof HttpError && (error.status === 404 || error.status === 410)) notFound();
-    throw error;
-  }
-});
-
-const getEntries = async (pair: string) => {
+// One call whatever the number of servers: the API allows few per minute to each caller.
+const getEntries = cache(async (pair: string) => {
   const ids = parseCompareIds(pair);
   if (!ids) notFound();
-  return Promise.all(ids.map(getEntry));
-};
+  const { data } = await getServersByIds(ids, { revalidate });
+  return ids.map((id) => {
+    // Unknown or hidden server: there is nothing to compare at this address.
+    const entry = data.find(({ server }) => server.id === id) ?? notFound();
+    return { server: entry.server, categories: entry.categories, growthStat: entry.growthStat };
+  });
+});
 
 const getTitle = async (names: string[]) => {
   const [t, format] = await Promise.all([getTranslations("Compare"), getFormatter()]);
@@ -70,6 +63,9 @@ export default async function ComparisonPage({ params }: Props) {
     getRanking("players", 8).then(toRankingPage).catch(() => null),
     getTranslations("Compare.view"),
   ]);
+  // One spelling per comparison, so a made-up slug does not fill the page cache.
+  const path = comparePath(entries.map(({ server }) => server));
+  if (path !== `/compare/${pair}`) permanentRedirect(getPathname({ href: path, locale }));
   const title = await getTitle(entries.map(({ server }) => server.name));
 
   return (

@@ -55,3 +55,6 @@ export const getFilterOptions = () =>
     apiFetch<Category[]>("/categories", { next: { revalidate: 600 } }).catch((): Category[] => []),
     apiFetch<Language[]>("/languages", { next: { revalidate: 600 } }).catch((): Language[] => []),
   ]);
+
+export const getServersByIds = (ids: number[], next?: { revalidate: number }) =>
+  apiFetch<RankingResponse>(`/servers/paginate?ids=${ids.join()}&limit=${ids.length}`, { next });

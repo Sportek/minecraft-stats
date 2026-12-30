@@ -31,7 +31,7 @@ export function HistoryCard({ server, history }: Readonly<{ server: Server; hist
         onRetry={history.retry}
       />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <Link href={comparePath([server])} prefetch={false} className={linkClass}>
+        <Link href={comparePath([server])} prefetch={false} rel="nofollow" className={linkClass}>
           {t("compare")}
         </Link>
         <SeriesModeToggle value={seriesMode} onChange={setSeriesMode} />

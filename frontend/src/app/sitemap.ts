@@ -167,7 +167,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const compareRoutes: MetadataRoute.Sitemap = [
     '/compare',
     ...popularPairs(top?.data.map(({ server }) => server) ?? []).map((pair) =>
-      comparePath([...pair].sort((a, b) => a.id - b.id))
+      comparePath(pair)
     ),
   ].map((path) => ({
     url: `${baseUrl}${path}`,

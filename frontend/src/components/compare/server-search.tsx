@@ -3,8 +3,7 @@
 import ServerImage from "@/components/serveur/card/server-image";
 import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { useDebounce } from "@/hooks/use-debounce";
-import { apiFetch } from "@/http/client";
-import type { RankingResponse } from "@/http/rankings";
+import { searchServers } from "@/http/link-editor";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -32,7 +31,7 @@ export function ServerSearch({ label, onPick, excludedIds, picked, autoFocus, cl
   const search = useDebounce(draft?.trim() ?? "", 300);
   const { data } = useSWR(
     search.length > 1 ? ["server-search", search] : null,
-    () => apiFetch<RankingResponse>(`/servers/paginate?${new URLSearchParams({ search, limit: "8" })}`),
+    () => searchServers(search),
     { keepPreviousData: true }
   );
   const results = data?.data.filter(({ server }) => !excludedIds.includes(server.id)) ?? [];
