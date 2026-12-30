@@ -45,7 +45,7 @@ const Footer = ({ linkPages }: Readonly<{ linkPages: boolean }>) => {
   const t = useTranslations("Footer");
   const hostname = useSyncExternalStore(subscribeToNothing, getHostname, getServerHostname);
   const backendUrl = useSyncExternalStore(subscribeToNothing, getClientBackendUrl, getServerBackendUrl);
-  const isMinecraftStatsDomain = hostname.endsWith("minecraft-stats.com");
+  const isMinecraftStatsDomain = hostname === "minecraft-stats.com" || hostname.endsWith(".minecraft-stats.com");
   const statusUrl = isMinecraftStatsDomain
     ? "https://status.minecraft-stats.com"
     : "https://status.minecraft-stats.fr";
