@@ -13,7 +13,7 @@ import { routing } from "./routing";
  * `messages/**` is added to `outputFileTracingIncludes` in next.config so these
  * files ship with the standalone build despite being read dynamically.
  */
-async function loadMessages(locale: string) {
+async function readMessages(locale: string) {
   const dir = path.join(process.cwd(), "messages", locale);
   const files = await fs.readdir(dir);
   const namespaces = await Promise.all(
@@ -28,6 +28,16 @@ async function loadMessages(locale: string) {
   );
 
   return Object.fromEntries(namespaces);
+}
+
+const catalogs = new Map<string, ReturnType<typeof readMessages>>();
+
+// Files only change with a deployment: parse them once, so uncached renders (unknown addresses) stay cheap.
+function loadMessages(locale: string) {
+  if (process.env.NODE_ENV !== "production") return readMessages(locale);
+  const catalog = catalogs.get(locale) ?? readMessages(locale);
+  catalogs.set(locale, catalog);
+  return catalog;
 }
 
 export default getRequestConfig(async ({ locale: explicit, requestLocale }) => {

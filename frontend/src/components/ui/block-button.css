@@ -121,17 +121,17 @@
   }
 
   .block-btn-gold {
-    --face: #ffc52b;
-    --highlight: #ffe79a;
-    --shade: #c47f00;
-    --text: #3b2300;
+    --face: var(--medal-gold);
+    --highlight: var(--medal-gold-light);
+    --shade: var(--medal-gold-shade);
+    --text: var(--medal-gold-ink);
   }
 
   .block-btn-green {
-    --face: #2f8f2c;
-    --highlight: #7cd05f;
-    --shade: #1c5c1d;
-    --text: #fff;
+    --face: var(--block-green);
+    --highlight: var(--block-green-highlight);
+    --shade: var(--block-green-shade);
+    --text: var(--block-on-color);
   }
 
   .block-btn-red {

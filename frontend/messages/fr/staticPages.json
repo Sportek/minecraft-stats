@@ -7,40 +7,46 @@
       "ogTitle": "À propos - Minecraft Stats",
       "ogDescription": "Notre plateforme offre une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives et accessibles."
     },
-    "eyebrow": "Entreprise",
     "title": "À propos",
-    "aboutUs": {
-      "title": "À propos de nous",
-      "p1": "Notre plateforme a été créée avec un objectif simple :",
-      "p2": "offrir <strong>une comparaison transparente, publique et gratuite des serveurs Minecraft</strong>, fondée sur des données objectives et accessibles.",
-      "p3": "Contrairement aux listes de serveurs traditionnelles, dont le but premier est la promotion, nous nous concentrons avant tout sur la <strong>comparaison et la visibilité</strong>.",
-      "p4": "Nous souhaitons aider les joueurs à comprendre les performances des serveurs, leur niveau d'activité et leur évolution dans le temps, grâce à des indicateurs clairs tels que l'activité des joueurs et les tendances."
+    "lead": "Minecraft Stats compare les serveurs Minecraft avec des données publiques, gratuitement.",
+    "principles": {
+      "sameMethod": {
+        "title": "Même calcul pour tous",
+        "text": "Chaque serveur est mesuré et classé avec la même méthode."
+      },
+      "noPaidRank": {
+        "title": "Un rang ne s'achète pas",
+        "text": "Aucun paiement ne change un classement ou une statistique."
+      },
+      "labelledAds": {
+        "title": "Publicité identifiée",
+        "text": "Elle est toujours indiquée comme telle, à part des classements."
+      }
     },
-    "playersFirst": {
-      "title": "Un outil pensé d'abord pour les joueurs",
-      "p1": "Minecraft compte des milliers de serveurs, mais des informations fiables et neutres sont souvent difficiles à trouver.",
-      "p2": "Notre plateforme permet aux joueurs de :",
-      "item1": "Comparer les serveurs selon des critères publics et cohérents",
-      "item2": "Suivre l'activité des joueurs et les tendances dans le temps",
-      "item3": "Obtenir une vue plus claire de l'écosystème des serveurs Minecraft",
-      "p3": "La découverte fait naturellement partie de l'expérience, mais ce n'est <strong>pas notre objectif principal</strong>.",
-      "p4": "Notre priorité est d'offrir aux joueurs un <strong>aperçu juste et impartial</strong>, et non de mettre certains serveurs en avant."
+    "path": {
+      "title": "Du serveur au classement",
+      "ping": {
+        "title": "Le serveur est interrogé",
+        "text": "Plusieurs fois par heure, jour et nuit."
+      },
+      "count": {
+        "title": "Les joueurs sont comptés",
+        "text": "Le nombre annoncé par le serveur est enregistré."
+      },
+      "chart": {
+        "title": "La courbe se dessine",
+        "text": "Chaque mesure reste consultable."
+      },
+      "rank": {
+        "title": "Le classement est mis à jour",
+        "text": "Avec le même calcul pour tous."
+      }
     },
-    "transparency": {
-      "title": "Transparence et classement équitable",
-      "p1": "Tous les classements et statistiques sont générés selon la même méthodologie pour chaque serveur.",
-      "p2": "Aucun serveur ne peut améliorer artificiellement sa position dans les classements par le paiement ou la promotion.",
-      "p3": "À l'avenir, nous pourrions proposer une <strong>visibilité promotionnelle optionnelle</strong> aux propriétaires de serveurs (par exemple des espaces d'affichage dédiés), mais :",
-      "item1": "le contenu promotionnel sera toujours <strong>clairement identifié</strong>, et",
-      "item2": "il n'influencera <strong>jamais les classements ni les statistiques</strong>."
-    },
-    "evolving": {
-      "title": "Un projet en évolution",
-      "p1": "Cette plateforme évolue en permanence.",
-      "p2": "Nous améliorons la précision des données, les performances et l'expérience utilisateur en nous appuyant sur les retours de la communauté et sur un développement technique continu.",
-      "p3": "Notre objectif est à long terme :",
-      "p4": "rester une <strong>référence utile, fiable et indépendante</strong> pour les joueurs Minecraft du monde entier.",
-      "p5": "Si vous avez des questions, des suggestions ou des commentaires, n'hésitez pas à nous contacter."
+    "figures": {
+      "title": "En chiffres",
+      "totalServers": "Serveurs suivis",
+      "playersOnline": "Joueurs en ligne",
+      "totalRecords": "Mesures enregistrées"
     }
   },
   "cgu": {
@@ -51,7 +57,6 @@
       "ogTitle": "Conditions d'utilisation - Minecraft Stats",
       "ogDescription": "Conditions d'utilisation détaillées de la plateforme Minecraft Stats. Découvrez les responsabilités des utilisateurs et les conditions d'utilisation du service."
     },
-    "eyebrow": "Mentions légales",
     "title": "Conditions d'utilisation",
     "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "legalInfo": {
@@ -144,7 +149,6 @@
       "ogTitle": "Politique de confidentialité - Minecraft Stats",
       "ogDescription": "Comment Minecraft Stats collecte et traite les données, les cookies et services tiers utilisés, et vos droits en matière de confidentialité."
     },
-    "eyebrow": "Mentions légales",
     "title": "Politique de confidentialité",
     "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "overview": {
@@ -252,24 +256,22 @@
       "ogTitle": "Contact - Minecraft Stats",
       "ogDescription": "Joignez l'équipe de Minecraft Stats via Discord, GitHub ou e-mail pour vos questions, commentaires et le support."
     },
-    "eyebrow": "Contact",
-    "title": "Contactez-nous",
-    "subtitle": "Une question, un commentaire ou une demande de suppression de serveur ? Contactez-nous via l'un des canaux ci-dessous — Discord est généralement le plus rapide.",
+    "title": "Contact",
     "channels": {
       "discord": {
         "name": "Discord",
-        "description": "Rejoignez notre communauté pour obtenir la réponse la plus rapide, du support et des échanges sur les fonctionnalités.",
+        "description": "La réponse la plus rapide.",
         "cta": "Ouvrir Discord"
       },
       "github": {
         "name": "GitHub",
-        "description": "Signalez un bug, proposez une fonctionnalité ou contribuez au projet open source.",
+        "description": "Signaler un bug ou proposer une fonctionnalité.",
         "cta": "Ouvrir GitHub"
       },
       "email": {
-        "name": "E-mail",
-        "description": "Pour les demandes privées, les demandes RGPD ou les demandes de suppression de serveur.",
-        "cta": "Envoyer un e-mail"
+        "name": "Courriel",
+        "description": "Demandes privées et données personnelles.",
+        "cta": "Écrire un courriel"
       }
     }
   },
@@ -314,5 +316,11 @@
       "refuse": "Confirmer le refus",
       "refuseCountdown": "Confirmer le refus ({seconds})"
     }
+  },
+  "legal": {
+    "documents": "Document",
+    "contents": "Sommaire",
+    "terms": "Conditions",
+    "privacy": "Confidentialité"
   }
 }

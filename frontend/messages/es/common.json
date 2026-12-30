@@ -11,8 +11,10 @@
   },
   "notFound": {
     "title": "Página no encontrada",
-    "description": "La página que buscas no existe o ha sido movida.",
-    "backHome": "Volver al inicio"
+    "description": "Esta página no existe o ha cambiado de dirección.",
+    "backHome": "Volver al inicio",
+    "seeServers": "Ver los servidores",
+    "allBroken": "No quedan bloques. La página sigue sin aparecer."
   },
   "imageCrop": {
     "zoom": "Zoom",

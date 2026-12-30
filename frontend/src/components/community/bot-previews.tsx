@@ -4,6 +4,7 @@ import { GraphCard } from "@/components/discord/graph-card";
 import { RankingCard } from "@/components/discord/ranking-card";
 import { ServerCard } from "@/components/discord/server-card";
 import { formatGrowth } from "@/lib/format";
+import { BotConversation } from "./bot-conversation";
 import { ScaledCard } from "./scaled-card";
 
 const HOUR_MS = 3_600_000;
@@ -93,19 +94,21 @@ export const BotPreviews = async ({ locale }: { locale: string }) => {
     ),
   };
 
+  const commands = [
+    { name: "server", icon: "tracked-servers", input: "/server Nova Survival" },
+    { name: "graph", icon: "chart", input: "/graph SkyRealm" },
+    { name: "compare", icon: "compare", input: "/compare Nova Survival SkyRealm" },
+    { name: "top", icon: "records", input: "/top" },
+  ] as const;
+
   return (
-    <div data-nosnippet className="grid gap-4 md:grid-cols-2">
-      {(["server", "graph", "compare", "top"] as const).map((command) => (
-        <figure key={command} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-          <div className="flex-1 bg-(--discord-bg) p-4">
-            <ScaledCard>{previews[command]}</ScaledCard>
-          </div>
-          <figcaption className="flex items-center gap-3 border-t border-border px-4 py-3 text-sm text-muted-foreground">
-            <code className="font-semibold text-accent">/{command}</code>
-            {t(`commands.${command}`)}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <BotConversation
+      labels={{ commands: t("chat.commands"), channel: t("chat.channel"), example: t("chat.example") }}
+      commands={commands.map((command) => ({
+        ...command,
+        description: t(`commands.${command.name}`),
+        reply: <ScaledCard>{previews[command.name]}</ScaledCard>,
+      }))}
+    />
   );
 };

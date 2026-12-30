@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/domain-server";
+import { LegalPage } from "@/components/content/legal-page";
 import { Link } from "@/i18n/navigation";
 import { ogImage } from "@/lib/og/image";
 
@@ -40,131 +41,149 @@ const CGU = async ({ params }: { params: Promise<{ locale: string }> }) => {
   setRequestLocale((await params).locale);
   const t = await getTranslations("StaticPages");
   const mail = (chunks: ReactNode) => (
-    <a href="mailto:legal@minecraft-stats.com" className="font-medium text-accent hover:underline">
+    <a href="mailto:legal@minecraft-stats.com">
       {chunks}
     </a>
   );
   const homeLink = (chunks: ReactNode) => (
-    <Link href="/" className="font-medium text-accent hover:underline">
+    <Link href="/">
       {chunks}
     </Link>
   );
   const privacyLink = (chunks: ReactNode) => (
-    <Link href="/privacy" className="font-medium text-accent hover:underline">
+    <Link href="/privacy">
       {chunks}
     </Link>
   );
 
+  const sections = [
+    {
+      id: "legalInfo",
+      title: t("cgu.legalInfo.title"),
+      content: <p>{t.rich("cgu.legalInfo.body", { mail })}</p>,
+    },
+    {
+      id: "purpose",
+      title: t("cgu.purpose.title"),
+      content: <p>{t.rich("cgu.purpose.body", { link: homeLink })}</p>,
+    },
+    {
+      id: "registration",
+      title: t("cgu.registration.title"),
+      content: (
+        <>
+          <p>{t("cgu.registration.intro")}</p>
+          <ul>
+            <li>{t("cgu.registration.item1")}</li>
+            <li>{t("cgu.registration.item2")}</li>
+          </ul>
+          <p>{t("cgu.registration.outro")}</p>
+        </>
+      ),
+    },
+    {
+      id: "dataProcessing",
+      title: t("cgu.dataProcessing.title"),
+      content: (
+        <>
+          <h3>{t("cgu.dataProcessing.typesTitle")}</h3>
+          <p>{t("cgu.dataProcessing.typesBody")}</p>
+          <h3>{t("cgu.dataProcessing.useTitle")}</h3>
+          <p>{t("cgu.dataProcessing.useIntro")}</p>
+          <ul>
+            <li>{t("cgu.dataProcessing.useItem1")}</li>
+            <li>{t("cgu.dataProcessing.useItem2")}</li>
+            <li>{t("cgu.dataProcessing.useItem3")}</li>
+          </ul>
+          <h3>{t("cgu.dataProcessing.cookiesTitle")}</h3>
+          <p>{t.rich("cgu.dataProcessing.cookiesBody", { link: privacyLink })}</p>
+          <h3>{t("cgu.dataProcessing.storageTitle")}</h3>
+          <p>{t("cgu.dataProcessing.storageBody")}</p>
+          <h3>{t("cgu.dataProcessing.rightsTitle")}</h3>
+          <p>{t("cgu.dataProcessing.rightsIntro")}</p>
+          <ul>
+            <li>{t("cgu.dataProcessing.rightsItem1")}</li>
+            <li>{t("cgu.dataProcessing.rightsItem2")}</li>
+            <li>{t("cgu.dataProcessing.rightsItem3")}</li>
+            <li>{t("cgu.dataProcessing.rightsItem4")}</li>
+            <li>{t("cgu.dataProcessing.rightsItem5")}</li>
+            <li>{t("cgu.dataProcessing.rightsItem6")}</li>
+          </ul>
+          <p>{t.rich("cgu.dataProcessing.rightsOutro", { mail })}</p>
+          <h3>{t("cgu.dataProcessing.dpoTitle")}</h3>
+          <p>{t("cgu.dataProcessing.dpoBody")}</p>
+        </>
+      ),
+    },
+    {
+      id: "intellectualProperty",
+      title: t("cgu.intellectualProperty.title"),
+      content: <p>{t("cgu.intellectualProperty.body")}</p>,
+    },
+    {
+      id: "obligations",
+      title: t("cgu.obligations.title"),
+      content: (
+        <>
+          <p>{t("cgu.obligations.p1")}</p>
+          <p>{t.rich("cgu.obligations.p2", { mail })}</p>
+        </>
+      ),
+    },
+    {
+      id: "liability",
+      title: t("cgu.liability.title"),
+      content: <p>{t("cgu.liability.body")}</p>,
+    },
+    {
+      id: "jurisdiction",
+      title: t("cgu.jurisdiction.title"),
+      content: <p>{t("cgu.jurisdiction.body")}</p>,
+    },
+    {
+      id: "amendments",
+      title: t("cgu.amendments.title"),
+      content: <p>{t("cgu.amendments.body")}</p>,
+    },
+    {
+      id: "contact",
+      title: t("cgu.contact.title"),
+      content: <p>{t.rich("cgu.contact.body", { mail })}</p>,
+    },
+    {
+      id: "voting",
+      title: t("cgu.voting.title"),
+      content: (
+        <>
+          <p>{t("cgu.voting.intro")}</p>
+          <ul>
+            <li>{t("cgu.voting.item1")}</li>
+            <li>{t("cgu.voting.item2")}</li>
+            <li>{t("cgu.voting.item3")}</li>
+          </ul>
+          <p>{t.rich("cgu.voting.consent", { link: privacyLink })}</p>
+        </>
+      ),
+    },
+    {
+      id: "linkPages",
+      title: t("cgu.linkPages.title"),
+      content: <p>{t("cgu.linkPages.body")}</p>,
+    },
+    {
+      id: "privacy",
+      title: t("cgu.privacy.title"),
+      content: <p>{t.rich("cgu.privacy.body", { link: privacyLink })}</p>,
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-3xl space-y-8 py-8">
-      <div>
-        <div className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-accent">{t("cgu.eyebrow")}</div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("cgu.title")}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t("cgu.lastUpdated")}</p>
-      </div>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.legalInfo.title")}</h2>
-        <p>{t.rich("cgu.legalInfo.body", { mail })}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.purpose.title")}</h2>
-        <p>{t.rich("cgu.purpose.body", { link: homeLink })}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.registration.title")}</h2>
-        <p>{t("cgu.registration.intro")}</p>
-        <ul className="list-disc list-inside pl-4">
-          <li>{t("cgu.registration.item1")}</li>
-          <li>{t("cgu.registration.item2")}</li>
-        </ul>
-        <p>{t("cgu.registration.outro")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.dataProcessing.title")}</h2>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.typesTitle")}</h3>
-        <p>{t("cgu.dataProcessing.typesBody")}</p>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.useTitle")}</h3>
-        <p>{t("cgu.dataProcessing.useIntro")}</p>
-        <ul className="list-disc list-inside pl-4">
-          <li>{t("cgu.dataProcessing.useItem1")}</li>
-          <li>{t("cgu.dataProcessing.useItem2")}</li>
-          <li>{t("cgu.dataProcessing.useItem3")}</li>
-        </ul>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.cookiesTitle")}</h3>
-        <p>{t.rich("cgu.dataProcessing.cookiesBody", { link: privacyLink })}</p>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.storageTitle")}</h3>
-        <p>{t("cgu.dataProcessing.storageBody")}</p>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.rightsTitle")}</h3>
-        <p>{t("cgu.dataProcessing.rightsIntro")}</p>
-        <ul className="list-disc list-inside pl-4">
-          <li>{t("cgu.dataProcessing.rightsItem1")}</li>
-          <li>{t("cgu.dataProcessing.rightsItem2")}</li>
-          <li>{t("cgu.dataProcessing.rightsItem3")}</li>
-          <li>{t("cgu.dataProcessing.rightsItem4")}</li>
-          <li>{t("cgu.dataProcessing.rightsItem5")}</li>
-          <li>{t("cgu.dataProcessing.rightsItem6")}</li>
-        </ul>
-        <p>{t.rich("cgu.dataProcessing.rightsOutro", { mail })}</p>
-        <h3 className="mb-1 mt-4 text-base font-semibold text-foreground">{t("cgu.dataProcessing.dpoTitle")}</h3>
-        <p>{t("cgu.dataProcessing.dpoBody")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.intellectualProperty.title")}</h2>
-        <p>{t("cgu.intellectualProperty.body")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.obligations.title")}</h2>
-        <p>{t("cgu.obligations.p1")}</p>
-        <p>{t.rich("cgu.obligations.p2", { mail })}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.liability.title")}</h2>
-        <p>{t("cgu.liability.body")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.jurisdiction.title")}</h2>
-        <p>{t("cgu.jurisdiction.body")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.amendments.title")}</h2>
-        <p>{t("cgu.amendments.body")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.contact.title")}</h2>
-        <p>{t.rich("cgu.contact.body", { mail })}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.voting.title")}</h2>
-        <p>{t("cgu.voting.intro")}</p>
-        <ul className="list-disc list-inside pl-4">
-          <li>{t("cgu.voting.item1")}</li>
-          <li>{t("cgu.voting.item2")}</li>
-          <li>{t("cgu.voting.item3")}</li>
-        </ul>
-        <p>{t.rich("cgu.voting.consent", { link: privacyLink })}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.linkPages.title")}</h2>
-        <p>{t("cgu.linkPages.body")}</p>
-      </section>
-
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-xs">
-        <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">{t("cgu.privacy.title")}</h2>
-        <p>{t.rich("cgu.privacy.body", { link: privacyLink })}</p>
-      </section>
-    </div>
+    <LegalPage
+      current="/cgu"
+      title={t("cgu.title")}
+      lastUpdated={t("cgu.lastUpdated")}
+      sections={sections}
+    />
   );
 };
 

@@ -4,47 +4,46 @@
     "description": "Join the Minecraft Stats Discord and add the bot to your server to follow Minecraft servers without leaving the chat."
   },
   "hero": {
-    "title": "The <accent>Minecraft Stats</accent> community.",
-    "subtitle": "Join our Discord, or add the bot to yours and follow your servers without leaving the chat.",
+    "title": "Community",
+    "subtitle": "A Discord to chat on, and a bot to follow servers without leaving the conversation.",
     "addBot": "Add the bot",
     "join": "Join the Discord"
   },
   "commands": {
-    "title": "What the bot does",
     "server": "One server’s stats",
     "top": "The server leaderboard",
     "compare": "Two servers side by side",
-    "graph": "The player curve",
-    "example": "The images shown are examples."
+    "graph": "The player curve"
   },
   "steps": {
     "title": "Getting started",
     "invite": {
-      "title": "1. Add the bot",
-      "text": "A few clicks, on a Discord you manage."
+      "title": "Add the bot",
+      "text": "A few clicks, on the Discord of your choice."
     },
     "server": {
-      "title": "2. Pick your server",
-      "text": "It becomes the default Minecraft server of your Discord."
+      "title": "Choose the server",
+      "text": "It becomes the default server of the Discord."
     },
     "live": {
-      "title": "3. Go live",
-      "text": "Post the status, alerts and leaderboard in your channels."
+      "title": "Turn on live updates",
+      "text": "Status, alerts and ranking in the channels."
     }
   },
-  "help": {
-    "title": "A question, an idea, a bug?",
-    "text": "The official Discord: help, announcements and server sharing."
-  },
   "more": {
-    "title": "Also",
-    "search": "Find a server by name, category, language, version or edition.",
-    "vote": "Vote for a server without looking for its page.",
-    "voters": "A server’s top voters of the month.",
-    "remind": "A private message when you can vote again.",
-    "account": "Your account and the servers linked to it.",
-    "status": "A card refreshed in a channel every 10 minutes.",
-    "alerts": "Server offline, back online or new player record.",
-    "weekly": "The leaderboard posted every Monday."
+    "title": "Other commands",
+    "search": "Find a server",
+    "vote": "Vote for a server",
+    "voters": "Top voters of the month",
+    "remind": "A message when voting opens again",
+    "account": "The account and its servers",
+    "status": "A live card in a channel",
+    "alerts": "Server offline, back online or record broken",
+    "weekly": "The ranking every Monday"
+  },
+  "chat": {
+    "commands": "Commands",
+    "channel": "statistics",
+    "example": "The images shown are examples."
   }
 }

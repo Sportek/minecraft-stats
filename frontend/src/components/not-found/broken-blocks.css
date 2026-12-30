@@ -1,0 +1,108 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .blocks-404 {
+    --unit: clamp(15px, 6vw, 32px);
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--unit) * 0.8);
+  }
+
+  .blocks-404-digit {
+    --face: var(--block-blue);
+    --highlight: var(--block-blue-highlight);
+    --shade: var(--block-blue-shade);
+    position: relative;
+    width: calc(var(--unit) * 4);
+    height: calc(var(--unit) * 5);
+  }
+
+  .blocks-404-digit:nth-child(2) {
+    --face: var(--medal-gold);
+    --highlight: var(--medal-gold-light);
+    --shade: var(--medal-gold-shade);
+  }
+
+  .blocks-404-block,
+  .blocks-404-debris {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(var(--unit) + 2px);
+    height: calc(var(--unit) + 2px);
+  }
+
+  .blocks-404-block {
+    padding: 0;
+    border: 2px solid var(--navy);
+    background-color: var(--face);
+    box-shadow: inset 0 4px var(--highlight), inset 0 -5px var(--shade);
+    cursor: pointer;
+  }
+
+  .blocks-404-block:hover {
+    filter: brightness(1.08);
+  }
+
+  .blocks-404-block[data-hits="1"] {
+    background-image: linear-gradient(50deg, transparent 46%, var(--navy) 46% 54%, transparent 54%);
+  }
+
+  .blocks-404-block[data-hits="2"] {
+    background-image:
+      linear-gradient(50deg, transparent 46%, var(--navy) 46% 54%, transparent 54%),
+      linear-gradient(-40deg, transparent 44%, var(--navy) 44% 53%, transparent 53%),
+      linear-gradient(100deg, transparent 28%, var(--navy) 28% 35%, transparent 35%);
+  }
+
+  .blocks-404-debris {
+    pointer-events: none;
+  }
+
+  .blocks-404-debris i {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blocks-404-block {
+      animation: blocks-404-fall 0.42s calc(var(--delay) * 28ms) ease-in backwards;
+    }
+
+    .blocks-404-debris i {
+      --drift: calc((var(--i) - 3) * 13px);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: block;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--navy);
+      background: var(--face);
+      animation: blocks-404-burst 0.52s ease-out forwards;
+    }
+  }
+
+  @keyframes blocks-404-fall {
+    from {
+      opacity: 0;
+      transform: translateY(-160px);
+    }
+    80% {
+      opacity: 1;
+      transform: none;
+    }
+    90% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes blocks-404-burst {
+    35% {
+      transform: translate(var(--drift), -30px);
+    }
+    to {
+      opacity: 0;
+      transform: translate(calc(var(--drift) * 1.7), 90px);
+    }
+  }
+}
