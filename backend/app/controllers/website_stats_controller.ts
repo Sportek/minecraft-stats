@@ -1,8 +1,10 @@
 import Server from '#models/server'
+import LinkDirectoryService from '#services/link_directory_service'
 import CacheService from '#services/cache_service'
 import Database from '@adonisjs/lucid/services/db'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
+import { linkPagesEnabled } from '../constants/link_page.js'
 
 // Un serveur compte comme "en ligne" si son dernier ping réussi date de moins de
 // 30 min (même fenêtre que le dashboard et le classement). Au-delà, son
@@ -15,14 +17,14 @@ export default class WebsiteStatsController {
    * @operationId getWebsiteStats
    * @tag WEBSITE_STATS
    * @summary Global platform statistics
-   * @description Returns aggregate statistics about the Minecraft Stats platform: `totalRecords` (rows in `server_stats`), `totalServers` (monitored servers), and `playersOnline` (sum of the last player count across servers pinged within the last 30 minutes). All aggregation is done server-side. Publicly accessible.
-   * @responseBody 200 - {"totalRecords": 1234567, "totalServers": 320, "playersOnline": 48210}
+   * @description Returns aggregate statistics about the Minecraft Stats platform: `totalRecords` (rows in `server_stats`), `totalServers` (monitored servers), and `playersOnline` (sum of the last player count across servers pinged within the last 30 minutes), `totalVotes` (votes received by every listed server) and `topCreator` (the listed creator page with the most views over the last 7 days, or null). All aggregation is done server-side. Publicly accessible.
+   * @responseBody 200 - {"totalRecords": 1234567, "totalServers": 320, "playersOnline": 48210, "totalVotes": 9120, "topCreator": {"handle": "pixelia", "displayName": "Pixelia", "bio": "Builds", "avatarUrl": null, "locale": "fr", "listed": true, "updatedAt": "2026-12-30T12:00:00.000Z", "platforms": []}}
    */
   async index({ response }: HttpContext) {
     const stats = await CacheService.cacheOrFetch('website-stats', 300, async () => {
       const onlineSince = DateTime.now().minus({ minutes: ONLINE_WINDOW_MINUTES }).toSQL()
 
-      const [recordsRow, serversRow, playersRow] = await Promise.all([
+      const [recordsRow, serversRow, playersRow, votesRow, topCreator] = await Promise.all([
         // `totalRecords` est un compteur vitrine (« lignes de données ») affiché en
         // millions. Un COUNT(*) exact scanne toute la table time-series (plusieurs
         // secondes) ; on lit l'estimation du planner (reltuples, tenue à jour par
@@ -32,6 +34,8 @@ export default class WebsiteStatsController {
         ),
         Server.query().count('* as total'),
         Server.query().where('last_stats_at', '>=', onlineSince!).sum('last_player_count as total'),
+        Server.query().sum('vote_count as total'),
+        linkPagesEnabled() ? LinkDirectoryService.mostViewed(7) : null,
       ])
 
       // reltuples vaut -1 tant qu'aucun ANALYZE n'a tourné (table fraîche) : on
@@ -42,6 +46,8 @@ export default class WebsiteStatsController {
         totalRecords: Math.max(0, estimatedRecords),
         totalServers: Number(serversRow[0].$extras.total),
         playersOnline: Number(playersRow[0].$extras.total ?? 0),
+        totalVotes: Number(votesRow[0].$extras.total ?? 0),
+        topCreator,
       }
     })
 

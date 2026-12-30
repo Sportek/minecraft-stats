@@ -1,3 +1,4 @@
+import env from '#start/env'
 export const LINK_BLOCK_TYPES = [
   'section',
   'link',
@@ -78,3 +79,6 @@ export const LINK_SHORTENERS = [
   'tiny.cc',
   'tinyurl.com',
 ]
+
+export const linkPagesEnabled = () =>
+  env.get('LINK_PAGES_ENABLED') ?? env.get('NODE_ENV') !== 'production'
