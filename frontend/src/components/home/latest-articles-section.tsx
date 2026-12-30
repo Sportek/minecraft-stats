@@ -1,18 +1,13 @@
-"use client";
-
-import { getPosts } from "@/http/post";
 import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
+import type { Post } from "@/types/post";
 import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
-import useSWR from "swr";
 import { HomeSection } from "./section";
 
-export function LatestArticlesSection() {
+export function LatestArticlesSection({ posts }: Readonly<{ posts: Post[] }>) {
   const format = useFormatter();
   const t = useTranslations("Home.articles");
-  const { data } = useSWR(["posts", 1, 3], () => getPosts(1, 3));
-  const posts = data?.data ?? [];
   if (posts.length === 0) return null;
 
   return (

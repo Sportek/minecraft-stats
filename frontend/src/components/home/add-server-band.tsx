@@ -1,11 +1,11 @@
 import { BlockButton } from "@/components/ui/block-button";
 import { cn } from "@/lib/utils";
+import { getPathname } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { bandClass } from "./section";
 
 export async function AddServerBand({ locale }: Readonly<{ locale: string }>) {
   const t = await getTranslations("Home.addServer");
-  const prefix = locale === "en" ? "" : `/${locale}`;
 
   return (
     <section className={cn(bandClass, "grid items-center gap-3 md:grid-cols-2")}>
@@ -13,12 +13,12 @@ export async function AddServerBand({ locale }: Readonly<{ locale: string }>) {
         <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
         <p className="text-sm text-ink-muted">{t("text")}</p>
       </div>
-      <form action={`${prefix}/account/add-server`} className="flex flex-col gap-2 sm:flex-row">
+      <form action={getPathname({ href: "/account/add-server", locale })} className="flex flex-col gap-2 sm:flex-row">
         <input
           name="address"
           aria-label={t("address")}
           placeholder="play.example.net"
-          className="h-11 min-w-0 flex-1 rounded-md border-2 border-navy bg-tile px-3 text-sm"
+          className="h-11 min-w-0 flex-1 rounded-md border-2 border-navy bg-tile px-3 text-sm focus:outline-[3px] focus:outline-offset-1 focus:outline-(--block-focus)"
         />
         <BlockButton type="submit">{t("button")}</BlockButton>
       </form>

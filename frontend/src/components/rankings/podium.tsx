@@ -30,7 +30,6 @@ const steps = [
   },
 ];
 
-/** Top three of a ranking, for narrow screens. */
 interface PodiumProps {
   rows: ServerRow[];
   sort: RankingSort;
@@ -39,6 +38,7 @@ interface PodiumProps {
   captions?: boolean;
 }
 
+/** Top three of a ranking. */
 export function Podium({ rows, sort, className, captions = true }: Readonly<PodiumProps>) {
   const t = useTranslations("Rankings");
   const format = useFormatter();

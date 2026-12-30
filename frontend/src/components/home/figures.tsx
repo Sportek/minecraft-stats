@@ -6,10 +6,10 @@ import Image from "next/image";
 export async function Figures({ stats }: Readonly<{ stats: WebsiteStats }>) {
   const [t, format] = await Promise.all([getTranslations("Home.figures"), getFormatter()]);
   const figures = [
-    { icon: "online-players", value: format.number(stats.playersOnline), label: t("players"), tone: "bg-[#0086e0] text-white" },
-    { icon: "tracked-servers", value: format.number(stats.totalServers), label: t("servers"), tone: "bg-[#2f8f2c] text-white" },
-    { icon: "votes", value: format.number(stats.totalVotes), label: t("votes"), tone: "bg-[#ffc52b] text-[#3b2300]" },
-    { icon: "update", value: t("intervalValue"), label: t("interval"), tone: "bg-[#c6cbd3] text-[#10141c]" },
+    { icon: "online-players", value: format.number(stats.playersOnline), label: t("players"), tone: "bg-(--block-blue) text-white" },
+    { icon: "tracked-servers", value: format.number(stats.totalServers), label: t("servers"), tone: "bg-(--green-face) text-white" },
+    { icon: "votes", value: format.number(stats.totalVotes), label: t("votes"), tone: "bg-(--gold-face) text-(--gold-ink)" },
+    { icon: "update", value: t("intervalValue"), label: t("interval"), tone: "bg-(--stone) text-(--stone-ink)" },
   ];
 
   return (

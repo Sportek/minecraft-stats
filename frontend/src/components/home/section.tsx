@@ -27,4 +27,4 @@ export function HomeSection({ title, link, className, children }: Readonly<Secti
 }
 
 /** Sky tinted box of the calls to action. */
-export const bandClass = "rounded-lg bg-sky p-4 sm:p-6 dark:bg-sky-950/60";
+export const bandClass = "rounded-lg bg-sky p-4 sm:p-6";

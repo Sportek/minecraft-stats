@@ -17,15 +17,7 @@
     },
     "address": {
       "copy": "Copiar la dirección del servidor",
-      "copied": "Dirección copiada",
-      "clickToCopy": "Haz clic para copiar",
-      "copiedShort": "¡Copiado!"
-    },
-    "website": {
-      "visit": "Visitar {host}"
-    },
-    "status": {
-      "growthTooltip": "Esto compara el número medio de jugadores de esta semana con la media de los últimos 30 días. Los valores positivos indican crecimiento."
+      "copied": "Dirección copiada"
     }
   },
   "chart": {

@@ -25,7 +25,9 @@
   },
   "ranking": {
     "title": "Clasificación",
-    "all": "Clasificación completa"
+    "all": "Clasificación completa",
+    "error": "No se ha podido cargar esta clasificación.",
+    "retry": "Reintentar"
   },
   "votes": {
     "title": "Votos de {month}",
@@ -33,7 +35,9 @@
     "button": "Votar por un servidor"
   },
   "favorites": {
-    "title": "Favoritos"
+    "title": "Favoritos",
+    "error": "No se han podido cargar los favoritos.",
+    "retry": "Reintentar"
   },
   "movers": {
     "title": "Ahora mismo",

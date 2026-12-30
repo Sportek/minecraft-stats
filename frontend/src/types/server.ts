@@ -181,3 +181,10 @@ export interface ServerRanks {
   peak: number | null;
   votes: { count: number; rank: number | null; next: { name: string; votesToPass: number } | null };
 }
+
+export interface ServerData {
+  server: Server;
+  stats: ServerStat[];
+  categories: Category[];
+  growthStat: ServerGrowthStat | null;
+}

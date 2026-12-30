@@ -40,7 +40,7 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
     <section
       className={cn(
         panelClass,
-        "flex flex-col gap-4 bg-linear-to-r from-sky-200/70 to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:from-sky-950/60"
+        "flex flex-col gap-4 bg-linear-to-r from-sky to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
       )}
     >
       <div className="min-w-0 space-y-3">

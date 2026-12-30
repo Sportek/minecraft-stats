@@ -15,18 +15,12 @@ import { toRankingPage } from "@/components/rankings/server-row";
 import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/seo/structured-data";
 import { areLinkPagesOpen } from "@/http/link-page";
 import { getFilterOptions, getRanking, PODIUM_SIZE, type RankingSort } from "@/http/rankings";
+import { getPosts } from "@/http/post";
 import { getWebsiteStats } from "@/http/server";
+import type { PostLocale } from "@/types/post";
 import { buildAlternates, localeOrigin } from "@/lib/domain-server";
-import type { Category, Server, ServerGrowthStat, ServerStat } from "@/types/server";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-
-export interface ServerData {
-  server: Server;
-  stats: ServerStat[];
-  categories: Category[];
-  growthStat: ServerGrowthStat | null;
-}
 
 export const revalidate = 600;
 
@@ -51,7 +45,7 @@ const topServers = (sort: RankingSort, limit: number) =>
 const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [players, votes, trending, newest, peak, stats, [categories], linkPagesOpen] = await Promise.all([
+  const [players, votes, trending, newest, peak, stats, [categories], linkPagesOpen, posts] = await Promise.all([
     topServers("players", 8),
     topServers("votes", PODIUM_SIZE),
     topServers("trending", 4),
@@ -60,12 +54,13 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
     getWebsiteStats().catch(() => null),
     getFilterOptions(),
     areLinkPagesOpen(),
+    getPosts(1, 3, locale as PostLocale, { revalidate: 600 }).catch(() => null),
   ]);
   const movers = [
     { sort: "trending" as const, rows: trending?.rows ?? [] },
     { sort: "newest" as const, rows: newest?.rows ?? [] },
     { sort: "peak" as const, rows: peak?.rows ?? [] },
-  ];
+  ].filter((list) => list.rows.length > 0);
 
   return (
     <>
@@ -78,12 +73,12 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         <RankingSection initial={players} />
         {votes && votes.rows.length === PODIUM_SIZE && <VotesBand rows={votes.rows} />}
         <FavoritesSection />
-        {movers.every((list) => list.rows.length > 0) && <Movers lists={movers} />}
+        {movers.length > 0 && <Movers lists={movers} />}
         <AddServerBand locale={locale} />
         <GlobalChartSection />
         {categories.length > 0 && <Categories categories={categories} counts={stats?.categoryCounts ?? {}} />}
         {linkPagesOpen && <LinkPagesBand creator={stats?.topCreator ?? null} />}
-        <LatestArticlesSection />
+        <LatestArticlesSection posts={posts?.data ?? []} />
         <DiscordBand />
       </main>
     </>

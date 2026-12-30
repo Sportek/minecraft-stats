@@ -90,11 +90,6 @@ export const getMyServers = (token: string) =>
 export const getServer = (serverId: number) =>
   apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
 
-/**
- * `fromDate` omis = depuis la première donnée connue du serveur (vue « Tout »).
- * Le jeton est facultatif : l'endpoint est public, mais un membre y a droit à plus
- * de points et à un historique plus profond (cf. `GET /entitlements`).
- */
 const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
   const params = new URLSearchParams({ toDate: String(toDate) });
   if (fromDate !== undefined) params.set("fromDate", String(fromDate));
@@ -102,6 +97,11 @@ const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp
   return params;
 };
 
+/**
+ * `fromDate` omis = depuis la première donnée connue du serveur (vue « Tout »).
+ * Le jeton est facultatif : l'endpoint est public, mais un membre y a droit à plus
+ * de points et à un historique plus profond (cf. `GET /entitlements`).
+ */
 export const getServerStats = (
   serverId: number,
   fromDate: EpochTimeStamp | undefined,

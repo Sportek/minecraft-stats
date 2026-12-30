@@ -25,7 +25,9 @@
   },
   "ranking": {
     "title": "Ranking",
-    "all": "Full ranking"
+    "all": "Full ranking",
+    "error": "This ranking could not be loaded.",
+    "retry": "Try again"
   },
   "votes": {
     "title": "{month} votes",
@@ -33,7 +35,9 @@
     "button": "Vote for a server"
   },
   "favorites": {
-    "title": "Favorites"
+    "title": "Favorites",
+    "error": "Favorites could not be loaded.",
+    "retry": "Try again"
   },
   "movers": {
     "title": "Right now",

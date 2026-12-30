@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import Loader from "@/components/loader";
 import { Button } from "@/components/ui/button";
@@ -68,11 +69,12 @@ const AddServerForm: FC<AddServerFormProps> = ({ className, ...props }) => {
     );
 
 
+  const searchParams = useSearchParams();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
-      address: "",
+      address: searchParams.get("address") ?? "",
       type: "java",
       port: DEFAULT_PORT.java,
       website: "",

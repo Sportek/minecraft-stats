@@ -25,7 +25,9 @@
   },
   "ranking": {
     "title": "Classement",
-    "all": "Tout le classement"
+    "all": "Tout le classement",
+    "error": "Impossible de charger ce classement.",
+    "retry": "Réessayer"
   },
   "votes": {
     "title": "Votes de {month}",
@@ -33,7 +35,9 @@
     "button": "Voter pour un serveur"
   },
   "favorites": {
-    "title": "Favoris"
+    "title": "Favoris",
+    "error": "Impossible de charger les favoris.",
+    "retry": "Réessayer"
   },
   "movers": {
     "title": "En ce moment",
