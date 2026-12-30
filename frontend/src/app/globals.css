@@ -49,6 +49,17 @@
 
   --color-canvas: hsl(var(--canvas));
 
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+  --color-panel: var(--panel);
+  --color-sky: var(--sky);
+  --color-data: var(--data);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+
   --color-stats-blue-0: #eff9ff;
   --color-stats-blue-50: #e6f5ff;
   --color-stats-blue-100: #b3e0ff;
@@ -177,6 +188,17 @@
     --hero-to: 214 90% 22%;
 
     --radius: 0.5rem;
+
+    --page: #fff;
+    --ink: #09090b;
+    --ink-muted: #52596b;
+    --line: #dfe4ec;
+    --tile: #fff;
+    --panel: #f2f5f9;
+    --sky: #cbeaff;
+    --data: #0086e0;
+    --gold: #f2ae00;
+    --navy: #03205c;
   }
 
   .dark {
@@ -214,6 +236,16 @@
     --ring: 204 100% 55%;
 
     --canvas: 240 12% 4%;
+
+    --page: #09090b;
+    --ink: #fafafa;
+    --ink-muted: #a4a9b6;
+    --line: #25262c;
+    --tile: #111318;
+    --panel: #131418;
+    --sky: #071a33;
+    --data: #0099ff;
+    --gold: #ffc52b;
   }
 
   [data-env="staging"] {
@@ -222,12 +254,16 @@
     --canvas: 36 60% 96%;
     --hero-from: 36 100% 30%;
     --hero-to: 24 90% 18%;
+    --sky: #ffebc7;
+    --data: #b36b00;
   }
 
   .dark[data-env="staging"] {
     --accent: 36 100% 55%;
     --ring: 36 100% 55%;
     --canvas: 240 12% 4%;
+    --sky: #2b1a04;
+    --data: #ffad33;
   }
 }
 
@@ -256,6 +292,16 @@
     --color-card: hsl(var(--card));
     --color-card-foreground: hsl(var(--card-foreground));
     --color-canvas: hsl(var(--canvas));
+    --color-page: var(--page);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-line: var(--line);
+    --color-tile: var(--tile);
+    --color-panel: var(--panel);
+    --color-sky: var(--sky);
+    --color-data: var(--data);
+    --color-gold: var(--gold);
+    --color-navy: var(--navy);
   }
 }
 
