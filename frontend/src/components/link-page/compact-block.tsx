@@ -1,7 +1,8 @@
+import { AccentBadge } from "@/components/link-page/link-button";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
-import { isOnline, itemName } from "@/lib/link-page";
+import { EXTERNAL_REL, isOnline, itemName } from "@/lib/link-page";
 import { serverPath } from "@/lib/server-url";
 import { cn } from "@/lib/utils";
 import { resolveVideoThumbnail } from "@/lib/youtube";
@@ -9,8 +10,6 @@ import type { LinkBlock, LinkItem } from "@/types/link-page";
 import { ChevronRight, Server } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-
-const EXTERNAL_REL = "nofollow ugc noopener";
 
 interface CompactContent {
   title: string;
@@ -38,7 +37,7 @@ function useCompactContent(block: LinkBlock): CompactContent {
       fallback: server.imageUrl ? (
         <Image src={resolveAssetUrl(`${server.imageUrl}.webp`)} alt="" width={48} height={48} className="size-12 rounded-lg" />
       ) : (
-        <Server className="size-9 text-muted-foreground" aria-hidden="true" />
+        <Server className="size-9 text-ink-muted" aria-hidden="true" />
       ),
     };
   }
@@ -87,16 +86,16 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
   const tile = layout === "tile";
 
   const className = cn(
-    "group flex min-w-0 rounded-xl border bg-card",
+    "group flex min-w-0 rounded-lg border bg-tile",
     tile ? "flex-col gap-1.5 p-1.5" : "items-center gap-3 p-2",
-    live || block.highlighted ? "border-accent" : "border-border",
+    live || block.highlighted ? "border-accent" : "border-line",
   );
 
   const content = (
     <>
       <span
         className={cn(
-          "relative flex aspect-video shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary",
+          "relative flex aspect-video shrink-0 items-center justify-center overflow-hidden rounded-md bg-panel",
           tile ? "w-full" : "w-[124px]",
         )}
       >
@@ -113,8 +112,8 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
           fallback
         )}
         <span className="absolute left-1.5 top-1.5 flex flex-wrap gap-1 text-[11px] font-bold">
-          {live && <span className="rounded-full bg-[#eb0400] px-2 py-0.5 uppercase text-white">{t("twitch.live")}</span>}
-          {block.badge && <span className="rounded-full bg-accent px-2 py-0.5 text-accent-foreground">{block.badge}</span>}
+          {live && <span className="rounded bg-[#eb0400] px-1.5 py-0.5 uppercase text-white">{t("twitch.live")}</span>}
+          {block.badge && <AccentBadge text={block.badge} className="text-[11px]" />}
         </span>
       </span>
       <span className={cn("flex min-w-0 flex-1 gap-2", tile && "px-0.5 pb-0.5")}>
@@ -125,10 +124,10 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
           >
             {title}
           </span>
-          {detail && <span className="line-clamp-1 text-[11px] text-muted-foreground">{detail}</span>}
+          {detail && <span className="line-clamp-1 text-[11px] text-ink-muted">{detail}</span>}
         </span>
       </span>
-      {!tile && <ChevronRight className="size-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />}
+      {!tile && <ChevronRight className="size-[18px] shrink-0 text-ink-muted" aria-hidden="true" />}
     </>
   );
 

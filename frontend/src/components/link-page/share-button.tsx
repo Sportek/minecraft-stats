@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Check, Share } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -21,8 +21,8 @@ export function ShareButton({ url, title }: Readonly<{ url: string; title: strin
   };
 
   return (
-    <Button variant="outline" size="icon" className="size-11 bg-card" onClick={share} aria-label={t("share")}>
+    <BlockButton variant="stone" size="sm" iconOnly onClick={share} aria-label={t("share")}>
       {copied ? <Check className="size-4" /> : <Share className="size-4" />}
-    </Button>
+    </BlockButton>
   );
 }
