@@ -506,10 +506,18 @@
     "eventsLabel": "Eventos que recibir",
     "add": "Añadir",
     "events": {
-      "ownership_claim.created": "Nueva solicitud de propiedad",
-      "server.submitted": "Nuevo servidor por moderar",
-      "server_report.created": "Nueva denuncia",
-      "link_page_report.created": "Reporte de una página de enlaces"
+      "ownership_claim": {
+        "created": "Nueva solicitud de propiedad"
+      },
+      "server": {
+        "submitted": "Nuevo servidor por moderar"
+      },
+      "server_report": {
+        "created": "Nueva denuncia"
+      },
+      "link_page_report": {
+        "created": "Reporte de una página de enlaces"
+      }
     },
     "created": "Webhook añadido",
     "deleted": "Webhook eliminado",

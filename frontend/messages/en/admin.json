@@ -506,10 +506,18 @@
     "eventsLabel": "Events to receive",
     "add": "Add",
     "events": {
-      "ownership_claim.created": "New ownership request",
-      "server.submitted": "New server to moderate",
-      "server_report.created": "New report",
-      "link_page_report.created": "Link page report"
+      "ownership_claim": {
+        "created": "New ownership request"
+      },
+      "server": {
+        "submitted": "New server to moderate"
+      },
+      "server_report": {
+        "created": "New report"
+      },
+      "link_page_report": {
+        "created": "Link page report"
+      }
     },
     "created": "Webhook added",
     "deleted": "Webhook deleted",
