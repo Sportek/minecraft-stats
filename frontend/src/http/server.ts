@@ -17,7 +17,7 @@ import {
   ServerStat,
   ServerType, ServerData } from "@/types/server";
 import { localeHeaders } from "@/app/_cheatcode";
-import { apiFetch, ApiError } from "./client";
+import { apiFetch, ApiError, type ApiOptions } from "./client";
 
 export interface ServerPayload {
   name: string;
@@ -99,7 +99,7 @@ export const getServerAsModerator = (serverId: number, token: string) =>
   apiFetch<{ server: Server; categories: Category[] }>(`/servers/${serverId}`, { token });
 
 export const getServer = (serverId: number) =>
-  apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
+  apiFetch<ServerData>(`/servers/${serverId}`);
 
 const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
   const params = new URLSearchParams({ toDate: String(toDate) });
@@ -132,7 +132,8 @@ export const getGlobalStats = (
 ) => apiFetch<ServerStat[]>(`/global-stats?${statsQuery(fromDate, toDate, interval)}`, { token: token ?? undefined });
 
 // Skips the browser cache: a vote has to move the ranks straight away.
-export const getServerRanks = (serverId: number) => apiFetch<ServerRanks>(`/servers/${serverId}/ranks`, { cache: "no-cache" });
+export const getServerRanks = (serverId: number, caching: Pick<ApiOptions, "cache" | "next"> = { cache: "no-cache" }) =>
+  apiFetch<ServerRanks>(`/servers/${serverId}/ranks`, caching);
 
 /** URL de téléchargement de l'export — le jeton part en en-tête, pas dans l'URL. */
 export const serverStatsExportPath = (
