@@ -10,7 +10,7 @@
     "pageOf": "Page {currentPage} sur {lastPage}"
   },
   "feedback": {
-    "prompt": "Article utile ?",
+    "prompt": "Article utile ?",
     "thanks": "Merci, la réponse est enregistrée.",
     "yes": "Oui",
     "no": "Non",

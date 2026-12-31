@@ -27,7 +27,7 @@ export function ServerRankings({ server, players, ranks }: Readonly<{ server: Se
               <Link href={`/rankings/${sort}`} className="flex items-center gap-3 rounded-md py-1 hover:bg-panel">
                 <span
                   className={cn(
-                    "flex h-8 w-12 shrink-0 items-center justify-center rounded text-sm font-extrabold tabular-nums",
+                    "flex h-[34px] min-w-[34px] shrink-0 items-center justify-center rounded px-0.5 text-sm font-extrabold tabular-nums",
                     MEDALS[rank - 1] ? cn(MEDALS[rank - 1].face, "border-2 border-navy text-navy") : "bg-panel"
                   )}
                   style={MEDALS[rank - 1] && { boxShadow: `inset 0 3px 0 ${MEDALS[rank - 1].light}, inset 0 -3px 0 ${MEDALS[rank - 1].shade}` }}

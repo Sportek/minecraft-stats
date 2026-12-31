@@ -1,5 +1,5 @@
 {
-  "question": "{names} ?",
+  "question": "{names} ?",
   "meta": {
     "title": "Comparer des serveurs Minecraft",
     "description": "Comparer les joueurs, les records et les votes de serveurs Minecraft côte à côte.",
@@ -47,9 +47,9 @@
     "best": "Meilleure valeur"
   },
   "hours": {
-    "title": "Quand jouer ?",
+    "title": "Quand jouer ?",
     "subtitle": "Joueurs moyens par heure sur 30 jours, à l’heure locale.",
-    "cell": "{from} : {players} joueurs",
+    "cell": "{from} : {players} joueurs",
     "best": "{from} à {to}, {players} joueurs",
     "empty": "Pas encore de données",
     "error": "Impossible de charger les heures.",

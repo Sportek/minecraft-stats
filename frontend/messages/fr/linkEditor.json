@@ -7,7 +7,7 @@
   "failed": "Une erreur est survenue",
   "loading": "Chargement…",
   "unavailable": "Les pages de liens ne sont pas disponibles pour le moment.",
-  "suspended": "Cette page est suspendue : elle n’est plus visible.",
+  "suspended": "Cette page est suspendue : elle n’est plus visible.",
   "copy": "Copier l’adresse",
   "copied": "Adresse copiée",
   "view": "Voir la page",
@@ -16,7 +16,7 @@
   "addSection": "Ajouter une catégorie",
   "add": "Ajouter",
   "apply": "Valider",
-  "empty": "Page vide : ajouter un premier bloc.",
+  "empty": "Page vide : ajouter un premier bloc.",
   "tabs": {
     "content": "Contenu",
     "appearance": "Apparence",
@@ -46,7 +46,7 @@
   "list": {
     "move": "Déplacer {name}",
     "show": "Afficher {name}",
-    "removeConfirm": "Retirer ce bloc ?",
+    "removeConfirm": "Retirer ce bloc ?",
     "holdToRemove": "Maintenir pour retirer",
     "moveHint": "Flèches haut et bas pour déplacer ce bloc.",
     "moved": "Position {position} sur {count}"
@@ -90,14 +90,14 @@
     "channelSearch": "Recherche…",
     "twitchChannel": "Chaîne Twitch",
     "twitchChannelPlaceholder": "Pseudo ou adresse de la chaîne",
-    "twitchUnavailable": "Statut en direct indisponible : seul le lien est affiché.",
+    "twitchUnavailable": "Statut en direct indisponible : seul le lien est affiché.",
     "videosShown": "Vidéos affichées",
     "latestOne": "La dernière",
     "latestSeveral": "Les 4 dernières",
     "display": "Affichage",
     "displayLarge": "Grand",
     "displayCompact": "Compact",
-    "compactHint": "Seul : vignette. Plusieurs à la suite : 2 par ligne."
+    "compactHint": "Seul : vignette. Plusieurs à la suite : 2 par ligne."
   },
   "image": {
     "choose": "Choisir une image",
@@ -123,15 +123,15 @@
   "share": {
     "handle": "Adresse de la page",
     "rename": "Changer l’adresse",
-    "renameHint": "L’ancienne adresse redirige vers la nouvelle. Changements restants : {count}.",
-    "previous": "Anciennes adresses : {handles}",
+    "renameHint": "L’ancienne adresse redirige vers la nouvelle. Changements restants : {count}.",
+    "previous": "Anciennes adresses : {handles}",
     "published": "Page publiée",
     "publishedHint": "Hors ligne, personne ne peut la voir.",
     "listed": "Apparaître dans l’annuaire",
     "listedHint": "L’annuaire public des créateurs. Il faut un avatar, une bio, 3 liens et 7 jours d’existence.",
     "delete": "Supprimer la page",
     "deleteHint": "Supprime la page, ses images et libère ses adresses.",
-    "deleteConfirm": "Supprimer définitivement cette page de liens ?",
+    "deleteConfirm": "Supprimer définitivement cette page de liens ?",
     "holdToDelete": "Maintenir pour supprimer",
     "visibleHint": "Visible à son adresse."
   },

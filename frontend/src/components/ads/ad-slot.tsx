@@ -129,6 +129,7 @@ const AdSlot = ({ placement, serverId, serverCategoryIds, className }: AdSlotPro
       <iframe
         title={t("adSlot.title", { name: selectedAd.name })}
         srcDoc={srcDoc}
+        style={{ colorScheme: "light" }}
         sandbox="allow-popups allow-popups-to-escape-sandbox"
         loading="lazy"
         className="block h-[110px] w-full bg-transparent sm:h-[130px]"

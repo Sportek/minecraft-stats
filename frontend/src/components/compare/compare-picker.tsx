@@ -22,6 +22,7 @@ export function ComparePicker() {
       </span>
       <ServerSearch label={t("second")} picked={second?.name} onPick={setSecond} excludedIds={first ? [first.id] : []} />
       <BlockButton
+        size="sm"
         disabled={!first || !second}
         onClick={() => first && second && router.push(comparePath([first, second]))}
         className="max-md:w-full"
