@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 const SERVER_ONLY = ["Community", "Discord", "Og", "StaticPages"];
 
 /** Needed once signed in, and half of the catalog: public pages do without them. */
-const SIGNED_IN_ONLY = ["Account", "AddServer", "Admin", "LinkStats"];
+const SIGNED_IN_ONLY = ["Account", "AddServer", "Admin", "LinkStats", "ServerClicks"];
 
 async function MessagesProvider({ without, children }: Readonly<{ without: string[]; children: ReactNode }>) {
   const messages = await getMessages();

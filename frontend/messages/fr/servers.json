@@ -111,6 +111,8 @@
     },
     "imageTitle": "Image",
     "ownership": "Propriété",
+    "clicksTitle": "Clics",
+    "tabs": "Gérer le serveur",
     "rewardsLocked": "Disponible une fois la propriété vérifiée.",
     "visibility": "Visibilité",
     "deletion": "Suppression",

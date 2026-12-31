@@ -20,6 +20,11 @@ interface DetailsFormProps {
   onSaved: () => void;
 }
 
+// The clicks tab links to `#website`, which the browser cannot reach while the server loads.
+const focusIfTargeted = (input: HTMLInputElement | null) => {
+  if (input && window.location.hash === `#${input.id}`) input.focus();
+};
+
 export function DetailsForm({ server, serverCategories, onSaved }: Readonly<DetailsFormProps>) {
   const t = useTranslations("Auth");
   const { isBusy, run } = useServerAction();
@@ -61,6 +66,8 @@ export function DetailsForm({ server, serverCategories, onSaved }: Readonly<Deta
     <label className="block">
       <span className={labelClass}>{t(`serverForm.${key}`)}</span>
       <input
+        id={key === "website" ? key : undefined}
+        ref={key === "website" ? focusIfTargeted : undefined}
         value={fields[key]}
         required={key !== "website"}
         placeholder={placeholder}
