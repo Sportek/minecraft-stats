@@ -1,11 +1,11 @@
 import PostCard from "@/components/blog/post-card";
-import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/content/headings";
+import { BlockButton } from "@/components/ui/block-button";
 import { getPosts } from "@/http/post";
 import { PostLocale } from "@/types/post";
 import { buildAlternates, localeOrigin } from "@/lib/domain-server";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 const PAGE_SIZE = 12;
@@ -43,82 +43,55 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function BlogPage({ params, searchParams }: Readonly<Props>) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Blog" });
   const page = parsePage((await searchParams).page);
   const posts = await getPosts(page, PAGE_SIZE, locale as PostLocale);
-  const articles = posts.data;
   const { currentPage, lastPage } = posts.meta;
 
-  // The featured hero only makes sense on the first page.
-  const featuredArticle = currentPage === 1 ? articles[0] : undefined;
-  const remainingArticles = currentPage === 1 ? articles.slice(1) : articles;
+  // Only the first page leads with a large card.
+  const featured = currentPage === 1 ? posts.data[0] : undefined;
+  const others = featured ? posts.data.slice(1) : posts.data;
+  const previousHref = currentPage === 2 ? "/blog" : `/blog?page=${currentPage - 1}`;
+
+  const pageLink = (href: string, rel: "prev" | "next", label: string, isAvailable: boolean) =>
+    isAvailable ? (
+      <BlockButton asChild size="sm" variant="stone">
+        <Link href={href} rel={rel}>
+          {label}
+        </Link>
+      </BlockButton>
+    ) : (
+      <BlockButton size="sm" variant="stone" disabled>
+        {label}
+      </BlockButton>
+    );
 
   return (
-    <div className="min-h-screen">
-      <div className="container mx-auto max-w-6xl animate-in space-y-8 px-4 py-8 duration-500 fade-in md:space-y-10 md:py-10">
-        {/* Page header */}
-        <header className="space-y-2">
-          <div className="text-xs font-bold uppercase tracking-[0.12em] text-accent">{t("news")}</div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">{t("title")}</h1>
-          <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
-            {t("description")}
-          </p>
-        </header>
+    <main className="w-full flex-1 space-y-5 py-8">
+      <PageTitle>{t("title")}</PageTitle>
 
-        {articles.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border bg-card py-20 text-center">
-            <p className="text-lg text-muted-foreground">{t("empty")}</p>
-          </div>
-        ) : (
-          <>
-            {/* Featured article */}
-            {featuredArticle && <PostCard post={featuredArticle} featured locale={locale} />}
-
-            {/* Recent stories grid */}
-            {remainingArticles.length > 0 && (
-              <section className="space-y-5">
-                {currentPage === 1 && (
-                  <h2 className="text-xl font-bold tracking-tight text-foreground">{t("recentStories")}</h2>
-                )}
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {remainingArticles.map((post) => (
-                    <PostCard key={post.id} post={post} locale={locale} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Pagination */}
-            {lastPage > 1 && (
-              <nav className="flex items-center justify-between border-t border-border pt-6" aria-label={t("pagination.label")}>
-                {currentPage > 1 ? (
-                  <Button asChild variant="outline">
-                    <Link href={currentPage === 2 ? "/blog" : `/blog?page=${currentPage - 1}`} rel="prev">
-                      <ChevronLeft className="mr-1 h-4 w-4" />
-                      {t("pagination.previous")}
-                    </Link>
-                  </Button>
-                ) : (
-                  <span />
-                )}
-                <span className="text-sm text-muted-foreground">
-                  {t("pagination.pageOf", { currentPage, lastPage })}
-                </span>
-                {currentPage < lastPage ? (
-                  <Button asChild variant="outline">
-                    <Link href={`/blog?page=${currentPage + 1}`} rel="next">
-                      {t("pagination.next")}
-                      <ChevronRight className="ml-1 h-4 w-4" />
-                    </Link>
-                  </Button>
-                ) : (
-                  <span />
-                )}
-              </nav>
-            )}
-          </>
-        )}
-      </div>
-    </div>
+      {posts.data.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-line py-20 text-center text-ink-muted">{t("empty")}</p>
+      ) : (
+        <>
+          {featured && <PostCard post={featured} locale={locale} featured />}
+          {others.length > 0 && (
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              {others.map((post) => (
+                <PostCard key={post.id} post={post} locale={locale} />
+              ))}
+            </div>
+          )}
+          {lastPage > 1 && (
+            <nav className="flex items-center justify-center gap-4 pt-3" aria-label={t("pagination.label")}>
+              {pageLink(previousHref, "prev", t("pagination.previous"), currentPage > 1)}
+              <span className="text-sm text-ink-muted">{t("pagination.pageOf", { currentPage, lastPage })}</span>
+              {pageLink(`/blog?page=${currentPage + 1}`, "next", t("pagination.next"), currentPage < lastPage)}
+            </nav>
+          )}
+        </>
+      )}
+    </main>
   );
 }

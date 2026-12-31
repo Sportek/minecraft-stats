@@ -1,17 +1,13 @@
 "use client";
 
+import { BlockButton } from "@/components/ui/block-button";
 import { useAuth } from "@/contexts/auth";
 import { submitPostFeedback } from "@/http/post";
-import { cn } from "@/lib/utils";
 import { getVisitorId } from "@/lib/visitor-id";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 type Vote = "yes" | "no";
-
-const buttonClass =
-  "inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:bg-secondary disabled:opacity-50";
 
 /**
  * "Was this article helpful?" widget. The reader votes once; the choice is
@@ -24,6 +20,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
   const [vote, setVote] = useState<Vote | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const storageKey = `mcstats_post_feedback_${slug}`;
 
@@ -60,39 +57,36 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
     }
   };
 
+  const copy = async () => {
+    await navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <div className="mt-16 rounded-xl border border-border bg-card p-6 text-center text-card-foreground">
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
       {vote ? (
-        <p className="text-sm font-medium text-foreground">
-          {t("feedback.thanks")} {vote === "yes" ? "🎉" : "🙏"}
+        <p role="status" className="font-bold">
+          {t("feedback.thanks")}
         </p>
       ) : (
-        <>
-          <p className="mb-4 text-sm font-semibold text-foreground">{t("feedback.prompt")}</p>
-          <div className="flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleVote("yes")}
-              disabled={submitting}
-              className={cn(buttonClass, "hover:text-success")}
-            >
-              <ThumbsUp className="h-4 w-4" />
-              {t("feedback.yes")}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleVote("no")}
-              disabled={submitting}
-              className={cn(buttonClass, "hover:text-destructive")}
-            >
-              <ThumbsDown className="h-4 w-4" />
-              {t("feedback.no")}
-            </button>
-          </div>
-          {error && (
-            <p className="mt-3 text-xs text-destructive">{t("feedback.error")}</p>
-          )}
-        </>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="font-bold">{t("feedback.prompt")}</p>
+          <BlockButton size="sm" variant="stone" disabled={submitting} onClick={() => handleVote("yes")}>
+            {t("feedback.yes")}
+          </BlockButton>
+          <BlockButton size="sm" variant="stone" disabled={submitting} onClick={() => handleVote("no")}>
+            {t("feedback.no")}
+          </BlockButton>
+        </div>
+      )}
+      <BlockButton size="sm" variant="stone" onClick={copy}>
+        <span aria-live="polite">{copied ? t("copied") : t("copyLink")}</span>
+      </BlockButton>
+      {error && (
+        <p role="alert" className="w-full text-sm text-red-700 dark:text-red-400">
+          {t("feedback.error")}
+        </p>
       )}
     </div>
   );

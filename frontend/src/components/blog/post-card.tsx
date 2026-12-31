@@ -1,102 +1,56 @@
-import { PostAuthor, PostEyebrow, PostViews } from "@/components/blog/post-meta";
+import { PostDate } from "@/components/blog/post-meta";
+import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
+import { cn } from "@/lib/utils";
 import { Post } from "@/types/post";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
 
 interface PostCardProps {
   post: Post;
-  featured?: boolean;
   locale: string;
+  featured?: boolean;
+  titleAs?: "h2" | "h3";
 }
 
-const PostCard = ({ post, featured = false, locale }: PostCardProps) => {
-  const t = useTranslations("Blog");
-  const date = post.publishedAt ?? post.createdAt;
-
-  if (featured) {
-    return (
-      <Link
-        href={`/blog/${post.slug}`}
-        className="group grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-all hover:border-accent/50 hover:shadow-md md:grid-cols-2"
-      >
-        <div className="relative aspect-video w-full overflow-hidden bg-secondary md:aspect-auto md:h-full md:min-h-[18rem]">
-          {post.coverImage ? (
-            <Image
-              src={resolveAssetUrl(post.coverImage)}
-              alt={post.title}
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              unoptimized
-              fill
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-6xl font-black text-accent/30">
-              {post.title.charAt(0).toUpperCase()}
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-4 p-6 md:p-8">
-          <div className="flex items-center justify-between gap-2">
-            <PostEyebrow date={date} locale={locale} />
-            <PostViews count={post.viewCount} locale={locale} />
-          </div>
-          <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground transition-colors group-hover:text-accent md:text-3xl">
-            {post.title}
-          </h2>
-          {post.excerpt && (
-            <p className="line-clamp-3 text-sm text-muted-foreground md:text-base">{post.excerpt}</p>
-          )}
-          <div className="mt-auto flex items-center justify-between pt-2">
-            <PostAuthor username={post.author.username} avatarUrl={post.author.avatarUrl} />
-            <span className="text-sm font-semibold text-accent transition-transform group-hover:translate-x-1">
-              {t("readArticle")} &rarr;
-            </span>
-          </div>
-        </div>
-      </Link>
-    );
-  }
-
-  return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-all hover:border-accent/50 hover:shadow-md"
+/** The featured card leads the list; the others are rows on a phone. */
+const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: PostCardProps) => (
+  <Link
+    href={`/blog/${post.slug}`}
+    className={cn(
+      "group flex overflow-hidden rounded-lg border border-line bg-tile text-ink hover:border-data",
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+      featured ? "flex-col md:grid md:grid-cols-2" : "items-center sm:flex-col sm:items-stretch"
+    )}
+  >
+    <div
+      className={cn(
+        "relative shrink-0 self-stretch overflow-hidden bg-panel",
+        featured ? "aspect-video md:aspect-auto md:min-h-72" : "w-28 sm:aspect-video sm:w-full"
+      )}
     >
-      <div className="relative aspect-video w-full overflow-hidden bg-secondary">
-        {post.coverImage ? (
-          <Image
-            src={resolveAssetUrl(post.coverImage)}
-            alt={post.title}
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-            unoptimized
-            fill
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-5xl font-black text-accent/30">
-            {post.title.charAt(0).toUpperCase()}
-          </div>
+      {post.coverImage && (
+        <Image src={resolveAssetUrl(post.coverImage)} alt="" className="object-cover" priority={featured} unoptimized fill />
+      )}
+    </div>
+    <div className={cn("flex min-w-0 flex-1 flex-col gap-2", featured ? "justify-center p-4 md:p-8" : "p-3 sm:p-4")}>
+      <Title
+        className={cn(
+          "font-extrabold tracking-tight text-balance wrap-break-word group-hover:underline",
+          featured ? "text-xl leading-tight md:text-3xl" : "text-base leading-snug sm:text-lg"
         )}
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-center justify-between gap-2">
-          <PostEyebrow date={date} locale={locale} />
-          <PostViews count={post.viewCount} locale={locale} />
-        </div>
-        <h3 className="line-clamp-2 text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">
-          {post.title}
-        </h3>
-        {post.excerpt && (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>
-        )}
-        <div className="mt-auto pt-2">
-          <PostAuthor username={post.author.username} avatarUrl={post.author.avatarUrl} />
-        </div>
-      </div>
-    </Link>
-  );
-};
+      >
+        {post.title}
+      </Title>
+      {post.excerpt && (
+        <p className={cn("text-sm text-ink-muted", featured ? "line-clamp-3 md:text-base" : "line-clamp-3 max-sm:hidden")}>
+          {post.excerpt}
+        </p>
+      )}
+      <p className="mt-auto flex flex-wrap gap-x-4 pt-1 text-sm text-ink-muted">
+        <PostDate post={post} locale={locale} />
+      </p>
+    </div>
+  </Link>
+);
 
 export default PostCard;

@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { readingMinutes, withHeadingIds } from "./article";
+
+describe("readingMinutes", () => {
+  it("counts words, not markup, and never says zero", () => {
+    expect(readingMinutes("")).toBe(1);
+    expect(readingMinutes(`<p class="a b c">${"word ".repeat(1000)}</p>`)).toBe(5);
+  });
+});
+
+describe("withHeadingIds", () => {
+  it("gives each titled h2 an id and lists it as plain text", () => {
+    const { html, entries } = withHeadingIds('<h2 id="old">A &amp; <em>B</em></h2><p>x</p><h2></h2><h2>%SERVER_NAME_1% in brief</h2>');
+    expect(entries).toEqual([
+      { id: "section-1", title: "A & B" },
+      { id: "section-2", title: "in brief" },
+    ]);
+    expect(html).toBe('<h2 id="section-1">A &amp; <em>B</em></h2><p>x</p><h2></h2><h2 id="section-2">%SERVER_NAME_1% in brief</h2>');
+  });
+});
