@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,24 @@ export interface TocEntry {
   title: string;
 }
 
-export const TableOfContents = ({ entries, label }: { entries: TocEntry[]; label: string }) => {
+interface TableOfContentsProps {
+  entries: TocEntry[];
+  label: string;
+  className?: string;
+}
+
+export const TableOfContents = ({ entries, label, className }: TableOfContentsProps) => {
   const [currentId, setCurrentId] = useState(entries[0].id);
+  const list = useRef<HTMLElement>(null);
+
+  // A list taller than the screen follows the reading too. Not scrollIntoView, which may move the page.
+  useEffect(() => {
+    const nav = list.current;
+    const link = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (!nav || !link) return;
+    const top = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+    if (top < 0 || top > nav.clientHeight - link.offsetHeight) nav.scrollTop += top - nav.clientHeight / 2;
+  }, [currentId]);
 
   useEffect(() => {
     const headings = entries.map(({ id }) => document.getElementById(id)).filter((heading) => heading !== null);
@@ -30,7 +46,7 @@ export const TableOfContents = ({ entries, label }: { entries: TocEntry[]; label
   }, [entries]);
 
   return (
-    <nav aria-label={label} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+    <nav ref={list} aria-label={label} className={cn("sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto", className)}>
       <ul className="grid gap-0.5">
         {entries.map(({ id, title }) => (
           <li key={id}>

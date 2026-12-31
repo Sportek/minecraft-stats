@@ -17,4 +17,9 @@ describe("withHeadingIds", () => {
     ]);
     expect(html).toBe('<h2 id="section-1">A &amp; <em>B</em></h2><p>x</p><h2></h2><h2 id="section-2">%SERVER_NAME_1% in brief</h2>');
   });
+
+  it("handles the raw HTML of old articles", () => {
+    expect(withHeadingIds("<h1>Top</h1>").html).toBe('<h2 id="section-1">Top</h2>');
+    expect(withHeadingIds("<h3>Only</h3>")).toEqual({ html: '<h3 id="section-1">Only</h3>', entries: [{ id: "section-1", title: "Only" }] });
+  });
 });

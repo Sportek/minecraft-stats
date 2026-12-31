@@ -9,17 +9,20 @@ export function readingMinutes(content: string) {
 }
 
 // Headings written as raw HTML by the old editor get no id from Markdown, hence the pass on the output.
+// Those articles may also hold a second `<h1>`, or `<h3>` headings only.
 export function withHeadingIds(html: string) {
+  const body = html.replace(/<(\/?)h1\b/g, "<$1h2");
+  const tag = /<h2\b/.test(body) ? "h2" : "h3";
   const entries: TocEntry[] = [];
-  const marked = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_, attributes: string, inner: string) => {
+  const marked = body.replace(new RegExp(`<${tag}([^>]*)>([\\s\\S]*?)</${tag}>`, "g"), (heading, attributes: string, inner: string) => {
     const title = inner
       .replace(/<[^>]*>|%[A-Z_]+_\d+%/g, "")
       .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity])
       .trim();
+    if (!title) return heading;
     const id = `section-${entries.length + 1}`;
-    if (title) entries.push({ id, title });
-    const rest = attributes.replace(/\sid="[^"]*"/, "");
-    return title ? `<h2 id="${id}"${rest}>${inner}</h2>` : `<h2${attributes}>${inner}</h2>`;
+    entries.push({ id, title });
+    return `<${tag} id="${id}"${attributes.replace(/\sid="[^"]*"/, "")}>${inner}</${tag}>`;
   });
   return { html: marked, entries };
 }

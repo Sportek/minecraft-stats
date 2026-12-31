@@ -58,7 +58,11 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
   };
 
   const copy = async () => {
-    await navigator.clipboard.writeText(window.location.href);
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

@@ -45,7 +45,7 @@ const ARTICLE_PROSE = [
   "prose prose-lg dark:prose-invert max-w-none text-ink",
   "prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-ink",
   "prose-h2:mt-9 prose-h2:mb-3 prose-h2:scroll-mt-36 prose-h2:text-2xl lg:prose-h2:scroll-mt-24",
-  "prose-h3:mt-6 prose-h3:mb-2 prose-h3:text-xl",
+  "prose-h3:mt-6 prose-h3:mb-2 prose-h3:scroll-mt-36 prose-h3:text-xl lg:prose-h3:scroll-mt-24",
   "prose-p:mb-5 prose-p:leading-8 prose-p:text-ink prose-li:text-ink prose-strong:text-ink",
   "prose-a:font-medium prose-a:text-accent prose-a:underline-offset-[3px]",
   "prose-img:rounded-lg prose-img:border prose-img:border-line",
@@ -117,8 +117,8 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
   try {
     const post = await loadPost(slug, locale as PostLocale);
     const { html, entries } = withHeadingIds(renderMarkdown(post.content));
-    const latest = await getPosts(1, OTHER_ARTICLES + 1, locale as PostLocale, { revalidate: 600 });
-    const others = latest.data.filter((other) => other.id !== post.id).slice(0, OTHER_ARTICLES);
+    const latest = await getPosts(1, OTHER_ARTICLES + 1, locale as PostLocale, { revalidate: 600 }).catch(() => null);
+    const others = (latest?.data ?? []).filter((other) => other.id !== post.id).slice(0, OTHER_ARTICLES);
 
     return (
       <main className="w-full flex-1 py-6 lg:py-10">
@@ -145,15 +145,13 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
 
         <div className="flex flex-col justify-center gap-x-14 lg:grid lg:grid-cols-[16rem_minmax(0,45rem)]">
           {/* Sticky as a direct child of the column, so that the bar follows the whole article on a phone. */}
-          <div className="sticky top-16 z-30 -mx-4 mb-4 bg-page px-4 py-2 max-lg:border-b max-lg:border-line lg:top-24 lg:m-0 lg:flex lg:flex-col lg:gap-3 lg:self-start lg:p-0">
+          <div className="sticky top-16 z-30 -mx-4 mb-4 bg-page px-4 py-2 max-lg:border-b max-lg:border-line lg:top-24 lg:m-0 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-3 lg:self-start lg:p-0">
             <Link href="/blog" className={cn(backLinkClass, "max-lg:hidden")}>
               {t("allArticles")}
             </Link>
             <ReadingProgress targetId="article-body" label={t("progress")} />
             {entries.length > 0 && (
-              <div className="max-lg:hidden">
-                <TableOfContents label={t("contents")} entries={entries} />
-              </div>
+              <TableOfContents label={t("contents")} entries={entries} className="min-h-0 max-lg:hidden lg:static lg:max-h-none" />
             )}
           </div>
 
