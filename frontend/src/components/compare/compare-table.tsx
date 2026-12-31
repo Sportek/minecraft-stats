@@ -86,7 +86,7 @@ export function CompareTable({ entries, colors, now }: Readonly<CompareTableProp
   const isPair = entries.length === 2;
 
   return (
-    <div className={cn(panelClass, "overflow-x-auto")}>
+    <div className={cn(panelClass, "relative overflow-x-auto")}>
       <table
         className={cn("w-full table-fixed text-sm", isPair && "max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:block max-sm:[&_tr]:grid max-sm:[&_tr]:grid-cols-2")}
         style={isPair ? undefined : { minWidth: `${7 + entries.length * 9}rem` }}

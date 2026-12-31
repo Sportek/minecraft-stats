@@ -270,6 +270,7 @@
   "week": {
     "title": "When to play?",
     "subtitle": "Average players per hour over 30 days, in local time.",
+    "noPlayers": "No players recorded in this period.",
     "empty": "Not enough readings yet.",
     "noReading": "no reading",
     "players": "{count} players",

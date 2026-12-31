@@ -270,6 +270,7 @@
   "week": {
     "title": "Quand jouer ?",
     "subtitle": "Joueurs moyens par heure sur 30 jours, à l’heure locale.",
+    "noPlayers": "Aucun joueur relevé sur cette période.",
     "empty": "Pas encore assez de relevés.",
     "noReading": "aucun relevé",
     "players": "{count} joueurs",

@@ -51,6 +51,7 @@
     "subtitle": "Joueurs moyens par heure sur 30 jours, à l’heure locale.",
     "cell": "{from} : {players} joueurs",
     "best": "{from} à {to}, {players} joueurs",
+    "noPlayers": "Aucun joueur relevé sur cette période.",
     "empty": "Pas encore de données",
     "error": "Impossible de charger les heures.",
     "retry": "Réessayer"

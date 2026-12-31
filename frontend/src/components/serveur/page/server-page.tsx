@@ -118,7 +118,7 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
       <AdSlot placement="server" serverId={serverId} serverCategoryIds={categories.map((category) => category.id)} />
       <WhenToPlay stats={week.stats} onRetry={week.retry} />
 
-      <div className="grid gap-4 empty:hidden md:grid-cols-2 [&>*:only-child]:md:col-span-2">
+      <div className="grid gap-4 empty:hidden md:grid-cols-2 [&>*]:min-w-0 [&>*:only-child]:md:col-span-2">
         {ranks && <ServerRankings server={server} players={players} ranks={ranks} />}
         {creators}
       </div>

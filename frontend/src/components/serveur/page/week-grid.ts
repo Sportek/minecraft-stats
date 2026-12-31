@@ -29,8 +29,9 @@ export function buildWeek(stats: ServerStat[], hours: number): WeekCell[][] {
 
 export function summarizeWeek(week: WeekCell[][]) {
   const filled = week.flat().filter((cell): cell is WeekCell & { value: number } => cell.value !== null);
-  if (filled.length === 0) return null;
   const ranked = [...filled].sort((a, b) => b.value - a.value);
+  // A week without a single player has no best moment to point at.
+  if (ranked.length === 0 || ranked[0].value === 0) return null;
   return {
     best: ranked[0],
     lowest: ranked[ranked.length - 1].value,
