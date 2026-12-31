@@ -1,3 +1,4 @@
+import { keepPunctuation } from "@/lib/article";
 import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
 import type { Post } from "@/types/post";
@@ -22,7 +23,7 @@ export function LatestArticlesSection({ posts }: Readonly<{ posts: Post[] }>) {
               <p className="text-xs text-ink-muted">{format.dateTime(new Date(post.createdAt), { dateStyle: "medium" })}</p>
               <h3 className="mt-1 text-sm leading-snug font-bold">
                 <Link href={`/blog/${post.slug}`} className="line-clamp-2 after:absolute after:inset-0">
-                  {post.title}
+                  {keepPunctuation(post.title)}
                 </Link>
               </h3>
             </div>
