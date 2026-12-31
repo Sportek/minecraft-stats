@@ -124,7 +124,7 @@ const DashboardSidebar = () => {
       >
         {current && <NavIcon name={current.icon} />}
         {current ? t(`nav.${current.key}`) : t("nav.dashboard")}
-        <PixelArrow name="chevron-down" className={cn("ml-auto transition-transform", isOpen && "rotate-180")} aria-hidden />
+        <PixelArrow name="chevron-down" className={cn("ml-auto transition-transform", isOpen && "rotate-180")} />
       </BlockButton>
 
       <nav
@@ -150,7 +150,7 @@ const DashboardSidebar = () => {
                 )}
               >
                 {t(`nav.groups.${group.key}`)}
-                <PixelArrow name="chevron-down" className={cn("transition-transform", !open && "-rotate-90")} aria-hidden />
+                <PixelArrow name="chevron-down" className={cn("transition-transform", !open && "-rotate-90")} />
               </button>
               {open &&
                 group.items.map((item) => (
