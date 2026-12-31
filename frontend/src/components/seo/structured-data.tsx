@@ -1,5 +1,7 @@
+import { useCategoryLabel } from "@/components/rankings/categories";
 import { getClientDomainConfig, resolveAssetUrl } from "@/lib/domain";
 import { Category, Server } from "@/types/server";
+import { useTranslations } from "next-intl";
 import Script from "next/script";
 
 /**
@@ -39,6 +41,9 @@ export function ServerStructuredData({
   lastStatsAt,
   locale,
 }: Readonly<ServerStructuredDataProps>) {
+  const categoryLabel = useCategoryLabel();
+  const t = useTranslations("Servers.meta");
+  const tBreadcrumb = useTranslations("Rankings.breadcrumb");
   const { baseUrl } = getClientDomainConfig();
   const imageUrl = resolveAssetUrl(`${server.imageUrl}.webp`);
 
@@ -50,8 +55,8 @@ export function ServerStructuredData({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `${server.name} - Minecraft Server Stats`,
-    description: `Statistics and analytics for ${server.name} Minecraft server. Currently ${playerCount} players online.`,
+    name: t("title", { name: server.name }),
+    description: t("structuredDescription", { name: server.name, playerCount }),
     url: `${baseUrl}/servers/${server.id}/${slug}`,
     inLanguage: bcp47(locale),
     image: imageUrl,
@@ -62,7 +67,7 @@ export function ServerStructuredData({
       name: server.name,
       applicationCategory: "Game Server",
       gamePlatform: "Minecraft",
-      genre: categories.map((c) => c.name),
+      genre: categories.map((c) => categoryLabel(c.name)),
       numberOfPlayers: {
         "@type": "QuantitativeValue",
         value: playerCount,
@@ -77,13 +82,13 @@ export function ServerStructuredData({
         {
           "@type": "ListItem",
           position: 1,
-          name: "Home",
+          name: tBreadcrumb("home"),
           item: baseUrl,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "Servers",
+          name: tBreadcrumb("servers"),
           item: `${baseUrl}/servers`,
         },
         {

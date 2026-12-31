@@ -24,7 +24,7 @@
       "tooManyPoints": "Trop de points pour cette plage",
       "rangeTooShort": "Plage trop courte pour ce pas",
       "beyondHistory": "Historique hors de portée sur cette plage",
-      "needsAccount": "Réservé aux membres — clique pour créer un compte"
+      "needsAccount": "Réservé aux membres. Créer un compte"
     }
   },
   "seriesMode": {

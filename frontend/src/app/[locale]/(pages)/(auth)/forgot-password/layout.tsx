@@ -1,20 +1,6 @@
-import type { Metadata } from "next";
-import { ogImage } from "@/lib/og/image";
+import { authMetadata } from "@/lib/auth-metadata";
 
-export const metadata: Metadata = {
-  title: "Forgot password",
-  description: "Reset your Minecraft Stats password.",
-  robots: {
-    index: false, // Pages liées à l'authentification ne doivent pas être indexées
-    follow: true,
-  },
-  openGraph: {
-    images: [ogImage("en", "site", "Minecraft Stats")],
-    title: "Forgot password - Minecraft Stats",
-    description: "Reset your Minecraft Stats password",
-    type: "website",
-  },
-};
+export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) => authMetadata(params, "forgotPassword");
 
 export default function ForgotPasswordLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

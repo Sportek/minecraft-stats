@@ -53,6 +53,7 @@
     "servers": "Servers"
   },
   "filters": {
+    "otherLanguage": "Other",
     "search": "Server name or address",
     "more": "Filters",
     "edition": "Edition",
@@ -102,7 +103,7 @@
     "boxed": "Boxed",
     "oneblock": "OneBlock",
     "prison": "Prison",
-    "genstycoon": "Tycoon",
+    "genstycoon": "Gens",
     "other": "Other"
   },
   "subtitle": "Updated every 10 minutes."

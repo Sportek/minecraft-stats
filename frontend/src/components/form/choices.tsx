@@ -1,6 +1,7 @@
 "use client";
 
 import { categoryIcon, useCategoryLabel } from "@/components/rankings/categories";
+import { useNativeLanguageName } from "@/components/rankings/language-filter";
 import { slotClass } from "@/components/rankings/slot";
 import { LanguageFlag } from "@/components/ui/language-flag";
 import { cn } from "@/lib/utils";
@@ -79,13 +80,14 @@ export function CategoryChoices({ categories, ...props }: SelectionProps & Reado
 
 export function LanguageChoices({ languages, ...props }: SelectionProps & Readonly<{ languages: Language[] }>) {
   const t = useTranslations("AddServer.steps");
+  const languageName = useNativeLanguageName();
 
   return (
     <Choices legend={t("languages")} options={languages} valueOf={(language) => language.code} {...props}>
       {(language) => (
         <>
           <LanguageFlag code={language.code} />
-          <span className="min-w-0 truncate">{language.name}</span>
+          <span className="min-w-0 truncate">{languageName(language)}</span>
         </>
       )}
     </Choices>
