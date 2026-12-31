@@ -35,7 +35,7 @@ export const generateMetadata = async (props: {
     const playerCount = lastStat?.playerCount ?? 0;
     const categoryLabels = server.categories.map((c) => translateCategory(tCategories, c.name));
     const categories = categoryLabels.join(", ");
-    const languageNames = new Intl.DisplayNames([params.locale], { type: "language" });
+    const languageNames = new Intl.DisplayNames([params.locale], { type: "language", fallback: "none" });
     const languages = server.server.languages.map((l) => languageNames.of(l.code) ?? l.name).join(", ");
 
     // Dead servers (no successful ping for a month) are thin pages Google drops as
