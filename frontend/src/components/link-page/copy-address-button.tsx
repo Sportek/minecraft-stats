@@ -15,7 +15,7 @@ export function CopyAddressButton({ address }: Readonly<{ address: string }>) {
   };
 
   return (
-    <BlockButton size="sm" variant="stone" onClick={copy}>
+    <BlockButton size="sm" variant="stone" onClick={copy} className="[&_.block-btn-face]:px-2">
       <span aria-live="polite">{copied ? t("copied") : t("copyAddress")}</span>
     </BlockButton>
   );
