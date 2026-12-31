@@ -5,7 +5,7 @@ import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { AvatarTile } from "@/components/ui/avatar-tile";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import {
@@ -144,12 +144,9 @@ const AdminOwnershipClaimsPage = () => {
                 )}
 
                 <div className="flex gap-2">
-                  <Button
-                    variant="accent"
-                    size="sm"
+                  <BlockButton size="sm"
                     onClick={() => handleApprove(claim)}
                     disabled={actingId === claim.id}
-                    className="gap-1.5"
                   >
                     {actingId === claim.id ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -157,17 +154,14 @@ const AdminOwnershipClaimsPage = () => {
                       <Check className="h-4 w-4" />
                     )}
                     {t("approve")}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
+                  </BlockButton>
+                  <BlockButton variant="stone" size="sm"
                     onClick={() => handleReject(claim)}
                     disabled={actingId === claim.id}
-                    className="gap-1.5"
                   >
                     <X className="h-4 w-4" />
                     {t("reject")}
-                  </Button>
+                  </BlockButton>
                 </div>
               </li>
             ))}

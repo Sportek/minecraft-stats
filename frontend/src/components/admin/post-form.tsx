@@ -2,7 +2,7 @@
 
 import { CoverImageField } from "@/components/admin/cover-image-field";
 import { TiptapEditor } from "@/components/blog/tiptap-editor";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link } from "@/i18n/navigation";
@@ -156,12 +156,12 @@ export const PostForm = ({
       </div>
 
       <div className="flex items-center gap-3">
-        <Button type="submit" variant="accent" disabled={submitting}>
+        <BlockButton size="sm" type="submit" disabled={submitting}>
           {submitLabel}
-        </Button>
-        <Button asChild variant="secondary">
+        </BlockButton>
+        <BlockButton variant="stone" size="sm" asChild>
           <Link href="/admin/posts">{t("postForm.cancel")}</Link>
-        </Button>
+        </BlockButton>
       </div>
     </form>
   );

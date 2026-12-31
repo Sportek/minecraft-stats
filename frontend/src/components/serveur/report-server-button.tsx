@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import {
   Dialog,
   DialogContent,
@@ -75,9 +75,9 @@ const ReportServerButton = ({ serverId, serverName }: ReportServerButtonProps) =
             <div className="flex flex-col items-center gap-4 py-2 text-center">
               <DialogTitle>{t("success.title")}</DialogTitle>
               <DialogDescription>{t("success.body")}</DialogDescription>
-              <Button variant="secondary" onClick={() => report.setOpen(false)} className="w-full">
+              <BlockButton variant="stone" size="sm" onClick={() => report.setOpen(false)} className="w-full">
                 {t("success.close")}
-              </Button>
+              </BlockButton>
             </div>
           ) : (
             <>
@@ -119,14 +119,13 @@ const ReportServerButton = ({ serverId, serverName }: ReportServerButtonProps) =
                   />
                 </div>
 
-                <Button
+                <BlockButton size="sm"
                   onClick={report.submit}
-                  disabled={report.submitting}
-                  className="w-full gap-2"
+                  disabled={report.submitting} className="w-full"
                 >
                   {report.submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {t("submit")}
-                </Button>
+                </BlockButton>
               </div>
             </>
           )}

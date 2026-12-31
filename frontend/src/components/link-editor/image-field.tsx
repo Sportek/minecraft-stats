@@ -68,7 +68,7 @@ export function ImageField({
         </label>
         {value && (
           <BlockButton variant="stone" size="sm" onClick={() => onChange(null)}>
-            <Trash2 className="mr-2 size-4" />
+            <Trash2 className="size-4" />
             {t("remove")}
           </BlockButton>
         )}

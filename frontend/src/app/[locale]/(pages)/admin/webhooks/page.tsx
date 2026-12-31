@@ -4,7 +4,8 @@ import DashboardHero from "@/components/account/dashboard-hero";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -106,7 +107,6 @@ const AdminWebhooksPage = () => {
     });
 
   const handleDelete = (webhook: Webhook) => {
-    if (!confirm(t("confirmDelete", { name: webhook.name }))) return;
     return act(webhook, async () => {
       await deleteWebhook(webhook.id, token ?? "");
       setWebhooks((current) => current.filter((w) => w.id !== webhook.id));
@@ -156,10 +156,10 @@ const AdminWebhooksPage = () => {
             </label>
           ))}
         </fieldset>
-        <Button type="submit" className="w-fit" disabled={creating || events.length === 0}>
+        <BlockButton size="sm" type="submit" className="w-fit" disabled={creating || events.length === 0}>
           {creating && <Loader2 className="h-4 w-4 animate-spin" />}
           {t("add")}
-        </Button>
+        </BlockButton>
       </form>
 
       <div className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
@@ -213,18 +213,18 @@ const AdminWebhooksPage = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm" variant="outline" onClick={() => handleTest(webhook)} disabled={busy}>
+                    <BlockButton variant="stone" size="sm" onClick={() => handleTest(webhook)} disabled={busy}>
                       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                       {t("test")}
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => handleToggleEnabled(webhook)} disabled={busy}>
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" onClick={() => handleToggleEnabled(webhook)} disabled={busy}>
                       {webhook.enabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                       {webhook.enabled ? t("pause") : t("resume")}
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => handleDelete(webhook)} disabled={busy}>
+                    </BlockButton>
+                    <HoldButton size="sm" confirmMessage={t("confirmDelete", { name: webhook.name })} onConfirm={() => handleDelete(webhook)} disabled={busy}>
                       <Trash2 className="h-4 w-4" />
                       {t("delete")}
-                    </Button>
+                    </HoldButton>
                   </div>
                 </li>
               );

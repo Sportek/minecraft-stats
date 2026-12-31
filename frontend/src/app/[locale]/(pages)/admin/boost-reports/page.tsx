@@ -5,7 +5,8 @@ import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import BoostStatusBadge from "@/components/admin/boost-status-badge";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useAuth } from "@/contexts/auth";
 import { useBoostVerdict } from "@/hooks/use-boost-verdict";
 import { getBoostReports } from "@/http/server";
@@ -189,40 +190,31 @@ const AdminBoostReportsPage = () => {
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={() => handleVerdict(report, "boosting")}
+                  <HoldButton size="sm"
+                    
                     disabled={actingId === report.serverId}
-                    className="gap-1.5"
-                  >
+                  confirmMessage={t("confirmBoosting", { server: report.server.name })} onConfirm={() => handleVerdict(report, "boosting")}>
                     {actingId === report.serverId ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <Check className="h-4 w-4" />
                     )}
                     {t("verdictBoosting")}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
+                  </HoldButton>
+                  <BlockButton variant="stone" size="sm"
                     onClick={() => handleVerdict(report, "clean")}
                     disabled={actingId === report.serverId}
-                    className="gap-1.5"
                   >
                     <X className="h-4 w-4" />
                     {t("verdictClean")}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
+                  </BlockButton>
+                  <BlockButton variant="stone" size="sm"
                     onClick={() => handleVerdict(report, "inconclusive")}
                     disabled={actingId === report.serverId}
-                    className="gap-1.5"
                   >
                     <HelpCircle className="h-4 w-4" />
                     {t("verdictInconclusive")}
-                  </Button>
+                  </BlockButton>
                 </div>
               </li>
             ))}
