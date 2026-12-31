@@ -92,17 +92,17 @@
     "position": "Página {page} de {lastPage}"
   },
   "categories": {
-    "survival": "Supervivencia",
-    "pvpfaction": "PvP y facciones",
+    "survival": "Survival",
+    "pvpfaction": "PvP / Factions",
     "minigames": "Minijuegos",
     "skyblock": "Skyblock",
-    "roleplay": "Juego de rol",
+    "roleplay": "Roleplay",
     "mmorpg": "MMORPG",
     "creative": "Creativo",
     "boxed": "Boxed",
     "oneblock": "OneBlock",
-    "prison": "Prisión",
-    "genstycoon": "Tycoon",
+    "prison": "Prison",
+    "genstycoon": "Gens",
     "other": "Otros"
   },
   "subtitle": "Actualizado cada 10 minutos."

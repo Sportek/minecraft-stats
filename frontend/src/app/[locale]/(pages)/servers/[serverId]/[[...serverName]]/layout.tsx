@@ -1,5 +1,6 @@
 import { HttpError } from "@/app/_cheatcode";
 import { ServerCreators } from "@/components/creators/server-creators";
+import { translateCategory } from "@/components/rankings/categories";
 import { CreatorsProvider } from "@/components/serveur/page/creators-slot";
 import { getServer } from "@/http/server";
 import { getLastStat } from "@/utils/stats";
@@ -27,12 +28,15 @@ export const generateMetadata = async (props: {
 }): Promise<Metadata> => {
   const params = await props.params;
   const t = await getTranslations({ locale: params.locale, namespace: "Servers" });
+  const tCategories = await getTranslations({ locale: params.locale, namespace: "Rankings.categories" });
   try {
     const server = await getServer(Number(params.serverId));
     const lastStat = getLastStat(server.stats);
     const playerCount = lastStat?.playerCount ?? 0;
-    const categories = server.categories.map((c) => c.name).join(", ");
-    const languages = server.server.languages.map((l) => l.name).join(", ");
+    const categoryLabels = server.categories.map((c) => translateCategory(tCategories, c.name));
+    const categories = categoryLabels.join(", ");
+    const languageNames = new Intl.DisplayNames([params.locale], { type: "language" });
+    const languages = server.server.languages.map((l) => languageNames.of(l.code) ?? l.name).join(", ");
 
     // Dead servers (no successful ping for a month) are thin pages Google drops as
     // "crawled, currently not indexed". Tell it explicitly rather than letting it guess.
@@ -56,16 +60,7 @@ export const generateMetadata = async (props: {
     return {
       title,
       description,
-      keywords: [
-        "minecraft server",
-        server.server.name,
-        ...server.categories.map((c) => c.name),
-        "player count",
-        "server stats",
-        "minecraft statistics",
-        "minecraft analytics",
-        "server monitoring",
-      ].join(", "),
+      keywords: [server.server.name, ...categoryLabels, t("meta.keywords")].join(", "),
       authors: [{ name: "Minecraft Stats" }],
       openGraph: {
         title,

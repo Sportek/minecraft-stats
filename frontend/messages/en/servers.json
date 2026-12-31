@@ -1,5 +1,7 @@
 {
   "meta": {
+    "keywords": "minecraft server, player count, server stats, minecraft statistics, server monitoring",
+    "structuredDescription": "Statistics of the {name} Minecraft server. Players online: {playerCount}.",
     "title": "{name} - Minecraft Server Stats & Analytics",
     "description": "Track {name}, a {categories} Minecraft server with {playerCount} players online. Real-time statistics, player count graphs, and growth trends. Languages: {languages}.",
     "notFoundTitle": "Server Not Found - Minecraft Server Stats",

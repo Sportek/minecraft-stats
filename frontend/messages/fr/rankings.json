@@ -93,16 +93,16 @@
   },
   "categories": {
     "survival": "Survie",
-    "pvpfaction": "PvP et factions",
+    "pvpfaction": "PvP / Faction",
     "minigames": "Mini-jeux",
     "skyblock": "Skyblock",
-    "roleplay": "Jeu de rôle",
+    "roleplay": "RP",
     "mmorpg": "MMORPG",
     "creative": "Créatif",
     "boxed": "Boxed",
     "oneblock": "OneBlock",
     "prison": "Prison",
-    "genstycoon": "Tycoon",
+    "genstycoon": "Gens",
     "other": "Autres"
   },
   "subtitle": "Mis à jour toutes les 10 minutes."
