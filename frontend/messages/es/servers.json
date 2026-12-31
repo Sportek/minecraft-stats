@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name}: jugadores en línea, IP y datos",
-    "description": "Servidor de Minecraft {name} ({categories}): IP {address}, jugadores en línea{peak, plural, =0 {} other {, récord de # jugadores}}, gráficos y mejores horas para jugar.",
+    "description": "Servidor de Minecraft {name}{hasCategories, select, true { ({categories})} other {}}: IP {address}, jugadores en línea{peak, plural, =0 {} other {, récord de # jugadores}}, gráficos y mejores horas para jugar.",
     "notFoundTitle": "Servidor no encontrado - Estadísticas de servidores de Minecraft",
     "notFoundDescription": "No se pudo encontrar el servidor de Minecraft solicitado. Explora otros servidores de Minecraft y sus estadísticas.",
     "hiddenTitle": "Servidor no listado - Estadísticas de servidores de Minecraft",

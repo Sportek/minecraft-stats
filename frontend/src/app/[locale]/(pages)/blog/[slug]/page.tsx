@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const post = await loadPost(slug, locale as PostLocale);
 
-    const { canonical, languages } = buildAlternatesForSlugs(locale, post.slugs);
+    const { canonical, languages } = buildAlternatesForSlugs(post.localeUsed, post.slugs);
     const image = ogImage(locale, `blog/${post.slug}`, post.title);
 
     return {

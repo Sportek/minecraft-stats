@@ -71,11 +71,10 @@ export function FaqStructuredData({ items }: Readonly<{ items: { question: strin
 interface ServerStructuredDataProps {
   server: Server;
   categories: Category[];
-  players: number | null;
   locale: string;
 }
 
-export function ServerStructuredData({ server, categories, players, locale }: Readonly<ServerStructuredDataProps>) {
+export function ServerStructuredData({ server, categories, locale }: Readonly<ServerStructuredDataProps>) {
   const categoryLabel = useCategoryLabel();
   const t = useTranslations("Servers.meta");
   const tBreadcrumb = useTranslations("Rankings.breadcrumb");
@@ -92,14 +91,12 @@ export function ServerStructuredData({ server, categories, players, locale }: Re
     isPartOf: { "@id": `${localeHome(locale)}#website` },
     datePublished: server.createdAt,
     dateModified: server.lastStatsAt ?? server.createdAt,
+    keywords: categories.map((category) => categoryLabel(category.name)).join(", ") || undefined,
     mainEntity: {
       "@type": "GameServer",
       name: server.name,
       url,
       image: server.imageUrl ? resolveAssetUrl(`${server.imageUrl}.webp`) : undefined,
-      keywords: categories.map((category) => categoryLabel(category.name)).join(", "),
-      serverStatus: `https://schema.org/${players === null ? "OfflineTemporarily" : "Online"}`,
-      playersOnline: players ?? 0,
       game: { "@type": "VideoGame", name: "Minecraft" },
     },
     breadcrumb: breadcrumbList(locale, [

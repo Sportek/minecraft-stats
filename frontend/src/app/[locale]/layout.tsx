@@ -46,7 +46,6 @@ export const generateMetadata = async ({
       default: t("meta.title"),
     },
     description: t("meta.description"),
-    keywords: t("meta.keywords"),
     authors: [{ name: "Sportek | Gabriel Landry" }],
     creator: "Sportek | Gabriel Landry",
     publisher: "Minecraft Stats",

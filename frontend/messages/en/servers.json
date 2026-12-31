@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name}: Player Count, IP and Stats",
-    "description": "{name} Minecraft server ({categories}): IP {address}, players online{peak, plural, =0 {} other {, record of # players}}, history charts and best hours to play.",
+    "description": "{name} Minecraft server{hasCategories, select, true { ({categories})} other {}}: IP {address}, players online{peak, plural, =0 {} other {, record of # players}}, history charts and best hours to play.",
     "notFoundTitle": "Server Not Found - Minecraft Server Stats",
     "notFoundDescription": "The requested Minecraft server could not be found. Browse other Minecraft servers and their statistics.",
     "hiddenTitle": "Server Not Listed - Minecraft Server Stats",

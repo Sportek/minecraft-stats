@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name} : joueurs en ligne, IP et stats",
-    "description": "Serveur Minecraft {name} ({categories}) : IP {address}, joueurs en ligne{peak, plural, =0 {} other {, record de # joueurs}}, courbes et meilleures heures de jeu.",
+    "description": "Serveur Minecraft {name}{hasCategories, select, true { ({categories})} other {}} : IP {address}, joueurs en ligne{peak, plural, =0 {} other {, record de # joueurs}}, courbes et meilleures heures de jeu.",
     "notFoundTitle": "Serveur introuvable - Statistiques de serveurs Minecraft",
     "notFoundDescription": "Le serveur Minecraft demandé est introuvable. Parcourez d'autres serveurs Minecraft et leurs statistiques.",
     "hiddenTitle": "Serveur non référencé - Statistiques de serveurs Minecraft",

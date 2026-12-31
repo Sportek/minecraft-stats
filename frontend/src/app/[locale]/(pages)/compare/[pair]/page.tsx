@@ -32,6 +32,10 @@ const getEntries = cache(async (pair: string) => {
   });
 });
 
+// One address per comparison whatever the order, so both orders count as one page.
+const canonicalPath = (entries: { server: { id: number; name: string } }[]) =>
+  comparePath(entries.map(({ server }) => server).sort((a, b) => a.id - b.id));
+
 const getTitle = async (names: string[]) => {
   const [t, format] = await Promise.all([getTranslations("Compare"), getFormatter()]);
   return names.length === 1 ? names[0] : t("question", { names: format.list(names, { type: "disjunction" }) });
@@ -44,14 +48,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations("Compare.meta");
   const names = entries.map(({ server }) => server.name);
   const list = (await getFormatter()).list(names, { type: "conjunction" });
-  // One address per pair whatever the order, so both orders count as one page.
-  const canonical = comparePath(entries.map(({ server }) => server).sort((a, b) => a.id - b.id));
   const isIndexable = entries.length === 2 && entries.every(({ server }) => isServerIndexable(server.lastStatsAt));
 
   return {
     ...pageMetadata({
       locale,
-      path: canonical,
+      path: canonicalPath(entries),
       title: t("pairTitle", { names: await getTitle(names) }),
       description: t("pairDescription", { names: list }),
     }),
@@ -79,7 +81,7 @@ export default async function ComparisonPage({ params }: Props) {
         items={[
           { name: t("home"), path: "" },
           { name: t("compare"), path: "/compare" },
-          { name: title, path },
+          { name: title, path: canonicalPath(entries) },
         ]}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">

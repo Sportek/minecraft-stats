@@ -52,6 +52,7 @@ export const generateMetadata = async (props: {
       title: t("title", { name: server.name }),
       description: t("description", {
         name: server.name,
+        hasCategories: String(categories.length > 0),
         address: server.address.toLowerCase(),
         peak: server.peakPlayerCount ?? 0,
         categories: categories.map((category) => translateCategory(tCategories, category.name)).join(", "),
