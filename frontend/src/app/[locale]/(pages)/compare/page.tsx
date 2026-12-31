@@ -3,7 +3,7 @@ import { ComparePicker } from "@/components/compare/compare-picker";
 import { PopularComparisons } from "@/components/compare/popular-comparisons";
 import { toRankingPage } from "@/components/rankings/server-row";
 import { getRanking } from "@/http/rankings";
-import { buildAlternates } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Compare.meta");
-  return { title: t("title"), description: t("description"), alternates: buildAlternates(locale, "/compare") };
+  return pageMetadata({ locale, path: "/compare", title: t("title"), description: t("description") });
 }
 
 export default async function ComparePage({ params }: Props) {

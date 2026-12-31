@@ -1,12 +1,8 @@
 {
   "meta": {
-    "title": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "description": "Plataforma gratuita de estadísticas y análisis de servidores de Minecraft. Sigue el número de jugadores, supervisa las tendencias de crecimiento y analiza el rendimiento de tu servidor en tiempo real. Ideal para propietarios y administradores de servidores que quieren conocer mejor a su comunidad.",
-    "keywords": "estadísticas servidor minecraft, seguimiento servidor minecraft, contador de jugadores, rendimiento servidor, análisis minecraft, supervisión servidor, estadísticas minecraft, panel de análisis, estadísticas en tiempo real, crecimiento servidor minecraft",
-    "ogTitle": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "ogDescription": "Plataforma gratuita de análisis de servidores de Minecraft. Supervisa el número de jugadores, sigue las tendencias de crecimiento y analiza el rendimiento en tiempo real. Únete a miles de propietarios de servidores.",
-    "twitterTitle": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "twitterDescription": "Análisis gratuito de servidores de Minecraft. Supervisa el número de jugadores, sigue las tendencias de crecimiento y analiza el rendimiento en tiempo real."
+    "title": "Minecraft Stats: jugadores y ranking de servidores",
+    "description": "Jugadores en línea, récords y clasificaciones de servidores de Minecraft, medidos cada 10 minutos. Comparación, mejores horas para jugar y tendencias.",
+    "keywords": "estadísticas servidor minecraft, seguimiento servidor minecraft, contador de jugadores, rendimiento servidor, análisis minecraft, supervisión servidor, estadísticas minecraft, panel de análisis, estadísticas en tiempo real, crecimiento servidor minecraft"
   },
   "hero": {
     "title": "La popularidad de los servidores de Minecraft, en tiempo real",

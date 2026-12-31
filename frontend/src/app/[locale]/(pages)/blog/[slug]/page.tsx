@@ -129,17 +129,13 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
         <BlogPostStructuredData
           locale={post.localeUsed}
           post={{
-            id: post.id,
             title: post.title,
             slug: post.slug,
-            excerpt: post.excerpt || undefined,
-            content: post.content,
-            coverImage: post.coverImage || undefined,
-            publishedAt: post.publishedAt?.toString() || post.createdAt.toString(),
-            updatedAt: post.updatedAt?.toString() || post.createdAt.toString(),
-            author: {
-              name: post.author.username,
-            },
+            description: post.excerpt || post.title,
+            coverImage: post.coverImage,
+            publishedAt: (post.publishedAt ?? post.createdAt).toString(),
+            updatedAt: (post.updatedAt ?? post.createdAt).toString(),
+            author: post.author.username,
           }}
         />
 

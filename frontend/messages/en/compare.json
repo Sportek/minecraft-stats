@@ -1,8 +1,8 @@
 {
   "question": "{names}?",
   "meta": {
-    "title": "Compare Minecraft servers",
-    "description": "Compare players, records and votes of Minecraft servers side by side.",
+    "title": "Compare Minecraft Servers by Player Count",
+    "description": "Minecraft server comparison: players online, all-time records, trends, votes and busiest hours, side by side.",
     "pairTitle": "{names} Player comparison",
     "pairDescription": "Players, records, trends, votes and busiest hours of {names}, side by side."
   },

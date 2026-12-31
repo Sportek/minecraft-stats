@@ -13,15 +13,16 @@ import { Movers } from "@/components/home/movers";
 import { RankingSection } from "@/components/home/ranking-section";
 import { VotesBand } from "@/components/home/votes-band";
 import { toRankingPage } from "@/components/rankings/server-row";
-import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/seo/structured-data";
+import { WebsiteStructuredData } from "@/components/seo/structured-data";
 import { areLinkPagesOpen } from "@/http/link-page";
 import { getFilterOptions, getRanking, PODIUM_SIZE, type RankingSort } from "@/http/rankings";
 import { getPosts } from "@/http/post";
 import { getWebsiteStats } from "@/http/server";
 import type { PostLocale } from "@/types/post";
-import { buildAlternates, localeOrigin } from "@/lib/domain-server";
+import { localeOrigin } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export const revalidate = 600;
 
@@ -29,9 +30,14 @@ export const revalidate = 600;
 // declares its own canonical/hreflang.
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Home.meta" });
+  const metadata = pageMetadata({ locale, path: "", title: t("title"), description: t("description") });
   return {
+    ...metadata,
+    // The home page already names the site.
+    title: { absolute: metadata.title },
     alternates: {
-      ...buildAlternates(locale),
+      ...metadata.alternates,
       types: { "application/rss+xml": `${localeOrigin(locale)}/feed.xml` },
     },
   };
@@ -66,7 +72,6 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
   return (
     <>
       <WebsiteStructuredData locale={locale} />
-      <OrganizationStructuredData />
       <main className="flex w-full flex-1 flex-col gap-8 pb-4 sm:gap-10 sm:pb-6">
         <Hero locale={locale} servers={players?.rows ?? []} totalServers={stats?.totalServers} />
         {stats && <Figures stats={stats} />}

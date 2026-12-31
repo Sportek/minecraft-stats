@@ -1,8 +1,8 @@
 {
   "question": "¿{names}?",
   "meta": {
-    "title": "Comparar servidores de Minecraft",
-    "description": "Comparar jugadores, récords y votos de servidores de Minecraft lado a lado.",
+    "title": "Comparar servidores de Minecraft por jugadores",
+    "description": "Comparación de servidores de Minecraft: jugadores en línea, récords, tendencias, votos y horas punta, lado a lado.",
     "pairTitle": "{names} Comparación de jugadores",
     "pairDescription": "Jugadores, récords, tendencias, votos y mejores horas de {names}, lado a lado."
   },

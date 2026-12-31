@@ -1,6 +1,8 @@
 {
   "title": "Blog",
-  "description": "Latest news, server spotlights, and development updates.",
+  "metaTitle": "Minecraft Server Blog: Guides and Data",
+  "metaTitlePage": "Minecraft Server Blog: Page {page}",
+  "description": "Guides to Minecraft servers, rankings based on real player counts, trends and news about new Minecraft versions.",
   "empty": "No articles found.",
   "viewsCount": "{count, plural, one {# view} other {# views}}",
   "pagination": {

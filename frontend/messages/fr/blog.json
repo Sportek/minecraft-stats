@@ -1,6 +1,8 @@
 {
   "title": "Blog",
-  "description": "Dernières actualités, serveurs à l'honneur et nouveautés du développement.",
+  "metaTitle": "Blog des serveurs Minecraft : guides et données",
+  "metaTitlePage": "Blog des serveurs Minecraft : page {page}",
+  "description": "Guides sur les serveurs Minecraft, classements fondés sur le nombre réel de joueurs, tendances et nouveautés des versions de Minecraft.",
   "empty": "Aucun article trouvé.",
   "viewsCount": "{count, plural, one {# vue} other {# vues}}",
   "pagination": {

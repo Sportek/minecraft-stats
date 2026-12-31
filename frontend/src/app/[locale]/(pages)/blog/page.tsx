@@ -3,10 +3,12 @@ import { PageTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
 import { getPosts } from "@/http/post";
 import { PostLocale } from "@/types/post";
-import { buildAlternates, localeOrigin } from "@/lib/domain-server";
+import { localeOrigin } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { notFound } from "next/navigation";
 
 const PAGE_SIZE = 12;
 
@@ -27,13 +29,17 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Blog" });
   const page = parsePage((await searchParams).page);
-  const path = page > 1 ? `/blog?page=${page}` : "/blog";
+  const metadata = pageMetadata({
+    locale,
+    path: page > 1 ? `/blog?page=${page}` : "/blog",
+    title: page > 1 ? t("metaTitlePage", { page }) : t("metaTitle"),
+    description: t("description"),
+  });
 
   return {
-    title: t("title"),
-    description: t("description"),
+    ...metadata,
     alternates: {
-      ...buildAlternates(locale, path),
+      ...metadata.alternates,
       types: {
         "application/rss+xml": `${localeOrigin(locale)}/feed.xml`,
       },
@@ -48,6 +54,7 @@ export default async function BlogPage({ params, searchParams }: Readonly<Props>
   const page = parsePage((await searchParams).page);
   const posts = await getPosts(page, PAGE_SIZE, locale as PostLocale);
   const { currentPage, lastPage } = posts.meta;
+  if (page > 1 && page > lastPage) notFound();
 
   // Only the first page leads with a large card.
   const featured = currentPage === 1 ? posts.data[0] : undefined;
