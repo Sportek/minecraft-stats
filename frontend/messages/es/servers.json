@@ -270,6 +270,7 @@
   "week": {
     "title": "¿Cuándo jugar?",
     "subtitle": "Media de jugadores por hora en 30 días, en hora local.",
+    "noPlayers": "Sin jugadores registrados en este período.",
     "empty": "Todavía no hay suficientes datos.",
     "noReading": "sin datos",
     "players": "{count} jugadores",

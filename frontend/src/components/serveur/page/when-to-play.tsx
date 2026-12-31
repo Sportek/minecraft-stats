@@ -54,7 +54,10 @@ function WeekMap({ stats, now }: Readonly<{ stats: ServerStat[]; now: number }>)
   const summary = summarizeWeek(week);
   // Always read on the hourly grid, so phones and the FAQ name the same moment.
   const best = summarizeWeek(buildWeek(stats, 1))?.best;
-  if (!summary || !best) return <p className="mt-4 text-sm text-ink-muted">{t("empty")}</p>;
+  if (!summary || !best) {
+    const hasReadings = week.some((day) => day.some((cell) => cell.value !== null));
+    return <p className="mt-4 text-sm text-ink-muted">{t(hasReadings ? "noPlayers" : "empty")}</p>;
+  }
 
   const columns = 24 / hours;
   const today = { day: (new Date(now).getDay() + 6) % 7, column: Math.floor(new Date(now).getHours() / hours) };

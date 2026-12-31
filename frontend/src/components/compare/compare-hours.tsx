@@ -41,6 +41,7 @@ export function CompareHours({ servers, colors }: Readonly<{ servers: Server[]; 
             const lowest = Math.min(...known);
             const highest = Math.max(...known);
             const best = day.indexOf(highest);
+            const emptyKey = known.length > 0 ? "noPlayers" : "empty";
 
             return (
               <div key={server.id} className="grid gap-x-4 gap-y-1 md:grid-cols-[10rem_1fr_11rem] md:items-center">
@@ -50,7 +51,7 @@ export function CompareHours({ servers, colors }: Readonly<{ servers: Server[]; 
                     <span
                       key={slot * hours}
                       title={value === null ? undefined : t("cell", { from: hourLabel(slot * hours), players: format.number(Math.round(value)) })}
-                      className={cn("h-7 flex-1 rounded-[2px]", value === null && "bg-panel", slot === best && "outline-2 outline-gold outline-solid")}
+                      className={cn("h-7 flex-1 rounded-[2px]", value === null && "bg-panel", slot === best && highest > 0 && "outline-2 outline-gold outline-solid")}
                       style={
                         value === null
                           ? undefined
@@ -60,13 +61,13 @@ export function CompareHours({ servers, colors }: Readonly<{ servers: Server[]; 
                   ))}
                 </div>
                 <span className="text-[13px] text-ink-muted">
-                  {known.length > 0
+                  {highest > 0
                     ? t("best", {
                         from: hourLabel(best * hours),
                         to: hourLabel((best + 1) * hours),
                         players: format.number(Math.round(highest)),
                       })
-                    : t("empty")}
+                    : t(emptyKey)}
                 </span>
               </div>
             );

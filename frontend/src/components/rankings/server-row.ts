@@ -1,3 +1,4 @@
+import { withReadings } from "@/lib/readings";
 import type { RankingEntry, RankingResponse } from "@/http/rankings";
 import type { Language } from "@/types/server";
 import { isRecentlyPinged } from "@/utils/server-freshness";
@@ -42,7 +43,7 @@ export function toServerRow(entry: RankingEntry, now: number): ServerRow {
     category: categories[0]?.name ?? null,
     languages: server.languages ?? [],
     players: isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null,
-    series: stats
+    series: withReadings(stats)
       .map((stat) => [new Date(stat.createdAt).getTime(), stat.playerCount] as const)
       .sort(([a], [b]) => a - b)
       .map(([, players]) => players),

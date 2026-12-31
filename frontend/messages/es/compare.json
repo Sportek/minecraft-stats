@@ -51,6 +51,7 @@
     "subtitle": "Jugadores de media por hora en 30 días, en hora local.",
     "cell": "{from}: {players} jugadores",
     "best": "De {from} a {to}, {players} jugadores",
+    "noPlayers": "Sin jugadores registrados en este período.",
     "empty": "Aún no hay datos",
     "error": "No se han podido cargar las horas.",
     "retry": "Reintentar"

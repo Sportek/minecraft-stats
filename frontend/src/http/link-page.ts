@@ -1,3 +1,4 @@
+import { withReadings } from "@/lib/readings";
 import { getBaseUrl, HttpError } from "@/app/_cheatcode";
 import type { Creator, LinkPage } from "@/types/link-page";
 import type { ServerStat } from "@/types/server";
@@ -44,5 +45,5 @@ export async function getDayOfPlayerCounts(serverId: number): Promise<number[]> 
   if (!response?.ok) return [];
 
   const stats: ServerStat[] = await response.json();
-  return stats.map((stat) => stat.playerCount);
+  return withReadings(stats).map((stat) => stat.playerCount);
 }

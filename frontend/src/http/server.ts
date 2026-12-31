@@ -1,3 +1,4 @@
+import { withReadings } from "@/lib/readings";
 import type { FeaturedCreator } from "@/types/link-page";
 import {
   AdminBoostReport,
@@ -122,14 +123,15 @@ export const getServerStats = (
 ) =>
   apiFetch<ServerStat[]>(`/servers/${serverId}/stats?${statsQuery(fromDate, toDate, interval)}`, {
     token: token ?? undefined,
-  });
+  }).then(withReadings);
 
 export const getGlobalStats = (
   fromDate: EpochTimeStamp | undefined,
   toDate: EpochTimeStamp,
   interval?: string,
   token?: string | null
-) => apiFetch<ServerStat[]>(`/global-stats?${statsQuery(fromDate, toDate, interval)}`, { token: token ?? undefined });
+) =>
+  apiFetch<ServerStat[]>(`/global-stats?${statsQuery(fromDate, toDate, interval)}`, { token: token ?? undefined });
 
 // Skips the browser cache: a vote has to move the ranks straight away.
 export const getServerRanks = (serverId: number, caching: Pick<ApiOptions, "cache" | "next"> = { cache: "no-cache" }) =>

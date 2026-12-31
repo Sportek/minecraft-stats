@@ -51,6 +51,7 @@
     "subtitle": "Average players per hour over 30 days, in local time.",
     "cell": "{from}: {players} players",
     "best": "{from} to {to}, {players} players",
+    "noPlayers": "No players recorded in this period.",
     "empty": "No data yet",
     "error": "The hours could not be loaded.",
     "retry": "Try again"

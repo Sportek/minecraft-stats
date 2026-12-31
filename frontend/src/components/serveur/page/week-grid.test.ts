@@ -55,3 +55,9 @@ describe("buildDay", () => {
     expect(day[0]).toBeNull();
   });
 });
+
+describe("summarizeWeek without players", () => {
+  it("has no best moment", () => {
+    expect(summarizeWeek(buildWeek([{ createdAt: new Date(2024, 0, 1, 12), playerCount: 0 } as ServerStat], 1))).toBeNull();
+  });
+});
