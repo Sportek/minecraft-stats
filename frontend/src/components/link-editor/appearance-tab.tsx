@@ -1,17 +1,16 @@
 "use client";
 
+import { inputClass } from "@/lib/form-classes";
 import { ImageField } from "@/components/link-editor/image-field";
 import type { Appearance } from "@/components/link-editor/preview";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { BlockButton } from "@/components/ui/block-button";
 import { IS_STAGING } from "@/lib/brand";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 const DEFAULT_ACCENT = IS_STAGING ? "#ffa31a" : "#1aa3ff";
 const THEMES = ["auto", "light", "dark"] as const;
 const LANGUAGES = { fr: "Français", en: "English", es: "Español" };
-const SELECT = "h-10 rounded-md border border-input bg-background px-3 text-sm";
 
 export function AppearanceTab({
   value,
@@ -21,11 +20,12 @@ export function AppearanceTab({
   const set = (fields: Partial<Appearance>) => onChange({ ...value, ...fields });
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4">
+    <div className="flex flex-col gap-4 rounded-lg border border-line bg-tile p-4">
       <ImageField label={t("avatar")} value={value.avatarUrl} onChange={(avatarUrl) => set({ avatarUrl })} />
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="page-name">{t("displayName")}</Label>
-        <Input
+        <label className="text-sm font-bold" htmlFor="page-name">{t("displayName")}</label>
+        <input
+          className={inputClass}
           id="page-name"
           value={value.displayName}
           maxLength={60}
@@ -33,24 +33,24 @@ export function AppearanceTab({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="page-bio">{t("bio")}</Label>
+        <label className="text-sm font-bold" htmlFor="page-bio">{t("bio")}</label>
         <textarea
           id="page-bio"
           value={value.bio ?? ""}
           maxLength={300}
           rows={3}
           onChange={(event) => set({ bio: event.target.value })}
-          className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+          className={cn(inputClass, "h-auto py-2")}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="page-theme">{t("theme")}</Label>
+          <label className="text-sm font-bold" htmlFor="page-theme">{t("theme")}</label>
           <select
             id="page-theme"
             value={value.theme}
             onChange={(event) => set({ theme: event.target.value as Appearance["theme"] })}
-            className={SELECT}
+            className={inputClass}
           >
             {THEMES.map((theme) => (
               <option key={theme} value={theme}>
@@ -60,12 +60,12 @@ export function AppearanceTab({
           </select>
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="page-locale">{t("language")}</Label>
+          <label className="text-sm font-bold" htmlFor="page-locale">{t("language")}</label>
           <select
             id="page-locale"
             value={value.locale}
             onChange={(event) => set({ locale: event.target.value })}
-            className={SELECT}
+            className={inputClass}
           >
             {Object.entries(LANGUAGES).map(([locale, name]) => (
               <option key={locale} value={locale}>
@@ -76,18 +76,18 @@ export function AppearanceTab({
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <Label htmlFor="page-accent">{t("accent")}</Label>
+        <label className="text-sm font-bold" htmlFor="page-accent">{t("accent")}</label>
         <input
           id="page-accent"
           type="color"
           value={value.accentColor ?? DEFAULT_ACCENT}
           onChange={(event) => set({ accentColor: event.target.value })}
-          className="h-9 w-14 cursor-pointer rounded-md border border-input bg-background"
+          className="h-9 w-14 cursor-pointer rounded-md border border-line bg-tile"
         />
         {value.accentColor && (
-          <Button type="button" variant="ghost" size="sm" onClick={() => set({ accentColor: null })}>
+          <BlockButton variant="stone" size="sm" onClick={() => set({ accentColor: null })}>
             {t("resetAccent")}
-          </Button>
+          </BlockButton>
         )}
       </div>
     </div>

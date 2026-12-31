@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import ImageCropDialog from "@/components/ui/image-crop-dialog";
 import { toast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
@@ -54,7 +54,7 @@ export function ImageField({
       <div className="flex items-center gap-3">
         <label
           className={cn(
-            "relative flex h-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-input text-muted-foreground hover:border-accent",
+            "relative flex h-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-line text-ink-muted hover:border-data",
             aspect > 1 ? "w-40" : "w-20",
           )}
         >
@@ -67,10 +67,10 @@ export function ImageField({
           <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="sr-only" onChange={pick} />
         </label>
         {value && (
-          <Button type="button" variant="ghost" size="sm" onClick={() => onChange(null)}>
+          <BlockButton variant="stone" size="sm" onClick={() => onChange(null)}>
             <Trash2 className="mr-2 size-4" />
             {t("remove")}
-          </Button>
+          </BlockButton>
         )}
       </div>
       <ImageCropDialog

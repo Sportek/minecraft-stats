@@ -1,7 +1,6 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { inputClass } from "@/lib/form-classes";
 import { useAuth } from "@/contexts/auth";
 import { useDebounce } from "@/hooks/use-debounce";
 import { findTwitchChannel, findYoutubeChannel } from "@/http/link-editor";
@@ -50,8 +49,9 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor="channel-url">{t(label)}</Label>
-      <Input
+      <label className="text-sm font-bold" htmlFor="channel-url">{t(label)}</label>
+      <input
+        className={inputClass}
         id="channel-url"
         value={item.url}
         placeholder={t(placeholder)}
@@ -61,9 +61,9 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
           onChange({ ...item, url: next }, blockUrl(source, next) === url ? (data ?? null) : null);
         }}
       />
-      {isLoading && <p className="text-sm text-muted-foreground">{t("channelSearch")}</p>}
+      {isLoading && <p className="text-sm text-ink-muted">{t("channelSearch")}</p>}
       {error && !channel && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
           {error.message}
         </p>
       )}
@@ -71,7 +71,7 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
         <p className="rounded-md border border-accent bg-accent/10 px-3 py-2 text-sm font-semibold">{channel.name}</p>
       )}
       {channel && "available" in channel && !channel.available && (
-        <p className="text-sm text-muted-foreground">{t("twitchUnavailable")}</p>
+        <p className="text-sm text-ink-muted">{t("twitchUnavailable")}</p>
       )}
     </div>
   );

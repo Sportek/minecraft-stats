@@ -1,8 +1,8 @@
 "use client";
 
 import { HandleInput } from "@/components/link-editor/handle-input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Switch } from "@/components/ui/switch";
 import type { PageSettings } from "@/http/link-editor";
 import type { OwnedLinkPage } from "@/types/link-page";
@@ -32,25 +32,25 @@ export function ShareTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={rename} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
-        <Label htmlFor="handle">{t("handle")}</Label>
+      <form onSubmit={rename} className="flex flex-col gap-2 rounded-lg border border-line bg-tile p-4">
+        <label className="text-sm font-bold" htmlFor="handle">{t("handle")}</label>
         <HandleInput id="handle" locale={page.locale} value={handle} current={page.handle} onChange={setHandle} />
-        <p className="text-xs text-muted-foreground">{t("renameHint", { count: Math.max(0, remaining) })}</p>
+        <p className="text-xs text-ink-muted">{t("renameHint", { count: Math.max(0, remaining) })}</p>
         {page.previousHandles.length > 0 && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-ink-muted">
             {t("previous", { handles: page.previousHandles.map((name) => `@${name}`).join(", ") })}
           </p>
         )}
-        <Button type="submit" variant="outline" className="self-start" disabled={!changed}>
+        <BlockButton type="submit" size="sm" variant="stone" className="self-start" disabled={!changed}>
           {t("rename")}
-        </Button>
+        </BlockButton>
       </form>
 
-      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4">
+      <div className="flex flex-col gap-4 rounded-lg border border-line bg-tile p-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <Label htmlFor="published">{t("published")}</Label>
-            <p className="text-xs text-muted-foreground">{t("publishedHint")}</p>
+            <label className="text-sm font-bold" htmlFor="published">{t("published")}</label>
+            <p className="text-xs text-ink-muted">{t("publishedHint")}</p>
           </div>
           <Switch
             id="published"
@@ -60,8 +60,8 @@ export function ShareTab({
         </div>
         <div className="flex items-center justify-between gap-4">
           <div>
-            <Label htmlFor="listed">{t("listed")}</Label>
-            <p className="text-xs text-muted-foreground">{t("listedHint")}</p>
+            <label className="text-sm font-bold" htmlFor="listed">{t("listed")}</label>
+            <p className="text-xs text-ink-muted">{t("listedHint")}</p>
           </div>
           <Switch
             id="listed"
@@ -71,11 +71,11 @@ export function ShareTab({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 rounded-xl border border-destructive/40 bg-card p-4">
-        <p className="text-sm text-muted-foreground">{t("deleteHint")}</p>
-        <Button type="button" variant="destructive" className="self-start" onClick={onDelete}>
-          {t("delete")}
-        </Button>
+      <div className="flex flex-col gap-2 rounded-lg border border-red-600/40 bg-tile p-4">
+        <p className="text-sm text-ink-muted">{t("deleteHint")}</p>
+        <HoldButton size="sm" className="self-start" confirmMessage={t("deleteConfirm")} onConfirm={onDelete}>
+          {t("holdToDelete")}
+        </HoldButton>
       </div>
     </div>
   );

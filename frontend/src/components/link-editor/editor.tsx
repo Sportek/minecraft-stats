@@ -6,7 +6,7 @@ import { BlockList } from "@/components/link-editor/block-list";
 import { BlockPicker } from "@/components/link-editor/block-picker";
 import { Preview, type Appearance } from "@/components/link-editor/preview";
 import { ShareTab } from "@/components/link-editor/share-tab";
-import { Button } from "@/components/ui/button";
+import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
@@ -29,7 +29,6 @@ import {
 import { linkPageShareUrl } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
 import type { LinkPlatformType, OwnedLinkPage } from "@/types/link-page";
-import { Copy, ExternalLink, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -67,6 +66,7 @@ export function Editor({
   const [picking, setPicking] = useState(false);
   const [errorIndex, setErrorIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [isPreviewShown, setPreviewShown] = useState(false);
 
   const blocksChanged = JSON.stringify(toPayload(blocks)) !== JSON.stringify(toPayload(page.blocks.map(toDraft)));
   const appearanceChanged = JSON.stringify(appearance) !== JSON.stringify(appearanceOf(page));
@@ -118,7 +118,6 @@ export function Editor({
   };
 
   const remove = async () => {
-    if (!window.confirm(t("share.deleteConfirm"))) return;
     try {
       await deleteMyLinkPage(getToken() ?? "");
       onChange(null);
@@ -138,121 +137,127 @@ export function Editor({
     setErrorIndex(null);
   };
 
-  const closeDialog = () => {
-    setPicking(false);
+  const removeBlock = (key: string) => {
+    setBlocks(blocks.filter((block) => block.key !== key));
     setEditing(null);
+    setErrorIndex(null);
   };
 
+  const form = editing && (
+    <BlockForm
+      key={editing.key}
+      initial={editing}
+      platforms={platforms}
+      submitLabel={isNew ? t("add") : t("apply")}
+      onSubmit={submitBlock}
+      onCancel={() => setEditing(null)}
+      onRemove={isNew ? undefined : () => removeBlock(editing.key)}
+    />
+  );
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
-      <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-            <p className="text-sm text-muted-foreground">{dirty ? t("unsaved") : t("subtitle")}</p>
-          </div>
-          <Button variant="accent" onClick={save} disabled={!dirty || isSaving}>
-            {isSaving ? t("saving") : t("save")}
-          </Button>
-        </div>
-
-        {page.suspendedAt && (
-          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
-            {t("suspended")}
-          </p>
-        )}
-
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card px-3 py-2">
-          <span className="w-full min-w-0 truncate text-sm text-muted-foreground sm:w-auto sm:flex-1">
-            {linkPageShareUrl({ ...page, handle: "" }).replace("https://", "")}
-            <span className="font-bold text-foreground">{page.handle}</span>
-          </span>
-          <Button variant="outline" size="sm" onClick={copy}>
-            <Copy className="mr-2 size-4" />
-            {t("copy")}
-          </Button>
-          <Button asChild variant="outline" size="sm">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
+        <div className="flex flex-wrap gap-2">
+          <BlockButton asChild size="sm" variant="stone">
             <Link href={`/@${page.handle}`} target="_blank">
-              <ExternalLink className="mr-2 size-4" />
               {t("view")}
             </Link>
-          </Button>
+          </BlockButton>
+          <BlockButton size="sm" variant="stone" onClick={copy}>
+            {t("copy")}
+          </BlockButton>
         </div>
+      </div>
 
-        <div role="tablist" className="flex gap-1 border-b border-border">
-          {TABS.map((name) => (
-            <button
-              key={name}
-              type="button"
-              role="tab"
-              aria-selected={tab === name}
-              onClick={() => setTab(name)}
-              className={cn(
-                "border-b-2 px-3.5 py-2 text-sm font-semibold",
-                tab === name ? "border-accent text-foreground" : "border-transparent text-muted-foreground",
-              )}
+      {page.suspendedAt && (
+        <p role="alert" className="rounded-lg border border-red-600/40 bg-red-600/10 px-3 py-2 text-sm">
+          {t("suspended")}
+        </p>
+      )}
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <BlockButtonGroup aria-label={t("title")} className="max-sm:[&_.block-btn-face]:px-3">
+              {TABS.map((name) => (
+                <BlockButton key={name} size="sm" variant="stone" aria-pressed={tab === name} onClick={() => setTab(name)}>
+                  {t(`tabs.${name}`)}
+                </BlockButton>
+              ))}
+            </BlockButtonGroup>
+            <BlockButton
+              size="sm"
+              variant="white"
+              className="w-full sm:ml-auto sm:w-auto xl:hidden"
+              aria-expanded={isPreviewShown}
+              onClick={() => setPreviewShown(!isPreviewShown)}
             >
-              {t(`tabs.${name}`)}
-            </button>
-          ))}
+              {t("preview")}
+            </BlockButton>
+          </div>
+
+          <div className={cn("flex flex-col gap-3", isPreviewShown && "max-xl:hidden")}>
+            {tab === "content" && (
+              <>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <BlockButton className="sm:flex-1" onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
+                    {t("addBlock")}
+                  </BlockButton>
+                  <BlockButton variant="stone" onClick={() => setEditing(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
+                    {t("addSection")}
+                  </BlockButton>
+                </div>
+                {isNew && <div className="rounded-lg border border-data bg-tile p-3">{form}</div>}
+                {blocks.length === 0 && !isNew && <p className="py-6 text-center text-sm text-ink-muted">{t("empty")}</p>}
+                <BlockList
+                  blocks={blocks}
+                  platforms={platforms}
+                  errorIndex={errorIndex}
+                  openKey={editing?.key ?? null}
+                  form={form}
+                  onChange={(next) => {
+                    setBlocks(next);
+                    setErrorIndex(null);
+                  }}
+                  onToggle={(block) => setEditing(editing?.key === block.key ? null : block)}
+                />
+              </>
+            )}
+            {tab === "appearance" && <AppearanceTab value={appearance} onChange={setAppearance} />}
+            {tab === "share" && <ShareTab key={page.handle} page={page} onUpdate={update} onDelete={remove} />}
+          </div>
         </div>
 
-        {tab === "content" && (
-          <>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="accent" onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
-                <Plus className="mr-2 size-4" />
-                {t("addBlock")}
-              </Button>
-              <Button variant="outline" onClick={() => setEditing(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
-                <Plus className="mr-2 size-4" />
-                {t("addSection")}
-              </Button>
-            </div>
-            {blocks.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{t("empty")}</p>}
-            <BlockList
-              blocks={blocks}
-              platforms={platforms}
-              errorIndex={errorIndex}
-              onChange={(next) => {
-                setBlocks(next);
-                setErrorIndex(null);
-              }}
-              onEdit={setEditing}
-            />
-          </>
-        )}
-        {tab === "appearance" && <AppearanceTab value={appearance} onChange={setAppearance} />}
-        {tab === "share" && <ShareTab key={page.handle} page={page} onUpdate={update} onDelete={remove} />}
+        <div className={cn("mx-auto w-full max-w-[420px] xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto", !isPreviewShown && "max-xl:hidden")}>
+          <Preview appearance={appearance} blocks={blocks} platforms={platforms} />
+        </div>
       </div>
 
-      <div className="xl:sticky xl:top-20">
-        <Preview appearance={appearance} blocks={blocks} platforms={platforms} />
-      </div>
+      {dirty && (
+        <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
+          <p role="status" className="text-sm font-bold">
+            {t("unsaved")}
+          </p>
+          <BlockButton size="sm" onClick={save} disabled={isSaving}>
+            {isSaving ? t("saving") : t("save")}
+          </BlockButton>
+        </div>
+      )}
 
-      <Dialog open={picking || editing !== null} onOpenChange={(open) => !open && closeDialog()}>
+      <Dialog open={picking} onOpenChange={setPicking}>
         <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto" aria-describedby={undefined}>
           <DialogHeader>
-            <DialogTitle>{editing ? t(`kinds.${editing.type}`) : t("addBlock")}</DialogTitle>
+            <DialogTitle>{t("addBlock")}</DialogTitle>
           </DialogHeader>
-          {editing ? (
-            <BlockForm
-              key={editing.key}
-              initial={editing}
-              platforms={platforms}
-              submitLabel={isNew ? t("add") : t("apply")}
-              onSubmit={submitBlock}
-              onCancel={closeDialog}
-            />
-          ) : (
-            <BlockPicker
-              platforms={platforms}
-              onPick={(draft) => {
-                setPicking(false);
-                setEditing(draft);
-              }}
-            />
-          )}
+          <BlockPicker
+            platforms={platforms}
+            onPick={(draft) => {
+              setPicking(false);
+              setEditing(draft);
+            }}
+          />
         </DialogContent>
       </Dialog>
     </div>

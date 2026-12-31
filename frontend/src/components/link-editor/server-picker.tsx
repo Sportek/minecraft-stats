@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { useDebounce } from "@/hooks/use-debounce";
 import { searchServers } from "@/http/link-editor";
 import type { LinkServer } from "@/types/link-page";
@@ -25,12 +25,13 @@ export function ServerPicker({
         {t("server")}
       </label>
       {selected && (
-        <p className="rounded-md border border-accent bg-accent/10 px-3 py-2 text-sm">
+        <p className="rounded-md border border-accent bg-sky px-3 py-2 text-sm">
           <span className="font-semibold">{selected.name}</span>{" "}
-          <span className="text-muted-foreground">{selected.address}</span>
+          <span className="text-ink-muted">{selected.address}</span>
         </p>
       )}
-      <Input
+      <input
+        className={inputClass}
         id="server-search"
         type="search"
         value={query}
@@ -38,13 +39,13 @@ export function ServerPicker({
         onChange={(event) => setQuery(event.target.value)}
       />
       {search.length > 1 && data && (
-        <ul className="max-h-44 divide-y divide-border overflow-y-auto rounded-md border border-border">
-          {data.data.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">{t("noServer")}</li>}
+        <ul className="max-h-44 divide-y divide-line overflow-y-auto rounded-md border border-line">
+          {data.data.length === 0 && <li className="px-3 py-2 text-sm text-ink-muted">{t("noServer")}</li>}
           {data.data.map(({ server }) => (
             <li key={server.id}>
               <button
                 type="button"
-                className="w-full px-3 py-2 text-left text-sm hover:bg-secondary"
+                className="w-full px-3 py-2 text-left text-sm hover:bg-panel"
                 onClick={() => {
                   const { id, name, address, port, type, imageUrl, lastPlayerCount, lastStatsAt } = server;
                   const stats = lastStatsAt ? String(lastStatsAt) : null;
@@ -53,7 +54,7 @@ export function ServerPicker({
                 }}
               >
                 <span className="font-medium">{server.name}</span>{" "}
-                <span className="text-muted-foreground">{server.address}</span>
+                <span className="text-ink-muted">{server.address}</span>
               </button>
             </li>
           ))}

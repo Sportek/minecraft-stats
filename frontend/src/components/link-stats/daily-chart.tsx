@@ -1,47 +1,33 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
+import { TimeChart } from "@/components/chart/time-chart";
+import { DAY } from "@/components/stats/period";
 import type { LinkStats } from "@/types/link-page";
-import type { AgCartesianChartOptions } from "ag-charts-community";
-import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
-import dynamic from "next/dynamic";
 
-const AgCharts = dynamic(
-  async () => {
-    await import("@/lib/ag-charts");
-    return (await import("ag-charts-react")).AgCharts;
-  },
-  { ssr: false, loading: () => <Spinner size="md" /> },
-);
+const COLORS = { views: "var(--data)", clicks: "var(--medal-gold)" };
 
 export function DailyChart({ series }: Readonly<{ series: LinkStats["series"] }>) {
   const t = useTranslations("LinkStats");
-  const { resolvedTheme } = useTheme();
-  const line = (yKey: "views" | "clicks", yName: string, color: string) => ({
-    type: "line" as const,
-    xKey: "time",
-    yKey,
-    yName,
-    stroke: color,
-    marker: { enabled: series.length === 1, fill: color },
-  });
-
-  const options: AgCartesianChartOptions = {
-    theme: resolvedTheme === "dark" ? "ag-default-dark" : "ag-default",
-    background: { fill: "transparent" },
-    data: series.map((day) => ({ ...day, time: new Date(`${day.date}T00:00:00`) })),
-    series: [line("views", t("viewsSeries"), "#1aa3ff"), line("clicks", t("clicksSeries"), "#ff9933")],
-    axes: {
-      x: { type: "time", position: "bottom", nice: false, label: { format: "%d/%m" } },
-      y: { type: "number", position: "left" },
-    },
-    legend: { position: "bottom" },
-  };
+  const times = series.map((day) => new Date(`${day.date}T00:00:00`).getTime());
+  const lines = (["views", "clicks"] as const).map((key) => ({
+    id: key,
+    label: t(`${key}Series`),
+    color: COLORS[key],
+    points: series.map((day, index) => ({ time: times[index], value: day[key], peak: day[key] })),
+  }));
 
   return (
-    <div className="h-72">
-      <AgCharts options={options} />
-    </div>
+    <>
+      <ul className="mb-2 flex gap-4 text-sm font-bold">
+        {lines.map((line) => (
+          <li key={line.id} className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="size-2.5" style={{ background: line.color }} />
+            {line.label}
+          </li>
+        ))}
+      </ul>
+      <TimeChart series={lines} from={times[0]} to={times[times.length - 1]} bucketMs={DAY} isLive={false} />
+    </>
   );
 }

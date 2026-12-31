@@ -10,7 +10,6 @@ import { deviceOf } from '#utils/link_visitor'
 
 const DEDUPE_SECONDS = 30 * 60
 const MAX_SOURCES_PER_DAY = 50
-const TOP_LINKS = 10
 
 export interface LinkEvent {
   type: 'view' | 'click'
@@ -105,7 +104,7 @@ export default class LinkStatsService {
       sources: breakdown('source'),
       countries: breakdown('country'),
       devices: breakdown('device'),
-      links: await this.topLinks(page, since),
+      links: await this.clickedLinks(page, since),
     }
   }
 
@@ -135,7 +134,7 @@ export default class LinkStatsService {
     return [...groups].map(([value, group]) => ({ value, ...this.sum(group) }))
   }
 
-  private static async topLinks(page: LinkPage, since: string) {
+  private static async clickedLinks(page: LinkPage, since: string) {
     const rows: { link_block_id: number; link_item_id: number; clicks: string }[] = await db
       .from('link_click_daily')
       .join('link_blocks', 'link_blocks.id', 'link_click_daily.link_block_id')
@@ -145,7 +144,6 @@ export default class LinkStatsService {
       .select('link_block_id', 'link_item_id')
       .sum('clicks as clicks')
       .orderBy('clicks', 'desc')
-      .limit(TOP_LINKS)
 
     const blocks = await LinkBlock.query()
       .whereIn(

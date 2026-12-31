@@ -2,7 +2,6 @@
 
 import { KindIcon } from "@/components/link-editor/block-kind";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
-import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { toPreviewBlock, type DraftBlock } from "@/lib/link-editor";
 import { itemName } from "@/lib/link-page";
@@ -11,7 +10,6 @@ import type { LinkPlatformType } from "@/types/link-page";
 import {
   closestCenter,
   DndContext,
-  KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
@@ -20,24 +18,25 @@ import {
 import {
   arrayMove,
   SortableContext,
-  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Pencil, Trash2 } from "lucide-react";
+import { ChevronDown, GripVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface RowProps {
   block: DraftBlock;
   platforms: LinkPlatformType[];
   hasError: boolean;
-  onEdit: () => void;
-  onRemove: () => void;
+  /** The block's form, when it is open. */
+  form: React.ReactNode;
+  onToggle: () => void;
+  onMove: (step: -1 | 1) => void;
   onVisibleChange: (visible: boolean) => void;
 }
 
-function BlockRow({ block, platforms, hasError, onEdit, onRemove, onVisibleChange }: Readonly<RowProps>) {
+function BlockRow({ block, platforms, hasError, form, onToggle, onMove, onVisibleChange }: Readonly<RowProps>) {
   const t = useTranslations("LinkEditor");
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
     useSortable({ id: block.key });
@@ -45,49 +44,43 @@ function BlockRow({ block, platforms, hasError, onEdit, onRemove, onVisibleChang
 
   const isSection = block.type === "section";
   const name = block.title || block.server?.name || block.youtube?.name || block.twitch?.name || (item && itemName(item)) || t(`kinds.${block.type}`);
-  const detail = block.visible ? (block.type === "link" ? item?.url : t(`kinds.${block.type}`)) : t("hidden");
+  const detail = block.visible ? (block.type === "link" ? item?.url.replace(/^(https:\/\/(www\.)?|mailto:)/, "") : t(`kinds.${block.type}`)) : t("hidden");
+
+  const moveWithArrows = (event: React.KeyboardEvent) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    onMove(event.key === "ArrowUp" ? -1 : 1);
+  };
 
   return (
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={cn(
-        "flex items-center gap-3 rounded-xl border px-3 py-2.5",
-        isSection ? "border-transparent pt-4" : "border-border bg-card",
-        hasError && "border-destructive",
-        isDragging && "relative z-10 bg-card shadow-lg",
-      )}
+      className={cn("rounded-lg border bg-tile", hasError ? "border-red-600" : "border-line", isDragging && "relative z-10 shadow-lg")}
     >
-      <button
-        ref={setActivatorNodeRef}
-        type="button"
-        className="cursor-grab touch-none text-muted-foreground"
-        aria-label={t("list.move", { name })}
-        {...attributes}
-        {...listeners}
-      >
-        <GripVertical className="size-[18px]" />
-      </button>
-      {!isSection && block.type === "link" && <PlatformIcon item={item} className="size-[34px]" />}
-      {!isSection && block.type !== "link" && <KindIcon kind={block.type} />}
-      <span className={cn("flex min-w-0 flex-1 flex-col", !block.visible && "opacity-60")}>
-        <span className={cn("truncate text-sm font-semibold", isSection && "text-xs uppercase tracking-widest")}>
-          {name}
-        </span>
-        {!isSection && <span className="truncate text-xs text-muted-foreground">{detail}</span>}
-      </span>
-      {block.compact && (
-        <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
-          {t("form.displayCompact")}
-        </span>
-      )}
-      <Switch checked={block.visible} onCheckedChange={onVisibleChange} label={t("list.show", { name })} />
-      <Button type="button" variant="ghost" size="icon" className="size-8" onClick={onEdit} aria-label={t("list.edit", { name })}>
-        <Pencil className="size-4" />
-      </Button>
-      <Button type="button" variant="ghost" size="icon" className="size-8" onClick={onRemove} aria-label={t("list.remove", { name })}>
-        <Trash2 className="size-4" />
-      </Button>
+      <div className="flex items-center gap-2 px-2.5 py-2">
+        <button
+          ref={setActivatorNodeRef}
+          type="button"
+          className="flex size-9 shrink-0 cursor-grab touch-none items-center justify-center rounded text-ink-muted hover:bg-panel"
+          aria-label={t("list.move", { name })}
+          {...attributes}
+          {...listeners}
+          onKeyDown={moveWithArrows}
+        >
+          <GripVertical className="size-[18px]" />
+        </button>
+        {item?.platform && !isSection ? <PlatformIcon item={item} className="size-[34px]" /> : <KindIcon kind={block.type} />}
+        <button type="button" aria-expanded={form !== null} onClick={onToggle} className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-1 text-left">
+          <span className={cn("flex min-w-0 flex-1 flex-col", !block.visible && "opacity-60")}>
+            <span className="truncate text-sm font-bold">{name}</span>
+            <span className="truncate text-xs text-ink-muted">{detail}</span>
+          </span>
+          <ChevronDown className={cn("size-4 shrink-0 transition-transform", form !== null && "rotate-180")} aria-hidden="true" />
+        </button>
+        <Switch checked={block.visible} onCheckedChange={onVisibleChange} label={t("list.show", { name })} />
+      </div>
+      {form && <div className="border-t border-line p-3">{form}</div>}
     </li>
   );
 }
@@ -96,25 +89,31 @@ export function BlockList({
   blocks,
   platforms,
   errorIndex,
+  openKey,
+  form,
   onChange,
-  onEdit,
+  onToggle,
 }: Readonly<{
   blocks: DraftBlock[];
   platforms: LinkPlatformType[];
   errorIndex: number | null;
+  openKey: string | null;
+  form: React.ReactNode;
   onChange: (blocks: DraftBlock[]) => void;
-  onEdit: (block: DraftBlock) => void;
+  onToggle: (block: DraftBlock) => void;
 }>) {
-  const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
+  const sensors = useSensors(useSensor(PointerSensor));
 
   const reorder = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return;
     const from = blocks.findIndex((block) => block.key === active.id);
     const to = blocks.findIndex((block) => block.key === over.id);
     onChange(arrayMove(blocks, from, to));
+  };
+
+  const move = (from: number, step: -1 | 1) => {
+    const to = from + step;
+    if (to >= 0 && to < blocks.length) onChange(arrayMove(blocks, from, to));
   };
 
   return (
@@ -127,8 +126,9 @@ export function BlockList({
               block={block}
               platforms={platforms}
               hasError={index === errorIndex}
-              onEdit={() => onEdit(block)}
-              onRemove={() => onChange(blocks.filter((other) => other.key !== block.key))}
+              form={block.key === openKey ? form : null}
+              onToggle={() => onToggle(block)}
+              onMove={(step) => move(index, step)}
               onVisibleChange={(visible) =>
                 onChange(blocks.map((other) => (other.key === block.key ? { ...other, visible } : other)))
               }
