@@ -3,7 +3,7 @@ import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
 import { getCreators } from "@/http/link-page";
 import { Link } from "@/i18n/navigation";
-import { buildAlternates } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -20,11 +20,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Creators.directory" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: buildAlternates(locale, "/creators"),
-  };
+  return pageMetadata({ locale, path: "/creators", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function CreatorsPage({ params }: Props) {

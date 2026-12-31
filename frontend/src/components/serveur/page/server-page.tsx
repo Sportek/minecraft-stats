@@ -109,13 +109,7 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
         <ServerAdminActions serverId={server.id} serverName={server.name} />
       </div>
 
-      <ServerStructuredData
-        server={server}
-        categories={categories}
-        playerCount={server.lastPlayerCount ?? 0}
-        maxPlayers={server.lastMaxCount ?? undefined}
-        locale={locale}
-      />
+      <ServerStructuredData server={server} categories={categories} locale={locale} />
 
       <ServerCard server={server} categories={categories} growthStat={growthStat} ranks={ranks} players={players} onVoted={() => void refreshRanks()} />
       <ClaimServerBanner serverId={server.id} serverName={server.name} verified={server.ownerVerifiedAt !== null} />

@@ -1,10 +1,9 @@
 import { Metadata } from "next";
 import { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates } from "@/lib/domain-server";
 import { LegalPage } from "@/components/content/legal-page";
 import { Link } from "@/i18n/navigation";
-import { ogImage } from "@/lib/og/image";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({
   params,
@@ -12,25 +11,9 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const { canonical, languages } = buildAlternates(locale, "/cgu");
-  const t = await getTranslations({ locale, namespace: "StaticPages" });
+  const t = await getTranslations({ locale, namespace: "StaticPages.cgu.meta" });
 
-  return {
-    title: t("cgu.meta.title"),
-    description: t("cgu.meta.description"),
-    keywords: t("cgu.meta.keywords"),
-    openGraph: {
-      title: t("cgu.meta.ogTitle"),
-      images: [ogImage(locale, "site", "Minecraft Stats")],
-      description: t("cgu.meta.ogDescription"),
-      type: "website",
-      url: canonical,
-    },
-    alternates: {
-      canonical,
-      languages,
-    },
-  };
+  return pageMetadata({ locale, path: "/cgu", title: t("title"), description: t("description") });
 };
 
 const CGU = async ({ params }: { params: Promise<{ locale: string }> }) => {

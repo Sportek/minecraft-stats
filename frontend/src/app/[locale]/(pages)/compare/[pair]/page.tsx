@@ -4,7 +4,8 @@ import { toRankingPage } from "@/components/rankings/server-row";
 import { getRanking, getServersByIds } from "@/http/rankings";
 import { getPathname, Link } from "@/i18n/navigation";
 import { comparePath, parseCompareIds } from "@/lib/compare-url";
-import { buildAlternates } from "@/lib/domain-server";
+import { BreadcrumbStructuredData } from "@/components/seo/structured-data";
+import { pageMetadata } from "@/lib/page-metadata";
 import { isServerIndexable } from "@/lib/server-url";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -31,6 +32,10 @@ const getEntries = cache(async (pair: string) => {
   });
 });
 
+// One address per comparison whatever the order, so both orders count as one page.
+const canonicalPath = (entries: { server: { id: number; name: string } }[]) =>
+  comparePath(entries.map(({ server }) => server).sort((a, b) => a.id - b.id));
+
 const getTitle = async (names: string[]) => {
   const [t, format] = await Promise.all([getTranslations("Compare"), getFormatter()]);
   return names.length === 1 ? names[0] : t("question", { names: format.list(names, { type: "disjunction" }) });
@@ -43,14 +48,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations("Compare.meta");
   const names = entries.map(({ server }) => server.name);
   const list = (await getFormatter()).list(names, { type: "conjunction" });
-  // One address per pair whatever the order, so both orders count as one page.
-  const canonical = comparePath(entries.map(({ server }) => server).sort((a, b) => a.id - b.id));
   const isIndexable = entries.length === 2 && entries.every(({ server }) => isServerIndexable(server.lastStatsAt));
 
   return {
-    title: t("pairTitle", { names: await getTitle(names) }),
-    description: t("pairDescription", { names: list }),
-    alternates: buildAlternates(locale, canonical),
+    ...pageMetadata({
+      locale,
+      path: canonicalPath(entries),
+      title: t("pairTitle", { names: await getTitle(names) }),
+      description: t("pairDescription", { names: list }),
+    }),
     ...(!isIndexable && { robots: { index: false, follow: true } }),
   };
 }
@@ -70,6 +76,14 @@ export default async function ComparisonPage({ params }: Props) {
 
   return (
     <main className="flex-1 space-y-4 py-4 sm:space-y-6 sm:py-6">
+      <BreadcrumbStructuredData
+        locale={locale}
+        items={[
+          { name: t("home"), path: "" },
+          { name: t("compare"), path: "/compare" },
+          { name: title, path: canonicalPath(entries) },
+        ]}
+      />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label={t("breadcrumbAria")} className="flex items-center gap-2 text-sm text-ink-muted">
           <Link href="/" className="underline underline-offset-2 hover:text-ink">

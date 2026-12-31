@@ -2,11 +2,11 @@
 
 import { useDayName } from "@/components/serveur/page/when-to-play";
 import { buildWeek, summarizeWeek } from "@/components/serveur/page/week-grid";
-import { toJsonLd } from "@/components/seo/structured-data";
+import { FaqStructuredData } from "@/components/seo/structured-data";
 import { FaqList } from "@/components/ui/faq-list";
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
 import type { Server, ServerStat } from "@/types/server";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 interface ServerFAQProps {
   server: Server;
@@ -16,23 +16,11 @@ interface ServerFAQProps {
 
 export default function ServerFAQ({ server, weekStats, players }: Readonly<ServerFAQProps>) {
   const t = useTranslations("Servers.faq");
-  const locale = useLocale();
   const items = useFaqItems(server, weekStats, players ?? 0);
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: locale,
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
 
   return (
     <section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
+      <FaqStructuredData items={items} />
       <h2 className="mb-2 text-xl font-extrabold tracking-tight">{t("heading")}</h2>
       <FaqList items={items} />
     </section>

@@ -1,10 +1,9 @@
 import { Metadata } from "next";
 import { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates } from "@/lib/domain-server";
 import { LegalPage } from "@/components/content/legal-page";
 import { Link } from "@/i18n/navigation";
-import { ogImage } from "@/lib/og/image";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({
   params,
@@ -12,25 +11,9 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const { canonical, languages } = buildAlternates(locale, "/privacy");
-  const t = await getTranslations({ locale, namespace: "StaticPages" });
+  const t = await getTranslations({ locale, namespace: "StaticPages.privacy.meta" });
 
-  return {
-    title: t("privacy.meta.title"),
-    description: t("privacy.meta.description"),
-    keywords: t("privacy.meta.keywords"),
-    openGraph: {
-      title: t("privacy.meta.ogTitle"),
-      images: [ogImage(locale, "site", "Minecraft Stats")],
-      description: t("privacy.meta.ogDescription"),
-      type: "website",
-      url: canonical,
-    },
-    alternates: {
-      canonical,
-      languages,
-    },
-  };
+  return pageMetadata({ locale, path: "/privacy", title: t("title"), description: t("description") });
 };
 
 const Privacy = async ({ params }: { params: Promise<{ locale: string }> }) => {

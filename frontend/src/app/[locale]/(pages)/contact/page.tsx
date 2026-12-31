@@ -2,12 +2,11 @@ import { DISCORD_INVITE_URL } from "@/lib/discord";
 import Image from "next/image";
 import { PageTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
-import { buildAlternates } from "@/lib/domain-server";
 import { Icon } from "@iconify/react";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ogImage } from "@/lib/og/image";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({
   params,
@@ -15,25 +14,9 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const { canonical, languages } = buildAlternates(locale, "/contact");
-  const t = await getTranslations({ locale, namespace: "StaticPages" });
+  const t = await getTranslations({ locale, namespace: "StaticPages.contact.meta" });
 
-  return {
-    title: t("contact.meta.title"),
-    description: t("contact.meta.description"),
-    keywords: t("contact.meta.keywords"),
-    openGraph: {
-      title: t("contact.meta.ogTitle"),
-      images: [ogImage(locale, "site", "Minecraft Stats")],
-      description: t("contact.meta.ogDescription"),
-      type: "website",
-      url: canonical,
-    },
-    alternates: {
-      canonical,
-      languages,
-    },
-  };
+  return pageMetadata({ locale, path: "/contact", title: t("title"), description: t("description") });
 };
 
 // Real contact channels, since there is no contact-form backend.

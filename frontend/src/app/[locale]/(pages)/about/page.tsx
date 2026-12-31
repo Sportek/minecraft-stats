@@ -1,11 +1,10 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates } from "@/lib/domain-server";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { getWebsiteStats } from "@/http/server";
 import { cn } from "@/lib/utils";
-import { ogImage } from "@/lib/og/image";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({
   params,
@@ -13,25 +12,9 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const { canonical, languages } = buildAlternates(locale, "/about");
-  const t = await getTranslations({ locale, namespace: "StaticPages" });
+  const t = await getTranslations({ locale, namespace: "StaticPages.about.meta" });
 
-  return {
-    title: t("about.meta.title"),
-    description: t("about.meta.description"),
-    keywords: t("about.meta.keywords"),
-    openGraph: {
-      title: t("about.meta.ogTitle"),
-      images: [ogImage(locale, "site", "Minecraft Stats")],
-      description: t("about.meta.ogDescription"),
-      type: "website",
-      url: canonical,
-    },
-    alternates: {
-      canonical,
-      languages,
-    },
-  };
+  return pageMetadata({ locale, path: "/about", title: t("title"), description: t("description") });
 };
 
 const PRINCIPLES = [

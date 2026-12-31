@@ -5,25 +5,13 @@ import { BotPreviews } from "@/components/community/bot-previews";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
 import { BOT_INVITE_URL, DISCORD_INVITE_URL } from "@/lib/discord";
-import { buildAlternates } from "@/lib/domain-server";
-import { ogImage } from "@/lib/og/image";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
-  const alternates = buildAlternates(locale, "/community");
-  const t = await getTranslations({ locale, namespace: "Community" });
-  const title = t("meta.title");
-  const description = t("meta.description");
+  const t = await getTranslations({ locale, namespace: "Community.meta" });
 
-  const images = [ogImage(locale, "site", title)];
-
-  return {
-    title,
-    description,
-    openGraph: { title, description, images, type: "website", siteName: "Minecraft Stats", url: alternates.canonical },
-    twitter: { card: "summary_large_image", title, description, images },
-    alternates,
-  };
+  return pageMetadata({ locale, path: "/community", title: t("title"), description: t("description") });
 };
 
 const STEPS = [

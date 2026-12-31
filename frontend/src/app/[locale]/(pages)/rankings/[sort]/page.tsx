@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates, getOpenGraphLocales } from "@/lib/domain-server";
-import { ogImage } from "@/lib/og/image";
+import { buildAlternates } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import { serverPath } from "@/lib/server-url";
 import { getFilterOptions, getRanking, isRankingSort, RANKING_LIMIT, RANKING_SORTS } from "@/http/rankings";
 import AdSlot from "@/components/ads/ad-slot";
@@ -32,38 +32,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  const { canonical, languages } = buildAlternates(locale, `/rankings/${sort}`);
-  const t = await getTranslations({ locale, namespace: "Rankings" });
-  const og = getOpenGraphLocales(locale);
-  const title = t(`sections.${sort}.metaTitle`);
-  const description = t(`sections.${sort}.metaDescription`);
+  const t = await getTranslations({ locale, namespace: `Rankings.sections.${sort}` });
 
-  // `openGraph` et `twitter` remplacent ceux du layout racine au lieu de les
-  // fusionner : on redonne donc site, locale et image, sinon la page les perd
-  // (et hérite du titre d'accueil côté Twitter).
-  return {
-    title,
-    description,
-    keywords: t(`sections.${sort}.metaKeywords`),
-    openGraph: {
-      type: "website",
-      siteName: "Minecraft Stats",
-      title,
-      description,
-      url: canonical,
-      locale: og.locale,
-      alternateLocale: og.alternateLocale,
-      images: [ogImage(locale, `rankings/${sort}`, title)],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage(locale, `rankings/${sort}`, title)],
-      creator: "@MinecraftStats",
-    },
-    alternates: { canonical, languages },
-  };
+  return pageMetadata({
+    locale,
+    path: `/rankings/${sort}`,
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    image: `rankings/${sort}`,
+  });
 }
 
 const Ranking = async ({ params }: Props) => {

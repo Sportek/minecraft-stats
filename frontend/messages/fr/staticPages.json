@@ -2,10 +2,7 @@
   "about": {
     "meta": {
       "title": "À propos",
-      "description": "Découvrez notre mission : offrir une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives. Découvrez comment nous aidons les joueurs à trouver et comparer les serveurs.",
-      "keywords": "à propos, minecraft stats, comparaison de serveurs, transparence, liste de serveurs minecraft, classement équitable",
-      "ogTitle": "À propos - Minecraft Stats",
-      "ogDescription": "Notre plateforme offre une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives et accessibles."
+      "description": "Comment Minecraft Stats mesure et classe les serveurs Minecraft : une méthode identique pour tous, un classement qui ne s'achète pas et des données publiques."
     },
     "title": "À propos",
     "lead": "Minecraft Stats compare les serveurs Minecraft avec des données publiques, gratuitement.",
@@ -52,10 +49,7 @@
   "cgu": {
     "meta": {
       "title": "Conditions d'utilisation",
-      "description": "Consultez nos conditions d'utilisation pour comprendre les conditions d'accès à la plateforme Minecraft Stats, les responsabilités des utilisateurs et vos droits au titre du RGPD.",
-      "keywords": "conditions d'utilisation, conditions générales, RGPD, protection des données, mentions légales minecraft stats",
-      "ogTitle": "Conditions d'utilisation - Minecraft Stats",
-      "ogDescription": "Conditions d'utilisation détaillées de la plateforme Minecraft Stats. Découvrez les responsabilités des utilisateurs et les conditions d'utilisation du service."
+      "description": "Consultez nos conditions d'utilisation pour comprendre les conditions d'accès à la plateforme Minecraft Stats, les responsabilités des utilisateurs et vos droits au titre du RGPD."
     },
     "title": "Conditions d'utilisation",
     "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
@@ -144,10 +138,7 @@
   "privacy": {
     "meta": {
       "title": "Politique de confidentialité",
-      "description": "Découvrez quelles données Minecraft Stats collecte, notre analyse interne basée sur le consentement, notre utilisation des cookies, les services tiers utilisés (Google Analytics, Google AdSense), vos droits au titre du RGPD et comment nous contacter.",
-      "keywords": "politique de confidentialité, RGPD, protection des données, cookies, analyse interne, consentement, google analytics, google adsense, minecraft stats",
-      "ogTitle": "Politique de confidentialité - Minecraft Stats",
-      "ogDescription": "Comment Minecraft Stats collecte et traite les données, les cookies et services tiers utilisés, et vos droits en matière de confidentialité."
+      "description": "Données collectées par Minecraft Stats, cookies, mesure d'audience avec consentement, services tiers, droits RGPD et contact."
     },
     "title": "Politique de confidentialité",
     "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
@@ -251,10 +242,7 @@
   "contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contactez l'équipe de Minecraft Stats. Joignez-nous via Discord, GitHub ou courriel pour vos questions, commentaires, demandes de suppression de serveur et le support.",
-      "keywords": "contact, support, minecraft stats, discord, github, commentaires",
-      "ogTitle": "Contact - Minecraft Stats",
-      "ogDescription": "Joignez l'équipe de Minecraft Stats via Discord, GitHub ou courriel pour vos questions, commentaires et le support."
+      "description": "Contactez l'équipe de Minecraft Stats. Joignez-nous via Discord, GitHub ou courriel pour vos questions, commentaires, demandes de suppression de serveur et le support."
     },
     "title": "Contact",
     "channels": {

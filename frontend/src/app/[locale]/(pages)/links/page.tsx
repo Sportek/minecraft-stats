@@ -1,10 +1,11 @@
 import { ClaimHandleForm } from "@/components/creators/claim-handle-form";
 import { CreatorCard } from "@/components/creators/creator-card";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
+import { FaqStructuredData } from "@/components/seo/structured-data";
 import { FaqList } from "@/components/ui/faq-list";
 import { getCreators } from "@/http/link-page";
 import { Link } from "@/i18n/navigation";
-import { buildAlternates } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -31,11 +32,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Creators.links" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: buildAlternates(locale, "/links"),
-  };
+  return pageMetadata({ locale, path: "/links", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function LinksLandingPage({ params }: Props) {
@@ -43,6 +40,10 @@ export default async function LinksLandingPage({ params }: Props) {
   const examples = await getCreators({ limit: EXAMPLES });
   if (!examples) notFound();
   const t = await getTranslations("Creators.links");
+  const questions = QUESTIONS.map((question) => ({
+    question: t(`faq.${question}.question`),
+    answer: t(`faq.${question}.answer`),
+  }));
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 py-10 md:py-14">
@@ -84,12 +85,8 @@ export default async function LinksLandingPage({ params }: Props) {
 
       <section>
         <SectionTitle>{t("faqTitle")}</SectionTitle>
-        <FaqList
-          items={QUESTIONS.map((question) => ({
-            question: t(`faq.${question}.question`),
-            answer: t(`faq.${question}.answer`),
-          }))}
-        />
+        <FaqStructuredData items={questions} />
+        <FaqList items={questions} />
       </section>
     </main>
   );

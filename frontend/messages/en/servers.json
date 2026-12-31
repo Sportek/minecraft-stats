@@ -1,9 +1,7 @@
 {
   "meta": {
-    "keywords": "minecraft server, player count, server stats, minecraft statistics, server monitoring",
-    "structuredDescription": "Statistics of the {name} Minecraft server. Players online: {playerCount}.",
-    "title": "{name} - Minecraft Server Stats & Analytics",
-    "description": "Track {name}, a {categories} Minecraft server with {playerCount} players online. Real-time statistics, player count graphs, and growth trends. Languages: {languages}.",
+    "title": "{name}: Player Count, IP and Stats",
+    "description": "{name} Minecraft server{hasCategories, select, true { ({categories})} other {}}: IP {address}, players online{peak, plural, =0 {} other {, record of # players}}, history charts and best hours to play.",
     "notFoundTitle": "Server Not Found - Minecraft Server Stats",
     "notFoundDescription": "The requested Minecraft server could not be found. Browse other Minecraft servers and their statistics.",
     "hiddenTitle": "Server Not Listed - Minecraft Server Stats",

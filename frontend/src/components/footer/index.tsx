@@ -28,7 +28,7 @@ interface FooterColumnProps {
 
 const FooterColumn = ({ title, links }: Readonly<FooterColumnProps>) => (
   <nav aria-label={title}>
-    <h3 className="mb-2 text-[15px] font-bold tracking-normal text-white">{title}</h3>
+    <p className="mb-2 text-[15px] font-bold text-white">{title}</p>
     <ul>
       {links.map((link) => (
         <li key={link.href}>

@@ -2,7 +2,7 @@
   "question": "{names} ?",
   "meta": {
     "title": "Comparer des serveurs Minecraft",
-    "description": "Comparer les joueurs, les records et les votes de serveurs Minecraft côte à côte.",
+    "description": "Comparaison de serveurs Minecraft : joueurs en ligne, records, tendances, votes et heures de pointe, côte à côte.",
     "pairTitle": "{names} Comparaison des joueurs",
     "pairDescription": "Joueurs, records, tendances, votes et meilleures heures de {names}, côte à côte."
   },

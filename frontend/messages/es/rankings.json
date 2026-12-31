@@ -8,7 +8,6 @@
       "empty": "Todavía no hay datos de jugadores disponibles.",
       "metaTitle": "Mejores servidores de Minecraft: top 25 en vivo",
       "metaDescription": "Los mejores servidores de Minecraft del momento: top 25 por jugadores en línea, actualizado cada 10 minutos, con los contadores inflados penalizados.",
-      "metaKeywords": "mejores servidores minecraft, top servidores minecraft, mejor servidor minecraft, servidor minecraft más jugado, lista de servidores minecraft, servidor minecraft más grande",
       "about": "Los servidores se clasifican según el número de jugadores conectados en su último ping, actualizado cada 10 minutos. Un servidor cuyo último ping correcto tiene más de 30 minutos baja al final, así que un servidor sin conexión nunca se queda arriba gracias a un contador antiguo. Los servidores cuyo inflado de jugadores ha sido revisado y confirmado se relegan al final de la clasificación."
     },
     "trending": {
@@ -17,7 +16,6 @@
       "empty": "Aún no hay suficientes datos de crecimiento para esta clasificación.",
       "metaTitle": "Servidores de Minecraft en tendencia esta semana",
       "metaDescription": "Los servidores de Minecraft que más rápido crecen esta semana, clasificados por crecimiento de jugadores. Descubre el próximo mejor servidor antes que nadie.",
-      "metaKeywords": "servidor minecraft tendencia, servidor minecraft en crecimiento, nuevo servidor minecraft popular, servidor minecraft en auge",
       "about": "Los servidores se clasifican según el crecimiento de su número de jugadores durante la última semana. Solo son elegibles los servidores con al menos 75 jugadores en línea, así que un servidor pequeño que pasa de 1 a 5 jugadores no acapara la lista. Los servidores cuyo inflado de jugadores ha sido revisado y confirmado se relegan."
     },
     "peak": {
@@ -26,7 +24,6 @@
       "empty": "Todavía no hay récords de afluencia disponibles.",
       "metaTitle": "Servidores de Minecraft más grandes: récords",
       "metaDescription": "Los servidores de Minecraft más grandes de todos los tiempos, clasificados por su récord de jugadores conectados. Récords medidos con datos reales.",
-      "metaKeywords": "récord servidor minecraft, pico de jugadores servidor minecraft, récord jugadores minecraft, más jugadores servidor minecraft",
       "about": "Los servidores se clasifican según el mayor número de jugadores registrado desde que Minecraft Stats los sigue, a partir de pings realizados cada 10 minutos. Los servidores cuyo inflado de jugadores ha sido revisado y confirmado se relegan al final de la clasificación."
     },
     "newest": {
@@ -35,7 +32,6 @@
       "empty": "Todavía no hay servidores recientes que mostrar.",
       "metaTitle": "Nuevos servidores de Minecraft: novedades",
       "metaDescription": "Descubre los nuevos servidores de Minecraft, recién añadidos a Minecraft Stats. Sigue su crecimiento de jugadores desde el primer día.",
-      "metaKeywords": "nuevo servidor minecraft, nuevos servidores minecraft, últimos servidores minecraft, servidor minecraft reciente",
       "about": "Los servidores se listan por fecha de incorporación a Minecraft Stats, del más reciente al más antiguo. Cada uno se comprueba cada 10 minutos desde que se añade, así que puedes seguir su número de jugadores desde el primer día."
     },
     "votes": {
@@ -44,7 +40,6 @@
       "empty": "Aún no hay votos este mes. ¡Sé el primero en apoyar tu servidor!",
       "metaTitle": "Servidores de Minecraft más votados del mes",
       "metaDescription": "Los servidores de Minecraft más votados este mes por la comunidad. Vota por tu servidor favorito, sin cuenta, con tu nick de Minecraft.",
-      "metaKeywords": "votar servidor minecraft, top servidores minecraft votos, clasificación votos servidor minecraft, mejor servidor minecraft",
       "about": "Los servidores se clasifican según el número de votos recibidos desde el día 1 del mes en curso, y la clasificación se reinicia al comienzo de cada mes. Cualquiera puede votar cada 90 minutos con su nombre de Minecraft, sin crear una cuenta."
     }
   },
