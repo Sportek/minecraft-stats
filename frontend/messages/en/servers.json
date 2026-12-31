@@ -111,6 +111,8 @@
     },
     "imageTitle": "Image",
     "ownership": "Ownership",
+    "clicksTitle": "Clicks",
+    "tabs": "Manage the server",
     "rewardsLocked": "Available once ownership is verified.",
     "visibility": "Visibility",
     "deletion": "Deletion",

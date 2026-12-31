@@ -1,0 +1,37 @@
+{
+  "period": "Period",
+  "days": "{days} d",
+  "all": "All",
+  "loading": "Loading clicks…",
+  "unavailable": "Clicks are unavailable for now.",
+  "none": "Nothing yet",
+  "versusPrevious": "vs the previous {days} days",
+  "noWebsite": "No website on the listing.",
+  "addWebsite": "Add a website",
+  "placesTitle": "Where the address is copied",
+  "placesEmpty": "Nothing to show for this period.",
+  "types": {
+    "copy": "Address copies",
+    "website": "Website clicks"
+  },
+  "places": {
+    "server": "Server page",
+    "rankings": "Rankings",
+    "creator": "Link pages",
+    "home": "Home",
+    "compare": "Comparison",
+    "other": "Other"
+  },
+  "chart": {
+    "perDay": "{name} per day",
+    "perWeek": "{name} per week",
+    "today": "{date}, in progress",
+    "untracked": "Not tracked yet",
+    "trackedSince": "Tracked since {date}"
+  },
+  "locked": {
+    "title": "Clicks are for the verified owner",
+    "description": "Once the server is verified, clicks show up here.",
+    "verify": "Verify the server"
+  }
+}
