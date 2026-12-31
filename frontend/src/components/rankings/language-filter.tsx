@@ -6,11 +6,20 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import type { Language } from "@/types/server";
 
+/** Each language under its own name, except the catch-all one, which is translated. */
+export function useNativeLanguageName() {
+  const t = useTranslations("Rankings.filters");
+
+  return (language: Language) => (language.code === "other" ? t("otherLanguage") : language.name);
+}
+
 export function useLanguageName() {
   const locale = useLocale();
+  const t = useTranslations("Rankings.filters");
   const names = new Intl.DisplayNames(locale, { type: "language", fallback: "none" });
 
   return (language: Language) => {
+    if (language.code === "other") return t("otherLanguage");
     const name = names.of(language.code) ?? language.name;
     return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   };

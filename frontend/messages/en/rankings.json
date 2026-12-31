@@ -53,6 +53,7 @@
     "servers": "Servers"
   },
   "filters": {
+    "otherLanguage": "Other",
     "search": "Server name or address",
     "more": "Filters",
     "edition": "Edition",

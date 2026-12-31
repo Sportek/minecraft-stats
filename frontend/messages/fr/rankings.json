@@ -9,7 +9,7 @@
       "metaTitle": "Meilleurs serveurs Minecraft : top 25 en direct",
       "metaDescription": "Les meilleurs serveurs Minecraft du moment : top 25 classé par joueurs en ligne, mis à jour toutes les 10 minutes, compteurs gonflés rétrogradés.",
       "metaKeywords": "meilleur serveur minecraft, meilleurs serveurs minecraft, top serveur minecraft, serveur minecraft le plus joué, liste serveur minecraft, plus gros serveur minecraft",
-      "about": "Les serveurs sont classés selon le nombre de joueurs connectés lors de leur dernier ping, actualisé toutes les 10 minutes. Un serveur dont le dernier ping réussi date de plus de 30 minutes descend tout en bas : un serveur hors ligne ne reste donc jamais en tête grâce à un ancien compteur. Les serveurs dont la gonflette de joueurs a été vérifiée et confirmée sont rétrogradés en fin de classement."
+      "about": "Les serveurs sont classés selon le nombre de joueurs connectés lors de leur dernier ping, actualisé toutes les 10 minutes. Un serveur dont le dernier ping réussi date de plus de 30 minutes descend tout en bas : un serveur hors ligne ne reste donc jamais en tête grâce à un ancien compteur. Les serveurs dont le gonflement du nombre de joueurs a été vérifié et confirmé sont rétrogradés en fin de classement."
     },
     "trending": {
       "nav": "Tendances",
@@ -18,7 +18,7 @@
       "metaTitle": "Serveurs Minecraft en tendance cette semaine",
       "metaDescription": "Les serveurs Minecraft qui grandissent le plus vite cette semaine, classés par croissance de joueurs. Repérez le prochain meilleur serveur avant tout le monde.",
       "metaKeywords": "serveur minecraft tendance, serveur minecraft en croissance, nouveau serveur minecraft populaire, serveur minecraft qui monte",
-      "about": "Les serveurs sont classés selon la croissance de leur nombre de joueurs sur la dernière semaine. Seuls les serveurs qui ont au moins 75 joueurs en ligne sont éligibles : un petit serveur qui passe de 1 à 5 joueurs ne truste donc pas la liste. Les serveurs dont la gonflette de joueurs a été vérifiée et confirmée sont rétrogradés."
+      "about": "Les serveurs sont classés selon la croissance de leur nombre de joueurs sur la dernière semaine. Seuls les serveurs qui ont au moins 75 joueurs en ligne sont éligibles : un petit serveur qui passe de 1 à 5 joueurs ne domine donc pas la liste. Les serveurs dont le gonflement du nombre de joueurs a été vérifié et confirmé sont rétrogradés."
     },
     "peak": {
       "nav": "Records",
@@ -27,7 +27,7 @@
       "metaTitle": "Plus gros serveurs Minecraft : les records",
       "metaDescription": "Les plus gros serveurs Minecraft de tous les temps, classés par leur record de joueurs connectés. Des records mesurés à partir de données réelles.",
       "metaKeywords": "record serveur minecraft, pic de joueurs serveur minecraft, record joueurs minecraft, plus de joueurs serveur minecraft",
-      "about": "Les serveurs sont classés selon le plus grand nombre de joueurs jamais enregistré depuis que Minecraft Stats les suit, à partir de pings effectués toutes les 10 minutes. Les serveurs dont la gonflette de joueurs a été vérifiée et confirmée sont rétrogradés en fin de classement."
+      "about": "Les serveurs sont classés selon le plus grand nombre de joueurs jamais enregistré depuis que Minecraft Stats les suit, à partir de pings effectués toutes les 10 minutes. Les serveurs dont le gonflement du nombre de joueurs a été vérifié et confirmé sont rétrogradés en fin de classement."
     },
     "newest": {
       "nav": "Nouveaux",
@@ -53,6 +53,7 @@
     "servers": "Serveurs"
   },
   "filters": {
+    "otherLanguage": "Autre",
     "search": "Nom ou adresse d'un serveur",
     "more": "Filtres",
     "edition": "Édition",

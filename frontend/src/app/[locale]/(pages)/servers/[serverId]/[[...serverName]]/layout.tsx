@@ -29,6 +29,7 @@ export const generateMetadata = async (props: {
   const params = await props.params;
   const t = await getTranslations({ locale: params.locale, namespace: "Servers" });
   const tCategories = await getTranslations({ locale: params.locale, namespace: "Rankings.categories" });
+  const tFilters = await getTranslations({ locale: params.locale, namespace: "Rankings.filters" });
   try {
     const server = await getServer(Number(params.serverId));
     const lastStat = getLastStat(server.stats);
@@ -36,7 +37,7 @@ export const generateMetadata = async (props: {
     const categoryLabels = server.categories.map((c) => translateCategory(tCategories, c.name));
     const categories = categoryLabels.join(", ");
     const languageNames = new Intl.DisplayNames([params.locale], { type: "language", fallback: "none" });
-    const languages = server.server.languages.map((l) => languageNames.of(l.code) ?? l.name).join(", ");
+    const languages = server.server.languages.map((l) => (l.code === "other" ? tFilters("otherLanguage") : (languageNames.of(l.code) ?? l.name))).join(", ");
 
     // Dead servers (no successful ping for a month) are thin pages Google drops as
     // "crawled, currently not indexed". Tell it explicitly rather than letting it guess.

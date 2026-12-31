@@ -43,7 +43,7 @@
       "title": "Top servidores de Minecraft por votos este mes",
       "empty": "Aún no hay votos este mes. ¡Sé el primero en apoyar tu servidor!",
       "metaTitle": "Servidores de Minecraft más votados del mes",
-      "metaDescription": "Los servidores de Minecraft más votados este mes por la comunidad. Vota por tu servidor favorito, sin cuenta, con tu nombre de Minecraft.",
+      "metaDescription": "Los servidores de Minecraft más votados este mes por la comunidad. Vota por tu servidor favorito, sin cuenta, con tu nick de Minecraft.",
       "metaKeywords": "votar servidor minecraft, top servidores minecraft votos, clasificación votos servidor minecraft, mejor servidor minecraft",
       "about": "Los servidores se clasifican según el número de votos recibidos desde el día 1 del mes en curso, y la clasificación se reinicia al comienzo de cada mes. Cualquiera puede votar cada 90 minutos con su nombre de Minecraft, sin crear una cuenta."
     }
@@ -53,6 +53,7 @@
     "servers": "Servidores"
   },
   "filters": {
+    "otherLanguage": "Otro",
     "search": "Nombre o dirección de un servidor",
     "more": "Filtros",
     "edition": "Edición",

@@ -191,7 +191,7 @@
     },
     "banner": {
       "title": "Ce serveur est le vôtre ?",
-      "subtitle": "Le revendiquer permet de gérer sa fiche et d’obtenir le check vérifié."
+      "subtitle": "Le revendiquer permet de gérer sa fiche et d’obtenir le badge vérifié."
     },
     "back": "Retour",
     "close": "Fermer",
@@ -206,7 +206,7 @@
     }
   },
   "boost": {
-    "badge": "Connectés non fiables"
+    "badge": "Joueurs non fiables"
   },
   "moderation": {
     "pendingBadge": "En attente d'approbation",

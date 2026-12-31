@@ -1,5 +1,6 @@
 "use client";
 
+import { useNativeLanguageName } from "@/components/rankings/language-filter";
 import { LanguageFlag } from "@/components/ui/language-flag";
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -22,6 +23,7 @@ const preventNavigation = (e: MouseEvent) => {
 };
 
 const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps) => {
+  const languageName = useNativeLanguageName();
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -46,7 +48,7 @@ const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps
     <div className={className}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          aria-label={languages.map((language) => language.name).join(", ")}
+          aria-label={languages.map(languageName).join(", ")}
           onClick={(e) => {
             preventNavigation(e);
             setOpen(true);
@@ -61,7 +63,7 @@ const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps
                 key={language.id}
                 className="flex hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
               >
-                <LanguageFlag code={language.code} label={language.name} className="h-3 w-[1.125rem]" />
+                <LanguageFlag code={language.code} label={languageName(language)} className="h-3 w-[1.125rem]" />
               </span>
             ))}
           </span>
@@ -89,8 +91,8 @@ const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps
                 key={language.id}
                 className="flex h-9 shrink-0 items-center gap-3 rounded px-3 hover:bg-secondary transition-colors"
               >
-                <LanguageFlag code={language.code} label={language.name} className="h-3 w-[1.125rem]" />
-                <span className="text-sm whitespace-nowrap">{language.name}</span>
+                <LanguageFlag code={language.code} label={languageName(language)} className="h-3 w-[1.125rem]" />
+                <span className="text-sm whitespace-nowrap">{languageName(language)}</span>
               </li>
             ))}
           </ul>

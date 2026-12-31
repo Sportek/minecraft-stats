@@ -35,7 +35,7 @@
     "title": "Serveur envoyé",
     "text": "{name} sera visible après son approbation. Un courriel sera envoyé à ce moment-là.",
     "ownTitle": "Ce serveur est le vôtre ?",
-    "ownText": "Le revendiquer permet de gérer sa fiche et d’obtenir le check vérifié.",
+    "ownText": "Le revendiquer permet de gérer sa fiche et d’obtenir le badge vérifié.",
     "claim": "Revendiquer ce serveur",
     "again": "Ajouter un autre serveur"
   }
