@@ -15,7 +15,7 @@ import { BlogPostStructuredData } from "@/components/seo/structured-data";
 import ArticleBody from "@/components/blog/article-body";
 import ArticleFeedback from "@/components/blog/article-feedback";
 import ArticleViewTracker from "@/components/blog/article-view-tracker";
-import { withHeadingIds } from "@/lib/article";
+import { keepPunctuation, withHeadingIds } from "@/lib/article";
 import { cn } from "@/lib/utils";
 import { resolveAssetUrl } from "@/lib/domain";
 import { buildAlternatesForSlugs, getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
@@ -159,7 +159,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
             <Link href="/blog" className={cn(backLinkClass, "mb-3 inline-block lg:hidden")}>
               {t("allArticles")}
             </Link>
-            <PageTitle className="md:text-[2.6rem] md:leading-[1.1]">{post.title}</PageTitle>
+            <PageTitle className="md:text-[2.6rem] md:leading-[1.1]">{keepPunctuation(post.title)}</PageTitle>
             <p className="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-ink-muted">
               <span>
                 {t.rich("by", { name: post.author.username, strong: (name) => <strong className="text-ink">{name}</strong> })}

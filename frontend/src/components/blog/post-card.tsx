@@ -1,5 +1,7 @@
 import { PostDate } from "@/components/blog/post-meta";
 import { Link } from "@/i18n/navigation";
+import { keepPunctuation } from "@/lib/article";
+import { BRAND_LOGO } from "@/lib/brand";
 import { resolveAssetUrl } from "@/lib/domain";
 import { cn } from "@/lib/utils";
 import { Post } from "@/types/post";
@@ -24,12 +26,14 @@ const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: Pos
   >
     <div
       className={cn(
-        "relative shrink-0 self-stretch overflow-hidden bg-panel",
+        "relative shrink-0 self-stretch overflow-hidden bg-sky",
         featured ? "aspect-video md:aspect-auto md:min-h-72" : "w-28 sm:aspect-video sm:w-full"
       )}
     >
-      {post.coverImage && (
+      {post.coverImage ? (
         <Image src={resolveAssetUrl(post.coverImage)} alt="" className="object-cover" priority={featured} unoptimized fill />
+      ) : (
+        <Image src={BRAND_LOGO} alt="" width={48} height={48} className="absolute inset-0 m-auto" />
       )}
     </div>
     <div className={cn("flex min-w-0 flex-1 flex-col gap-2", featured ? "justify-center p-4 md:p-8" : "p-3 sm:p-4")}>
@@ -39,14 +43,14 @@ const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: Pos
           featured ? "text-xl leading-tight md:text-3xl" : "text-base leading-snug sm:text-lg"
         )}
       >
-        {post.title}
+        {keepPunctuation(post.title)}
       </Title>
       {post.excerpt && (
         <p className={cn("text-sm text-ink-muted", featured ? "line-clamp-3 md:text-base" : "line-clamp-3 max-sm:hidden")}>
           {post.excerpt}
         </p>
       )}
-      <p className="mt-auto flex flex-wrap gap-x-4 pt-1 text-sm text-ink-muted">
+      <p className={cn("flex flex-wrap gap-x-4 pt-1 text-sm text-ink-muted", !featured && "mt-auto")}>
         <PostDate post={post} locale={locale} />
       </p>
     </div>

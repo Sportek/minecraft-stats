@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { readingMinutes, withHeadingIds } from "./article";
+import { keepPunctuation, readingMinutes, withHeadingIds } from "./article";
 
 describe("readingMinutes", () => {
   it("counts words, not markup, and never says zero", () => {
     expect(readingMinutes("")).toBe(1);
     expect(readingMinutes(`<p class="a b c">${"word ".repeat(1000)}</p>`)).toBe(5);
+  });
+});
+
+describe("keepPunctuation", () => {
+  it("keeps a French mark with the word before it, and leaves the rest alone", () => {
+    expect(keepPunctuation("Titre : la suite ?")).toBe("Titre\u00a0: la suite\u00a0?");
+    expect(keepPunctuation("type :smile: here")).toBe("type :smile: here");
   });
 });
 

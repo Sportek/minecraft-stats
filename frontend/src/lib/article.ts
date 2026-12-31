@@ -3,6 +3,9 @@ import type { TocEntry } from "@/components/content/table-of-contents";
 const WORDS_PER_MINUTE = 200;
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
 
+// French puts a space before these marks, which must not start a line. Display only.
+export const keepPunctuation = (text: string) => text.replace(/ (?=[:;?!](?:\s|<|$))/g, "\u00a0");
+
 export function readingMinutes(content: string) {
   const words = content.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
@@ -21,8 +24,8 @@ export function withHeadingIds(html: string) {
       .trim();
     if (!title) return heading;
     const id = `section-${entries.length + 1}`;
-    entries.push({ id, title });
-    return `<${tag} id="${id}"${attributes.replace(/\sid="[^"]*"/, "")}>${inner}</${tag}>`;
+    entries.push({ id, title: keepPunctuation(title) });
+    return `<${tag} id="${id}"${attributes.replace(/\sid="[^"]*"/, "")}>${keepPunctuation(inner)}</${tag}>`;
   });
   return { html: marked, entries };
 }
