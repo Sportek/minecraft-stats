@@ -13,6 +13,8 @@ export const routing = defineRouting({
   locales: ["fr", "en", "es"],
   defaultLocale: "fr",
   localePrefix: "as-needed",
+  // Its Link header would list every domain, staging included: pages declare hreflang themselves.
+  alternateLinks: false,
   domains: [
     { domain: "minecraft-stats.fr", defaultLocale: "fr", locales: ["fr", "en", "es"] },
     { domain: "minecraft-stats.com", defaultLocale: "en", locales: ["fr", "en", "es"] },
