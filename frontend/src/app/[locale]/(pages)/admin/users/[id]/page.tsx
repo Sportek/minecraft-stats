@@ -8,7 +8,8 @@ import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import ServerImage from "@/components/serveur/card/server-image";
 import { Badge, BadgeProps } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth";
 import { AdminUserDetailResponse, getAdminUserDetail, updateUserBlacklist } from "@/http/user";
@@ -60,6 +61,7 @@ const InfoRow = ({ label, children }: { label: string; children: React.ReactNode
 const AdminUserDetailPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin");
+  const common = useTranslations("Common");
   const formatter = useFormatter();
   const formatNumber = (value: number) => formatter.number(value);
   const formatDate = (value: string | Date) =>
@@ -217,16 +219,15 @@ const AdminUserDetailPage = () => {
                     {profile.blacklistedAt ? t("users.detail.banned") : t("users.detail.active")}
                   </Badge>
                   {profile.id !== user.id && (
-                    <Button
-                      variant={profile.blacklistedAt ? "outline" : "destructive"}
-                      size="sm"
-                      disabled={blacklisting}
-                      onClick={handleBlacklistToggle}
-                    >
-                      {profile.blacklistedAt
-                        ? t("users.unblacklistAction")
-                        : t("users.blacklistAction")}
-                    </Button>
+                    profile.blacklistedAt ? (
+                      <BlockButton variant="stone" size="sm" disabled={blacklisting} onClick={handleBlacklistToggle}>
+                        {t("users.unblacklistAction")}
+                      </BlockButton>
+                    ) : (
+                      <HoldButton size="sm" disabled={blacklisting} confirmMessage={common("confirmAction")} onConfirm={handleBlacklistToggle}>
+                        {t("users.blacklistAction")}
+                      </HoldButton>
+                    )
                   )}
                 </span>
               </InfoRow>

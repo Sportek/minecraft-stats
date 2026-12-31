@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import type { ModerationVerdict, Server } from "@/types/server";
 import { Ban, Check, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,32 +13,27 @@ interface ModerationActionsProps {
 /** Approuver / débloquer / bloquer, selon le statut courant du serveur. */
 const ModerationActions = ({ status, acting, onVerdict }: ModerationActionsProps) => {
   const t = useTranslations("Admin.serversPending");
+  const common = useTranslations("Common");
 
   return (
     <div className="flex flex-wrap gap-2">
       {status !== "approved" && (
-        <Button
-          variant="secondary"
-          size="sm"
+        <BlockButton variant="stone" size="sm"
           onClick={() => onVerdict("approved")}
           disabled={acting}
-          className="gap-1.5"
         >
           {acting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
           {status === "blocked" ? t("verdictUnblock") : t("verdictApprove")}
-        </Button>
+        </BlockButton>
       )}
       {status !== "blocked" && (
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={() => onVerdict("blocked")}
+        <HoldButton size="sm"
+          
           disabled={acting}
-          className="gap-1.5"
-        >
+        confirmMessage={common("confirmAction")} onConfirm={() => onVerdict("blocked")}>
           <Ban className="h-4 w-4" />
           {t("verdictBlock")}
-        </Button>
+        </HoldButton>
       )}
     </div>
   );

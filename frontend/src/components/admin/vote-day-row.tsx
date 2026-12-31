@@ -1,7 +1,8 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useToast } from "@/components/ui/use-toast";
 import {
   type AdminVote,
@@ -28,6 +29,7 @@ const groupByNetwork = (votes: AdminVote[]) =>
 
 const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
   const t = useTranslations("Admin.voteReports");
+  const common = useTranslations("Common");
   const format = useFormatter();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -82,14 +84,12 @@ const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
             </Badge>
           )}
         </div>
-        <Button
-          variant="secondary"
-          size="sm"
+        <BlockButton variant="stone" size="sm"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
         >
           {t(open ? "hide" : "details")}
-        </Button>
+        </BlockButton>
       </div>
 
       <p className="text-sm text-muted-foreground">
@@ -104,22 +104,18 @@ const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
       {open && votes && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="destructive"
-              size="sm"
+            <HoldButton size="sm"
               disabled={busy || day.invalidated === day.votes}
-              onClick={() => moderate({}, true)}
-            >
+              
+            confirmMessage={common("confirmAction")} onConfirm={() => moderate({}, true)}>
               {t("invalidateDay")}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+            </HoldButton>
+            <BlockButton variant="stone" size="sm"
               disabled={busy || day.invalidated === 0}
               onClick={() => moderate({}, false)}
             >
               {t("restoreDay")}
-            </Button>
+            </BlockButton>
           </div>
 
           {day.votes > votes.length && (
@@ -141,14 +137,12 @@ const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
                   ({networkVotes.length})
                 </span>
                 {network && (
-                  <Button
-                    variant="secondary"
-                    size="sm"
+                  <BlockButton variant="stone" size="sm"
                     disabled={busy}
                     onClick={() => moderate({ network }, true)}
                   >
                     {t("invalidateNetwork")}
-                  </Button>
+                  </BlockButton>
                 )}
               </div>
               <ul className="flex flex-col gap-1">
@@ -169,17 +163,14 @@ const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
                     {vote.invalidatedAt && (
                       <Badge variant="outline">{t("invalidated")}</Badge>
                     )}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="ml-auto"
+                    <BlockButton variant="stone" size="sm" className="ml-auto"
                       disabled={busy}
                       onClick={() =>
                         moderate({ voteIds: [vote.id] }, !vote.invalidatedAt)
                       }
                     >
                       {t(vote.invalidatedAt ? "restore" : "invalidate")}
-                    </Button>
+                    </BlockButton>
                   </li>
                 ))}
               </ul>

@@ -22,5 +22,6 @@
     "cancel": "Cancelar",
     "save": "Guardar"
   },
-  "holdToConfirm": "Mantener para confirmar"
+  "holdToConfirm": "Mantener para confirmar",
+  "confirmAction": "¿Confirmar la acción?"
 }

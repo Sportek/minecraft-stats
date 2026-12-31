@@ -2,7 +2,7 @@
 
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import AdPreview from "@/components/ads/ad-preview";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -243,9 +243,9 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
 
       {/* Actions */}
       <div className="flex items-center gap-4 border-t border-border pt-4">
-        <Button type="submit" variant="accent" disabled={submitting}>
+        <BlockButton size="sm" type="submit" disabled={submitting}>
           {submitting ? t("adForm.saving") : submitLabel}
-        </Button>
+        </BlockButton>
       </div>
     </form>
   );

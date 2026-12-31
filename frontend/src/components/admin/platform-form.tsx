@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/use-toast";
@@ -140,9 +140,9 @@ export function PlatformForm({
           onChange={(e) => setUrlExample(e.target.value)}
         />
       </div>
-      <Button type="submit" variant="accent" className="self-end" disabled={isSaving || !name.trim()}>
+      <BlockButton size="sm" type="submit" className="self-end" disabled={isSaving || !name.trim()}>
         {t("save")}
-      </Button>
+      </BlockButton>
     </form>
   );
 }

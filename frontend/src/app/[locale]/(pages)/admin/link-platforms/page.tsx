@@ -5,7 +5,7 @@ import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { PlatformForm } from "@/components/admin/platform-form";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/use-toast";
@@ -56,10 +56,10 @@ const AdminLinkPlatformsPage = () => {
         title={t("linkPlatforms.title")}
         subtitle={t("linkPlatforms.subtitle")}
         action={
-          <Button variant="accent" onClick={() => setEditing("new")}>
-            <Plus className="mr-2 size-4" />
+          <BlockButton size="sm" onClick={() => setEditing("new")}>
+            <Plus className="size-4" />
             {t("linkPlatforms.new")}
-          </Button>
+          </BlockButton>
         }
       />
 
@@ -78,24 +78,18 @@ const AdminLinkPlatformsPage = () => {
               label={t("linkPlatforms.enabledLabel", { name: platform.name })}
               onCheckedChange={(enabled) => run(() => updateLinkPlatform(platform.id, { enabled }, getToken() ?? ""))}
             />
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8"
+            <BlockButton variant="stone" size="sm" iconOnly
               onClick={() => setEditing(platform)}
               aria-label={t("linkPlatforms.edit", { name: platform.name })}
             >
               <Pencil className="size-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 hover:text-destructive"
+            </BlockButton>
+            <BlockButton variant="stone" size="sm" iconOnly
               onClick={() => remove(platform)}
               aria-label={t("linkPlatforms.delete", { name: platform.name })}
             >
               <Trash2 className="size-4" />
-            </Button>
+            </BlockButton>
           </li>
         ))}
       </ul>

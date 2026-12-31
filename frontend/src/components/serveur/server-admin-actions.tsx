@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import {
   Dialog,
   DialogContent,
@@ -30,6 +31,7 @@ interface ServerAdminActionsProps {
  */
 const ServerAdminActions = ({ serverId, serverName }: ServerAdminActionsProps) => {
   const t = useTranslations("Servers.admin");
+  const common = useTranslations("Common");
   const { user, getToken } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -66,21 +68,18 @@ const ServerAdminActions = ({ serverId, serverName }: ServerAdminActionsProps) =
         <ShieldAlert className="h-3.5 w-3.5" />
         {t("label")}
       </span>
-      <Button asChild variant="outline" size="sm" className="gap-1.5">
+      <BlockButton variant="stone" size="sm" asChild>
         <Link href={`/servers/${serverId}/edit`}>
           <Pencil className="h-4 w-4" />
           {t("edit")}
         </Link>
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
+      </BlockButton>
+      <BlockButton variant="stone" size="sm"
         onClick={() => setIsConfirmOpen(true)}
-        className="gap-1.5 text-destructive hover:bg-destructive/10 hover:text-destructive"
       >
         <Trash2 className="h-4 w-4" />
         {t("delete")}
-      </Button>
+      </BlockButton>
 
       <Dialog open={isConfirmOpen} onOpenChange={(open) => !isDeleting && setIsConfirmOpen(open)}>
         <DialogContent>
@@ -94,12 +93,12 @@ const ServerAdminActions = ({ serverId, serverName }: ServerAdminActionsProps) =
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsConfirmOpen(false)} disabled={isDeleting}>
+            <BlockButton variant="stone" size="sm" onClick={() => setIsConfirmOpen(false)} disabled={isDeleting}>
               {t("cancel")}
-            </Button>
-            <Button variant="destructive" onClick={confirmDelete} disabled={isDeleting}>
+            </BlockButton>
+            <HoldButton size="sm"  disabled={isDeleting}confirmMessage={common("confirmAction")} onConfirm={confirmDelete}>
               {isDeleting ? t("deleting") : t("confirmDelete")}
-            </Button>
+            </HoldButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

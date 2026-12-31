@@ -6,7 +6,8 @@ import DashboardStatTile from "@/components/account/dashboard-stat-tile";
 import { AdminFilterTabs } from "@/components/admin/admin-filter-tabs";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Input } from "@/components/ui/input";
 import { AvatarTile } from "@/components/ui/avatar-tile";
 import {
@@ -35,6 +36,7 @@ const estimateReadMinutes = (content: string) => {
 const AdminPostsPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin");
+  const common = useTranslations("Common");
   const locale = useLocale();
   const token = getToken();
   const [posts, setPosts] = useState<Post[]>([]);
@@ -154,12 +156,12 @@ const AdminPostsPage = () => {
         title={t("posts.title")}
         subtitle={t("posts.subtitle")}
         action={
-          <Button asChild variant="accent">
+          <BlockButton size="sm" asChild>
             <Link href="/admin/posts/new">
               <Plus className="h-5 w-5" />
               <span>{t("posts.new")}</span>
             </Link>
-          </Button>
+          </BlockButton>
         }
       />
 
@@ -245,46 +247,34 @@ const AdminPostsPage = () => {
                     {new Date(post.createdAt).toISOString().split("T")[0]}
                   </span>
                   <div className="flex items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
+                    <BlockButton variant="stone" size="sm" iconOnly
                       onClick={() => (post.published ? handleUnpublish(post.id) : handlePublish(post.id))}
                       title={t("posts.rowActions.view")}
                     >
                       <Eye className="h-4 w-4" />
-                    </Button>
-                    <Button
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       asChild
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
                       title={t("posts.rowActions.statistics")}
                     >
                       <Link href={`/admin/posts/${post.id}/stats`}>
                         <BarChart3 className="h-4 w-4" />
                       </Link>
-                    </Button>
-                    <Button
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       asChild
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
                       title={t("posts.rowActions.edit")}
                     >
                       <Link href={`/admin/posts/${post.id}/edit`}>
                         <Pencil className="h-4 w-4" />
                       </Link>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       onClick={() => setPendingDelete(post)}
                       title={t("posts.rowActions.delete")}
                     >
                       <Trash2 className="h-4 w-4" />
-                    </Button>
+                    </BlockButton>
                   </div>
                 </div>
               </li>
@@ -307,12 +297,12 @@ const AdminPostsPage = () => {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setPendingDelete(null)} disabled={isDeleting}>
+            <BlockButton variant="stone" size="sm" onClick={() => setPendingDelete(null)} disabled={isDeleting}>
               {t("actions.cancel")}
-            </Button>
-            <Button variant="destructive" onClick={confirmDelete} disabled={isDeleting}>
+            </BlockButton>
+            <HoldButton size="sm"  disabled={isDeleting}confirmMessage={common("confirmAction")} onConfirm={confirmDelete}>
               {isDeleting ? t("posts.deleting") : t("posts.deleteConfirm")}
-            </Button>
+            </HoldButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -6,7 +6,7 @@ import DashboardStatTile from "@/components/account/dashboard-stat-tile";
 import { AdminFilterTabs } from "@/components/admin/admin-filter-tabs";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { LetterTile } from "@/components/ui/letter-tile";
 import { useAuth } from "@/contexts/auth";
@@ -119,12 +119,12 @@ const AdminAdvertisementsPage = () => {
         subtitle={t("ads.subtitle")}
         badge={t("ads.totalBadge", { count: ads.length })}
         action={
-          <Button asChild variant="accent">
+          <BlockButton size="sm" asChild>
             <Link href="/admin/advertisements/new">
               <Plus className="h-5 w-5" />
               <span>{t("ads.new")}</span>
             </Link>
-          </Button>
+          </BlockButton>
         }
       />
 
@@ -205,50 +205,34 @@ const AdminAdvertisementsPage = () => {
                     {ad.enabled ? t("ads.statusActive") : t("ads.statusInactive")}
                   </Badge>
                   <div className="flex items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={`h-8 w-8 ${
-                        ad.enabled
-                          ? "text-success hover:text-success"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
+                    <BlockButton variant="stone" size="sm" iconOnly
                       onClick={() => handleToggle(ad)}
                       title={ad.enabled ? t("ads.rowActions.disable") : t("ads.rowActions.enable")}
                     >
                       <Power className="h-4 w-4" />
-                    </Button>
-                    <Button
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       asChild
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
                       title={t("ads.rowActions.statistics")}
                     >
                       <Link href={`/admin/advertisements/${ad.id}/stats`}>
                         <BarChart3 className="h-4 w-4" />
                       </Link>
-                    </Button>
-                    <Button
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       asChild
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-accent"
                       title={t("ads.rowActions.edit")}
                     >
                       <Link href={`/admin/advertisements/${ad.id}/edit`}>
                         <Pencil className="h-4 w-4" />
                       </Link>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    </BlockButton>
+                    <BlockButton variant="stone" size="sm" iconOnly
                       onClick={() => handleDelete(ad.id)}
                       title={t("ads.rowActions.delete")}
                     >
                       <Trash2 className="h-4 w-4" />
-                    </Button>
+                    </BlockButton>
                   </div>
                 </div>
               </li>

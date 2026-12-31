@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getPlaceholders, PlaceholderInfo } from "@/http/post";
@@ -73,15 +73,12 @@ export function PlaceholderPicker({ onInsert }: PlaceholderPickerProps) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border p-4">
               <h2 className="text-xl font-bold text-foreground">Insert Placeholder</h2>
-              <Button
+              <BlockButton variant="stone" size="sm" iconOnly
                 type="button"
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-muted-foreground"
                 onClick={() => setIsOpen(false)}
               >
                 <X className="w-5 h-5" />
-              </Button>
+              </BlockButton>
             </div>
 
             {/* Server ID Input */}
@@ -130,26 +127,23 @@ export function PlaceholderPicker({ onInsert }: PlaceholderPickerProps) {
                           </code>
                         </div>
                         <div className="flex gap-2">
-                          <Button
+                          <BlockButton variant="stone" size="sm" iconOnly
                             type="button"
-                            variant="secondary"
-                            size="icon"
                             className={isCopied ? "bg-success text-success-foreground hover:bg-success/90" : ""}
                             onClick={() => handleCopy(placeholder.name)}
                             disabled={!serverId}
                             title={!serverId ? "Enter a server ID first" : "Copy to clipboard"}
                           >
                             <Copy className="w-4 h-4" />
-                          </Button>
-                          <Button
+                          </BlockButton>
+                          <BlockButton size="sm"
                             type="button"
-                            variant="accent"
                             onClick={() => handleInsert(placeholder.name)}
                             disabled={!serverId}
                             title={!serverId ? "Enter a server ID first" : "Insert into editor"}
                           >
                             Insert
-                          </Button>
+                          </BlockButton>
                         </div>
                       </div>
                     </div>

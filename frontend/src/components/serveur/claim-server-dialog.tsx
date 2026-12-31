@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import {
   Dialog,
   DialogContent,
@@ -59,9 +59,9 @@ const ClaimServerDialog = ({
             <DialogDescription>
               {flow.done === "verified" ? t("success.verifiedBody") : t("success.manualBody")}
             </DialogDescription>
-            <Button variant="secondary" onClick={close} className="w-full">
+            <BlockButton variant="stone" size="sm" onClick={close} className="w-full">
               {t("close")}
-            </Button>
+            </BlockButton>
           </div>
         ) : (
           <>

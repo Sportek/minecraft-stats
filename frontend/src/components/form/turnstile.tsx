@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -151,17 +151,15 @@ export const Turnstile = ({ onToken, className }: TurnstileProps) => {
         )}
       >
         <span>{t("loadError")}</span>
-        <Button
+        <BlockButton variant="stone" size="sm"
           type="button"
-          variant="secondary"
-          size="sm"
           onClick={() => {
             setState("loading");
             setAttempt((n) => n + 1);
           }}
         >
           {t("retry")}
-        </Button>
+        </BlockButton>
       </div>
     );
   }

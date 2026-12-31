@@ -118,7 +118,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="mr-2" />
+                <Spinner size="xs" tone="current" className="" />
                 {t("loginForm.submitting")}
               </>
             ) : (
