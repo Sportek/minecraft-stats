@@ -17,7 +17,6 @@ import useSWR from "swr";
 
 const AdminLinkPagesPage = () => {
   const t = useTranslations("Admin.linkPages");
-  const common = useTranslations("Common");
   const format = useFormatter();
   const { toast } = useToast();
   const { user, getToken } = useAuth();
@@ -69,7 +68,7 @@ const AdminLinkPagesPage = () => {
                       {t("view")}
                     </Link>
                   </BlockButton>
-                  <HoldButton size="sm" confirmMessage={common("confirmAction")} onConfirm={() => act(page, "suspend")}>
+                  <HoldButton size="sm" confirmMessage={t("confirmSuspend", { handle: page.handle })} onConfirm={() => act(page, "suspend")}>
                     {t("suspend")}
                   </HoldButton>
                 </>

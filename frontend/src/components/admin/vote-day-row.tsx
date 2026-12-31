@@ -29,7 +29,6 @@ const groupByNetwork = (votes: AdminVote[]) =>
 
 const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
   const t = useTranslations("Admin.voteReports");
-  const common = useTranslations("Common");
   const format = useFormatter();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -107,7 +106,7 @@ const VoteDayRow = ({ day, token, onModerated }: VoteDayRowProps) => {
             <HoldButton size="sm"
               disabled={busy || day.invalidated === day.votes}
               
-            confirmMessage={common("confirmAction")} onConfirm={() => moderate({}, true)}>
+            confirmMessage={t("confirmInvalidateDay", { server: day.serverName })} onConfirm={() => moderate({}, true)}>
               {t("invalidateDay")}
             </HoldButton>
             <BlockButton variant="stone" size="sm"

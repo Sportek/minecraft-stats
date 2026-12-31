@@ -24,7 +24,6 @@ interface ServerBoostVerdictProps {
  */
 const ServerBoostVerdict = ({ server, onSaved }: ServerBoostVerdictProps) => {
   const t = useTranslations("Admin.boostReports");
-  const common = useTranslations("Common");
   const format = useFormatter();
   const { submitVerdict, actingId } = useBoostVerdict();
   const busy = actingId === server.id;
@@ -65,7 +64,7 @@ const ServerBoostVerdict = ({ server, onSaved }: ServerBoostVerdictProps) => {
           <HoldButton size="sm"
             
             disabled={busy || server.boostStatus === "boosting"}
-          confirmMessage={common("confirmAction")} onConfirm={() => handleVerdict("boosting")}>
+          confirmMessage={t("confirmBoosting", { server: server.name })} onConfirm={() => handleVerdict("boosting")}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
             {t("verdictBoosting")}
           </HoldButton>

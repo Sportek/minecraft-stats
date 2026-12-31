@@ -46,7 +46,6 @@ const isKnownSignal = (key: string): key is (typeof SIGNAL_KEYS)[number] =>
 const AdminBoostReportsPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin.boostReports");
-  const common = useTranslations("Common");
   const format = useFormatter();
   const { submitVerdict, actingId } = useBoostVerdict();
   const token = getToken();
@@ -194,7 +193,7 @@ const AdminBoostReportsPage = () => {
                   <HoldButton size="sm"
                     
                     disabled={actingId === report.serverId}
-                  confirmMessage={common("confirmAction")} onConfirm={() => handleVerdict(report, "boosting")}>
+                  confirmMessage={t("confirmBoosting", { server: report.server.name })} onConfirm={() => handleVerdict(report, "boosting")}>
                     {actingId === report.serverId ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (

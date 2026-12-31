@@ -14,7 +14,7 @@ export interface BoostVerdictTarget {
 
 /**
  * Verdict admin sur le gonflage des connectés, partagé par la file de revue et la page
- * d'édition d'un serveur : même confirmation, même note pour le journal, même endpoint.
+ * d'édition d'un serveur : même note pour le journal, même endpoint.
  * `submitVerdict` renvoie `false` si l'admin a annulé ou si l'appel a échoué.
  */
 export const useBoostVerdict = () => {
@@ -26,10 +26,9 @@ export const useBoostVerdict = () => {
   const submitVerdict = async (target: BoostVerdictTarget, verdict: BoostStatus) => {
     const token = getToken();
     if (!token) return false;
-    if (verdict === "boosting" && !confirm(t("confirmBoosting", { server: target.name }))) {
-      return false;
-    }
-    const note = prompt(t("notePrompt")) ?? undefined;
+    // Cancelling the note cancels the verdict.
+    const note = prompt(t("notePrompt"));
+    if (note === null) return false;
     if (note && note.trim().length > NOTE_MAX_LENGTH) {
       toast({ variant: "error", description: t("noteTooLong", { max: NOTE_MAX_LENGTH }) });
       return false;

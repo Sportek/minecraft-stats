@@ -550,7 +550,8 @@
     "noNetwork": "Red desconocida",
     "truncated": "Solo se muestran los {count} votos más recientes. Las acciones sobre el día o una red los incluyen todos.",
     "changed": "{count, plural, =0 {Ningún voto modificado} one {# voto modificado} other {# votos modificados}}",
-    "failed": "No se pudieron actualizar los votos."
+    "failed": "No se pudieron actualizar los votos.",
+    "confirmInvalidateDay": "¿Invalidar los votos de este día para «{server}»?"
   },
   "linkPlatforms": {
     "title": "Tipos de enlace",
@@ -610,6 +611,7 @@
       "removed": "Página ya no destacada",
       "blocked": "Sigue oculta: borrador, denuncia abierta, suspensión o cuenta bloqueada.",
       "failed": "Se ha producido un error"
-    }
+    },
+    "confirmSuspend": "¿Suspender la página @{handle}?"
   }
 }

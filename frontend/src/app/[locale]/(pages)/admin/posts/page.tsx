@@ -36,7 +36,6 @@ const estimateReadMinutes = (content: string) => {
 const AdminPostsPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin");
-  const common = useTranslations("Common");
   const locale = useLocale();
   const token = getToken();
   const [posts, setPosts] = useState<Post[]>([]);
@@ -300,7 +299,7 @@ const AdminPostsPage = () => {
             <BlockButton variant="stone" size="sm" onClick={() => setPendingDelete(null)} disabled={isDeleting}>
               {t("actions.cancel")}
             </BlockButton>
-            <HoldButton size="sm"  disabled={isDeleting}confirmMessage={common("confirmAction")} onConfirm={confirmDelete}>
+            <HoldButton size="sm" disabled={isDeleting} confirmMessage={t("posts.deleteTitle")} onConfirm={confirmDelete}>
               {isDeleting ? t("posts.deleting") : t("posts.deleteConfirm")}
             </HoldButton>
           </DialogFooter>

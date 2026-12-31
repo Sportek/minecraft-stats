@@ -4,7 +4,7 @@ import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getPlaceholders, PlaceholderInfo } from "@/http/post";
-import { BookText, Copy, Info, X } from "lucide-react";
+import { Check, BookText, Copy, Info, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface PlaceholderPickerProps {
@@ -127,14 +127,16 @@ export function PlaceholderPicker({ onInsert }: PlaceholderPickerProps) {
                           </code>
                         </div>
                         <div className="flex gap-2">
-                          <BlockButton variant="stone" size="sm" iconOnly
+                          <BlockButton
+                            variant={isCopied ? "green" : "stone"}
+                            size="sm"
+                            iconOnly
                             type="button"
-                            className={isCopied ? "bg-success text-success-foreground hover:bg-success/90" : ""}
                             onClick={() => handleCopy(placeholder.name)}
                             disabled={!serverId}
                             title={!serverId ? "Enter a server ID first" : "Copy to clipboard"}
                           >
-                            <Copy className="w-4 h-4" />
+                            {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                           </BlockButton>
                           <BlockButton size="sm"
                             type="button"

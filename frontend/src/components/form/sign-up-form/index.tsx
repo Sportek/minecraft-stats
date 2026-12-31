@@ -130,7 +130,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ className, ...props }) => {
           >
             {loading ? (
               <>
-                <Spinner size="xs" tone="current" className="" />
+                <Spinner size="xs" tone="current" />
                 {t("signUpForm.submitting")}
               </>
             ) : (

@@ -44,7 +44,6 @@ const getRoleBadgeVariant = (role: string): BadgeProps["variant"] => {
 const AdminUsersPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin");
-  const common = useTranslations("Common");
   const format = useFormatter();
   const token = getToken();
   const [users, setUsers] = useState<User[]>([]);
@@ -186,15 +185,10 @@ const AdminUsersPage = () => {
     }
 
     const willBlacklist = !targetUser.blacklistedAt;
-    const reason = willBlacklist
-      ? prompt(t("users.blacklistReasonPrompt")) ?? undefined
-      : undefined;
-
-    const confirmMessage = willBlacklist
-      ? t("users.confirmBlacklist", { username: targetUser.username })
-      : t("users.confirmUnblacklist", { username: targetUser.username });
-
-    if (!confirm(confirmMessage)) return;
+    // Banning is already confirmed by the held button: only cancelling the reason stops it.
+    const reason = willBlacklist ? prompt(t("users.blacklistReasonPrompt")) : undefined;
+    if (reason === null) return;
+    if (!willBlacklist && !confirm(t("users.confirmUnblacklist", { username: targetUser.username }))) return;
 
     try {
       setBlacklistingUserId(userId);
@@ -324,7 +318,7 @@ const AdminUsersPage = () => {
                           {t("users.unblacklistAction")}
                         </BlockButton>
                       ) : (
-                        <HoldButton size="sm" disabled={blacklistingUserId === u.id} confirmMessage={common("confirmAction")} onConfirm={() => handleBlacklistToggle(u.id)}>
+                        <HoldButton size="sm" disabled={blacklistingUserId === u.id} confirmMessage={t("users.confirmBlacklist", { username: u.username })} onConfirm={() => handleBlacklistToggle(u.id)}>
                           {t("users.blacklistAction")}
                         </HoldButton>
                       )}

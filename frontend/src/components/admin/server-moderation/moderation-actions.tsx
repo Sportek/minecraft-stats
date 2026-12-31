@@ -5,15 +5,15 @@ import { Ban, Check, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface ModerationActionsProps {
+  serverName: string;
   status: Server["moderationStatus"];
   acting: boolean;
   onVerdict: (verdict: ModerationVerdict) => void;
 }
 
 /** Approuver / débloquer / bloquer, selon le statut courant du serveur. */
-const ModerationActions = ({ status, acting, onVerdict }: ModerationActionsProps) => {
+const ModerationActions = ({ serverName, status, acting, onVerdict }: ModerationActionsProps) => {
   const t = useTranslations("Admin.serversPending");
-  const common = useTranslations("Common");
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -27,10 +27,12 @@ const ModerationActions = ({ status, acting, onVerdict }: ModerationActionsProps
         </BlockButton>
       )}
       {status !== "blocked" && (
-        <HoldButton size="sm"
-          
+        <HoldButton
+          size="sm"
           disabled={acting}
-        confirmMessage={common("confirmAction")} onConfirm={() => onVerdict("blocked")}>
+          confirmMessage={t("confirmBlock", { server: serverName })}
+          onConfirm={() => onVerdict("blocked")}
+        >
           <Ban className="h-4 w-4" />
           {t("verdictBlock")}
         </HoldButton>

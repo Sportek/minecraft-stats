@@ -31,7 +31,6 @@ interface ServerAdminActionsProps {
  */
 const ServerAdminActions = ({ serverId, serverName }: ServerAdminActionsProps) => {
   const t = useTranslations("Servers.admin");
-  const common = useTranslations("Common");
   const { user, getToken } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -96,7 +95,7 @@ const ServerAdminActions = ({ serverId, serverName }: ServerAdminActionsProps) =
             <BlockButton variant="stone" size="sm" onClick={() => setIsConfirmOpen(false)} disabled={isDeleting}>
               {t("cancel")}
             </BlockButton>
-            <HoldButton size="sm"  disabled={isDeleting}confirmMessage={common("confirmAction")} onConfirm={confirmDelete}>
+            <HoldButton size="sm" disabled={isDeleting} confirmMessage={t("dialogTitle")} onConfirm={confirmDelete}>
               {isDeleting ? t("deleting") : t("confirmDelete")}
             </HoldButton>
           </DialogFooter>

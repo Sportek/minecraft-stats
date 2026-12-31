@@ -550,7 +550,8 @@
     "noNetwork": "Réseau inconnu",
     "truncated": "Seuls les {count} votes les plus récents sont affichés. Les actions sur la journée ou un réseau les couvrent tous.",
     "changed": "{count, plural, =0 {Aucun vote modifié} one {# vote modifié} other {# votes modifiés}}",
-    "failed": "La mise à jour des votes a échoué."
+    "failed": "La mise à jour des votes a échoué.",
+    "confirmInvalidateDay": "Invalider les votes de ce jour pour « {server} » ?"
   },
   "linkPlatforms": {
     "title": "Types de liens",
@@ -610,6 +611,7 @@
       "removed": "Mise en avant retirée",
       "blocked": "Toujours cachée : brouillon, signalement ouvert, suspension ou compte bloqué.",
       "failed": "Une erreur est survenue"
-    }
+    },
+    "confirmSuspend": "Suspendre la page @{handle} ?"
   }
 }

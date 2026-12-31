@@ -36,6 +36,7 @@ const ReportRow = ({ report, acting, resolving, onVerdict, onResolve }: ReportRo
 
       <div className="flex flex-wrap items-center gap-2">
         <ModerationActions
+          serverName={report.server.name}
           status={report.server.moderationStatus}
           acting={acting}
           onVerdict={onVerdict}

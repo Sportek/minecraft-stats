@@ -91,7 +91,7 @@ const ForgotPasswordForm: FC<ForgotPasswordFormProps> = ({ className, ...props }
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="" />
+                <Spinner size="xs" tone="current" />
                 {t("forgotPassword.submitting")}
               </>
             ) : (

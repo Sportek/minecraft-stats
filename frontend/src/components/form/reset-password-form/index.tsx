@@ -115,7 +115,7 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token, className, ...pr
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="" />
+                <Spinner size="xs" tone="current" />
                 {t("resetPassword.submitting")}
               </>
             ) : (

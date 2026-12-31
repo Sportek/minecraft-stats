@@ -61,7 +61,6 @@ const InfoRow = ({ label, children }: { label: string; children: React.ReactNode
 const AdminUserDetailPage = () => {
   const { user, getToken } = useAuth();
   const t = useTranslations("Admin");
-  const common = useTranslations("Common");
   const formatter = useFormatter();
   const formatNumber = (value: number) => formatter.number(value);
   const formatDate = (value: string | Date) =>
@@ -133,15 +132,10 @@ const AdminUserDetailPage = () => {
     }
 
     const willBlacklist = !profile.blacklistedAt;
-    const reason = willBlacklist
-      ? prompt(t("users.blacklistReasonPrompt")) ?? undefined
-      : undefined;
-
-    const confirmMessage = willBlacklist
-      ? t("users.confirmBlacklist", { username: profile.username })
-      : t("users.confirmUnblacklist", { username: profile.username });
-
-    if (!confirm(confirmMessage)) return;
+    // Banning is already confirmed by the held button: only cancelling the reason stops it.
+    const reason = willBlacklist ? prompt(t("users.blacklistReasonPrompt")) : undefined;
+    if (reason === null) return;
+    if (!willBlacklist && !confirm(t("users.confirmUnblacklist", { username: profile.username }))) return;
 
     try {
       setBlacklisting(true);
@@ -224,7 +218,7 @@ const AdminUserDetailPage = () => {
                         {t("users.unblacklistAction")}
                       </BlockButton>
                     ) : (
-                      <HoldButton size="sm" disabled={blacklisting} confirmMessage={common("confirmAction")} onConfirm={handleBlacklistToggle}>
+                      <HoldButton size="sm" disabled={blacklisting} confirmMessage={t("users.confirmBlacklist", { username: profile.username })} onConfirm={handleBlacklistToggle}>
                         {t("users.blacklistAction")}
                       </HoldButton>
                     )
