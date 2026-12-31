@@ -4,8 +4,7 @@ import DashboardLayout from "@/components/account/dashboard-layout";
 import { Dashboard } from "@/components/link-stats/dashboard";
 import { TrackedLink } from "@/components/link-stats/tracked-link";
 import Loader from "@/components/loader";
-import { Segmented } from "@/components/stats/segmented";
-import { buttonVariants } from "@/components/ui/button";
+import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
 import { useAuth } from "@/contexts/auth";
 import { getMyLinkPage, getMyLinkStats } from "@/http/link-editor";
 import { Link } from "@/i18n/navigation";
@@ -29,23 +28,23 @@ const LinkStatsPage = () => {
 
   const content = () => {
     if (page.error || stats.error) {
-      return <p className="text-sm text-muted-foreground">{t("unavailable")}</p>;
+      return <p className="text-sm text-ink-muted">{t("unavailable")}</p>;
     }
     if (page.data === null) {
       return (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-muted-foreground">{t("noPage")}</p>
-          <Link href="/account/links" className={buttonVariants({ variant: "accent" })}>
-            {t("createPage")}
-          </Link>
+          <p className="text-sm text-ink-muted">{t("noPage")}</p>
+          <BlockButton asChild size="sm">
+            <Link href="/account/links">{t("createPage")}</Link>
+          </BlockButton>
         </div>
       );
     }
     if (!page.data || !stats.data) return <Loader message={t("loading")} />;
     return (
       <>
-        <Dashboard stats={stats.data} />
-        <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
+        <Dashboard page={page.data} stats={stats.data} />
+        <section className="rounded-lg border border-line bg-tile p-4">
           <h2 className="mb-3 text-base font-bold">{t("trackedTitle")}</h2>
           <TrackedLink pageUrl={linkPageShareUrl(page.data)} />
         </section>
@@ -55,20 +54,15 @@ const LinkStatsPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-        </div>
-        <Segmented
-          ariaLabel={t("period")}
-          value={days}
-          onChange={setDays}
-          options={PERIODS.map((value) => ({
-            value,
-            label: value === "0" ? t("all") : t("days", { days: value }),
-          }))}
-        />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
+        <BlockButtonGroup aria-label={t("period")}>
+          {PERIODS.map((value) => (
+            <BlockButton key={value} size="sm" variant="stone" aria-pressed={days === value} onClick={() => setDays(value)}>
+              {value === "0" ? t("all") : t("days", { days: value })}
+            </BlockButton>
+          ))}
+        </BlockButtonGroup>
       </div>
       {content()}
     </DashboardLayout>

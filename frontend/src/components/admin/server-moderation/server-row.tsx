@@ -21,7 +21,7 @@ const ServerRow = ({ server, acting, onVerdict }: ServerRowProps) => {
   return (
     <li className="flex flex-col gap-3 p-4">
       <ServerHeading server={server} meta={meta} />
-      <ModerationActions status={server.moderationStatus} acting={acting} onVerdict={onVerdict} />
+      <ModerationActions serverName={server.name} status={server.moderationStatus} acting={acting} onVerdict={onVerdict} />
     </li>
   );
 };

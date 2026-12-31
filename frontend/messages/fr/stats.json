@@ -53,7 +53,7 @@
     "chooseEnd": "Choisir la date de fin",
     "startDate": "Date de début",
     "endDate": "Date de fin",
-    "label": "Joueurs en ligne dans le temps : {names}",
+    "label": "Joueurs en ligne dans le temps : {names}",
     "moreRanges": "Autres durées",
     "empty": "Aucune donnée sur cette période",
     "error": "Impossible de charger les données.",

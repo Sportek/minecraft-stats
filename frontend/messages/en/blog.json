@@ -1,12 +1,7 @@
 {
   "title": "Blog",
   "description": "Latest news, server spotlights, and development updates.",
-  "news": "News",
-  "recentStories": "Recent Stories",
   "empty": "No articles found.",
-  "readArticle": "Read article",
-  "readMoreArticles": "Read more articles",
-  "backToBlog": "Back to Blog",
   "viewsCount": "{count, plural, one {# view} other {# views}}",
   "pagination": {
     "label": "Blog pagination",
@@ -15,16 +10,24 @@
     "pageOf": "Page {currentPage} of {lastPage}"
   },
   "feedback": {
-    "prompt": "Was this article helpful?",
-    "thanks": "Thanks for your feedback!",
+    "prompt": "Was this useful?",
+    "thanks": "Thanks, the answer is saved.",
     "yes": "Yes",
     "no": "No",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong."
   },
   "notFound": {
     "title": "Article Not Found",
     "description": "The article you are looking for does not exist or has been deleted.",
     "metaTitle": "Article not found",
     "metaDescription": "The requested article does not exist"
-  }
+  },
+  "minutes": "{minutes} min read",
+  "by": "By <strong>{name}</strong>",
+  "allArticles": "All articles",
+  "otherArticles": "More articles",
+  "progress": "Reading",
+  "contents": "Contents",
+  "copyLink": "Copy link",
+  "copied": "Link copied"
 }

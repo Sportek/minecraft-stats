@@ -1,7 +1,6 @@
 {
   "title": "My link page",
-  "subtitle": "Drag blocks to reorder them. Changes go live when you save.",
-  "unsaved": "You have unsaved changes.",
+  "unsaved": "Unsaved changes",
   "save": "Save",
   "saving": "Saving…",
   "saved": "Page saved",
@@ -9,15 +8,15 @@
   "loading": "Loading…",
   "unavailable": "Link pages are not available right now.",
   "suspended": "This page is suspended and no longer visible.",
-  "copy": "Copy",
+  "copy": "Copy address",
   "copied": "Address copied",
   "view": "View page",
-  "preview": "Live preview",
+  "preview": "Preview",
   "addBlock": "Add a block",
   "addSection": "Add a category",
   "add": "Add",
   "apply": "Apply",
-  "empty": "Your page is empty. Add your first block.",
+  "empty": "The page is empty: add a first block.",
   "tabs": {
     "content": "Content",
     "appearance": "Appearance",
@@ -47,8 +46,10 @@
   "list": {
     "move": "Move {name}",
     "show": "Show {name}",
-    "edit": "Edit {name}",
-    "remove": "Remove {name}"
+    "removeConfirm": "Remove this block?",
+    "holdToRemove": "Hold to remove",
+    "moveHint": "Use the up and down arrows to move this block.",
+    "moved": "Position {position} of {count}"
   },
   "hidden": "Hidden for now",
   "form": {
@@ -78,9 +79,9 @@
     "serverSearch": "Server name or address",
     "noServer": "No server found",
     "missing": {
-      "title": "Give this block a name.",
-      "server": "Pick a server.",
-      "url": "Add at least one link.",
+      "title": "A name is required.",
+      "server": "A server is required.",
+      "url": "At least one link is required.",
       "channel": "Channel required."
     },
     "cancel": "Cancel",
@@ -128,16 +129,18 @@
     "publishedHint": "When off, nobody can see it.",
     "listed": "Show in the directory",
     "listedHint": "The public creator directory. It takes an avatar, a bio, 3 links and a page at least 7 days old.",
-    "delete": "Delete my page",
+    "delete": "Delete the page",
     "deleteHint": "Deletes the page and its images, and frees its addresses.",
-    "deleteConfirm": "Permanently delete your link page?"
+    "deleteConfirm": "Permanently delete this link page?",
+    "holdToDelete": "Hold to delete",
+    "visibleHint": "Visible at its address."
   },
   "create": {
-    "title": "Create your link page",
-    "subtitle": "All your links in one place, ready to put under your videos.",
+    "title": "Create a link page",
+    "subtitle": "All links in one place, ready to put under videos.",
     "handle": "Page address",
     "displayName": "Display name",
-    "submit": "Create my page",
+    "submit": "Create the page",
     "failed": "The page could not be created"
   },
   "handle": {
@@ -146,5 +149,7 @@
     "taken": "Already taken",
     "reserved": "Reserved name",
     "invalid": "3 to 30 letters, digits, - or _"
-  }
+  },
+  "addBlockShort": "Block",
+  "addSectionShort": "Category"
 }

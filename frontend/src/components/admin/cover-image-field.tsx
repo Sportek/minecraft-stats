@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
@@ -86,20 +86,19 @@ export const CoverImageField = ({ value, onChange }: CoverImageFieldProps) => {
             onChange={handleFile}
           />
           <div className="flex flex-wrap gap-2">
-            <Button
+            <BlockButton variant="stone" size="sm"
               type="button"
-              variant="outline"
               onClick={() => inputRef.current?.click()}
               disabled={isUploading}
             >
-              <Upload className="mr-2 h-4 w-4" />
+              <Upload className="h-4 w-4" />
               {t(uploadLabelKey(isUploading, !!value))}
-            </Button>
+            </BlockButton>
             {value && (
-              <Button type="button" variant="ghost" onClick={() => onChange("")} disabled={isUploading}>
-                <X className="mr-2 h-4 w-4" />
+              <BlockButton variant="stone" size="sm" type="button" onClick={() => onChange("")} disabled={isUploading}>
+                <X className="h-4 w-4" />
                 {t("coverImage.remove")}
-              </Button>
+              </BlockButton>
             )}
           </div>
           <span className="text-xs text-muted-foreground">{t("coverImage.help")}</span>

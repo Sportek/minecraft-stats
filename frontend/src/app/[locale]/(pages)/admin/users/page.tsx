@@ -7,7 +7,8 @@ import { AdminFilterTabs } from "@/components/admin/admin-filter-tabs";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { Badge, BadgeProps } from "@/components/ui/badge";
 import { AvatarTile } from "@/components/ui/avatar-tile";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import {
@@ -184,15 +185,10 @@ const AdminUsersPage = () => {
     }
 
     const willBlacklist = !targetUser.blacklistedAt;
-    const reason = willBlacklist
-      ? prompt(t("users.blacklistReasonPrompt")) ?? undefined
-      : undefined;
-
-    const confirmMessage = willBlacklist
-      ? t("users.confirmBlacklist", { username: targetUser.username })
-      : t("users.confirmUnblacklist", { username: targetUser.username });
-
-    if (!confirm(confirmMessage)) return;
+    // Banning is already confirmed by the held button: only cancelling the reason stops it.
+    const reason = willBlacklist ? prompt(t("users.blacklistReasonPrompt")) : undefined;
+    if (reason === null) return;
+    if (!willBlacklist && !confirm(t("users.confirmUnblacklist", { username: targetUser.username }))) return;
 
     try {
       setBlacklistingUserId(userId);
@@ -317,15 +313,15 @@ const AdminUsersPage = () => {
                           <SelectItem value="admin">{t("users.roles.admin")}</SelectItem>
                         </SelectContent>
                       </Select>
-                      <Button
-                        variant={u.blacklistedAt ? "outline" : "destructive"}
-                        size="sm"
-                        className="h-9"
-                        disabled={blacklistingUserId === u.id}
-                        onClick={() => handleBlacklistToggle(u.id)}
-                      >
-                        {u.blacklistedAt ? t("users.unblacklistAction") : t("users.blacklistAction")}
-                      </Button>
+                      {u.blacklistedAt ? (
+                        <BlockButton variant="stone" size="sm" disabled={blacklistingUserId === u.id} onClick={() => handleBlacklistToggle(u.id)}>
+                          {t("users.unblacklistAction")}
+                        </BlockButton>
+                      ) : (
+                        <HoldButton size="sm" disabled={blacklistingUserId === u.id} confirmMessage={t("users.confirmBlacklist", { username: u.username })} onConfirm={() => handleBlacklistToggle(u.id)}>
+                          {t("users.blacklistAction")}
+                        </HoldButton>
+                      )}
                     </>
                   )}
                 </div>

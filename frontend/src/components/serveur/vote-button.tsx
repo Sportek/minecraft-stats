@@ -2,7 +2,6 @@
 
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
 import { BlockButton } from "@/components/ui/block-button";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -148,11 +147,9 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className
                   </label>
                 )}
 
-                <Button
-                  variant="accent"
+                <BlockButton size="sm"
                   onClick={vote.submit}
-                  disabled={vote.submitting || vote.username.length < 3}
-                  className="w-full gap-2"
+                  disabled={vote.submitting || vote.username.length < 3} className="w-full"
                 >
                   {vote.submitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -160,7 +157,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className
                     <ThumbsUp className="h-4 w-4" />
                   )}
                   {t("button")}
-                </Button>
+                </BlockButton>
               </div>
             </>
           )}

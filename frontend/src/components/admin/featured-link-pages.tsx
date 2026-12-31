@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
 import { featureLinkPage, getFeaturedLinkPages, unfeatureLinkPage } from "@/http/admin-link-pages";
@@ -49,7 +49,7 @@ export function FeaturedLinkPages({ token }: Readonly<{ token: string }>) {
           placeholder="@name"
           className="min-w-0 flex-1"
         />
-        <Button type="submit">{t("add")}</Button>
+        <BlockButton size="sm" type="submit">{t("add")}</BlockButton>
       </form>
       {featured.error && <p className="text-sm text-muted-foreground">{t("failed")}</p>}
       <ul className="flex flex-col gap-2">
@@ -61,9 +61,9 @@ export function FeaturedLinkPages({ token }: Readonly<{ token: string }>) {
               </Link>
               {!page.indexable && <p className="text-destructive">{t("blocked")}</p>}
             </div>
-            <Button size="sm" variant="ghost" onClick={() => run(() => unfeatureLinkPage(page.id, token), t("removed"))}>
+            <BlockButton variant="stone" size="sm" onClick={() => run(() => unfeatureLinkPage(page.id, token), t("removed"))}>
               {t("remove")}
-            </Button>
+            </BlockButton>
           </li>
         ))}
       </ul>

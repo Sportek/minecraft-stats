@@ -1,12 +1,7 @@
 {
   "title": "Blog",
   "description": "Dernières actualités, serveurs à l'honneur et nouveautés du développement.",
-  "news": "Actualités",
-  "recentStories": "Articles récents",
   "empty": "Aucun article trouvé.",
-  "readArticle": "Lire l'article",
-  "readMoreArticles": "Lire plus d'articles",
-  "backToBlog": "Retour au blog",
   "viewsCount": "{count, plural, one {# vue} other {# vues}}",
   "pagination": {
     "label": "Pagination du blog",
@@ -15,16 +10,24 @@
     "pageOf": "Page {currentPage} sur {lastPage}"
   },
   "feedback": {
-    "prompt": "Cet article vous a-t-il été utile ?",
-    "thanks": "Merci pour votre retour !",
+    "prompt": "Article utile ?",
+    "thanks": "Merci, la réponse est enregistrée.",
     "yes": "Oui",
     "no": "Non",
-    "error": "Une erreur est survenue. Veuillez réessayer."
+    "error": "Une erreur est survenue."
   },
   "notFound": {
     "title": "Article introuvable",
     "description": "L'article que vous recherchez n'existe pas ou a été supprimé.",
     "metaTitle": "Article introuvable",
     "metaDescription": "L'article demandé n'existe pas"
-  }
+  },
+  "minutes": "{minutes} min de lecture",
+  "by": "Par <strong>{name}</strong>",
+  "allArticles": "Tous les articles",
+  "otherArticles": "Autres articles",
+  "progress": "Lecture",
+  "contents": "Sommaire",
+  "copyLink": "Copier le lien",
+  "copied": "Lien copié"
 }

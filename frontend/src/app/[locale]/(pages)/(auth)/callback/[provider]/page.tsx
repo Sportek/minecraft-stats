@@ -1,11 +1,11 @@
 "use client";
 import { fetcher, getBaseUrl, HttpError } from "@/app/_cheatcode";
 import AuthCard from "@/components/form/auth-card";
+import { AuthStatus } from "@/components/form/auth-card/auth-status";
 import Loader from "@/components/loader";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { AccessToken, User } from "@/types/auth";
-import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
@@ -81,23 +81,11 @@ const CallbackPage = () => {
         title={t("callback.linkEmailSentTitle")}
         subtitle={t("callback.linkEmailSentSubtitle", { provider: providerName })}
       >
-        <div className="space-y-5 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
-            <Icon icon="lucide:mail" className="h-7 w-7" />
-          </div>
-          <div className="space-y-1.5">
-            <p className="text-sm text-muted-foreground">
-              {t("callback.linkEmailSentDescription", { provider: providerName })}
-            </p>
-            <p className="text-sm text-muted-foreground">{t("callback.linkEmailSentExpiry")}</p>
-          </div>
-          <Link
-            href="/login"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
+        <AuthStatus tone="success" description={`${t("callback.linkEmailSentDescription", { provider: providerName })} ${t("callback.linkEmailSentExpiry")}`}>
+          <Link href="/login" className="text-sm font-medium underline underline-offset-4">
             {t("callback.backToSignIn")}
           </Link>
-        </div>
+        </AuthStatus>
       </AuthCard>
     );
   }

@@ -20,10 +20,9 @@ export const useModerationVerdict = () => {
   const submitVerdict = async (target: ModerationVerdictTarget, verdict: ModerationVerdict) => {
     const token = getToken();
     if (!token) return false;
-    if (verdict === "blocked" && !confirm(t("confirmBlock", { server: target.name }))) {
-      return false;
-    }
-    const note = prompt(t("notePrompt")) ?? undefined;
+    // Cancelling the note cancels the verdict.
+    const note = prompt(t("notePrompt"));
+    if (note === null) return false;
     if (note && note.trim().length > NOTE_MAX_LENGTH) {
       toast({ variant: "error", description: t("noteTooLong", { max: NOTE_MAX_LENGTH }) });
       return false;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -108,7 +108,7 @@ const ConsentBanner = () => {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card/95 p-4 text-card-foreground shadow-lg backdrop-blur supports-[backdrop-filter]:bg-card/80">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card p-4 text-card-foreground shadow-lg">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">{t.rich("consent.description", { link })}</p>
           <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
@@ -119,9 +119,9 @@ const ConsentBanner = () => {
             >
               {t("consent.moreInfo")}
             </button>
-            <Button variant="accent" size="lg" onClick={grant}>
+            <BlockButton onClick={grant}>
               {t("consent.accept")}
-            </Button>
+            </BlockButton>
           </div>
         </div>
       </div>
@@ -151,9 +151,9 @@ const ConsentBanner = () => {
               </div>
 
               <div className="flex flex-col gap-3">
-                <Button variant="accent" size="lg" onClick={grant}>
+                <BlockButton onClick={grant}>
                   {t("consent.accept")}
-                </Button>
+                </BlockButton>
                 <button
                   type="button"
                   onClick={() => setStep("preferences")}
@@ -194,9 +194,9 @@ const ConsentBanner = () => {
               </div>
 
               <div className="flex flex-col gap-3">
-                <Button variant="accent" size="lg" onClick={savePreferences}>
+                <BlockButton onClick={savePreferences}>
                   {t("consent.preferences.save")}
-                </Button>
+                </BlockButton>
                 <button
                   type="button"
                   onClick={openConfirmation}
@@ -216,9 +216,9 @@ const ConsentBanner = () => {
               </DialogHeader>
 
               <div className="flex flex-col gap-3">
-                <Button variant="accent" size="lg" onClick={grant}>
+                <BlockButton onClick={grant}>
                   {t("consent.confirm.reconsider")}
-                </Button>
+                </BlockButton>
                 <button
                   type="button"
                   onClick={deny}

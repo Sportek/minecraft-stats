@@ -24,6 +24,7 @@ const AdPreview = ({ htmlContent, className }: AdPreviewProps) => {
     <iframe
       title={t("adForm.previewTitle")}
       srcDoc={srcDoc}
+      style={{ colorScheme: "light" }}
       sandbox=""
       className={
         className ?? "block h-[130px] w-full rounded-md border border-border bg-background"

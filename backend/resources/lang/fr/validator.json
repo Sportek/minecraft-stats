@@ -3,7 +3,7 @@
     "messages": {
       "required": "Le champ {field} est requis",
       "string": "Le champ {field} doit être une chaîne de caractères",
-      "email": "Le champ {field} doit être une adresse e-mail valide",
+      "email": "Le champ {field} doit être une adresse courriel valide",
       "number": "Le champ {field} doit être un nombre",
       "accepted": "Le champ {field} doit être accepté",
       "boolean": "Le champ {field} doit être un booléen",
@@ -22,7 +22,7 @@
     },
     "fields": {
       "username": "nom d'utilisateur",
-      "email": "e-mail",
+      "email": "courriel",
       "password": "mot de passe",
       "oldPassword": "ancien mot de passe",
       "newPassword": "nouveau mot de passe",

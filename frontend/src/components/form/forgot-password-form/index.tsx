@@ -1,6 +1,8 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { AuthStatus } from "@/components/form/auth-card/auth-status";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { inputClass } from "@/lib/form-classes";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/use-toast";
@@ -8,7 +10,6 @@ import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
 import { requestPasswordReset } from "@/http/auth";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { FC, useState } from "react";
@@ -56,21 +57,11 @@ const ForgotPasswordForm: FC<ForgotPasswordFormProps> = ({ className, ...props }
 
   if (submitted) {
     return (
-      <div className="space-y-5 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10 text-success">
-          <Icon icon="material-symbols:mark-email-read-outline" className="h-7 w-7" />
-        </div>
-        <div className="space-y-1.5">
-          <p className="text-base font-semibold text-foreground">{t("forgotPassword.emailSentTitle")}</p>
-          <p className="text-sm text-muted-foreground">{t("forgotPassword.emailSentDescription")}</p>
-        </div>
-        <Link
-          href="/login"
-          className="inline-flex h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-[15px] font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent/90"
-        >
-          {t("forgotPassword.backToSignIn")}
-        </Link>
-      </div>
+      <AuthStatus tone="success" title={t("forgotPassword.emailSentTitle")} description={t("forgotPassword.emailSentDescription")}>
+        <BlockButton asChild className="w-full">
+          <Link href="/login">{t("forgotPassword.backToSignIn")}</Link>
+        </BlockButton>
+      </AuthStatus>
     );
   }
 
@@ -85,7 +76,7 @@ const ForgotPasswordForm: FC<ForgotPasswordFormProps> = ({ className, ...props }
               <FormItem>
                 <FormLabel>{t("fields.email")}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
+                  <Input className={inputClass} type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -94,26 +85,24 @@ const ForgotPasswordForm: FC<ForgotPasswordFormProps> = ({ className, ...props }
 
           <Turnstile key={captchaKey} onToken={setCaptchaToken} className="flex justify-center" />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton className="w-full"
             type="submit"
             disabled={isSubmitting || captchaMissing}
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="mr-2" />
+                <Spinner size="xs" tone="current" />
                 {t("forgotPassword.submitting")}
               </>
             ) : (
               t("forgotPassword.submit")
             )}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
 
-      <p className="text-center text-sm text-muted-foreground">
-        <Link href="/login" className="font-semibold text-accent hover:underline">
+      <p className="text-center text-sm text-ink-muted">
+        <Link href="/login" className="font-semibold text-ink underline underline-offset-4">
           {t("forgotPassword.backToSignIn")}
         </Link>
       </p>

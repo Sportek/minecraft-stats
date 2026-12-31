@@ -76,6 +76,10 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
   };
 }
 
+export const isBlankItem = (item: DraftItem) => !item.url.trim() || item.url.trim() === "mailto:";
+
+const filledItems = (items: DraftItem[]) => items.filter((item) => !isBlankItem(item));
+
 export function toDraft(block: OwnedLinkBlock): DraftBlock {
   return {
     key: String(block.id),
@@ -116,7 +120,7 @@ export function toPayload(blocks: DraftBlock[]) {
     latestOnly: block.latestOnly,
     compact: block.compact,
     badge: block.badge.trim() || null,
-    items: block.items.map((item) => ({
+    items: filledItems(block.items).map((item) => ({
       id: item.id,
       platformId: item.platformId,
       label: item.label.trim() || null,
@@ -139,7 +143,7 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     latestOnly: draft.latestOnly,
     compact: draft.compact,
     badge: draft.badge.trim() || null,
-    items: draft.items.map((item, index) => ({
+    items: filledItems(draft.items).map((item, index) => ({
       id: item.id ?? -index - 1,
       label: item.label.trim() || null,
       url: blockUrl(draft.type, item.url),

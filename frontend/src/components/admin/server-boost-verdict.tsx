@@ -1,7 +1,8 @@
 "use client";
 
 import BoostStatusBadge from "@/components/admin/boost-status-badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useBoostVerdict } from "@/hooks/use-boost-verdict";
 import type { BoostStatus, Server } from "@/types/server";
 import { Check, HelpCircle, Loader2, ShieldAlert, X } from "lucide-react";
@@ -60,36 +61,27 @@ const ServerBoostVerdict = ({ server, onSaved }: ServerBoostVerdictProps) => {
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => handleVerdict("boosting")}
+          <HoldButton size="sm"
+            
             disabled={busy || server.boostStatus === "boosting"}
-            className="gap-1.5"
-          >
+          confirmMessage={t("confirmBoosting", { server: server.name })} onConfirm={() => handleVerdict("boosting")}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
             {t("verdictBoosting")}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
+          </HoldButton>
+          <BlockButton variant="stone" size="sm"
             onClick={() => handleVerdict("clean")}
             disabled={busy || server.boostStatus === "clean"}
-            className="gap-1.5"
           >
             <X className="h-4 w-4" />
             {t("verdictClean")}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
+          </BlockButton>
+          <BlockButton variant="stone" size="sm"
             onClick={() => handleVerdict("inconclusive")}
             disabled={busy || server.boostStatus === "inconclusive"}
-            className="gap-1.5"
           >
             <HelpCircle className="h-4 w-4" />
             {t("verdictInconclusive")}
-          </Button>
+          </BlockButton>
         </div>
       </div>
     </section>

@@ -1,13 +1,14 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { AuthStatus } from "@/components/form/auth-card/auth-status";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { inputClass } from "@/lib/form-classes";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/use-toast";
 import { resetPassword } from "@/http/auth";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Icon } from "@iconify/react/dist/iconify.js";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { FC, useMemo, useState } from "react";
@@ -63,21 +64,11 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token, className, ...pr
 
   if (done) {
     return (
-      <div className="space-y-5 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10 text-success">
-          <Icon icon="material-symbols:check-circle" className="h-7 w-7" />
-        </div>
-        <div className="space-y-1.5">
-          <p className="text-base font-semibold text-foreground">{t("resetPassword.successTitle")}</p>
-          <p className="text-sm text-muted-foreground">{t("resetPassword.successDescription")}</p>
-        </div>
-        <Link
-          href="/login"
-          className="inline-flex h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-[15px] font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent/90"
-        >
-          {t("resetPassword.continueToSignIn")}
-        </Link>
-      </div>
+      <AuthStatus tone="success" title={t("resetPassword.successTitle")} description={t("resetPassword.successDescription")}>
+        <BlockButton asChild className="w-full">
+          <Link href="/login">{t("resetPassword.continueToSignIn")}</Link>
+        </BlockButton>
+      </AuthStatus>
     );
   }
 
@@ -93,6 +84,7 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token, className, ...pr
                 <FormLabel>{t("resetPassword.newPassword")}</FormLabel>
                 <FormControl>
                   <Input
+                    className={inputClass}
                     type="password"
                     autoComplete="new-password"
                     placeholder={t("fields.passwordHint")}
@@ -110,33 +102,31 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token, className, ...pr
               <FormItem>
                 <FormLabel>{t("resetPassword.confirmPassword")}</FormLabel>
                 <FormControl>
-                  <Input type="password" autoComplete="new-password" placeholder="••••••••" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="new-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton className="w-full"
             type="submit"
             disabled={isSubmitting}
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="mr-2" />
+                <Spinner size="xs" tone="current" />
                 {t("resetPassword.submitting")}
               </>
             ) : (
               t("resetPassword.submit")
             )}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
 
-      <p className="text-center text-sm text-muted-foreground">
-        <Link href="/forgot-password" className="font-semibold text-accent hover:underline">
+      <p className="text-center text-sm text-ink-muted">
+        <Link href="/forgot-password" className="font-semibold text-ink underline underline-offset-4">
           {t("resetPassword.requestNewLink")}
         </Link>
       </p>

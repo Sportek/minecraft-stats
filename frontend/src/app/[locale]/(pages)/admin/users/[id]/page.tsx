@@ -8,7 +8,8 @@ import { AdminBackLink } from "@/components/admin/admin-back-link";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import ServerImage from "@/components/serveur/card/server-image";
 import { Badge, BadgeProps } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth";
 import { AdminUserDetailResponse, getAdminUserDetail, updateUserBlacklist } from "@/http/user";
@@ -131,15 +132,10 @@ const AdminUserDetailPage = () => {
     }
 
     const willBlacklist = !profile.blacklistedAt;
-    const reason = willBlacklist
-      ? prompt(t("users.blacklistReasonPrompt")) ?? undefined
-      : undefined;
-
-    const confirmMessage = willBlacklist
-      ? t("users.confirmBlacklist", { username: profile.username })
-      : t("users.confirmUnblacklist", { username: profile.username });
-
-    if (!confirm(confirmMessage)) return;
+    // Banning is already confirmed by the held button: only cancelling the reason stops it.
+    const reason = willBlacklist ? prompt(t("users.blacklistReasonPrompt")) : undefined;
+    if (reason === null) return;
+    if (!willBlacklist && !confirm(t("users.confirmUnblacklist", { username: profile.username }))) return;
 
     try {
       setBlacklisting(true);
@@ -217,16 +213,15 @@ const AdminUserDetailPage = () => {
                     {profile.blacklistedAt ? t("users.detail.banned") : t("users.detail.active")}
                   </Badge>
                   {profile.id !== user.id && (
-                    <Button
-                      variant={profile.blacklistedAt ? "outline" : "destructive"}
-                      size="sm"
-                      disabled={blacklisting}
-                      onClick={handleBlacklistToggle}
-                    >
-                      {profile.blacklistedAt
-                        ? t("users.unblacklistAction")
-                        : t("users.blacklistAction")}
-                    </Button>
+                    profile.blacklistedAt ? (
+                      <BlockButton variant="stone" size="sm" disabled={blacklisting} onClick={handleBlacklistToggle}>
+                        {t("users.unblacklistAction")}
+                      </BlockButton>
+                    ) : (
+                      <HoldButton size="sm" disabled={blacklisting} confirmMessage={t("users.confirmBlacklist", { username: profile.username })} onConfirm={handleBlacklistToggle}>
+                        {t("users.blacklistAction")}
+                      </HoldButton>
+                    )
                   )}
                 </span>
               </InfoRow>

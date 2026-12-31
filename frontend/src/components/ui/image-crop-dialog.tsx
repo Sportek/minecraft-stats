@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import {
   Dialog,
   DialogContent,
@@ -103,13 +103,13 @@ const ImageCropContent = ({
         <p className="text-xs text-muted-foreground">{t("hint")}</p>
 
         <DialogFooter>
-          <Button variant="outline" onClick={cancel} disabled={isSaving}>
+          <BlockButton variant="stone" size="sm" onClick={cancel} disabled={isSaving}>
             {t("cancel")}
-          </Button>
-          <Button onClick={confirm} disabled={!area || isSaving}>
+          </BlockButton>
+          <BlockButton size="sm" onClick={confirm} disabled={!area || isSaving}>
             {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
             {t("save")}
-          </Button>
+          </BlockButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

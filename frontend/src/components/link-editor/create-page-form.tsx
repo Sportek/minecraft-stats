@@ -1,9 +1,8 @@
 "use client";
 
+import { inputClass } from "@/lib/form-classes";
 import { HandleInput } from "@/components/link-editor/handle-input";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { BlockButton } from "@/components/ui/block-button";
 import { toast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { createMyLinkPage } from "@/http/link-editor";
@@ -34,27 +33,27 @@ export function CreatePageForm({ onCreated }: Readonly<{ onCreated: (page: Owned
   };
 
   return (
-    <form onSubmit={create} className="flex max-w-xl flex-col gap-4 rounded-xl border border-border bg-card p-6">
+    <form onSubmit={create} className="flex max-w-xl flex-col gap-4 rounded-lg border border-line bg-tile p-6">
       <div>
         <h2 className="text-lg font-semibold">{t("title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+        <p className="text-sm text-ink-muted">{t("subtitle")}</p>
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="new-handle">{t("handle")}</Label>
+        <label className="text-sm font-bold" htmlFor="new-handle">{t("handle")}</label>
         <HandleInput id="new-handle" locale={locale} value={handle} onChange={setHandle} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="new-name">{t("displayName")}</Label>
-        <Input id="new-name" value={displayName} maxLength={60} onChange={(e) => setDisplayName(e.target.value)} />
+        <label className="text-sm font-bold" htmlFor="new-name">{t("displayName")}</label>
+        <input className={inputClass} id="new-name" value={displayName} maxLength={60} onChange={(e) => setDisplayName(e.target.value)} />
       </div>
-      <Button
+      <BlockButton
         type="submit"
-        variant="accent"
+        
         className="self-start"
         disabled={isCreating || handle.length < 3 || !displayName.trim()}
       >
         {t("submit")}
-      </Button>
+      </BlockButton>
     </form>
   );
 }
