@@ -2,7 +2,7 @@ import { PostDate } from "@/components/blog/post-meta";
 import { Link } from "@/i18n/navigation";
 import { keepPunctuation } from "@/lib/article";
 import { BRAND_LOGO } from "@/lib/brand";
-import { resolveAssetUrl } from "@/lib/domain";
+import { isStoredAsset, resolveAssetUrl } from "@/lib/domain";
 import { cn } from "@/lib/utils";
 import { Post } from "@/types/post";
 import Image from "next/image";
@@ -13,6 +13,9 @@ interface PostCardProps {
   featured?: boolean;
   titleAs?: "h2" | "h3";
 }
+
+const FEATURED_SIZES = "(max-width: 767px) 100vw, 640px";
+const CARD_SIZES = "(max-width: 639px) 112px, (max-width: 1023px) 50vw, 420px";
 
 /** The featured card leads the list; the others are rows on a phone. */
 const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: PostCardProps) => (
@@ -31,7 +34,7 @@ const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: Pos
       )}
     >
       {post.coverImage ? (
-        <Image src={resolveAssetUrl(post.coverImage)} alt="" className="object-cover" priority={featured} unoptimized fill />
+        <Image src={resolveAssetUrl(post.coverImage)} alt="" className="object-cover" sizes={featured ? FEATURED_SIZES : CARD_SIZES} priority={featured} unoptimized={!isStoredAsset(post.coverImage)} fill />
       ) : (
         <Image src={BRAND_LOGO} alt="" width={48} height={48} className="absolute inset-0 m-auto" />
       )}

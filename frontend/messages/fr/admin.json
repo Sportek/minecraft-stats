@@ -97,10 +97,6 @@
     "saving": "Enregistrement…",
     "comparePage": "Comparaison"
   },
-  "adSlot": {
-    "label": "Publicité",
-    "title": "Publicité — {name}"
-  },
   "coverImage": {
     "label": "Image de couverture (optionnelle)",
     "tooLargeTitle": "Image trop volumineuse",

@@ -1,3 +1,4 @@
+import { PublicMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO, IS_STAGING } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
@@ -5,8 +6,8 @@ import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { ogImage } from "@/lib/og/image";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -108,7 +109,6 @@ export default async function LocaleLayout({
 
   // Enables static rendering for this layout and its children.
   setRequestLocale(locale);
-  const messages = await getMessages();
 
   return (
     <html lang={locale} data-env={BRAND_ENV} suppressHydrationWarning>
@@ -117,9 +117,9 @@ export default async function LocaleLayout({
         <link rel="apple-touch-icon" href={BRAND_LOGO} />
       </head>
       <body className={cn(inter.className, "h-full min-h-screen w-full flex flex-col")}>
-        <NextIntlClientProvider messages={messages}>
+        <PublicMessages>
           {children}
-        </NextIntlClientProvider>
+        </PublicMessages>
       </body>
     </html>
   );

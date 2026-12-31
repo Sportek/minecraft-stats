@@ -83,7 +83,7 @@ export const addMinecraftServer = async (data: ServerPayload, token: string) => 
   }
 };
 
-export const getServers = () => apiFetch<{ server: Server }[]>("/servers");
+export const getServers = (next?: { revalidate: number }) => apiFetch<{ server: Server }[]>("/servers", { next });
 
 export interface MyServerItem {
   server: Server;
