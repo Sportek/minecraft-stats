@@ -31,7 +31,7 @@ import useSWR from "swr";
 const bearer = (token: string | null) => (token ? { Authorization: `Bearer ${token}` } : undefined);
 
 interface ServerPageProps {
-  /** Missing for a hidden server, which only a moderator's token can read. */
+  /** Missing for a hidden or pending server, which only a moderator's token can read. */
   initialServer: ServerData | undefined;
   initialRanks: ServerRanks | undefined;
 }
@@ -91,8 +91,9 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
   }
 
   const { server, categories, growthStat } = serverData;
-  // Until the clock is known the stored count is shown, as in the server rendered page.
-  const players = now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null;
+  // The cached page can be hours old: its count stays on screen until the browser has read a newer one.
+  const isCachedPage = serverData === initialServer;
+  const players = isCachedPage || now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null;
 
   return (
     <main className="flex-1 space-y-4 py-4 sm:py-6">

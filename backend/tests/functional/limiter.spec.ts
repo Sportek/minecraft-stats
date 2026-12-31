@@ -4,11 +4,14 @@ const PATH = '/api/v1/categories'
 
 test.group('Rate limiter', () => {
   test('gives page rendering a far larger budget than a visitor', async ({ client, assert }) => {
-    const internal = await client.get(PATH)
-    const visitor = await client.get(PATH).header('X-Forwarded-For', '203.0.113.7')
+    const render = await client.get(PATH).header('X-Page-Render', '1')
+    const forged = await client
+      .get(PATH)
+      .header('X-Page-Render', '1')
+      .header('X-Forwarded-For', '203.0.113.7')
 
-    assert.equal(internal.header('x-ratelimit-limit'), '400')
-    assert.equal(visitor.header('x-ratelimit-limit'), '8')
+    assert.equal(render.header('x-ratelimit-limit'), '400')
+    assert.equal(forged.header('x-ratelimit-limit'), '8')
   })
 
   test('still answers 429 to a visitor over the limit', async ({ client }) => {

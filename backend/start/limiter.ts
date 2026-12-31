@@ -20,11 +20,11 @@ import type { NextFn } from '@adonisjs/core/types/http'
  * The frontend renders every page from one address: counted like a visitor, a crawl of
  * a few dozen pages would exhaust the budget and get pages without content cached.
  */
-const INTERNAL_MULTIPLIER = 50
+const PAGE_RENDER_MULTIPLIER = 50
 
-/** Every public request crosses the reverse proxy, which always sets `X-Forwarded-For`. */
-const isInternal = (ctx: HttpContext) =>
-  ctx.request.method() === 'GET' &&
+/** Every public request crosses the reverse proxy, whose `X-Forwarded-For` rules out a forged header. */
+const isPageRender = (ctx: HttpContext) =>
+  ctx.request.header('X-Page-Render') !== undefined &&
   !ctx.request.header('X-Forwarded-For') &&
   !ctx.request.header('CF-Connecting-IP')
 
@@ -32,7 +32,7 @@ const createLimiter = (key: string, requests: number, time: string, requestName:
   const middleware = async (ctx: HttpContext, next: NextFn) => {
     const cloudflareIp = ctx.request.header('CF-Connecting-IP') ?? ctx.request.ip()
     const httpLimiter = limiter
-      .allowRequests(isInternal(ctx) ? requests * INTERNAL_MULTIPLIER : requests)
+      .allowRequests(isPageRender(ctx) ? requests * PAGE_RENDER_MULTIPLIER : requests)
       .every(time)
       .usingKey(`${requestName}_${cloudflareIp}`)
       .limitExceeded((error) => {
