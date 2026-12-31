@@ -17,7 +17,7 @@ import ArticleFeedback from "@/components/blog/article-feedback";
 import ArticleViewTracker from "@/components/blog/article-view-tracker";
 import { keepPunctuation, withHeadingIds } from "@/lib/article";
 import { cn } from "@/lib/utils";
-import { resolveAssetUrl } from "@/lib/domain";
+import { isStoredAsset, resolveAssetUrl } from "@/lib/domain";
 import { buildAlternatesForSlugs, getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { renderMarkdown } from "@/lib/markdown";
 import { ogImage } from "@/lib/og/image";
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
 
             {post.coverImage && (
               <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-lg bg-panel">
-                <Image src={resolveAssetUrl(post.coverImage)} alt={post.title} className="object-cover" priority unoptimized fill />
+                <Image src={resolveAssetUrl(post.coverImage)} alt={post.title} className="object-cover" sizes="(max-width: 767px) 100vw, 720px" priority unoptimized={!isStoredAsset(post.coverImage)} fill />
               </div>
             )}
 

@@ -97,10 +97,6 @@
     "saving": "Saving…",
     "comparePage": "Comparison"
   },
-  "adSlot": {
-    "label": "Advertisement",
-    "title": "Advertisement — {name}"
-  },
   "coverImage": {
     "label": "Cover image (optional)",
     "tooLargeTitle": "Image too large",

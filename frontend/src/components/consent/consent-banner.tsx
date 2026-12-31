@@ -70,7 +70,7 @@ const PurposeRow = ({
 
 const ConsentBanner = () => {
   const { consent, grant, deny } = useConsent();
-  const t = useTranslations("StaticPages");
+  const t = useTranslations("Consent");
 
   const [step, setStep] = useState<Step>("banner");
   const [purposes, setPurposes] = useState<Record<Purpose, boolean>>(ALL_ENABLED);
@@ -110,17 +110,17 @@ const ConsentBanner = () => {
     <>
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card p-4 text-card-foreground shadow-lg">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted-foreground">{t.rich("consent.description", { link })}</p>
+          <p className="text-sm text-muted-foreground">{t.rich("description", { link })}</p>
           <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={() => setStep("info")}
               className="text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
             >
-              {t("consent.moreInfo")}
+              {t("moreInfo")}
             </button>
             <BlockButton onClick={grant}>
-              {t("consent.accept")}
+              {t("accept")}
             </BlockButton>
           </div>
         </div>
@@ -133,18 +133,18 @@ const ConsentBanner = () => {
           {step === "info" && (
             <>
               <DialogHeader>
-                <DialogTitle>{t("consent.info.title")}</DialogTitle>
-                <DialogDescription>{t.rich("consent.info.body", { link })}</DialogDescription>
+                <DialogTitle>{t("info.title")}</DialogTitle>
+                <DialogDescription>{t.rich("info.body", { link })}</DialogDescription>
               </DialogHeader>
 
               <div className="space-y-2">
                 {OPTIONAL_PURPOSES.map((purpose) => (
                   <div key={purpose} className="rounded-lg border border-border p-3">
                     <p className="text-sm font-medium text-foreground">
-                      {t(`consent.purposes.${purpose}.title`)}
+                      {t(`purposes.${purpose}.title`)}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {t(`consent.purposes.${purpose}.description`)}
+                      {t(`purposes.${purpose}.description`)}
                     </p>
                   </div>
                 ))}
@@ -152,14 +152,14 @@ const ConsentBanner = () => {
 
               <div className="flex flex-col gap-3">
                 <BlockButton onClick={grant}>
-                  {t("consent.accept")}
+                  {t("accept")}
                 </BlockButton>
                 <button
                   type="button"
                   onClick={() => setStep("preferences")}
                   className="text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
                 >
-                  {t("consent.info.manage")}
+                  {t("info.manage")}
                 </button>
               </div>
             </>
@@ -168,23 +168,23 @@ const ConsentBanner = () => {
           {step === "preferences" && (
             <>
               <DialogHeader>
-                <DialogTitle>{t("consent.preferences.title")}</DialogTitle>
-                <DialogDescription>{t("consent.preferences.body")}</DialogDescription>
+                <DialogTitle>{t("preferences.title")}</DialogTitle>
+                <DialogDescription>{t("preferences.body")}</DialogDescription>
               </DialogHeader>
 
               <div className="space-y-2">
                 <PurposeRow
-                  title={t("consent.preferences.necessary.title")}
-                  description={t("consent.preferences.necessary.description")}
-                  hint={t("consent.preferences.alwaysOn")}
+                  title={t("preferences.necessary.title")}
+                  description={t("preferences.necessary.description")}
+                  hint={t("preferences.alwaysOn")}
                   checked
                   disabled
                 />
                 {OPTIONAL_PURPOSES.map((purpose) => (
                   <PurposeRow
                     key={purpose}
-                    title={t(`consent.purposes.${purpose}.title`)}
-                    description={t(`consent.purposes.${purpose}.description`)}
+                    title={t(`purposes.${purpose}.title`)}
+                    description={t(`purposes.${purpose}.description`)}
                     checked={purposes[purpose]}
                     onCheckedChange={(checked) =>
                       setPurposes((current) => ({ ...current, [purpose]: checked }))
@@ -195,14 +195,14 @@ const ConsentBanner = () => {
 
               <div className="flex flex-col gap-3">
                 <BlockButton onClick={savePreferences}>
-                  {t("consent.preferences.save")}
+                  {t("preferences.save")}
                 </BlockButton>
                 <button
                   type="button"
                   onClick={openConfirmation}
                   className="text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
                 >
-                  {t("consent.preferences.refuse")}
+                  {t("preferences.refuse")}
                 </button>
               </div>
             </>
@@ -211,13 +211,13 @@ const ConsentBanner = () => {
           {step === "confirm" && (
             <>
               <DialogHeader>
-                <DialogTitle>{t("consent.confirm.title")}</DialogTitle>
-                <DialogDescription>{t("consent.confirm.body")}</DialogDescription>
+                <DialogTitle>{t("confirm.title")}</DialogTitle>
+                <DialogDescription>{t("confirm.body")}</DialogDescription>
               </DialogHeader>
 
               <div className="flex flex-col gap-3">
                 <BlockButton onClick={grant}>
-                  {t("consent.confirm.reconsider")}
+                  {t("confirm.reconsider")}
                 </BlockButton>
                 <button
                   type="button"
@@ -226,8 +226,8 @@ const ConsentBanner = () => {
                   className="text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:no-underline disabled:opacity-60"
                 >
                   {countdown > 0
-                    ? t("consent.confirm.refuseCountdown", { seconds: countdown })
-                    : t("consent.confirm.refuse")}
+                    ? t("confirm.refuseCountdown", { seconds: countdown })
+                    : t("confirm.refuse")}
                 </button>
               </div>
             </>
