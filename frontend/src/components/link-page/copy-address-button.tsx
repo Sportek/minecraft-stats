@@ -1,16 +1,18 @@
 "use client";
 
 import { BlockButton } from "@/components/ui/block-button";
+import { recordServerEvent } from "@/http/server-event";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-export function CopyAddressButton({ address }: Readonly<{ address: string }>) {
+export function CopyAddressButton({ serverId, address }: Readonly<{ serverId: number; address: string }>) {
   const t = useTranslations("Links");
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
     await navigator.clipboard.writeText(address);
     setCopied(true);
+    recordServerEvent(serverId, "copy");
     setTimeout(() => setCopied(false), 2000);
   };
 

@@ -98,6 +98,13 @@ router
       .use([middleware.auth(), throttleLight('servers.image', 10), NO_STORE])
 
     router
+      .post('servers/:id/events', '#controllers/server_events_controller.store')
+      .use([throttleLight('servers.events', 60), NO_STORE])
+    router
+      .get('servers/:id/events', '#controllers/server_events_controller.index')
+      .use([middleware.auth(), throttleLight('servers.events.stats', 60), NO_STORE])
+
+    router
       .post('servers/:id/report', '#controllers/server_reports_controller.store')
       .use([middleware.auth(), throttleLight('servers.report', 10), NO_STORE])
 

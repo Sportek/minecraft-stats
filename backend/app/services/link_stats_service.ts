@@ -1,14 +1,10 @@
 import LinkBlock from '#models/link_block'
 import type LinkPage from '#models/link_page'
-import env from '#start/env'
-import logger from '@adonisjs/core/services/logger'
 import db from '@adonisjs/lucid/services/db'
-import redis from '@adonisjs/redis/services/main'
-import { createHmac } from 'node:crypto'
 import { DateTime } from 'luxon'
 import { deviceOf } from '#utils/link_visitor'
+import { isRepeatVisit } from '#utils/visitor_dedupe'
 
-const DEDUPE_SECONDS = 30 * 60
 const MAX_SOURCES_PER_DAY = 50
 // Above the 50 blocks of 10 links a page can hold, so that every button on it gets its count.
 const MAX_CLICKED_LINKS = 600
@@ -36,7 +32,7 @@ export default class LinkStatsService {
 
     // A view counts once per source: coming back through another `?src=` is a new one.
     const target = isClick ? `${event.blockId}:${event.itemId ?? 0}` : `view:${event.source}`
-    if (await this.isRepeat(page, event, target)) return
+    if (await isRepeatVisit(`link:${page.id}:${target}`, event.ip, event.userAgent)) return
 
     const date = DateTime.utc().toISODate()
     const source = await this.cappedSource(page, date, event.source)
@@ -185,20 +181,6 @@ export default class LinkStatsService {
     if (!block) return false
     if (itemId === undefined) return block.type === 'server'
     return block.items.some((item) => item.id === itemId)
-  }
-
-  // Only a salted fingerprint is kept, and only for the deduplication window.
-  private static async isRepeat(page: LinkPage, event: LinkEvent, target: string) {
-    const fingerprint = createHmac('sha256', env.get('APP_KEY'))
-      .update(`${event.ip ?? ''}|${event.userAgent}`)
-      .digest('hex')
-    try {
-      const key = `mcstats:link:${page.id}:${target}:${fingerprint}`
-      return (await redis.set(key, '1', 'EX', DEDUPE_SECONDS, 'NX')) === null
-    } catch (error) {
-      logger.warn({ err: error.message }, 'LINK STATS: deduplication unavailable')
-      return false
-    }
   }
 
   // Keeps someone from drowning a creator's table with made-up `?src=` values.

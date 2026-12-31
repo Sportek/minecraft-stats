@@ -25,6 +25,8 @@ export type ScannedRoutes = {
     'servers.update_visibility': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_events.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_events.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_reports.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.start_motd': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -166,6 +168,7 @@ export type ScannedRoutes = {
     'server_votes.top': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'bot_accounts.show': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_events.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -232,6 +235,7 @@ export type ScannedRoutes = {
     'server_votes.top': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'bot_accounts.show': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'server_vote_rewards.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_events.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'servers.categories.index': { paramsTuple: [ParamValue]; params: {'server_id': ParamValue} }
     'languages.index': { paramsTuple?: []; params?: {} }
@@ -292,6 +296,7 @@ export type ScannedRoutes = {
     'server_votes.store': { paramsTuple: [ParamValue]; params: {'serverId': ParamValue} }
     'server_vote_rewards.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_images.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'server_events.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_reports.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.start_motd': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'server_ownership.verify_motd': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

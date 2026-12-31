@@ -22,6 +22,7 @@ export const controllers = {
   Posts: () => import('#controllers/posts_controller'),
   ServerBoost: () => import('#controllers/server_boost_controller'),
   ServerCategories: () => import('#controllers/server_categories_controller'),
+  ServerEvents: () => import('#controllers/server_events_controller'),
   ServerImages: () => import('#controllers/server_images_controller'),
   ServerModeration: () => import('#controllers/server_moderation_controller'),
   ServerOwnership: () => import('#controllers/server_ownership_controller'),

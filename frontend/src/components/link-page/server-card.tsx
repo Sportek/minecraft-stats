@@ -48,7 +48,7 @@ export function ServerCard({
       {block.description && <p className="text-sm text-ink-muted">{block.description}</p>}
       <Sparkline values={history} label={t("chartLabel")} />
       <div className="flex flex-wrap gap-2 [&>*]:flex-1">
-        <CopyAddressButton address={address} />
+        <CopyAddressButton serverId={server.id} address={address} />
         <BlockButton asChild size="sm" variant="gold">
           <Link href={path}>{t("vote")}</Link>
         </BlockButton>
