@@ -1,8 +1,8 @@
-import { IS_STAGING } from "@/lib/brand";
+import { ORANGE_THEME } from "@/lib/brand";
 import tokens from "@/lib/theme-tokens.json";
 
 // Generated from globals.css by scripts/build-card-css.mjs.
-const theme = { ...tokens.light, ...(IS_STAGING ? tokens.staging : {}) };
+const theme = { ...tokens.light, ...(ORANGE_THEME ? tokens.staging : {}) };
 
 export const OG_COLORS = {
   frame: theme["block-blue"],
