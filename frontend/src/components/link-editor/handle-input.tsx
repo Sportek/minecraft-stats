@@ -32,8 +32,8 @@ export function HandleInput({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center rounded-md border border-muted-foreground/40 bg-background pl-3 text-sm focus-within:ring-2 focus-within:ring-ring">
-        <span className="shrink-0 whitespace-nowrap text-muted-foreground">
+      <div className="flex h-12 items-center rounded-md border-2 border-navy bg-tile pl-3 text-sm focus-within:ring-2 focus-within:ring-(--block-focus) dark:border-[#41588a]">
+        <span className="shrink-0 whitespace-nowrap text-ink-muted">
           {linkPageShareUrl({ handle: "", locale }).replace("https://", "")}
         </span>
         <Input
@@ -44,11 +44,11 @@ export function HandleInput({
           autoCapitalize="none"
           spellCheck={false}
           onChange={(event) => onChange(event.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
-          className="min-w-0 border-0 pl-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="min-w-0 border-0 bg-transparent pl-0 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </div>
       {check && (
-        <p role="status" className={cn("text-xs", check.available ? "text-success" : "text-destructive")}>
+        <p role="status" className={cn("text-xs", check.available ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400")}>
           {t(check.reason ?? "available")}
         </p>
       )}

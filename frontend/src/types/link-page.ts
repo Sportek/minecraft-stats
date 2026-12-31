@@ -1,4 +1,4 @@
-import type { ServerType } from "./server";
+import type { Server, ServerType } from "./server";
 
 export interface LinkPlatform {
   id: number;
@@ -116,6 +116,8 @@ export interface Creator {
   listed: boolean;
   updatedAt: string;
   platforms: LinkPlatform[];
+  /** The first public server shown on the page. */
+  server: Pick<Server, "id" | "name" | "imageUrl"> | null;
 }
 
 export interface FeaturedCreator extends Creator {

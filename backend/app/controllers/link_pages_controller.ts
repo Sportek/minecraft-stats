@@ -15,11 +15,12 @@ export default class LinkPagesController {
    * @summary List the link pages search engines may index
    * @description A page qualifies with an avatar, a bio, 3 links, 7 days of age and no open report. `listed` says whether its owner wants it in the creator directory. With `serverId`, only listed pages showing that server.
    * @paramQuery serverId - Only pages with a block for this server - @type(number)
-   * @responseBody 200 - [{"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "listed": true, "updatedAt": "", "platforms": [{"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}]}]
+   * @paramQuery limit - Only the latest listed pages - @type(number)
+   * @responseBody 200 - [{"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "listed": true, "updatedAt": "", "server": {"id": 1, "name": "Demo", "imageUrl": ""}, "platforms": [{"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}]}]
    */
   async index({ request }: HttpContext) {
-    const { serverId } = await request.validateUsing(LinkDirectoryValidator)
-    return LinkDirectoryService.list(serverId)
+    const { serverId, limit } = await request.validateUsing(LinkDirectoryValidator)
+    return LinkDirectoryService.list(serverId, limit)
   }
 
   /**

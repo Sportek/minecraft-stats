@@ -139,4 +139,33 @@ test.group('Featured link pages', (group) => {
     const forbidden = await feature(client, support, handle)
     forbidden.assertStatus(403)
   })
+
+  test('names the public server a page shows, never a hidden one', async ({ client, assert }) => {
+    const shown = await createPage()
+    const hiding = await createPage()
+    const visible = await Server.create({ name: `srv ${uid()}`, address: `${uid()}.example.com` })
+    const hidden = await Server.create({
+      name: `srv ${uid()}`,
+      address: `${uid()}.example.com`,
+      hiddenAt: DateTime.now(),
+    })
+    for (const [{ page }, server] of [
+      [shown, visible],
+      [hiding, hidden],
+    ] as const) {
+      await LinkBlock.create({
+        linkPageId: page.id,
+        type: 'server',
+        position: 9,
+        serverId: server.id,
+      })
+    }
+
+    const response = await client.get('/api/v1/link-pages')
+    const entries = response.body() as { handle: string; server: { id: number } | null }[]
+    const serverOf = (handle: string) => entries.find((entry) => entry.handle === handle)?.server
+
+    assert.equal(serverOf(shown.handle)?.id, visible.id)
+    assert.isNull(serverOf(hiding.handle))
+  })
 })

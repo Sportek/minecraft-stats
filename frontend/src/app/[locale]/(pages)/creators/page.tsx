@@ -1,9 +1,9 @@
 import { CreatorsDirectory } from "@/components/creators/creators-directory";
-import { Button } from "@/components/ui/button";
+import { PageTitle, SectionTitle } from "@/components/content/headings";
+import { BlockButton } from "@/components/ui/block-button";
 import { getCreators } from "@/http/link-page";
 import { Link } from "@/i18n/navigation";
 import { buildAlternates } from "@/lib/domain-server";
-import { Users } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -34,19 +34,17 @@ export default async function CreatorsPage({ params }: Props) {
   const t = await getTranslations("Creators.directory");
   const listed = creators.filter((creator) => creator.listed);
   const createButton = (
-    <Button asChild variant="accent" size="lg" className="px-5 font-semibold">
+    <BlockButton asChild className="max-sm:w-full">
       <Link href="/links">{t("createYours")}</Link>
-    </Button>
+    </BlockButton>
   );
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-8 pb-16">
-      <section className="flex flex-col gap-6 pt-10 md:flex-row md:items-end md:justify-between md:pt-14">
+    <main className="flex w-full flex-1 flex-col gap-6 py-8 md:py-12">
+      <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold leading-[1.08] tracking-tight text-balance text-foreground sm:text-4xl md:text-5xl">
-            {t.rich("title", { accent: (chunks) => <span className="text-accent">{chunks}</span> })}
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">{t("intro")}</p>
+          <PageTitle>{t("title")}</PageTitle>
+          <p className="mt-2 max-w-xl text-ink-muted">{t("intro")}</p>
         </div>
         {listed.length > 0 && <div className="shrink-0">{createButton}</div>}
       </section>
@@ -54,13 +52,10 @@ export default async function CreatorsPage({ params }: Props) {
       {listed.length > 0 ? (
         <CreatorsDirectory creators={listed} />
       ) : (
-        <section className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center">
-          <span className="flex size-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <Users className="size-6" aria-hidden="true" />
-          </span>
+        <section className="flex flex-col items-center gap-4 rounded-lg border border-line bg-tile px-6 py-16 text-center">
           <div>
-            <h2 className="text-lg font-semibold">{t("emptyTitle")}</h2>
-            <p className="mt-1 max-w-md text-sm text-muted-foreground">{t("emptyText")}</p>
+            <SectionTitle className="mb-1">{t("emptyTitle")}</SectionTitle>
+            <p className="max-w-md text-sm text-ink-muted">{t("emptyText")}</p>
           </div>
           {createButton}
         </section>
