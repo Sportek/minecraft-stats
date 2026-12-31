@@ -7,7 +7,7 @@ const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">
 export const keepPunctuation = (text: string) => text.replace(/ (?=[:;?!](?:\s|<|$))/g, "\u00a0");
 
 export function readingMinutes(content: string) {
-  const words = content.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  const words = content.split(/<[^>]*>|\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
