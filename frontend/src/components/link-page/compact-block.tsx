@@ -1,3 +1,4 @@
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { AccentBadge } from "@/components/link-page/link-button";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +8,7 @@ import { serverPath } from "@/lib/server-url";
 import { cn } from "@/lib/utils";
 import { resolveVideoThumbnail } from "@/lib/youtube";
 import type { LinkBlock, LinkItem } from "@/types/link-page";
-import { ChevronRight, Server } from "lucide-react";
+import { Server } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -127,7 +128,7 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
           {detail && <span className="line-clamp-1 text-[11px] text-ink-muted">{detail}</span>}
         </span>
       </span>
-      {!tile && <ChevronRight className="size-[18px] shrink-0 text-ink-muted" aria-hidden="true" />}
+      {!tile && <PixelArrow name="chevron-right" className="text-ink-muted" />}
     </>
   );
 

@@ -1,3 +1,4 @@
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { useFormatter, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,9 @@ export function Growth({ value, title }: Readonly<{ value: number | null; title?
 
   return (
     <span className={cn("text-[13px] font-bold whitespace-nowrap", percent > 0 ? positiveClass : negativeClass)} title={title ?? t("overMonth")}>
-      {percent > 0 ? "▲" : "▼"} {format.number(Math.abs(percent) / 100, { style: "percent" })}
+      <PixelArrow name={percent > 0 ? "trend-up" : "trend-down"} className="mr-1 inline size-2" />
+      <span className="sr-only">{percent > 0 ? "+" : "−"}</span>
+      {format.number(Math.abs(percent) / 100, { style: "percent" })}
     </span>
   );
 }

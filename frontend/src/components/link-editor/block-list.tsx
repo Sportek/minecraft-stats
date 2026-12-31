@@ -1,5 +1,6 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { KindIcon } from "@/components/link-editor/block-kind";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { Switch } from "@/components/ui/switch";
@@ -22,7 +23,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ChevronDown, GripVertical } from "lucide-react";
+import { GripVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -78,7 +79,7 @@ function BlockRow({ block, platforms, hasError, form, onToggle, onMove, onVisibl
             <span className="truncate text-sm font-bold">{name}</span>
             <span className="truncate text-xs text-ink-muted">{block.visible ? detail : t("hidden")}</span>
           </span>
-          <ChevronDown className={cn("size-4 shrink-0 transition-transform", form !== null && "rotate-180")} aria-hidden="true" />
+          <PixelArrow name="chevron-down" className={cn("transition-transform", form !== null && "rotate-180")} />
         </button>
         <Switch checked={block.visible} onCheckedChange={onVisibleChange} label={t("list.show", { name })} />
       </div>

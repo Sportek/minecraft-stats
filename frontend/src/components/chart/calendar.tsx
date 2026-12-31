@@ -1,7 +1,7 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { startOfDay } from "./math";
@@ -57,7 +57,7 @@ export function Calendar({ from, to, earliest, now, onPick }: CalendarProps) {
       disabled={direction < 0 ? month <= earliest : addMonths(month, 1) > now}
       onClick={() => setMonth(addMonths(month, direction))}
     >
-      {direction < 0 ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}
+      <PixelArrow name={direction < 0 ? "arrow-left" : "arrow-right"} />
     </button>
   );
 

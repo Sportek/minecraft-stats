@@ -63,7 +63,7 @@ const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps
                 key={language.id}
                 className="flex hover:-translate-y-0.5 hover:drop-shadow-xs transition-all duration-200 ease-in-out"
               >
-                <LanguageFlag code={language.code} label={languageName(language)} className="h-3 w-[1.125rem]" />
+                <LanguageFlag code={language.code} label={languageName(language)} />
               </span>
             ))}
           </span>
@@ -91,7 +91,7 @@ const ServerLanguages = ({ languages, className, max = 3 }: ServerLanguagesProps
                 key={language.id}
                 className="flex h-9 shrink-0 items-center gap-3 rounded px-3 hover:bg-secondary transition-colors"
               >
-                <LanguageFlag code={language.code} label={languageName(language)} className="h-3 w-[1.125rem]" />
+                <LanguageFlag code={language.code} label={languageName(language)} />
                 <span className="text-sm whitespace-nowrap">{languageName(language)}</span>
               </li>
             ))}

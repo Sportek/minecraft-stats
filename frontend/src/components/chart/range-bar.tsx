@@ -1,8 +1,8 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { DAY, MIN_RANGE_MS } from "@/components/stats/period";
 import { BlockButton } from "@/components/ui/block-button";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { KeyboardEvent, PointerEvent, useState } from "react";
 import { tickFormat, timeTicks } from "./math";
@@ -122,7 +122,7 @@ export function RangeBar({ from, to, min, max, onCommit, onStep }: RangeBarProps
   return (
     <div className="hidden items-start gap-3 md:flex">
       <BlockButton className="mt-7" variant="stone" size="sm" iconOnly aria-label={t("previousPeriod")} disabled={from <= min} onClick={() => onStep(-1)}>
-        <ChevronLeft />
+        <PixelArrow name="arrow-left" />
       </BlockButton>
       <div className="min-w-0 flex-1 px-2">
         <div ref={measure}>
@@ -162,7 +162,7 @@ export function RangeBar({ from, to, min, max, onCommit, onStep }: RangeBarProps
         </div>
       </div>
       <BlockButton className="mt-7" variant="stone" size="sm" iconOnly aria-label={t("nextPeriod")} disabled={to >= max - DAY / 24} onClick={() => onStep(1)}>
-        <ChevronRight />
+        <PixelArrow name="arrow-right" />
       </BlockButton>
     </div>
   );

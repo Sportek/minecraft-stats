@@ -1,5 +1,6 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { useTranslations } from "next-intl";
 import { KeyboardEvent, PointerEvent, useState } from "react";
 import { bucketDateFormat, ChartPoint, nearestIndex, pointAt } from "./math";
@@ -68,7 +69,9 @@ export function ChartInspector(props: ChartInspectorProps) {
 
   const change = (ratio: number) => (
     <span className={ratio < 0 ? "font-bold text-red-700 dark:text-red-400" : "font-bold text-green-700 dark:text-green-400"}>
-      {ratio < 0 ? "▼" : "▲"} {format.number(Math.abs(ratio), { style: "percent", maximumFractionDigits: 1 })}
+      <PixelArrow name={ratio < 0 ? "trend-down" : "trend-up"} className="mr-1 inline size-2" />
+      <span className="sr-only">{ratio < 0 ? "−" : "+"}</span>
+      {format.number(Math.abs(ratio), { style: "percent", maximumFractionDigits: 1 })}
     </span>
   );
 

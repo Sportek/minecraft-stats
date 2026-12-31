@@ -239,6 +239,11 @@
   }
 
   /* More specific than the size rules for icons. */
+  .block-btn .block-btn-face svg.pixel-arrow {
+    width: 16px;
+    height: 16px;
+  }
+
   .block-btn .block-btn-face svg.hold-cracks {
     position: absolute;
     inset: 0;
