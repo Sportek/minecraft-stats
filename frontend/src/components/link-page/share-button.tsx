@@ -21,7 +21,7 @@ export function ShareButton({ url, title }: Readonly<{ url: string; title: strin
   };
 
   return (
-    <BlockButton variant="white" size="sm" iconOnly onClick={share} aria-label={t("share")}>
+    <BlockButton variant="stone" size="sm" iconOnly onClick={share} aria-label={t("share")}>
       {copied ? <Check className="size-4" /> : <Share className="size-4" />}
     </BlockButton>
   );

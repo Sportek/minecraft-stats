@@ -23,14 +23,14 @@ export function LinkButton({ item, title, detail, imageUrl, highlighted, childre
   else if (color) style = blockColors(color);
 
   return (
-    <BlockButton asChild variant="stone" style={style} className="flow-root w-full [&_.block-btn-face]:justify-start [&_.block-btn-face]:px-4 [&_.block-btn-face]:text-left">
+    <BlockButton asChild variant="stone" style={style} className="flow-root w-full [&_.block-btn-face]:justify-start [&_.block-btn-face]:py-2.5 [&_.block-btn-face]:px-4 [&_.block-btn-face]:text-left">
       <a href={item.url} rel={EXTERNAL_REL} data-item={item.id}>
         {imageUrl ? (
           <Image src={resolveAssetUrl(imageUrl)} alt="" width={36} height={36} className="my-1 size-9 shrink-0 rounded object-cover" />
         ) : (
           <PlatformGlyph item={item} className="size-5 shrink-0" />
         )}
-        <span className="flex min-w-0 flex-1 flex-col break-words">
+        <span className="flex min-w-0 flex-1 flex-col gap-1 break-words">
           {title}
           {detail && <span className="text-[13px] font-medium">{detail}</span>}
         </span>
