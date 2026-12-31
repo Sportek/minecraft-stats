@@ -1,8 +1,8 @@
 "use client";
 
+import { inputClass } from "@/lib/form-classes";
 import { BLOCK_KINDS, KindIcon, type BlockKind } from "@/components/link-editor/block-kind";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
-import { Input } from "@/components/ui/input";
 import { detectPlatform, newBlock, newItem, normalizeUrl, type DraftBlock } from "@/lib/link-editor";
 import type { LinkPlatformType } from "@/types/link-page";
 import { useTranslations } from "next-intl";
@@ -11,7 +11,7 @@ import { useState } from "react";
 const GROUPS = ["video", "social", "other"] as const;
 
 const OPTION =
-  "flex min-h-14 items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 py-2 text-left text-[13px] font-semibold hover:border-accent";
+  "flex min-h-14 items-center gap-2.5 rounded-lg border border-line bg-tile px-2.5 py-2 text-left text-[13px] font-semibold hover:border-data";
 
 const draftFor = (kind: BlockKind, platforms: LinkPlatformType[]): DraftBlock => {
   if (kind === "youtube" || kind === "twitch") {
@@ -47,7 +47,8 @@ export function BlockPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      <Input
+      <input
+        className={inputClass}
         aria-label={t("picker.search")}
         placeholder={t("picker.search")}
         value={query}
@@ -70,7 +71,7 @@ export function BlockPicker({
         <>
           {!search && (
             <section className="flex flex-col gap-2">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 {t("picker.blocks")}
               </h3>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -88,7 +89,7 @@ export function BlockPicker({
             if (options.length === 0) return null;
             return (
               <section key={group} className="flex flex-col gap-2">
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   {t(`groups.${group}`)}
                 </h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -109,7 +110,7 @@ export function BlockPicker({
           })}
         </>
       )}
-      <p className="text-[13px] text-muted-foreground">{t("picker.hint")}</p>
+      <p className="text-[13px] text-ink-muted">{t("picker.hint")}</p>
     </div>
   );
 }

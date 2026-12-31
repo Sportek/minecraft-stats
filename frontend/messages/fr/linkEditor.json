@@ -1,7 +1,6 @@
 {
   "title": "Ma page de liens",
-  "subtitle": "Glisse les blocs pour changer l’ordre. Les changements sont publiés quand tu enregistres.",
-  "unsaved": "Tu as des changements non enregistrés.",
+  "unsaved": "Changements non enregistrés",
   "save": "Enregistrer",
   "saving": "Enregistrement…",
   "saved": "Page enregistrée",
@@ -9,15 +8,15 @@
   "loading": "Chargement…",
   "unavailable": "Les pages de liens ne sont pas disponibles pour le moment.",
   "suspended": "Cette page est suspendue : elle n’est plus visible.",
-  "copy": "Copier",
+  "copy": "Copier l’adresse",
   "copied": "Adresse copiée",
   "view": "Voir la page",
-  "preview": "Aperçu en direct",
+  "preview": "Aperçu",
   "addBlock": "Ajouter un bloc",
   "addSection": "Ajouter une catégorie",
   "add": "Ajouter",
   "apply": "Valider",
-  "empty": "Ta page est vide. Ajoute ton premier bloc.",
+  "empty": "Page vide : ajouter un premier bloc.",
   "tabs": {
     "content": "Contenu",
     "appearance": "Apparence",
@@ -39,7 +38,7 @@
     "other": "Autres"
   },
   "picker": {
-    "search": "Colle un lien ou cherche un type…",
+    "search": "Coller un lien ou chercher un type…",
     "addLink": "Ajouter ce lien ({type})",
     "blocks": "Blocs",
     "hint": "Quand on colle une adresse, le type, l’icône et la couleur se choisissent tout seuls."
@@ -47,8 +46,10 @@
   "list": {
     "move": "Déplacer {name}",
     "show": "Afficher {name}",
-    "edit": "Modifier {name}",
-    "remove": "Retirer {name}"
+    "removeConfirm": "Retirer ce bloc ?",
+    "holdToRemove": "Maintenir pour retirer",
+    "moveHint": "Flèches haut et bas pour déplacer ce bloc.",
+    "moved": "Position {position} sur {count}"
   },
   "hidden": "Masqué pour l’instant",
   "form": {
@@ -78,9 +79,9 @@
     "serverSearch": "Nom ou adresse du serveur",
     "noServer": "Aucun serveur trouvé",
     "missing": {
-      "title": "Donne un nom à ce bloc.",
-      "server": "Choisis un serveur.",
-      "url": "Ajoute au moins un lien.",
+      "title": "Un nom est requis.",
+      "server": "Un serveur est requis.",
+      "url": "Au moins un lien est requis.",
       "channel": "Chaîne requise."
     },
     "cancel": "Annuler",
@@ -128,16 +129,18 @@
     "publishedHint": "Hors ligne, personne ne peut la voir.",
     "listed": "Apparaître dans l’annuaire",
     "listedHint": "L’annuaire public des créateurs. Il faut un avatar, une bio, 3 liens et 7 jours d’existence.",
-    "delete": "Supprimer ma page",
+    "delete": "Supprimer la page",
     "deleteHint": "Supprime la page, ses images et libère ses adresses.",
-    "deleteConfirm": "Supprimer définitivement ta page de liens ?"
+    "deleteConfirm": "Supprimer définitivement cette page de liens ?",
+    "holdToDelete": "Maintenir pour supprimer",
+    "visibleHint": "Visible à son adresse."
   },
   "create": {
-    "title": "Crée ta page de liens",
-    "subtitle": "Tous tes liens au même endroit, à mettre sous tes vidéos.",
+    "title": "Créer une page de liens",
+    "subtitle": "Tous les liens au même endroit, à mettre sous les vidéos.",
     "handle": "Adresse de la page",
     "displayName": "Nom affiché",
-    "submit": "Créer ma page",
+    "submit": "Créer la page",
     "failed": "Impossible de créer la page"
   },
   "handle": {
@@ -146,5 +149,7 @@
     "taken": "Déjà pris",
     "reserved": "Nom réservé",
     "invalid": "De 3 à 30 lettres, chiffres, - ou _"
-  }
+  },
+  "addBlockShort": "Bloc",
+  "addSectionShort": "Catégorie"
 }

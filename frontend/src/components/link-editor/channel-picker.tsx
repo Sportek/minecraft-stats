@@ -1,14 +1,13 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { inputClass } from "@/lib/form-classes";
 import { useAuth } from "@/contexts/auth";
 import { useDebounce } from "@/hooks/use-debounce";
 import { findTwitchChannel, findYoutubeChannel } from "@/http/link-editor";
 import { blockUrl, type DraftItem } from "@/lib/link-editor";
 import type { TwitchChannel, YoutubeChannel } from "@/types/link-page";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import useSWR from "swr";
 
 const SOURCES = {
@@ -40,6 +39,7 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
   const t = useTranslations("LinkEditor.form");
   const { getToken } = useAuth();
   const [typed, setTyped] = useState(false);
+  const id = useId();
   const { find, looksComplete, label, placeholder } = SOURCES[source];
   const url = useDebounce(blockUrl(source, item.url), 500);
   const { data, error, isLoading } = useSWR(
@@ -50,9 +50,10 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor="channel-url">{t(label)}</Label>
-      <Input
-        id="channel-url"
+      <label className="text-sm font-bold" htmlFor={id}>{t(label)}</label>
+      <input
+        className={inputClass}
+        id={id}
         value={item.url}
         placeholder={t(placeholder)}
         onChange={(event) => {
@@ -61,17 +62,17 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
           onChange({ ...item, url: next }, blockUrl(source, next) === url ? (data ?? null) : null);
         }}
       />
-      {isLoading && <p className="text-sm text-muted-foreground">{t("channelSearch")}</p>}
+      {isLoading && <p className="text-sm text-ink-muted">{t("channelSearch")}</p>}
       {error && !channel && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
           {error.message}
         </p>
       )}
       {channel && (
-        <p className="rounded-md border border-accent bg-accent/10 px-3 py-2 text-sm font-semibold">{channel.name}</p>
+        <p className="rounded-md border border-data bg-sky px-3 py-2 text-sm font-semibold">{channel.name}</p>
       )}
       {channel && "available" in channel && !channel.available && (
-        <p className="text-sm text-muted-foreground">{t("twitchUnavailable")}</p>
+        <p className="text-sm text-ink-muted">{t("twitchUnavailable")}</p>
       )}
     </div>
   );
