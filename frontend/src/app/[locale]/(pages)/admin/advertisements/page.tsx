@@ -7,6 +7,7 @@ import { AdminFilterTabs } from "@/components/admin/admin-filter-tabs";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
 import { Badge } from "@/components/ui/badge";
 import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Input } from "@/components/ui/input";
 import { LetterTile } from "@/components/ui/letter-tile";
 import { useAuth } from "@/contexts/auth";
@@ -93,7 +94,6 @@ const AdminAdvertisementsPage = () => {
 
   const handleDelete = async (adId: number) => {
     if (!token) return;
-    if (!confirm(t("ads.deleteConfirm"))) return;
     try {
       await deleteAdvertisement(adId, token);
       setAds((prev) => prev.filter((a) => a.id !== adId));
@@ -227,12 +227,13 @@ const AdminAdvertisementsPage = () => {
                         <Pencil className="h-4 w-4" />
                       </Link>
                     </BlockButton>
-                    <BlockButton variant="stone" size="sm" iconOnly
-                      onClick={() => handleDelete(ad.id)}
-                      title={t("ads.rowActions.delete")}
+                    <HoldButton size="sm" iconOnly
+                      confirmMessage={t("ads.deleteConfirm")}
+                      onConfirm={() => handleDelete(ad.id)}
+                      aria-label={t("ads.rowActions.delete")}
                     >
                       <Trash2 className="h-4 w-4" />
-                    </BlockButton>
+                    </HoldButton>
                   </div>
                 </div>
               </li>

@@ -14,17 +14,13 @@ const VerifyEmail = () => {
   const decodedToken = decodeURIComponent(token as string);
 
   const [status, setStatus] = useState<"loading" | "verified" | "error">("loading");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const run = async () => {
       try {
         await verifyEmail({ token: decodedToken });
         setStatus("verified");
-      } catch (error: unknown) {
-        if (error instanceof Error) {
-          setErrorMessage(error.message);
-        }
+      } catch {
         setStatus("error");
       }
     };
@@ -35,7 +31,7 @@ const VerifyEmail = () => {
   return (
     <AuthCard
       title={t("verifyEmail.title")}
-      subtitle={t("verifyEmail.subtitle")}
+      subtitle={status === "loading" ? t("verifyEmail.subtitle") : undefined}
     >
       {status === "loading" && <AuthStatus tone="loading" description={t("verifyEmail.checking")} />}
       {status === "verified" && (
@@ -46,7 +42,7 @@ const VerifyEmail = () => {
         </AuthStatus>
       )}
       {status === "error" && (
-        <AuthStatus tone="error" title={t("verifyEmail.errorTitle")} description={errorMessage ?? t("verifyEmail.errorDescription")}>
+        <AuthStatus tone="error" title={t("verifyEmail.errorTitle")} description={t("verifyEmail.errorDescription")}>
           <BlockButton asChild className="w-full">
               <Link href="/sign-up">{t("verifyEmail.createNewAccount")}</Link>
             </BlockButton>

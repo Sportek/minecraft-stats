@@ -16,7 +16,6 @@ const LinkProvider = () => {
   const { setUser, saveToken, setIsLoggedIn } = useAuth();
 
   const [status, setStatus] = useState<"loading" | "linked" | "error">("loading");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Le token est à usage unique : le double-invoke des effets en dev (StrictMode)
   // rejouerait la confirmation et afficherait une erreur après un succès.
@@ -35,10 +34,7 @@ const LinkProvider = () => {
         saveToken(response.accessToken.token);
         setIsLoggedIn(true);
         setStatus("linked");
-      } catch (error: unknown) {
-        if (error instanceof Error) {
-          setErrorMessage(error.message);
-        }
+      } catch {
         setStatus("error");
       }
     };
@@ -49,7 +45,7 @@ const LinkProvider = () => {
   return (
     <AuthCard
       title={t("linkProvider.title")}
-      subtitle={t("linkProvider.subtitle")}
+      subtitle={status === "loading" ? t("linkProvider.subtitle") : undefined}
     >
       {status === "loading" && <AuthStatus tone="loading" description={t("linkProvider.checking")} />}
       {status === "linked" && (
@@ -60,7 +56,7 @@ const LinkProvider = () => {
         </AuthStatus>
       )}
       {status === "error" && (
-        <AuthStatus tone="error" title={t("linkProvider.errorTitle")} description={errorMessage ?? t("linkProvider.errorDescription")}>
+        <AuthStatus tone="error" title={t("linkProvider.errorTitle")} description={t("linkProvider.errorDescription")}>
           <Link href="/login" className="text-sm font-medium underline underline-offset-4">
             {t("linkProvider.backToSignIn")}
           </Link>

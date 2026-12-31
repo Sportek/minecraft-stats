@@ -6,6 +6,7 @@ import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-s
 import { PlatformForm } from "@/components/admin/platform-form";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/use-toast";
@@ -46,7 +47,6 @@ const AdminLinkPlatformsPage = () => {
   };
 
   const remove = (platform: LinkPlatformType) => {
-    if (!window.confirm(t("linkPlatforms.deleteConfirm", { name: platform.name }))) return;
     run(() => deleteLinkPlatform(platform.id, getToken() ?? ""));
   };
 
@@ -84,12 +84,13 @@ const AdminLinkPlatformsPage = () => {
             >
               <Pencil className="size-4" />
             </BlockButton>
-            <BlockButton variant="stone" size="sm" iconOnly
-              onClick={() => remove(platform)}
+            <HoldButton size="sm" iconOnly
+              confirmMessage={t("linkPlatforms.deleteConfirm", { name: platform.name })}
+              onConfirm={() => remove(platform)}
               aria-label={t("linkPlatforms.delete", { name: platform.name })}
             >
               <Trash2 className="size-4" />
-            </BlockButton>
+            </HoldButton>
           </li>
         ))}
       </ul>

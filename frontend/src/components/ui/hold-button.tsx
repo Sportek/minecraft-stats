@@ -19,6 +19,7 @@ const TAP_MS = 200;
 
 type HoldButtonProps = Pick<ComponentProps<"button">, "className" | "children" | "aria-label"> & {
   size?: "sm" | "default";
+  iconOnly?: boolean;
   disabled?: boolean;
   /** Asked instead when the button is only tapped, or by assistive technologies that cannot hold. */
   confirmMessage: string;

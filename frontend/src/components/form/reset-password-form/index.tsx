@@ -102,7 +102,7 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token, className, ...pr
               <FormItem>
                 <FormLabel>{t("resetPassword.confirmPassword")}</FormLabel>
                 <FormControl>
-                  <Input className={inputClass} type="password" autoComplete="new-password" placeholder="••••••••" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="new-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
