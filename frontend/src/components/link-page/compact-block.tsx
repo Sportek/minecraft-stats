@@ -1,3 +1,4 @@
+import { AccentBadge } from "@/components/link-page/link-button";
 import { PlatformIcon } from "@/components/link-page/platform-icon";
 import { Link } from "@/i18n/navigation";
 import { resolveAssetUrl } from "@/lib/domain";
@@ -112,7 +113,7 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
         )}
         <span className="absolute left-1.5 top-1.5 flex flex-wrap gap-1 text-[11px] font-bold">
           {live && <span className="rounded bg-[#eb0400] px-1.5 py-0.5 uppercase text-white">{t("twitch.live")}</span>}
-          {block.badge && <span className="rounded bg-accent px-1.5 py-0.5 text-accent-foreground">{block.badge}</span>}
+          {block.badge && <AccentBadge text={block.badge} className="text-[11px]" />}
         </span>
       </span>
       <span className={cn("flex min-w-0 flex-1 gap-2", tile && "px-0.5 pb-0.5")}>

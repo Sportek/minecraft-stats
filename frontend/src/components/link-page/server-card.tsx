@@ -1,4 +1,5 @@
 import { DEFAULT_PORTS } from "@/types/server";
+import { AccentBadge } from "@/components/link-page/link-button";
 import { CopyAddressButton } from "@/components/link-page/copy-address-button";
 import { Sparkline } from "@/components/link-page/sparkline";
 import ServerImage from "@/components/serveur/card/server-image";
@@ -25,7 +26,7 @@ export function ServerCard({
   return (
     <div className={cn("flex flex-col gap-2.5 rounded-lg border bg-tile p-3.5", block.highlighted ? "border-accent" : "border-line")}>
       <div className="flex items-center gap-3">
-        <ServerImage imageUrl={server.imageUrl ?? ""} name={server.name} className="size-10 shrink-0 rounded-md" />
+        <ServerImage key={server.id} imageUrl={server.imageUrl ?? ""} name={server.name} className="size-10 shrink-0 rounded-md" />
         <span className="flex min-w-0 flex-1 flex-col">
           <Link href={path} className="truncate font-bold hover:underline">
             {block.title ?? server.name}
@@ -43,7 +44,7 @@ export function ServerCard({
           )}
         </span>
       </div>
-      {block.badge && <span className="self-start rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">{block.badge}</span>}
+      {block.badge && <AccentBadge text={block.badge} className="self-start" />}
       {block.description && <p className="text-sm text-ink-muted">{block.description}</p>}
       <Sparkline values={history} label={t("chartLabel")} />
       <div className="flex flex-wrap gap-2 [&>*]:flex-1">

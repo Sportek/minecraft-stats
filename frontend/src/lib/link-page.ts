@@ -21,14 +21,39 @@ export const EXTERNAL_REL = "nofollow ugc noopener";
 
 export function accentStyle(accentColor: string | null): React.CSSProperties | undefined {
   if (!accentColor) return undefined;
+  const { face, text } = keyColors(accentColor);
   return {
-    "--color-accent": accentColor,
-    "--color-accent-foreground": readableOn(accentColor),
+    "--color-accent": face,
+    "--color-accent-foreground": text,
   } as React.CSSProperties;
 }
 
+const luminance = (hex: string) => {
+  const [red, green, blue] = [1, 3, 5].map((start) => {
+    const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const contrastWithWhite = (hex: string) => 1.05 / (luminance(hex) + 0.05);
+
+const darken = (hex: string) =>
+  `#${[1, 3, 5]
+    .map((start) => Math.round(Number.parseInt(hex.slice(start, start + 2), 16) * 0.94))
+    .map((channel) => channel.toString(16).padStart(2, "0"))
+    .join("")}`;
+
+/** A colour and its text, readable at 4.5:1: brand colours stay white on a slightly darker face. */
+export function keyColors(hex: string): { face: string; text: string } {
+  if (contrastWithWhite(hex) < 3.2) return { face: hex, text: "#09090b" };
+  let face = hex;
+  while (contrastWithWhite(face) < 4.5) face = darken(face);
+  return { face, text: "#ffffff" };
+}
+
 /** Paints a `BlockButton` with any colour: a platform's or the one the creator picked. */
-export function blockColors(face: string, text: string = readableOn(face)): React.CSSProperties {
+function paint(face: string, text: string): React.CSSProperties {
   return {
     "--face": face,
     "--highlight": `color-mix(in srgb, ${face}, white 35%)`,
@@ -37,7 +62,12 @@ export function blockColors(face: string, text: string = readableOn(face)): Reac
   } as React.CSSProperties;
 }
 
-export const accentColors = () => blockColors("var(--color-accent)", "var(--color-accent-foreground)");
+export function blockColors(hex: string): React.CSSProperties {
+  const { face, text } = keyColors(hex);
+  return paint(face, text);
+}
+
+export const accentColors = () => paint("var(--color-accent)", "var(--color-accent-foreground)");
 
 export function itemName(item: LinkItem): string {
   if (item.label) return item.label;

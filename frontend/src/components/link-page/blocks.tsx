@@ -1,5 +1,5 @@
 import { CompactBlock } from "@/components/link-page/compact-block";
-import { ButtonTag, LinkButton } from "@/components/link-page/link-button";
+import { AccentBadge, ButtonTag, LinkButton } from "@/components/link-page/link-button";
 import { PlatformGlyph } from "@/components/link-page/platform-icon";
 import { TwitchBlock } from "@/components/link-page/twitch-block";
 import { YoutubeBlock } from "@/components/link-page/youtube-block";
@@ -47,7 +47,7 @@ function CardBlock({ block }: Readonly<{ block: LinkBlock }>) {
       <div className="flex flex-col gap-2 p-3.5">
         <h3 className="flex flex-wrap items-center gap-2 font-bold break-words">
           {block.title}
-          {block.badge && <span className="rounded bg-accent px-1.5 py-0.5 text-xs text-accent-foreground">{block.badge}</span>}
+          {block.badge && <AccentBadge text={block.badge} />}
         </h3>
         {block.description && <p className="text-[13px] text-ink-muted">{block.description}</p>}
         {block.items.length > 0 && (

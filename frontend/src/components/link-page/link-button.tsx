@@ -2,6 +2,7 @@ import { PlatformGlyph } from "@/components/link-page/platform-icon";
 import { BlockButton } from "@/components/ui/block-button";
 import { resolveAssetUrl } from "@/lib/domain";
 import { accentColors, blockColors, EXTERNAL_REL } from "@/lib/link-page";
+import { cn } from "@/lib/utils";
 import type { LinkItem } from "@/types/link-page";
 import Image from "next/image";
 
@@ -31,11 +32,17 @@ export function LinkButton({ item, title, detail, imageUrl, highlighted, childre
         )}
         <span className="flex min-w-0 flex-1 flex-col break-words">
           {title}
-          {detail && <span className="text-[13px] font-medium opacity-90">{detail}</span>}
+          {detail && <span className="text-[13px] font-medium">{detail}</span>}
         </span>
         {children}
       </a>
     </BlockButton>
+  );
+}
+
+export function AccentBadge({ text, className }: Readonly<{ text: string; className?: string }>) {
+  return (
+    <span className={cn("rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground", className)}>{text}</span>
   );
 }
 

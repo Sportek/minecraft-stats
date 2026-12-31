@@ -18,10 +18,10 @@ function VideoMeta({ video }: Readonly<{ video: YoutubeVideo }>) {
   );
 }
 
-function Thumbnail({ video }: Readonly<{ video: YoutubeVideo }>) {
+function Thumbnail({ video, wide }: Readonly<{ video: YoutubeVideo; wide: boolean }>) {
   return (
     <span className="relative block aspect-video overflow-hidden rounded-md bg-panel">
-      <Image src={resolveVideoThumbnail(video.id)} alt="" fill sizes="(max-width: 480px) 100vw, 440px" className="object-cover" />
+      <Image src={resolveVideoThumbnail(video.id)} alt="" fill sizes={wide ? "(max-width: 480px) 100vw, 440px" : "(max-width: 480px) 50vw, 215px"} className="object-cover" />
     </span>
   );
 }
@@ -45,20 +45,23 @@ export function YoutubeBlock({
         {block.badge && <ButtonTag text={block.badge} />}
       </LinkButton>
       <div className="grid grid-cols-2 gap-2.5">
-        {videos.map((video, index) => (
-          <a
-            key={video.id}
-            href={video.url}
-            rel={EXTERNAL_REL}
-            data-item={item.id}
-            // An odd count leaves the latest video alone on the first row.
-            className={cn("group flex min-w-0 flex-col gap-1", index === 0 && videos.length % 2 === 1 && "col-span-2")}
-          >
-            <Thumbnail video={video} />
-            <span className="line-clamp-2 text-[13px] leading-snug font-bold group-hover:underline">{video.title}</span>
-            <VideoMeta video={video} />
-          </a>
-        ))}
+        {videos.map((video, index) => {
+          // An odd count leaves the latest video alone on the first row.
+          const wide = index === 0 && videos.length % 2 === 1;
+          return (
+            <a
+              key={video.id}
+              href={video.url}
+              rel={EXTERNAL_REL}
+              data-item={item.id}
+              className={cn("group flex min-w-0 flex-col gap-1", wide && "col-span-2")}
+            >
+              <Thumbnail video={video} wide={wide} />
+              <span className="line-clamp-2 text-[13px] leading-snug font-bold group-hover:underline">{video.title}</span>
+              <VideoMeta video={video} />
+            </a>
+          );
+        })}
       </div>
     </div>
   );
