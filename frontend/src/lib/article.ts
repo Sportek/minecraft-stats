@@ -19,7 +19,8 @@ export function withHeadingIds(html: string) {
   const entries: TocEntry[] = [];
   const marked = body.replace(new RegExp(`<${tag}([^>]*)>([\\s\\S]*?)</${tag}>`, "g"), (heading, attributes: string, inner: string) => {
     const title = inner
-      .replace(/<[^>]*>|%[A-Z_]+_\d+%/g, "")
+      .split(/<[^>]*>|%[A-Z_]+_\d+%/)
+      .join("")
       .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity])
       .trim();
     if (!title) return heading;
