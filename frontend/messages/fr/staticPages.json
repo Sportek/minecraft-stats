@@ -61,7 +61,7 @@
     "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "legalInfo": {
       "title": "1. Informations légales",
-      "body": "Ce site web est édité par Gabriel Landry. Pour toute question ou réclamation, vous pouvez nous contacter par e-mail à l'adresse : <mail>legal@minecraft-stats.com</mail>."
+      "body": "Ce site web est édité par Gabriel Landry. Pour toute question ou réclamation, vous pouvez nous contacter par courriel à l'adresse : <mail>legal@minecraft-stats.com</mail>."
     },
     "purpose": {
       "title": "2. Objet",
@@ -70,14 +70,14 @@
     "registration": {
       "title": "3. Inscription et compte utilisateur",
       "intro": "Pour utiliser notre service de collecte et de partage de statistiques, les utilisateurs doivent :",
-      "item1": "Créer un compte en fournissant un nom d'utilisateur, une adresse e-mail et un mot de passe.",
+      "item1": "Créer un compte en fournissant un nom d'utilisateur, une adresse courriel et un mot de passe.",
       "item2": "Vous pouvez également vous authentifier via Google ou Discord, ce qui peut entraîner la collecte de données supplémentaires telles que votre photo de profil.",
       "outro": "Aucun âge minimum n'est requis pour l'inscription."
     },
     "dataProcessing": {
       "title": "4. Collecte et traitement des données personnelles",
       "typesTitle": "Types de données collectées",
-      "typesBody": "Nous collectons et traitons uniquement les données fournies lors de l'inscription : nom d'utilisateur, adresse e-mail et mot de passe. Si vous vous inscrivez via Google ou Discord, des informations supplémentaires telles que votre photo de profil peuvent être collectées.",
+      "typesBody": "Nous collectons et traitons uniquement les données fournies lors de l'inscription : nom d'utilisateur, adresse courriel et mot de passe. Si vous vous inscrivez via Google ou Discord, des informations supplémentaires telles que votre photo de profil peuvent être collectées.",
       "useTitle": "Utilisation des données",
       "useIntro": "Les données sont utilisées pour :",
       "useItem1": "Gérer les comptes utilisateurs.",
@@ -158,7 +158,7 @@
     "dataCollect": {
       "title": "Données que nous collectons",
       "accountTitle": "Données de compte",
-      "accountBody": "Lorsque vous créez un compte, nous stockons le nom d'utilisateur, l'adresse e-mail et le mot de passe que vous fournissez. Les mots de passe sont hachés et ne sont jamais stockés en clair. Si vous vous connectez via Google ou Discord, nous pouvons également recevoir des informations de profil de base, telles que votre nom affiché et votre photo de profil, de la part de ce fournisseur.",
+      "accountBody": "Lorsque vous créez un compte, nous stockons le nom d'utilisateur, l'adresse courriel et le mot de passe que vous fournissez. Les mots de passe sont hachés et ne sont jamais stockés en clair. Si vous vous connectez via Google ou Discord, nous pouvons également recevoir des informations de profil de base, telles que votre nom affiché et votre photo de profil, de la part de ce fournisseur.",
       "contentTitle": "Contenu que vous soumettez",
       "contentBody": "Si vous ajoutez un serveur Minecraft, nous stockons les informations du serveur que vous fournissez (telles que son adresse et son nom) afin de pouvoir le pinger et afficher ses statistiques. Ces données sont publiques par nature.",
       "usageTitle": "Données d'utilisation et statistiques",

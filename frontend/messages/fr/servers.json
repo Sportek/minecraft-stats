@@ -1,5 +1,7 @@
 {
   "meta": {
+    "keywords": "serveur minecraft, nombre de joueurs, statistiques serveur, statistiques minecraft, suivi de serveur",
+    "structuredDescription": "Statistiques du serveur Minecraft {name}. Joueurs en ligne : {playerCount}.",
     "title": "{name} - Statistiques et analyses du serveur Minecraft",
     "description": "Suivez {name}, un serveur Minecraft {categories} avec {playerCount} joueurs en ligne. Statistiques en temps réel, graphiques du nombre de joueurs et tendances de croissance. Langues : {languages}.",
     "notFoundTitle": "Serveur introuvable - Statistiques de serveurs Minecraft",
@@ -189,7 +191,7 @@
     },
     "banner": {
       "title": "Ce serveur est le vôtre ?",
-      "subtitle": "Le revendiquer permet de gérer sa fiche et d’obtenir le check vérifié."
+      "subtitle": "Le revendiquer permet de gérer sa fiche et d’obtenir le badge vérifié."
     },
     "back": "Retour",
     "close": "Fermer",
@@ -204,7 +206,7 @@
     }
   },
   "boost": {
-    "badge": "Connectés non fiables"
+    "badge": "Joueurs non fiables"
   },
   "moderation": {
     "pendingBadge": "En attente d'approbation",

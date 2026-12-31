@@ -1,14 +1,29 @@
-import { SlashCommandBuilder } from 'discord.js'
-import { describe } from '../i18n/index.js'
+import { SlashCommandBuilder, type AutocompleteInteraction } from 'discord.js'
+import { categoryLabel } from '../i18n/categories.js'
+import { describe, toLanguage } from '../i18n/index.js'
 import type { ServerType } from '../models/server.js'
 import { searchView } from '../views/search_view.js'
-import type { Autocomplete, Command } from './types.js'
+import type { AppContext, Autocomplete, Command } from './types.js'
 
 const MAX_CHOICES = 25
 
-const autocomplete: Autocomplete = async (interaction, { servers }) => {
+const categoryOptions = async (
+  interaction: AutocompleteInteraction<'cached'>,
+  { servers, guilds }: AppContext
+) => {
+  const language = await guilds
+    .replyLanguage(interaction.guildId, interaction.locale)
+    .catch(() => toLanguage(interaction.locale))
+  const categories = await servers.categories()
+  return categories.map(({ id, name }) => ({ id, name: categoryLabel(language, name) }))
+}
+
+const autocomplete: Autocomplete = async (interaction, context) => {
   const { name, value } = interaction.options.getFocused(true)
-  const options = name === 'category' ? await servers.categories() : await servers.languages()
+  const options =
+    name === 'category'
+      ? await categoryOptions(interaction, context)
+      : await context.servers.languages()
   const needle = value.toLowerCase()
 
   await interaction.respond(
