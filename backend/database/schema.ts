@@ -554,6 +554,21 @@ export class ServerCategorySchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class ServerEventDailySchema extends BaseModel {
+  static $columns = ['count', 'date', 'serverId', 'source', 'type'] as const
+  $columns = ServerEventDailySchema.$columns
+  @column()
+  declare count: number
+  @column.date()
+  declare date: DateTime
+  @column({ isPrimary: true })
+  declare serverId: number
+  @column()
+  declare source: string
+  @column()
+  declare type: string
+}
+
 export class ServerGrowthStatSchema extends BaseModel {
   static $columns = ['lastMonthAverage', 'lastUpdated', 'lastWeekAverage', 'monthlyGrowth', 'previousWeekAverage', 'serverId', 'weeklyGrowth'] as const
   $columns = ServerGrowthStatSchema.$columns

@@ -11,6 +11,7 @@ import ServerLanguages from "@/components/serveur/card/server-languages";
 import VoteButton from "@/components/serveur/vote-button";
 import { PixelTick } from "@/components/ui/pixel-tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { recordServerEvent } from "@/http/server-event";
 import { cn } from "@/lib/utils";
 import type { Category, Server, ServerGrowthStat, ServerRanks } from "@/types/server";
 import { cleanWebsiteHost, toWebsiteHref } from "@/utils/server-website";
@@ -54,11 +55,9 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
               <FavoriteHeart serverId={server.id} />
             </div>
             <div className="flex flex-wrap items-center gap-x-3">
-              <CopyAddress address={server.address.toLowerCase()} />
+              <CopyAddress serverId={server.id} address={server.address.toLowerCase()} />
               {host && (
-                <a href={toWebsiteHref(host)} target="_blank" rel="noopener noreferrer" className="truncate text-[13px] text-ink-muted underline underline-offset-2 hover:text-ink">
-                  {host}
-                </a>
+                <WebsiteLink serverId={server.id} host={host} />
               )}
             </div>
           </div>
@@ -88,6 +87,23 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
         <VoteButton serverId={server.id} serverName={server.name} initialVoteCount={server.voteCount} onVoted={onVoted} />
       </div>
     </section>
+  );
+}
+
+function WebsiteLink({ serverId, host }: Readonly<{ serverId: number; host: string }>) {
+  const count = () => recordServerEvent(serverId, "website");
+
+  return (
+    <a
+      href={toWebsiteHref(host)}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={count}
+      onAuxClick={(event) => event.button === 1 && count()}
+      className="truncate text-[13px] text-ink-muted underline underline-offset-2 hover:text-ink"
+    >
+      {host}
+    </a>
   );
 }
 

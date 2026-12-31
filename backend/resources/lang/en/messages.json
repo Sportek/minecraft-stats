@@ -120,6 +120,9 @@
   "serverCategories": {
     "unauthorized": "Unauthorized"
   },
+  "serverEvents": {
+    "ownerOnly": "Verify ownership of this server to see its statistics."
+  },
   "voteRewards": {
     "ownerOnly": "Verify ownership of this server to configure vote rewards.",
     "tokenRequired": "The Votifier token is required."

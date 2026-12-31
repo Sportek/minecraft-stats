@@ -24,7 +24,7 @@ export function FavoriteCard({ row }: Readonly<{ row: ServerRow }>) {
             <ServerName row={row} className="text-[17px]" />
             <ServerLanguages languages={row.languages} max={1} className="relative z-10 shrink-0" />
           </div>
-          <CopyAddress address={row.address} />
+          <CopyAddress serverId={row.id} address={row.address} />
         </div>
         <FavoriteHeart serverId={row.id} className="relative z-10 self-start" />
       </div>

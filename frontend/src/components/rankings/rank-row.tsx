@@ -62,7 +62,7 @@ export function RankRow({ rank, row, sort, className }: Readonly<RankRowProps>) 
           <ServerName row={row} className="text-[17px] @max-[760px]:text-base" />
           <ServerLanguages languages={row.languages} max={1} className="relative z-10 shrink-0" />
         </div>
-        <CopyAddress address={row.address} className="@max-[760px]:hidden" />
+        <CopyAddress serverId={row.id} address={row.address} className="@max-[760px]:hidden" />
       </div>
       <ServerTags row={row} className="@max-[1080px]:hidden" />
       <Sparkline series={row.series} label={t("row.chart")} className="@max-[760px]:hidden" />

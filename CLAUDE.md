@@ -126,6 +126,9 @@ every 10 minutes, stores historical data, and exposes a public API + web UI for 
   Moderation: `LinkModerationService` handles visitor reports, suspension and the nightly Web Risk recheck;
   `WebRiskService` does nothing without `WEB_RISK_API_KEY`, caches verdicts 7 days and the night run is
   capped by `WEB_RISK_NIGHTLY_LIMIT` (free quota: 100,000 calls a month).
+- **Server events** (`ServerEventService`): address copies and website clicks, as daily counters per
+  server, type and source in `server_event_daily`, readable by the verified owner and admins. The frontend
+  sends them through `recordServerEvent`, which new copy buttons and website links have to call.
 - **Response cache (Redis)**: `GET /servers/:id` (60 s) and `GET /servers` (5 min) are cached;
   `Server` model hooks (`afterSave`/`afterCreate`/`afterDelete`) purge them, so any write path is
   covered. `server_stats` has a composite PK `(server_id, created_at)` and no `id` column.

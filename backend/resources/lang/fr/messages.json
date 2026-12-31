@@ -120,6 +120,9 @@
   "serverCategories": {
     "unauthorized": "Non autorisé"
   },
+  "serverEvents": {
+    "ownerOnly": "Vérifiez la propriété de ce serveur pour voir ses statistiques."
+  },
   "voteRewards": {
     "ownerOnly": "Vérifiez la propriété de ce serveur pour configurer les récompenses de vote.",
     "tokenRequired": "Le jeton Votifier est requis."

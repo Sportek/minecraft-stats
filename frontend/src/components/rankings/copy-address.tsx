@@ -4,13 +4,20 @@ import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { focusClass } from "@/components/header/menu";
+import { recordServerEvent } from "@/http/server-event";
 import { cn } from "@/lib/utils";
 
 const CONFIRMATION_MS = 1600;
 
 const lineClass = "flex h-[18px] items-center gap-1.5 transition-transform duration-200 motion-reduce:transition-none";
 
-export function CopyAddress({ address, className }: Readonly<{ address: string; className?: string }>) {
+interface CopyAddressProps {
+  serverId: number;
+  address: string;
+  className?: string;
+}
+
+export function CopyAddress({ serverId, address, className }: Readonly<CopyAddressProps>) {
   const t = useTranslations("Rankings.row");
   const [copied, setCopied] = useState(false);
 
@@ -20,7 +27,14 @@ export function CopyAddress({ address, className }: Readonly<{ address: string; 
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const copy = () => navigator.clipboard.writeText(address).then(() => setCopied(true), () => {});
+  const copy = () =>
+    navigator.clipboard.writeText(address).then(
+      () => {
+        setCopied(true);
+        recordServerEvent(serverId, "copy");
+      },
+      () => {}
+    );
 
   return (
     <>
