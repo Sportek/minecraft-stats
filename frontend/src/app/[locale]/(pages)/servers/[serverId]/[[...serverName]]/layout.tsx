@@ -7,6 +7,7 @@ import { getLastStat } from "@/utils/stats";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates, getOpenGraphLocales } from "@/lib/domain-server";
+import { IS_STAGING } from "@/lib/brand";
 import { ogImage } from "@/lib/og/image";
 import { isServerIndexable, serverPath } from "@/lib/server-url";
 import { getPathname } from "@/i18n/navigation";
@@ -41,7 +42,7 @@ export const generateMetadata = async (props: {
 
     // Dead servers (no successful ping for a month) are thin pages Google drops as
     // "crawled, currently not indexed". Tell it explicitly rather than letting it guess.
-    const indexable = isServerIndexable(server.server.lastStatsAt);
+    const indexable = !IS_STAGING && isServerIndexable(server.server.lastStatsAt);
 
     const title = t("meta.title", { name: server.server.name });
     const image = ogImage(params.locale, `servers/${server.server.id}`, server.server.name);

@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t("pairTitle", { names: await getTitle(names) }),
     description: t("pairDescription", { names: list }),
     alternates: buildAlternates(locale, canonical),
-    robots: isIndexable ? undefined : { index: false, follow: true },
+    ...(!isIndexable && { robots: { index: false, follow: true } }),
   };
 }
 

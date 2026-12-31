@@ -31,10 +31,6 @@ export const generateMetadata = async ({
       canonical,
       languages,
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
   };
 };
 

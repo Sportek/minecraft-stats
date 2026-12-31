@@ -1,5 +1,5 @@
 import { routing } from "@/i18n/routing";
-import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO } from "@/lib/brand";
+import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO, IS_STAGING } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { ogImage } from "@/lib/og/image";
@@ -74,11 +74,11 @@ export const generateMetadata = async ({
       creator: "@MinecraftStats",
     },
     robots: {
-      index: true,
-      follow: true,
+      index: !IS_STAGING,
+      follow: !IS_STAGING,
       googleBot: {
-        index: true,
-        follow: true,
+        index: !IS_STAGING,
+        follow: !IS_STAGING,
         "max-video-preview": -1,
         "max-image-preview": "large",
         "max-snippet": -1,

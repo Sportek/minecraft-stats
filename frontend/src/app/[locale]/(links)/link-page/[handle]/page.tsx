@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    robots: page.indexable === false ? { index: false, follow: true } : undefined,
+    ...(page.indexable === false && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "profile",
       siteName: "Minecraft Stats",
