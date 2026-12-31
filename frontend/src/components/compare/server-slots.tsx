@@ -68,7 +68,7 @@ export function ServerSlots({ servers, colors, focusedId, onFocus, now }: Readon
         </li>
       ))}
       {servers.length < MAX_COMPARED && (
-        <li className="min-w-0">
+        <li className={cn("min-w-0", servers.length % 2 === 0 && "max-sm:col-span-2")}>
           <Popover open={isAdding} onOpenChange={setAdding}>
             <PopoverTrigger
               title={t("add")}

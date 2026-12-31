@@ -2,7 +2,7 @@
   "about": {
     "meta": {
       "title": "À propos",
-      "description": "Découvrez notre mission : offrir une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives. Découvrez comment nous aidons les joueurs à trouver et comparer les serveurs.",
+      "description": "Découvrez notre mission : offrir une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives. Découvrez comment nous aidons les joueurs à trouver et comparer les serveurs.",
       "keywords": "à propos, minecraft stats, comparaison de serveurs, transparence, liste de serveurs minecraft, classement équitable",
       "ogTitle": "À propos - Minecraft Stats",
       "ogDescription": "Notre plateforme offre une comparaison transparente, publique et gratuite des serveurs Minecraft, fondée sur des données objectives et accessibles."
@@ -58,10 +58,10 @@
       "ogDescription": "Conditions d'utilisation détaillées de la plateforme Minecraft Stats. Découvrez les responsabilités des utilisateurs et les conditions d'utilisation du service."
     },
     "title": "Conditions d'utilisation",
-    "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
+    "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "legalInfo": {
       "title": "1. Informations légales",
-      "body": "Ce site web est édité par Gabriel Landry. Pour toute question ou réclamation, vous pouvez nous contacter par e-mail à l'adresse : <mail>legal@minecraft-stats.com</mail>."
+      "body": "Ce site web est édité par Gabriel Landry. Pour toute question ou réclamation, vous pouvez nous contacter par e-mail à l'adresse : <mail>legal@minecraft-stats.com</mail>."
     },
     "purpose": {
       "title": "2. Objet",
@@ -69,7 +69,7 @@
     },
     "registration": {
       "title": "3. Inscription et compte utilisateur",
-      "intro": "Pour utiliser notre service de collecte et de partage de statistiques, les utilisateurs doivent :",
+      "intro": "Pour utiliser notre service de collecte et de partage de statistiques, les utilisateurs doivent :",
       "item1": "Créer un compte en fournissant un nom d'utilisateur, une adresse e-mail et un mot de passe.",
       "item2": "Vous pouvez également vous authentifier via Google ou Discord, ce qui peut entraîner la collecte de données supplémentaires telles que votre photo de profil.",
       "outro": "Aucun âge minimum n'est requis pour l'inscription."
@@ -77,9 +77,9 @@
     "dataProcessing": {
       "title": "4. Collecte et traitement des données personnelles",
       "typesTitle": "Types de données collectées",
-      "typesBody": "Nous collectons et traitons uniquement les données fournies lors de l'inscription : nom d'utilisateur, adresse e-mail et mot de passe. Si vous vous inscrivez via Google ou Discord, des informations supplémentaires telles que votre photo de profil peuvent être collectées.",
+      "typesBody": "Nous collectons et traitons uniquement les données fournies lors de l'inscription : nom d'utilisateur, adresse e-mail et mot de passe. Si vous vous inscrivez via Google ou Discord, des informations supplémentaires telles que votre photo de profil peuvent être collectées.",
       "useTitle": "Utilisation des données",
-      "useIntro": "Les données sont utilisées pour :",
+      "useIntro": "Les données sont utilisées pour :",
       "useItem1": "Gérer les comptes utilisateurs.",
       "useItem2": "Fournir l'accès aux services et fonctionnalités du site.",
       "useItem3": "Assurer la sécurité et le bon fonctionnement du site.",
@@ -88,37 +88,37 @@
       "storageTitle": "Stockage et sécurité des données",
       "storageBody": "Les données collectées sont stockées sur un VPS Pulseheberg situé en France.",
       "rightsTitle": "Droits des utilisateurs",
-      "rightsIntro": "Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :",
+      "rightsIntro": "Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :",
       "rightsItem1": "Droit d'accès",
       "rightsItem2": "Droit de rectification",
       "rightsItem3": "Droit à l'effacement",
       "rightsItem4": "Droit à la limitation du traitement",
       "rightsItem5": "Droit d'opposition",
       "rightsItem6": "Droit à la portabilité des données",
-      "rightsOutro": "Pour exercer ces droits, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail>.",
+      "rightsOutro": "Pour exercer ces droits, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail>.",
       "dpoTitle": "Absence de DPO",
       "dpoBody": "Aucun délégué à la protection des données (DPO) n'a été désigné."
     },
     "voting": {
       "title": "11. Votes pour les serveurs",
-      "intro": "Vous pouvez voter pour un serveur sans créer de compte, en indiquant seulement votre pseudo Minecraft. En votant, vous acceptez ce qui suit :",
+      "intro": "Vous pouvez voter pour un serveur sans créer de compte, en indiquant seulement votre pseudo Minecraft. En votant, vous acceptez ce qui suit :",
       "item1": "Un vote est limité à une fois toutes les 90 minutes par serveur (contrôle par pseudo, empreinte d'adresse IP et identifiant de visiteur).",
-      "item2": "Les données liées au vote sont conservées : pseudo Minecraft saisi, empreinte non réversible de votre adresse IP, identifiant anonyme de visiteur et code pays. Votre pseudo peut être enrichi via l'API publique Mojang (UUID et rendu de votre tête). Après 90 jours, le vote est anonymisé : seuls sa date et le code pays sont gardés.",
+      "item2": "Les données liées au vote sont conservées : pseudo Minecraft saisi, empreinte non réversible de votre adresse IP, identifiant anonyme de visiteur et code pays. Votre pseudo peut être enrichi via l'API publique Mojang (UUID et rendu de votre tête). Après 90 jours, le vote est anonymisé : seuls sa date et le code pays sont gardés.",
       "item3": "Votre vote est rattaché à votre identifiant de visiteur anonyme, et à votre compte si vous êtes connecté. Si le serveur a activé les récompenses de vote, votre pseudo (et votre UUID s'il est connu) lui est transmis.",
-      "consent": "Voter ne vaut pas consentement au suivi statistique : celui-ci se donne uniquement via la bannière de consentement, comme décrit dans notre <link>Politique de confidentialité</link>."
+      "consent": "Voter ne vaut pas consentement au suivi statistique : celui-ci se donne uniquement via la bannière de consentement, comme décrit dans notre <link>Politique de confidentialité</link>."
     },
     "intellectualProperty": {
       "title": "5. Propriété intellectuelle",
-      "body": "Les images des serveurs sont la propriété de leurs serveurs Minecraft respectifs. Tout autre contenu est la propriété de Gabriel Landry. Les termes « Minecraft » et les autres marques associées appartiennent à Mojang (Microsoft)."
+      "body": "Les images des serveurs sont la propriété de leurs serveurs Minecraft respectifs. Tout autre contenu est la propriété de Gabriel Landry. Les termes « Minecraft » et les autres marques associées appartiennent à Mojang (Microsoft)."
     },
     "obligations": {
       "title": "6. Obligations et responsabilités des utilisateurs",
       "p1": "Les utilisateurs s'engagent à ne pas créer inutilement un grand nombre de serveurs. Tout abus peut entraîner un bannissement de la plateforme.",
-      "p2": "Les utilisateurs peuvent ajouter des serveurs Minecraft afin que des statistiques puissent être collectées. En ajoutant un serveur, l'utilisateur garantit qu'il dispose du droit de le faire. Nous ne sommes pas responsables si un utilisateur ajoute un serveur sans en détenir le droit. Pour supprimer un serveur, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail> avec pour objet « Demande de suppression de serveur »."
+      "p2": "Les utilisateurs peuvent ajouter des serveurs Minecraft afin que des statistiques puissent être collectées. En ajoutant un serveur, l'utilisateur garantit qu'il dispose du droit de le faire. Nous ne sommes pas responsables si un utilisateur ajoute un serveur sans en détenir le droit. Pour supprimer un serveur, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail> avec pour objet « Demande de suppression de serveur »."
     },
     "liability": {
       "title": "7. Limitation de responsabilité",
-      "body": "Le site et ses services sont fournis « en l'état », sans aucune garantie de fonctionnement continu ou ininterrompu. Gabriel Landry ne peut être tenu responsable d'un quelconque dysfonctionnement ou d'une interruption de service, ni d'une éventuelle perte de données."
+      "body": "Le site et ses services sont fournis « en l'état », sans aucune garantie de fonctionnement continu ou ininterrompu. Gabriel Landry ne peut être tenu responsable d'un quelconque dysfonctionnement ou d'une interruption de service, ni d'une éventuelle perte de données."
     },
     "jurisdiction": {
       "title": "8. Juridiction et droit applicable",
@@ -134,7 +134,7 @@
     },
     "contact": {
       "title": "10. Contact",
-      "body": "Pour toute question ou réclamation concernant les présentes conditions, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail>."
+      "body": "Pour toute question ou réclamation concernant les présentes conditions, veuillez nous contacter à l'adresse : <mail>legal@minecraft-stats.com</mail>."
     },
     "privacy": {
       "title": "Confidentialité",
@@ -150,7 +150,7 @@
       "ogDescription": "Comment Minecraft Stats collecte et traite les données, les cookies et services tiers utilisés, et vos droits en matière de confidentialité."
     },
     "title": "Politique de confidentialité",
-    "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
+    "lastUpdated": "Dernière mise à jour : 28 décembre 2026",
     "overview": {
       "title": "Aperçu",
       "body": "Minecraft Stats est une plateforme gratuite et open source de suivi des statistiques de serveurs Minecraft. Nous nous efforçons de collecter le moins de données personnelles possible et d'être transparents sur ce que nous collectons. Cette politique explique quelles données nous traitons, pourquoi, et les droits dont vous disposez à leur égard. Elle complète nos <link>conditions d'utilisation</link>."
@@ -180,14 +180,14 @@
       "title": "Statistiques internes",
       "intro": "En complément des outils tiers ci-dessous, nous exploitons nos propres statistiques, dont les données sont stockées sur nos propres serveurs plutôt que partagées avec un fournisseur externe. Cela nous aide à mesurer le trafic que reçoit le site et la façon dont nos pages sont utilisées, afin de les améliorer. Cela fonctionne à deux niveaux, décrits ci-dessous.",
       "anonymousTitle": "Mesure anonyme (aucun consentement requis)",
-      "anonymousBody": "Pour comptabiliser le trafic global et le nombre de visiteurs distincts que nous recevons — y compris ceux qui refusent les statistiques détaillées ci-dessous — nous tenons un décompte purement anonyme et agrégé. Il ne dépose aucun identifiant sur votre appareil et ne stocke aucune donnée personnelle : votre adresse IP et le type de navigateur sont intégrés à un estimateur statistique (un HyperLogLog) capable de produire des décomptes mais incapable d'isoler, de réidentifier ou de lister une personne. Comme ce traitement est anonyme, il s'exécute sans consentement, conformément aux recommandations en matière de mesure d'audience.",
+      "anonymousBody": "Pour comptabiliser le trafic global et le nombre de visiteurs distincts que nous recevons — y compris ceux qui refusent les statistiques détaillées ci-dessous — nous tenons un décompte purement anonyme et agrégé. Il ne dépose aucun identifiant sur votre appareil et ne stocke aucune donnée personnelle : votre adresse IP et le type de navigateur sont intégrés à un estimateur statistique (un HyperLogLog) capable de produire des décomptes mais incapable d'isoler, de réidentifier ou de lister une personne. Comme ce traitement est anonyme, il s'exécute sans consentement, conformément aux recommandations en matière de mesure d'audience.",
       "detailedTitle": "Statistiques détaillées (avec votre consentement)",
       "detailedBody": "La mesure plus détaillée décrite ci-après ne s'exécute qu'après que vous y avez consenti via la bannière de consentement.",
       "whatTitle": "Ce que nous collectons",
       "whatItem1": "Un identifiant de visiteur anonyme que nous générons et stockons dans le stockage local de votre navigateur.",
       "whatItem2": "Les pages que vous consultez, la page qui vous a dirigé vers nous et le type de votre navigateur (user agent).",
       "whatItem3": "Un pays approximatif, déduit de votre connexion.",
-      "whatItem4": "Une forme hachée et non réversible de votre adresse IP. Nous ne stockons jamais votre adresse IP en clair ; le hachage nous permet uniquement de regrouper les visites provenant d'une même connexion sans conserver l'adresse elle-même.",
+      "whatItem4": "Une forme hachée et non réversible de votre adresse IP. Nous ne stockons jamais votre adresse IP en clair ; le hachage nous permet uniquement de regrouper les visites provenant d'une même connexion sans conserver l'adresse elle-même.",
       "consentTitle": "Consentement",
       "consentBody": "Vous consentez aux statistiques détaillées ci-dessus via la bannière de consentement affichée lors de votre première visite. Voter pour un serveur ne vaut pas consentement. Si vous refusez, nous n'enregistrons pas ces événements détaillés — seul le décompte agrégé anonyme décrit précédemment se poursuit. Vous pouvez changer d'avis à tout moment en effaçant le stockage local de votre navigateur pour ce site, ce qui réinitialise également votre identifiant de visiteur anonyme.",
       "linkTitle": "Lien avec votre compte",
@@ -199,24 +199,24 @@
       "title": "12. Pages de liens",
       "intro": "Les pages de liens publiques (minecraft-stats.com/@nom) mesurent leurs vues et leurs clics, pour que la personne qui a créé la page sache d’où viennent ses visiteurs.",
       "countedTitle": "Ce qui est compté",
-      "countedBody": "Une vue quand la page reste visible une seconde, et un clic quand un bouton est utilisé. Avec chaque compte : le mot placé après ?src= dans l’adresse, le pays fourni par notre hébergeur réseau (Cloudflare) et le type d’appareil (mobile, tablette ou ordinateur).",
+      "countedBody": "Une vue quand la page reste visible une seconde, et un clic quand un bouton est utilisé. Avec chaque compte : le mot placé après ?src= dans l’adresse, le pays fourni par notre hébergeur réseau (Cloudflare) et le type d’appareil (mobile, tablette ou ordinateur).",
       "identityTitle": "Ce qui n’est pas conservé",
       "identityBody": "Aucun cookie, aucun identifiant sur votre appareil et aucune ligne par visiteur. Votre adresse IP et votre navigateur servent à calculer une empreinte chiffrée, gardée 30 minutes pour ne pas compter deux fois la même action, puis effacée. L’adresse IP n’est jamais enregistrée.",
       "safetyTitle": "Sécurité",
-      "safetyBody": "Les adresses placées sur une page sont vérifiées auprès du service Google Web Risk, à l’enregistrement, puis à nouveau environ une fois par semaine : seules les adresses sont transmises à Google. Un signalement enregistre le motif et le texte saisi, sans compte ni adresse IP ; Cloudflare Turnstile vérifie qu’il ne vient pas d’un robot.",
+      "safetyBody": "Les adresses placées sur une page sont vérifiées auprès du service Google Web Risk, à l’enregistrement, puis à nouveau environ une fois par semaine : seules les adresses sont transmises à Google. Un signalement enregistre le motif et le texte saisi, sans compte ni adresse IP ; Cloudflare Turnstile vérifie qu’il ne vient pas d’un robot.",
       "sharingTitle": "Qui voit les chiffres",
       "sharingBody": "La personne qui a créé la page voit uniquement des totaux par jour. Ces totaux sont conservés tant que la page existe et sont supprimés avec elle."
     },
     "thirdParty": {
       "title": "Services tiers",
       "umamiTitle": "Umami",
-      "umamiBody": "Nous utilisons Umami, un service d'analyse respectueux de la vie privée, pour mesurer l'audience et le trafic agrégés. Umami n'utilise pas de cookies et ne collecte pas de données vous identifiant individuellement ; il fournit des indicateurs anonymisés et agrégés. Les données d'analyse sont traitées par Umami pour notre compte.",
+      "umamiBody": "Nous utilisons Umami, un service d'analyse respectueux de la vie privée, pour mesurer l'audience et le trafic agrégés. Umami n'utilise pas de cookies et ne collecte pas de données vous identifiant individuellement ; il fournit des indicateurs anonymisés et agrégés. Les données d'analyse sont traitées par Umami pour notre compte.",
       "umamiMore": "Pour plus d'informations, consultez la <link>politique de confidentialité d'Umami</link>.",
       "gtmTitle": "Google Tag Manager",
       "gtmBody": "Nous utilisons Google Tag Manager pour charger et gérer les scripts de mesure décrits dans cette politique. Google Tag Manager ne collecte pas lui-même de données personnelles, mais il charge d'autres balises qui peuvent le faire. Il est fourni par Google, qui traite les données conformément à ses politiques.",
       "gtmMore": "Pour plus d'informations, consultez la <link>politique de confidentialité de Google</link>.",
       "clarityTitle": "Microsoft Clarity",
-      "clarityBody": "Nous utilisons Microsoft Clarity pour comprendre comment les visiteurs interagissent avec le site, à travers des indicateurs agrégés et, dans certains cas, des enregistrements de session (tels que les mouvements de souris, les clics et le défilement). Clarity peut déposer des cookies et traiter des données telles que votre adresse IP ; les enregistrements sont masqués afin d'éviter de capturer des saisies sensibles. Microsoft utilise ces données conformément à ses politiques.",
+      "clarityBody": "Nous utilisons Microsoft Clarity pour comprendre comment les visiteurs interagissent avec le site, à travers des indicateurs agrégés et, dans certains cas, des enregistrements de session (tels que les mouvements de souris, les clics et le défilement). Clarity peut déposer des cookies et traiter des données telles que votre adresse IP ; les enregistrements sont masqués afin d'éviter de capturer des saisies sensibles. Microsoft utilise ces données conformément à ses politiques.",
       "clarityMore": "Pour plus d'informations, consultez la <link>déclaration de confidentialité de Microsoft</link>.",
       "adsenseTitle": "Google AdSense",
       "adsenseBody": "Nous utilisons Google AdSense pour afficher de la publicité, ce qui contribue à maintenir Minecraft Stats gratuit. Google et ses partenaires peuvent utiliser des cookies et des identifiants similaires pour diffuser des annonces et, le cas échéant, les personnaliser en fonction de votre activité. Nous ne contrôlons pas les annonces spécifiques affichées.",
@@ -234,27 +234,27 @@
     },
     "rights": {
       "title": "Vos droits",
-      "intro": "Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :",
+      "intro": "Conformément au RGPD, vous disposez des droits suivants sur vos données personnelles :",
       "item1": "Droit d'accès",
       "item2": "Droit de rectification",
       "item3": "Droit à l'effacement",
       "item4": "Droit à la limitation du traitement",
       "item5": "Droit d'opposition",
       "item6": "Droit à la portabilité des données",
-      "outro": "Pour exercer l'un de ces droits, contactez-nous à l'adresse : <mail>legal@minecraft-stats.com</mail>. Aucun délégué à la protection des données (DPO) n'a été désigné."
+      "outro": "Pour exercer l'un de ces droits, contactez-nous à l'adresse : <mail>legal@minecraft-stats.com</mail>. Aucun délégué à la protection des données (DPO) n'a été désigné."
     },
     "contact": {
       "title": "Contact",
-      "body": "Pour toute question concernant cette politique de confidentialité ou la manière dont vos données sont traitées, contactez-nous à l'adresse : <mail>legal@minecraft-stats.com</mail> ou via notre <link>page de contact</link>."
+      "body": "Pour toute question concernant cette politique de confidentialité ou la manière dont vos données sont traitées, contactez-nous à l'adresse : <mail>legal@minecraft-stats.com</mail> ou via notre <link>page de contact</link>."
     }
   },
   "contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contactez l'équipe de Minecraft Stats. Joignez-nous via Discord, GitHub ou e-mail pour vos questions, commentaires, demandes de suppression de serveur et le support.",
+      "description": "Contactez l'équipe de Minecraft Stats. Joignez-nous via Discord, GitHub ou courriel pour vos questions, commentaires, demandes de suppression de serveur et le support.",
       "keywords": "contact, support, minecraft stats, discord, github, commentaires",
       "ogTitle": "Contact - Minecraft Stats",
-      "ogDescription": "Joignez l'équipe de Minecraft Stats via Discord, GitHub ou e-mail pour vos questions, commentaires et le support."
+      "ogDescription": "Joignez l'équipe de Minecraft Stats via Discord, GitHub ou courriel pour vos questions, commentaires et le support."
     },
     "title": "Contact",
     "channels": {
@@ -294,7 +294,7 @@
       }
     },
     "info": {
-      "title": "À quoi servent ces statistiques ?",
+      "title": "À quoi servent ces statistiques ?",
       "body": "Minecraft Stats est gratuit et suivi par une petite équipe. Ces mesures nous disent quelles pages sont utiles, ce qui casse et ce qu'il faut améliorer en priorité. Aucune donnée n'est revendue, et votre adresse IP n'est jamais stockée en clair. <link>Politique de confidentialité</link>.",
       "manage": "Gérer mes préférences"
     },
@@ -310,8 +310,8 @@
       "refuse": "Continuer sans accepter"
     },
     "confirm": {
-      "title": "Vous êtes sûr ?",
-      "body": "Sans ces statistiques, nous naviguons à l'aveugle : impossible de savoir quelles pages méritent du travail. Cela ne coûte rien et reste anonyme — vous pouvez changer d'avis à tout moment.",
+      "title": "Vous êtes sûr ?",
+      "body": "Sans ces statistiques, nous naviguons à l'aveugle : impossible de savoir quelles pages méritent du travail. Cela ne coûte rien et reste anonyme — vous pouvez changer d'avis à tout moment.",
       "reconsider": "Finalement, j'accepte",
       "refuse": "Confirmer le refus",
       "refuseCountdown": "Confirmer le refus ({seconds})"

@@ -1,7 +1,7 @@
 {
   "directory": {
     "metaTitle": "Créateurs Minecraft",
-    "metaDescription": "Les créateurs Minecraft : leurs chaînes, leurs communautés et les serveurs où ils jouent.",
+    "metaDescription": "Les créateurs Minecraft : leurs chaînes, leurs communautés et les serveurs où ils jouent.",
     "title": "Créateurs Minecraft",
     "intro": "Leurs chaînes, leurs communautés et les serveurs où ils jouent.",
     "createYours": "Créer une page de liens",
@@ -14,7 +14,7 @@
   },
   "links": {
     "metaTitle": "Linktree Minecraft gratuit",
-    "metaDescription": "Une page de liens Minecraft gratuite : YouTube, Twitch, Discord, serveur avec les joueurs en direct et statistiques de clics.",
+    "metaDescription": "Une page de liens Minecraft gratuite : YouTube, Twitch, Discord, serveur avec les joueurs en direct et statistiques de clics.",
     "title": "Une page de liens faite pour Minecraft",
     "intro": "Chaînes, Discord et serveur avec ses joueurs en direct, à une seule adresse.",
     "claimLabel": "Adresse de la page",
@@ -38,19 +38,19 @@
     },
     "faq": {
       "free": {
-        "question": "La page est-elle gratuite ?",
+        "question": "La page est-elle gratuite ?",
         "answer": "Oui."
       },
       "who": {
-        "question": "Qui peut en créer une ?",
-        "answer": "Tout compte avec une adresse courriel vérifiée : créateur, joueur ou serveur."
+        "question": "Qui peut en créer une ?",
+        "answer": "Tout compte avec une adresse courriel vérifiée : créateur, joueur ou serveur."
       },
       "tracking": {
-        "question": "Les visiteurs sont-ils suivis ?",
+        "question": "Les visiteurs sont-ils suivis ?",
         "answer": "Non. Seuls des compteurs par jour sont gardés, sans témoin ni adresse IP."
       },
       "indexing": {
-        "question": "Quand la page apparaît-elle sur Google ?",
+        "question": "Quand la page apparaît-elle sur Google ?",
         "answer": "Quand elle a un avatar, une bio, au moins 3 liens et 7 jours d’existence."
       }
     },

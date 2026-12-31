@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name} - Statistiques et analyses du serveur Minecraft",
-    "description": "Suivez {name}, un serveur Minecraft {categories} avec {playerCount} joueurs en ligne. Statistiques en temps réel, graphiques du nombre de joueurs et tendances de croissance. Langues : {languages}.",
+    "description": "Suivez {name}, un serveur Minecraft {categories} avec {playerCount} joueurs en ligne. Statistiques en temps réel, graphiques du nombre de joueurs et tendances de croissance. Langues : {languages}.",
     "notFoundTitle": "Serveur introuvable - Statistiques de serveurs Minecraft",
     "notFoundDescription": "Le serveur Minecraft demandé est introuvable. Parcourez d'autres serveurs Minecraft et leurs statistiques.",
     "hiddenTitle": "Serveur non référencé - Statistiques de serveurs Minecraft",
@@ -64,32 +64,32 @@
   "faq": {
     "heading": "Questions fréquentes",
     "join": {
-      "question": "Comment rejoindre le serveur Minecraft {name} ?",
-      "answer": "Pour rejoindre {name}, lancez Minecraft et utilisez l'adresse du serveur : {address}. Cliquez sur « Multijoueur » dans le menu principal, puis sur « Ajouter un serveur », collez l'adresse et cliquez sur « Terminé » pour enregistrer. Sélectionnez ensuite le serveur et cliquez sur « Rejoindre le serveur » pour vous connecter."
+      "question": "Comment rejoindre le serveur Minecraft {name} ?",
+      "answer": "Pour rejoindre {name}, lancez Minecraft et utilisez l'adresse du serveur : {address}. Cliquez sur « Multijoueur » dans le menu principal, puis sur « Ajouter un serveur », collez l'adresse et cliquez sur « Terminé » pour enregistrer. Sélectionnez ensuite le serveur et cliquez sur « Rejoindre le serveur » pour vous connecter."
     },
     "playersOnline": {
-      "question": "Combien de joueurs sont en ligne sur {name} ?",
+      "question": "Combien de joueurs sont en ligne sur {name} ?",
       "answer": "Actuellement, {count, plural, one {# joueur est} other {# joueurs sont}} en ligne sur {name} sur une capacité maximale de {maxPlayers} joueurs. Vous pouvez consulter les statistiques de joueurs en temps réel et les données historiques sur cette page."
     },
     "version": {
-      "question": "Quelle version de Minecraft prend en charge {name} ?",
+      "question": "Quelle version de Minecraft prend en charge {name} ?",
       "answerKnown": "{name} fonctionne sous Minecraft version {version}. Assurez-vous que votre client Minecraft est compatible avec cette version pour rejoindre le serveur.",
       "answerUnknown": "{name} prend en charge plusieurs versions de Minecraft. Consultez les informations du serveur ci-dessus pour connaître la version actuelle."
     },
     "online": {
-      "question": "{name} est-il en ligne et accessible ?",
+      "question": "{name} est-il en ligne et accessible ?",
       "answer": "Oui, {name} est actuellement surveillé toutes les 10 minutes. Les dernières statistiques indiquent que le serveur est {active, select, true {en ligne avec des joueurs actifs} other {en ligne}}. L'historique de disponibilité et du nombre de joueurs est disponible sur cette page."
     },
     "statistics": {
-      "question": "Puis-je consulter les statistiques de joueurs de {name} ?",
+      "question": "Puis-je consulter les statistiques de joueurs de {name} ?",
       "answer": "Oui, cette page fournit des statistiques complètes pour {name}, notamment le nombre de joueurs actuel, le nombre maximal de joueurs, les tendances historiques, les statistiques de croissance quotidiennes et hebdomadaires, et la surveillance de la disponibilité du serveur. Les statistiques sont mises à jour toutes les 10 minutes."
     },
     "record": {
-      "question": "Quel est le record de joueurs de {name} ?",
+      "question": "Quel est le record de joueurs de {name} ?",
       "answer": "Le record de {name} est de {count} joueurs, atteint le {date}."
     },
     "busiest": {
-      "question": "Quand y a-t-il le plus de monde sur {name} ?",
+      "question": "Quand y a-t-il le plus de monde sur {name} ?",
       "answer": "Sur les 30 derniers jours, le moment le plus fréquenté est le {day} vers {hour}, à l’heure locale, avec {count} joueurs en moyenne."
     }
   },
@@ -120,7 +120,7 @@
     "label": "Admin",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "dialogTitle": "Supprimer ce serveur ?",
+    "dialogTitle": "Supprimer ce serveur ?",
     "dialogDescription": "<b>{name}</b> sera définitivement retiré de Minecraft Stats, ainsi que tout son historique de suivi. Cette action est irréversible.",
     "cancel": "Annuler",
     "confirmDelete": "Supprimer le serveur",
@@ -137,7 +137,7 @@
     "dialogDescription": "Prouvez que vous gérez ce serveur pour en récupérer la fiche. Choisissez la méthode qui vous convient.",
     "recommended": "Recommandé",
     "copy": "Copier",
-    "copied": "Copié !",
+    "copied": "Copié !",
     "verify": "Vérifier",
     "recheck": "Revérifier",
     "method": {
@@ -148,11 +148,11 @@
       "dns": {
         "title": "Vérification par DNS",
         "subtitle": "Vous contrôlez le domaine du serveur — sans rien changer côté joueurs.",
-        "unavailable": "Indisponible : ce serveur n'a pas de domaine (IP nue)."
+        "unavailable": "Indisponible : ce serveur n'a pas de domaine (IP nue)."
       },
       "manual": {
         "title": "Demande manuelle",
-        "subtitle": "Impossible d'utiliser les méthodes ci-dessus ? Envoyez une preuve, notre équipe la vérifie."
+        "subtitle": "Impossible d'utiliser les méthodes ci-dessus ? Envoyez une preuve, notre équipe la vérifie."
       }
     },
     "status": {
@@ -170,9 +170,9 @@
       "hint": "La propagation DNS peut prendre quelques minutes. Si la vérification échoue, patientez et réessayez."
     },
     "manual": {
-      "intro": "Expliquez comment confirmer que vous êtes le propriétaire (tag Discord, e-mail du domaine, etc.). Ajoutez un lien de preuve si vous en avez un.",
+      "intro": "Expliquez comment confirmer que vous êtes le propriétaire (tag Discord, courriel du domaine, etc.). Ajoutez un lien de preuve si vous en avez un.",
       "evidenceLabel": "Votre preuve",
-      "evidencePlaceholder": "Ex. : Je suis l'admin, Discord : pseudo#0000, e-mail du domaine owner@…",
+      "evidencePlaceholder": "Ex. : Je suis l'admin, Discord : pseudo#0000, courriel du domaine owner@…",
       "urlLabel": "Lien de preuve (optionnel)",
       "urlPlaceholder": "https://…",
       "submit": "Envoyer la demande",
@@ -188,16 +188,16 @@
       "auto": "Revérification automatique…"
     },
     "banner": {
-      "title": "Ce serveur est le vôtre ?",
+      "title": "Ce serveur est le vôtre ?",
       "subtitle": "Le revendiquer permet de gérer sa fiche et d’obtenir le check vérifié."
     },
     "back": "Retour",
     "close": "Fermer",
     "success": {
-      "verifiedTitle": "Vous êtes vérifié !",
+      "verifiedTitle": "Vous êtes vérifié !",
       "verifiedBody": "Vous êtes désormais le propriétaire confirmé de ce serveur.",
       "manualTitle": "Demande envoyée",
-      "manualBody": "Merci ! Notre équipe examinera votre demande sous peu."
+      "manualBody": "Merci ! Notre équipe examinera votre demande sous peu."
     },
     "errors": {
       "generic": "Une erreur est survenue. Veuillez réessayer."
@@ -212,7 +212,7 @@
   },
   "report": {
     "button": "Signaler",
-    "dialogTitle": "Signaler « {name} »",
+    "dialogTitle": "Signaler « {name} »",
     "dialogDescription": "Explique-nous ce qui ne va pas — ça part directement à l'équipe de modération, pas au propriétaire du serveur.",
     "reasonLabel": "Motif",
     "reasons": {
@@ -238,21 +238,21 @@
     "loading": "Chargement…",
     "loadError": "Impossible de charger les réglages.",
     "webhookLabel": "URL du webhook (HTTPS)",
-    "webhookHelp": "Chaque vote est envoyé en POST (JSON). Vérifiez l'en-tête X-MinecraftStats-Signature : « sha256= » suivi du HMAC-SHA256 de « horodatage.corps » avec votre secret, l'horodatage étant l'en-tête X-MinecraftStats-Timestamp.",
+    "webhookHelp": "Chaque vote est envoyé en POST (JSON). Vérifiez l'en-tête X-MinecraftStats-Signature : « sha256= » suivi du HMAC-SHA256 de « horodatage.corps » avec votre secret, l'horodatage étant l'en-tête X-MinecraftStats-Timestamp.",
     "secretTitle": "Secret du webhook",
-    "secretOnce": "Copiez-le maintenant : il ne sera plus affiché.",
+    "secretOnce": "Copiez-le maintenant : il ne sera plus affiché.",
     "regenerate": "Générer un nouveau secret",
     "votifierHost": "Hôte Votifier (NuVotifier v2)",
     "votifierPort": "Port",
     "votifierToken": "Jeton",
     "tokenKept": "Laisser vide pour garder le jeton actuel",
-    "warning": "Les pseudos ne sont pas vérifiés : ne donnez pas de récompense qui déséquilibre votre serveur.",
+    "warning": "Les pseudos ne sont pas vérifiés : ne donnez pas de récompense qui déséquilibre votre serveur.",
     "save": "Enregistrer",
     "test": "Envoyer un vote de test",
     "saved": "Réglages enregistrés",
     "failed": "L'opération a échoué.",
     "statusOk": "Dernier envoi réussi le {date}",
-    "statusError": "Dernier envoi en échec le {date} : {error}",
+    "statusError": "Dernier envoi en échec le {date} : {error}",
     "errors": {
       "unreachable": "serveur injoignable",
       "blocked_address": "adresse interne refusée",
@@ -266,7 +266,7 @@
     "next": "Encore <b>{count, plural, one {# vote} other {# votes}}</b> pour dépasser {name}."
   },
   "week": {
-    "title": "Quand jouer ?",
+    "title": "Quand jouer ?",
     "subtitle": "Joueurs moyens par heure sur 30 jours, à l’heure locale.",
     "empty": "Pas encore assez de relevés.",
     "noReading": "aucun relevé",
@@ -275,7 +275,7 @@
     "rank": "Rang dans la semaine",
     "quiet": "Calme",
     "full": "Plein",
-    "best": "Meilleur moment : {day}, {hour}",
+    "best": "Meilleur moment : {day}, {hour}",
     "error": "Impossible de charger les relevés.",
     "retry": "Réessayer"
   },
