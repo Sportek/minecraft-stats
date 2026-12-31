@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
 import { getPageRange } from "@/components/ui/pagination";
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 
 interface RankingPaginationProps {
   page: number;
@@ -16,7 +17,7 @@ export function RankingPagination({ page, lastPage, onChange }: Readonly<Ranking
     <nav aria-label={t("label")}>
       <BlockButtonGroup className="items-center justify-center">
         <BlockButton size="sm" variant="stone" iconOnly aria-label={t("previous")} disabled={page <= 1} onClick={() => onChange(page - 1)}>
-          ◀
+          <PixelArrow name="arrow-left" />
         </BlockButton>
         {getPageRange(page, lastPage).map((item, i) =>
           item === "ellipsis" ? (
@@ -39,7 +40,7 @@ export function RankingPagination({ page, lastPage, onChange }: Readonly<Ranking
         )}
         <span className="px-2 text-[15px] font-semibold sm:hidden">{t("position", { page, lastPage })}</span>
         <BlockButton size="sm" variant="stone" iconOnly aria-label={t("next")} disabled={page >= lastPage} onClick={() => onChange(page + 1)}>
-          ▶
+          <PixelArrow name="arrow-right" />
         </BlockButton>
       </BlockButtonGroup>
     </nav>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { Chip, GuardedChip, isLocked } from "@/components/stats/chips";
 import {
   Allowance,
@@ -17,7 +18,7 @@ import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { UpsellNote, useUnlock } from "@/components/upsell/unlock";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronDown, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Calendar } from "./calendar";
@@ -62,7 +63,7 @@ export function PeriodToolbar({ period, from, to, earliest, now, allowance, onCh
     <>
       <span className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight md:text-xl">
         {label(from)} – {endsNow ? t("chart.now") : label(to - 1)}
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted" />
+        <PixelArrow name="chevron-down" className="text-ink-muted" />
       </span>
       <span className="hidden text-sm text-ink-muted md:block">
         {t("chart.days", { count: Math.max(1, Math.round((to - from) / DAY)) })}

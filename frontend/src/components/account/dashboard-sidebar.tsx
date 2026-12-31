@@ -1,9 +1,9 @@
 "use client";
 
+import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { useAuth } from "@/contexts/auth";
 import { cn } from "@/lib/utils";
 import { BlockButton } from "@/components/ui/block-button";
-import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -124,7 +124,7 @@ const DashboardSidebar = () => {
       >
         {current && <NavIcon name={current.icon} />}
         {current ? t(`nav.${current.key}`) : t("nav.dashboard")}
-        <ChevronDown className={cn("ml-auto transition-transform", isOpen && "rotate-180")} aria-hidden />
+        <PixelArrow name="chevron-down" className={cn("ml-auto transition-transform", isOpen && "rotate-180")} aria-hidden />
       </BlockButton>
 
       <nav
@@ -150,7 +150,7 @@ const DashboardSidebar = () => {
                 )}
               >
                 {t(`nav.groups.${group.key}`)}
-                <ChevronDown className={cn("size-4 shrink-0 transition-transform", !open && "-rotate-90")} aria-hidden />
+                <PixelArrow name="chevron-down" className={cn("transition-transform", !open && "-rotate-90")} aria-hidden />
               </button>
               {open &&
                 group.items.map((item) => (

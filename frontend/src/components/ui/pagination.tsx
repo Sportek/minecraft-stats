@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { PixelArrow } from "@/components/ui/pixel-arrow";
+import { MoreHorizontal } from "lucide-react";
 import * as React from "react";
 
 import { BlockButton } from "@/components/ui/block-button";
@@ -42,7 +43,7 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, className }:
             onClick={() => onPageChange(currentPage - 1)}
             aria-label="Previous page"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <PixelArrow name="arrow-left" />
           </BlockButton>
         </li>
 
@@ -75,7 +76,7 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, className }:
             onClick={() => onPageChange(currentPage + 1)}
             aria-label="Next page"
           >
-            <ChevronRight className="h-4 w-4" />
+            <PixelArrow name="arrow-right" />
           </BlockButton>
         </li>
       </ul>
