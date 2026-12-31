@@ -50,7 +50,7 @@ export function ShareTab({
         <div className="flex items-center justify-between gap-4">
           <div>
             <label className="text-sm font-bold" htmlFor="published">{t("published")}</label>
-            <p className="text-xs text-ink-muted">{t("publishedHint")}</p>
+            <p className="text-xs text-ink-muted">{t(page.publishedAt ? "visibleHint" : "publishedHint")}</p>
           </div>
           <Switch
             id="published"

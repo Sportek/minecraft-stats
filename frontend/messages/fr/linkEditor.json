@@ -132,7 +132,8 @@
     "delete": "Supprimer la page",
     "deleteHint": "Supprime la page, ses images et libère ses adresses.",
     "deleteConfirm": "Supprimer définitivement cette page de liens ?",
-    "holdToDelete": "Maintenir pour supprimer"
+    "holdToDelete": "Maintenir pour supprimer",
+    "visibleHint": "Visible à son adresse."
   },
   "create": {
     "title": "Créer une page de liens",
@@ -148,5 +149,7 @@
     "taken": "Déjà pris",
     "reserved": "Nom réservé",
     "invalid": "De 3 à 30 lettres, chiffres, - ou _"
-  }
+  },
+  "addBlockShort": "Bloc",
+  "addSectionShort": "Catégorie"
 }

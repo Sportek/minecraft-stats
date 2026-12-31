@@ -27,7 +27,7 @@ function Tile({
   className,
 }: Readonly<{ label: string; value: string; detail: string | null; className: string }>) {
   return (
-    <div className={cn("flex min-w-0 flex-col gap-1 rounded-lg p-3 sm:p-4", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-1 rounded-md border-2 border-navy p-3 shadow-[inset_0_3px_0_rgb(255_255_255/0.25),inset_0_-6px_0_rgb(0_0_0/0.2)] sm:p-4", className)}>
       <span className="text-xs font-bold">{label}</span>
       <span className="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{value}</span>
       {detail && <span className="text-xs font-medium">{detail}</span>}

@@ -31,6 +31,7 @@ import { linkPageShareUrl } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
 import type { LinkPlatformType, OwnedLinkPage } from "@/types/link-page";
 import { useTranslations } from "next-intl";
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const TABS = ["content", "appearance", "share"] as const;
@@ -187,36 +188,29 @@ export function Editor({
         </p>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <BlockButtonGroup aria-label={t("title")} className="max-sm:[&_.block-btn-face]:px-3">
-              {TABS.map((name) => (
-                <BlockButton key={name} size="sm" variant="stone" aria-pressed={tab === name} onClick={() => setTab(name)}>
-                  {t(`tabs.${name}`)}
-                </BlockButton>
-              ))}
-            </BlockButtonGroup>
-            <BlockButton
-              size="sm"
-              variant="white"
-              className="w-full sm:ml-auto sm:w-auto xl:hidden"
-              aria-expanded={isPreviewShown}
-              onClick={() => setPreviewShown(!isPreviewShown)}
-            >
-              {t("preview")}
-            </BlockButton>
-          </div>
+          <BlockButtonGroup aria-label={t("title")} className="max-sm:gap-1.5 max-sm:[&_.block-btn]:text-sm max-sm:[&_.block-btn-face]:px-2.5">
+            {TABS.map((name) => (
+              <BlockButton key={name} size="sm" variant="stone" aria-pressed={tab === name} onClick={() => setTab(name)}>
+                {t(`tabs.${name}`)}
+              </BlockButton>
+            ))}
+          </BlockButtonGroup>
 
           <div className={cn("flex flex-col gap-3", isPreviewShown && "max-xl:hidden")}>
             {tab === "content" && (
               <>
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <BlockButton className="sm:flex-1" onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
-                    {t("addBlock")}
+                <div className="flex gap-2">
+                  <BlockButton className="flex-1" aria-label={t("addBlock")} onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
+                    <Plus aria-hidden="true" className="sm:hidden" />
+                    <span className="sm:hidden">{t("addBlockShort")}</span>
+                    <span className="max-sm:hidden">{t("addBlock")}</span>
                   </BlockButton>
-                  <BlockButton variant="stone" onClick={() => setNewDraft(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
-                    {t("addSection")}
+                  <BlockButton variant="stone" aria-label={t("addSection")} onClick={() => setNewDraft(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
+                    <Plus aria-hidden="true" className="sm:hidden" />
+                    <span className="sm:hidden">{t("addSectionShort")}</span>
+                    <span className="max-sm:hidden">{t("addSection")}</span>
                   </BlockButton>
                 </div>
                 {newDraft && (
@@ -254,16 +248,27 @@ export function Editor({
         </div>
       </div>
 
-      {dirty && (
-        <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
-          <p role="status" className="text-sm font-bold">
-            {t("unsaved")}
-          </p>
-          <BlockButton size="sm" onClick={save} disabled={isSaving}>
-            {isSaving ? t("saving") : t("save")}
-          </BlockButton>
-        </div>
-      )}
+      <div className={cn("sticky bottom-3 z-20 flex flex-col gap-2", !dirty && "xl:hidden")}>
+        <BlockButton
+          size="sm"
+          variant="white"
+          className="self-end xl:hidden"
+          aria-expanded={isPreviewShown}
+          onClick={() => setPreviewShown(!isPreviewShown)}
+        >
+          {t("preview")}
+        </BlockButton>
+        {dirty && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
+            <p role="status" className="text-sm font-bold">
+              {t("unsaved")}
+            </p>
+            <BlockButton size="sm" onClick={save} disabled={isSaving}>
+              {isSaving ? t("saving") : t("save")}
+            </BlockButton>
+          </div>
+        )}
+      </div>
 
       <Dialog open={picking} onOpenChange={setPicking}>
         <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto" aria-describedby={undefined}>

@@ -132,7 +132,8 @@
     "delete": "Delete the page",
     "deleteHint": "Deletes the page and its images, and frees its addresses.",
     "deleteConfirm": "Permanently delete this link page?",
-    "holdToDelete": "Hold to delete"
+    "holdToDelete": "Hold to delete",
+    "visibleHint": "Visible at its address."
   },
   "create": {
     "title": "Create a link page",
@@ -148,5 +149,7 @@
     "taken": "Already taken",
     "reserved": "Reserved name",
     "invalid": "3 to 30 letters, digits, - or _"
-  }
+  },
+  "addBlockShort": "Block",
+  "addSectionShort": "Category"
 }
