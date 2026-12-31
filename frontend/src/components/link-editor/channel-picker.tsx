@@ -7,7 +7,7 @@ import { findTwitchChannel, findYoutubeChannel } from "@/http/link-editor";
 import { blockUrl, type DraftItem } from "@/lib/link-editor";
 import type { TwitchChannel, YoutubeChannel } from "@/types/link-page";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import useSWR from "swr";
 
 const SOURCES = {
@@ -39,6 +39,7 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
   const t = useTranslations("LinkEditor.form");
   const { getToken } = useAuth();
   const [typed, setTyped] = useState(false);
+  const id = useId();
   const { find, looksComplete, label, placeholder } = SOURCES[source];
   const url = useDebounce(blockUrl(source, item.url), 500);
   const { data, error, isLoading } = useSWR(
@@ -49,10 +50,10 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-bold" htmlFor="channel-url">{t(label)}</label>
+      <label className="text-sm font-bold" htmlFor={id}>{t(label)}</label>
       <input
         className={inputClass}
-        id="channel-url"
+        id={id}
         value={item.url}
         placeholder={t(placeholder)}
         onChange={(event) => {
@@ -68,7 +69,7 @@ export function ChannelPicker<T extends YoutubeChannel | TwitchChannel>({
         </p>
       )}
       {channel && (
-        <p className="rounded-md border border-accent bg-accent/10 px-3 py-2 text-sm font-semibold">{channel.name}</p>
+        <p className="rounded-md border border-data bg-sky px-3 py-2 text-sm font-semibold">{channel.name}</p>
       )}
       {channel && "available" in channel && !channel.available && (
         <p className="text-sm text-ink-muted">{t("twitchUnavailable")}</p>

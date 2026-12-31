@@ -10,6 +10,8 @@ import { deviceOf } from '#utils/link_visitor'
 
 const DEDUPE_SECONDS = 30 * 60
 const MAX_SOURCES_PER_DAY = 50
+// Above the 50 blocks of 10 links a page can hold, so that every button on it gets its count.
+const MAX_CLICKED_LINKS = 600
 
 export interface LinkEvent {
   type: 'view' | 'click'
@@ -144,6 +146,7 @@ export default class LinkStatsService {
       .select('link_block_id', 'link_item_id')
       .sum('clicks as clicks')
       .orderBy('clicks', 'desc')
+      .limit(MAX_CLICKED_LINKS)
 
     const blocks = await LinkBlock.query()
       .whereIn(

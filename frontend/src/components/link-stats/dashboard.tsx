@@ -85,6 +85,11 @@ export function Dashboard({ page, stats }: Readonly<{ page: OwnedLinkPage; stats
     return `?src=${value}`;
   };
   const countryName = (code: string) => (code === "unknown" ? t("unknown") : (regions.of(code) ?? code));
+  // Clicks on a button that is hidden or gone have no place on the page to be written on.
+  const offPage = stats.links
+    .filter((link) => !blocks.some((block) => block.id === link.blockId && (link.itemId === null || block.items.some((item) => item.id === link.itemId))))
+    .slice(0, 8);
+  const mostOffPage = offPage[0]?.clicks ?? 0;
   const shares = (rows: Breakdown, label: (value: string) => string) =>
     rows.slice(0, 8).map((row) => {
       const share = totals.views ? Math.min(row.views / totals.views, 1) : 0;
@@ -94,10 +99,22 @@ export function Dashboard({ page, stats }: Readonly<{ page: OwnedLinkPage; stats
   return (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:items-start">
-        <div className="mx-auto w-full max-w-[420px] max-xl:order-last">
+        <div className="mx-auto flex w-full max-w-[420px] flex-col gap-3 max-xl:order-last">
           <ClickTags blocks={blocks} links={stats.links}>
             <FramedPage appearance={page} blocks={blocks} />
           </ClickTags>
+          {offPage.length > 0 && (
+            <Panel title={t("offPage")}>
+              <Bars
+                rows={offPage.map((link) => ({
+                  key: `${link.blockId}:${link.itemId}`,
+                  label: link.context ? `${link.context} · ${link.label}` : link.label,
+                  value: number.format(link.clicks),
+                  share: link.clicks / mostOffPage,
+                }))}
+              />
+            </Panel>
+          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-5">

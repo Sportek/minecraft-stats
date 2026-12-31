@@ -21,6 +21,7 @@ import { ApiError } from "@/http/client";
 import {
   errorBlockIndex,
   MAX_BLOCKS,
+  isBlankItem,
   newBlock,
   toDraft,
   toPayload,
@@ -62,7 +63,9 @@ export function Editor({
   const [tab, setTab] = useState<(typeof TABS)[number]>("content");
   const [blocks, setBlocks] = useState(() => page.blocks.map(toDraft));
   const [appearance, setAppearance] = useState(() => appearanceOf(page));
-  const [editing, setEditing] = useState<DraftBlock | null>(null);
+  const [newDraft, setNewDraft] = useState<DraftBlock | null>(null);
+  // The saved state of the block open in the list, which "Cancel" brings back.
+  const [opened, setOpened] = useState<DraftBlock | null>(null);
   const [picking, setPicking] = useState(false);
   const [errorIndex, setErrorIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -71,14 +74,15 @@ export function Editor({
   const blocksChanged = JSON.stringify(toPayload(blocks)) !== JSON.stringify(toPayload(page.blocks.map(toDraft)));
   const appearanceChanged = JSON.stringify(appearance) !== JSON.stringify(appearanceOf(page));
   const dirty = blocksChanged || appearanceChanged;
-  const isNew = editing !== null && !blocks.some((block) => block.key === editing.key);
+  const openedBlock = blocks.find((block) => block.key === opened?.key);
+  const hasPendingWork = dirty || newDraft !== null;
 
   useEffect(() => {
-    if (!dirty) return;
+    if (!hasPendingWork) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  }, [hasPendingWork]);
 
   const fail = (error: unknown) =>
     toast({ title: error instanceof Error ? error.message : t("failed"), variant: "error" });
@@ -97,6 +101,7 @@ export function Editor({
       if (blocksChanged) {
         saved = await saveMyLinkBlocks(toPayload(blocks), token);
         setBlocks(saved.blocks.map(toDraft));
+        setOpened(null);
         onChange(saved);
       }
       toast({ title: t("saved"), variant: "success" });
@@ -131,27 +136,32 @@ export function Editor({
     toast({ title: t("copied"), variant: "success" });
   };
 
-  const submitBlock = (draft: DraftBlock) => {
-    setBlocks(isNew ? [...blocks, draft] : blocks.map((block) => (block.key === draft.key ? draft : block)));
-    setEditing(null);
+  const changeBlocks = (next: (current: DraftBlock[]) => DraftBlock[]) => {
+    setBlocks(next);
     setErrorIndex(null);
   };
 
-  const removeBlock = (key: string) => {
-    setBlocks(blocks.filter((block) => block.key !== key));
-    setEditing(null);
-    setErrorIndex(null);
+  const updateBlock = (key: string, update: (current: DraftBlock) => DraftBlock) =>
+    changeBlocks((current) => current.map((block) => (block.key === key ? update(block) : block)));
+
+  const addBlock = () => {
+    changeBlocks((current) => [...current, { ...newDraft!, items: newDraft!.items.filter((item) => !isBlankItem(item)) }]);
+    setNewDraft(null);
   };
 
-  const form = editing && (
+  const openedForm = openedBlock && (
     <BlockForm
-      key={editing.key}
-      initial={editing}
+      key={openedBlock.key}
+      draft={openedBlock}
       platforms={platforms}
-      submitLabel={isNew ? t("add") : t("apply")}
-      onSubmit={submitBlock}
-      onCancel={() => setEditing(null)}
-      onRemove={isNew ? undefined : () => removeBlock(editing.key)}
+      submitLabel={t("apply")}
+      onChange={(update) => updateBlock(openedBlock.key, update)}
+      onSubmit={() => setOpened(null)}
+      onCancel={() => {
+        updateBlock(openedBlock.key, (current) => ({ ...opened!, visible: current.visible }));
+        setOpened(null);
+      }}
+      onRemove={() => changeBlocks((current) => current.filter((block) => block.key !== openedBlock.key))}
     />
   );
 
@@ -205,23 +215,32 @@ export function Editor({
                   <BlockButton className="sm:flex-1" onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
                     {t("addBlock")}
                   </BlockButton>
-                  <BlockButton variant="stone" onClick={() => setEditing(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
+                  <BlockButton variant="stone" onClick={() => setNewDraft(newBlock("section"))} disabled={blocks.length >= MAX_BLOCKS}>
                     {t("addSection")}
                   </BlockButton>
                 </div>
-                {isNew && <div className="rounded-lg border border-data bg-tile p-3">{form}</div>}
-                {blocks.length === 0 && !isNew && <p className="py-6 text-center text-sm text-ink-muted">{t("empty")}</p>}
+                {newDraft && (
+                  <div className="rounded-lg border border-data bg-tile p-3">
+                    <BlockForm
+                      key={newDraft.key}
+                      draft={newDraft}
+                      platforms={platforms}
+                      submitLabel={t("add")}
+                      onChange={(update) => setNewDraft((current) => current && update(current))}
+                      onSubmit={addBlock}
+                      onCancel={() => setNewDraft(null)}
+                    />
+                  </div>
+                )}
+                {blocks.length === 0 && !newDraft && <p className="py-6 text-center text-sm text-ink-muted">{t("empty")}</p>}
                 <BlockList
                   blocks={blocks}
                   platforms={platforms}
                   errorIndex={errorIndex}
-                  openKey={editing?.key ?? null}
-                  form={form}
-                  onChange={(next) => {
-                    setBlocks(next);
-                    setErrorIndex(null);
-                  }}
-                  onToggle={(block) => setEditing(editing?.key === block.key ? null : block)}
+                  openKey={openedBlock?.key ?? null}
+                  form={openedForm}
+                  onChange={(next) => changeBlocks(() => next)}
+                  onToggle={(block) => setOpened(openedBlock?.key === block.key ? null : block)}
                 />
               </>
             )}
@@ -255,7 +274,7 @@ export function Editor({
             platforms={platforms}
             onPick={(draft) => {
               setPicking(false);
-              setEditing(draft);
+              setNewDraft(draft);
             }}
           />
         </DialogContent>

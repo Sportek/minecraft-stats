@@ -34,5 +34,6 @@
   "copyLink": "Copiar enlace",
   "copied": "Enlace copiado",
   "privacy": "Sin cookies. Las direcciones IP no se conservan.",
-  "clickCount": "{count, plural, one {# clic} other {# clics}}"
+  "clickCount": "{count, plural, one {# clic} other {# clics}}",
+  "offPage": "Enlaces ocultos o retirados"
 }

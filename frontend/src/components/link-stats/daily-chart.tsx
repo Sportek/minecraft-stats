@@ -9,7 +9,7 @@ const COLORS = { views: "var(--data)", clicks: "var(--medal-gold)" };
 
 export function DailyChart({ series }: Readonly<{ series: LinkStats["series"] }>) {
   const t = useTranslations("LinkStats");
-  const times = series.map((day) => new Date(`${day.date}T00:00:00`).getTime());
+  const times = series.map((day) => new Date(`${day.date}T00:00:00Z`).getTime());
   const lines = (["views", "clicks"] as const).map((key) => ({
     id: key,
     label: t(`${key}Series`),

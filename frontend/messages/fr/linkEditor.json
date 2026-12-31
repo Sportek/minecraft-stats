@@ -38,7 +38,7 @@
     "other": "Autres"
   },
   "picker": {
-    "search": "Colle un lien ou cherche un type…",
+    "search": "Coller un lien ou chercher un type…",
     "addLink": "Ajouter ce lien ({type})",
     "blocks": "Blocs",
     "hint": "Quand on colle une adresse, le type, l’icône et la couleur se choisissent tout seuls."
@@ -47,7 +47,9 @@
     "move": "Déplacer {name}",
     "show": "Afficher {name}",
     "removeConfirm": "Retirer ce bloc ?",
-    "holdToRemove": "Maintenir pour retirer"
+    "holdToRemove": "Maintenir pour retirer",
+    "moveHint": "Flèches haut et bas pour déplacer ce bloc.",
+    "moved": "Position {position} sur {count}"
   },
   "hidden": "Masqué pour l’instant",
   "form": {

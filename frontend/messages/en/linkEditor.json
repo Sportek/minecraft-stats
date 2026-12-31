@@ -47,7 +47,9 @@
     "move": "Move {name}",
     "show": "Show {name}",
     "removeConfirm": "Remove this block?",
-    "holdToRemove": "Hold to remove"
+    "holdToRemove": "Hold to remove",
+    "moveHint": "Use the up and down arrows to move this block.",
+    "moved": "Position {position} of {count}"
   },
   "hidden": "Hidden for now",
   "form": {

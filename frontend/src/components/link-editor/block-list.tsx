@@ -24,6 +24,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { ChevronDown, GripVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 interface RowProps {
   block: DraftBlock;
@@ -44,7 +45,8 @@ function BlockRow({ block, platforms, hasError, form, onToggle, onMove, onVisibl
 
   const isSection = block.type === "section";
   const name = block.title || block.server?.name || block.youtube?.name || block.twitch?.name || (item && itemName(item)) || t(`kinds.${block.type}`);
-  const detail = block.visible ? (block.type === "link" ? item?.url.replace(/^(https:\/\/(www\.)?|mailto:)/, "") : t(`kinds.${block.type}`)) : t("hidden");
+  const kind = block.type === "link" ? item?.url.replace(/^(https:\/\/(www\.)?|mailto:)/, "") : t(`kinds.${block.type}`);
+  const detail = block.compact ? `${kind} · ${t("form.displayCompact")}` : kind;
 
   const moveWithArrows = (event: React.KeyboardEvent) => {
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
@@ -74,7 +76,7 @@ function BlockRow({ block, platforms, hasError, form, onToggle, onMove, onVisibl
         <button type="button" aria-expanded={form !== null} onClick={onToggle} className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-1 text-left">
           <span className={cn("flex min-w-0 flex-1 flex-col", !block.visible && "opacity-60")}>
             <span className="truncate text-sm font-bold">{name}</span>
-            <span className="truncate text-xs text-ink-muted">{detail}</span>
+            <span className="truncate text-xs text-ink-muted">{block.visible ? detail : t("hidden")}</span>
           </span>
           <ChevronDown className={cn("size-4 shrink-0 transition-transform", form !== null && "rotate-180")} aria-hidden="true" />
         </button>
@@ -102,6 +104,8 @@ export function BlockList({
   onChange: (blocks: DraftBlock[]) => void;
   onToggle: (block: DraftBlock) => void;
 }>) {
+  const t = useTranslations("LinkEditor");
+  const [announcement, setAnnouncement] = useState("");
   const sensors = useSensors(useSensor(PointerSensor));
 
   const reorder = ({ active, over }: DragEndEvent) => {
@@ -113,11 +117,22 @@ export function BlockList({
 
   const move = (from: number, step: -1 | 1) => {
     const to = from + step;
-    if (to >= 0 && to < blocks.length) onChange(arrayMove(blocks, from, to));
+    if (to < 0 || to >= blocks.length) return;
+    onChange(arrayMove(blocks, from, to));
+    setAnnouncement(t("list.moved", { position: to + 1, count: blocks.length }));
   };
 
   return (
-    <DndContext id="link-blocks" sensors={sensors} collisionDetection={closestCenter} onDragEnd={reorder}>
+    <DndContext
+      id="link-blocks"
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      onDragEnd={reorder}
+      accessibility={{ screenReaderInstructions: { draggable: t("list.moveHint") } }}
+    >
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
       <SortableContext items={blocks.map((block) => block.key)} strategy={verticalListSortingStrategy}>
         <ul className="flex flex-col gap-2">
           {blocks.map((block, index) => (

@@ -4,11 +4,10 @@ import { inputClass } from "@/lib/form-classes";
 import { ImageField } from "@/components/link-editor/image-field";
 import type { Appearance } from "@/components/link-editor/preview";
 import { BlockButton } from "@/components/ui/block-button";
-import { IS_STAGING } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
-const DEFAULT_ACCENT = IS_STAGING ? "#ffa31a" : "#1aa3ff";
 const THEMES = ["auto", "light", "dark"] as const;
 const LANGUAGES = { fr: "Français", en: "English", es: "Español" };
 
@@ -18,6 +17,8 @@ export function AppearanceTab({
 }: Readonly<{ value: Appearance; onChange: (value: Appearance) => void }>) {
   const t = useTranslations("LinkEditor.appearance");
   const set = (fields: Partial<Appearance>) => onChange({ ...value, ...fields });
+  // Read from the theme, whose colour differs between environments. Safe: this tab only renders in the browser.
+  const [defaultAccent] = useState(() => getComputedStyle(document.documentElement).getPropertyValue("--block-blue").trim());
 
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-line bg-tile p-4">
@@ -39,7 +40,7 @@ export function AppearanceTab({
           value={value.bio ?? ""}
           maxLength={300}
           rows={3}
-          onChange={(event) => set({ bio: event.target.value })}
+          onChange={(event) => set({ bio: event.target.value || null })}
           className={cn(inputClass, "h-auto py-2")}
         />
       </div>
@@ -80,7 +81,7 @@ export function AppearanceTab({
         <input
           id="page-accent"
           type="color"
-          value={value.accentColor ?? DEFAULT_ACCENT}
+          value={value.accentColor ?? defaultAccent}
           onChange={(event) => set({ accentColor: event.target.value })}
           className="h-9 w-14 cursor-pointer rounded-md border border-line bg-tile"
         />

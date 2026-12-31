@@ -17,10 +17,14 @@ export function ClickTags({
   children,
 }: Readonly<{ blocks: LinkBlock[]; links: LinkStats["links"]; children: React.ReactNode }>) {
   const t = useTranslations("LinkStats");
+  const byTarget = new Map<string, number>();
+  for (const link of links) {
+    for (const key of [`${link.blockId}`, `${link.blockId}:${link.itemId}`]) {
+      byTarget.set(key, (byTarget.get(key) ?? 0) + link.clicks);
+    }
+  }
   const clicksOf = (blockId: number, itemId?: number) =>
-    links
-      .filter((link) => link.blockId === blockId && (itemId === undefined || link.itemId === itemId))
-      .reduce((total, link) => total + link.clicks, 0);
+    byTarget.get(itemId === undefined ? `${blockId}` : `${blockId}:${itemId}`) ?? 0;
 
   const tags = blocks.flatMap((block) => {
     const target = `.click-tags [data-block="${block.id}"]`;
@@ -43,6 +47,14 @@ export function ClickTags({
           .join("")}
       </style>
       {children}
+      {/* The tags are generated content inside an inert page: screen readers get this list instead. */}
+      <ul className="sr-only">
+        {links.map((link) => (
+          <li key={`${link.blockId}:${link.itemId}`}>
+            {link.label} {t("clickCount", { count: link.clicks })}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
