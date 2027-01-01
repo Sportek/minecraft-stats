@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
-import { panelClass } from "@/components/serveur/page/panel";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { buildDay } from "@/components/serveur/page/week-grid";
 import { BlockButton } from "@/components/ui/block-button";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -19,12 +19,12 @@ export function CompareHours({ servers, colors }: Readonly<{ servers: Server[]; 
   const hourLabel = (hour: number) => format.date(new Date(2024, 0, 1, hour % 24).getTime(), { hour: "numeric" });
 
   return (
-    <section className="space-y-3">
+    <section className={cn(ruleClass, "space-y-5 sm:space-y-3")}>
       <div>
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("title")}</h2>
         <p className="text-sm text-ink-muted">{t("subtitle")}</p>
       </div>
-      <div className={cn(panelClass, "space-y-4 p-4 sm:p-5")}>
+      <div className={cn(groupClass, "space-y-4 sm:p-5")}>
         {retry && (
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <p className="text-ink-muted">{t("error")}</p>

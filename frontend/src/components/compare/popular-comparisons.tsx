@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { ruleClass } from "@/components/serveur/page/panel";
 import ServerImage from "@/components/serveur/card/server-image";
 import type { ServerRow } from "@/components/rankings/server-row";
 import { Link } from "@/i18n/navigation";
@@ -10,9 +12,9 @@ export async function PopularComparisons({ servers }: Readonly<{ servers: Server
   if (pairs.length === 0) return null;
 
   return (
-    <section className="space-y-3">
+    <section className={cn(ruleClass, "space-y-5 sm:space-y-3")}>
       <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("title")}</h2>
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {pairs.map((pair) => (
           <li key={pair[0].id} className="min-w-0">
             <Link href={comparePath(pair)} prefetch={false} className="flex h-full flex-col gap-2 rounded-lg border border-line bg-tile p-3 hover:bg-panel">

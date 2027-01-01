@@ -75,7 +75,7 @@ export default async function BlogPage({ params, searchParams }: Readonly<Props>
     );
 
   return (
-    <main className="w-full flex-1 space-y-5 py-8">
+    <main className="w-full flex-1 space-y-8 pt-8 pb-10 sm:space-y-5 sm:pb-8">
       <PageTitle>{t("title")}</PageTitle>
 
       {posts.data.length === 0 ? (
@@ -84,7 +84,7 @@ export default async function BlogPage({ params, searchParams }: Readonly<Props>
         <>
           {featured && <PostCard post={featured} locale={locale} featured />}
           {others.length > 0 && (
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <div className="grid max-sm:divide-y max-sm:divide-line max-sm:border-t-2 max-sm:border-line max-sm:pt-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {others.map((post) => (
                 <PostCard key={post.id} post={post} locale={locale} />
               ))}

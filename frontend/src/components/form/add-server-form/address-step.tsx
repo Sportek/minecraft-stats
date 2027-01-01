@@ -52,7 +52,7 @@ export function AddressStep(props: Readonly<AddressStepProps>) {
         <label htmlFor="server-address" className={labelClass}>
           {t("address.label")}
         </label>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-2">
           <input
             id="server-address"
             value={target.address}

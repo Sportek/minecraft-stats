@@ -88,7 +88,7 @@ const ApiTokensPage = () => {
     <DashboardLayout>
       <div>
         <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("apiTokens.title")}</h1>
-        <p className="text-ink-muted">{t("apiTokens.subtitle")}</p>
+        <p className="text-ink-muted max-sm:mt-2">{t("apiTokens.subtitle")}</p>
       </div>
 
       <div className={settingsCardClass}>

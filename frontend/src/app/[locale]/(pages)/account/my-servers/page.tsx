@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { groupClass } from "@/components/serveur/page/panel";
 import { useRef, useState } from "react";
 import useSWR from "swr";
 import { useTranslations } from "next-intl";
@@ -61,7 +63,7 @@ const MyServersPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-5 sm:gap-3">
         <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("myServers.title")}</h1>
         <BlockButton asChild size="sm" className="max-sm:w-full">
           <Link href="/account/add-server">{t("myServers.addServer")}</Link>
@@ -71,14 +73,14 @@ const MyServersPage = () => {
       {isLoading && <Skeleton className="h-24 w-full" />}
 
       {!isLoading && list.length === 0 && (
-        <div className="rounded-lg border border-line bg-tile px-6 py-12 text-center">
+        <div className={cn(groupClass, "py-12 text-center sm:px-6")}>
           <p className="font-bold">{t("myServers.emptyTitle")}</p>
           <p className="text-sm text-ink-muted">{t("myServers.emptyDescription")}</p>
         </div>
       )}
 
       {list.length > 0 && (
-        <ul className="divide-y divide-line rounded-lg border border-line bg-tile">
+        <ul className="divide-y divide-line border-t-2 border-line sm:rounded-lg sm:border sm:bg-tile">
           {list.map((item) => (
             <ServerRow
               key={item.server.id}

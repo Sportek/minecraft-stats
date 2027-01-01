@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
     const others = (latest?.data ?? []).filter((other) => other.id !== post.id).slice(0, OTHER_ARTICLES);
 
     return (
-      <main className="w-full flex-1 py-6 lg:py-10">
+      <main className="w-full flex-1 pt-6 pb-10 sm:pb-6 lg:py-10">
         {/* Records a best-effort, consent-exempt view once per session. */}
         <ArticleViewTracker slug={post.slug} />
 
@@ -180,7 +180,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
         {others.length > 0 && (
           <section className="mt-14">
             <SectionTitle>{t("otherArticles")}</SectionTitle>
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <div className="grid max-sm:divide-y max-sm:divide-line max-sm:border-t-2 max-sm:border-line max-sm:pt-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {others.map((other) => (
                 <PostCard key={other.id} post={other} locale={locale} titleAs="h3" />
               ))}

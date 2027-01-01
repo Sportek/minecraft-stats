@@ -96,7 +96,7 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
   const players = isCachedPage || now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null;
 
   return (
-    <main className="flex-1 space-y-8 py-4 sm:space-y-4 sm:py-6">
+    <main className="flex-1 space-y-8 pt-4 pb-10 sm:space-y-4 sm:py-6">
       <div className="flex flex-wrap items-center justify-between gap-3 max-sm:mb-4">
         {/* Without `min-w-0` a long server name pushes the breadcrumb off screen. */}
         <nav aria-label={t("detail.breadcrumbAria")} className="flex min-w-0 items-center gap-2 text-sm text-ink-muted">

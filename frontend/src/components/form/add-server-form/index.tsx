@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { groupClass } from "@/components/serveur/page/panel";
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import { BlockButton } from "@/components/ui/block-button";
 import { Spinner } from "@/components/ui/spinner";
@@ -100,7 +102,7 @@ export default function AddServerForm() {
   return (
     <div className="space-y-4">
       <ProgressBar filled={filled} step={sent ? 2 : step} />
-      <div ref={panelRef} tabIndex={-1} className="space-y-4 rounded-lg border border-line bg-tile p-4 outline-none sm:p-6">
+      <div ref={panelRef} tabIndex={-1} className={cn(groupClass, "space-y-4 outline-none sm:p-6")}>
         {sent && <Sent server={sent} onAgain={restart} />}
         {!sent && step === 0 && (
           <AddressStep

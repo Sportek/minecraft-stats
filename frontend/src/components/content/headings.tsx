@@ -7,5 +7,5 @@ export const PageTitle = ({ className, ...props }: ComponentProps<"h1">) => (
 );
 
 export const SectionTitle = ({ className, ...props }: ComponentProps<"h2">) => (
-  <h2 className={cn("mb-3.5 text-2xl font-extrabold tracking-[-0.03em] text-ink", className)} {...props} />
+  <h2 className={cn("mb-3.5 text-2xl max-sm:mb-5 font-extrabold tracking-[-0.03em] text-ink", className)} {...props} />
 );

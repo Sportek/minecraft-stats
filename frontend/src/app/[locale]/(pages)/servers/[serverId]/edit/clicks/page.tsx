@@ -71,7 +71,7 @@ function Locked({ serverId }: Readonly<{ serverId: number }>) {
 
   return (
     <section className={settingsCardClass}>
-      <div className="flex flex-col items-start gap-3 p-5">
+      <div className="flex flex-col items-start gap-3 sm:p-5">
         <h2 className="text-base font-bold">{t("title")}</h2>
         <p className="text-sm text-ink-muted">{t("description")}</p>
         <BlockButton asChild size="sm">

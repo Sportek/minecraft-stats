@@ -7,7 +7,7 @@ export async function CompareBand() {
 
   return (
     <section className={bandClass}>
-      <h2 className="mb-3 text-xl font-extrabold tracking-tight">{t("title")}</h2>
+      <h2 className="mb-5 sm:mb-3 text-xl font-extrabold tracking-tight">{t("title")}</h2>
       <ComparePicker />
     </section>
   );

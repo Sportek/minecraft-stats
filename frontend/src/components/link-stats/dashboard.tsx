@@ -1,5 +1,6 @@
 "use client";
 
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { FramedPage } from "@/components/link-editor/preview";
 import { ClickTags } from "@/components/link-stats/click-tags";
 import { DailyChart } from "@/components/link-stats/daily-chart";
@@ -11,9 +12,9 @@ type Breakdown = LinkStats["sources"];
 
 const rateOf = ({ views, clicks }: LinkCounts) => (views ? clicks / views : 0);
 
-function Panel({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
+function Panel({ title, className, children }: Readonly<{ title: string; className?: string; children: React.ReactNode }>) {
   return (
-    <section className="rounded-lg border border-line bg-tile p-4">
+    <section className={cn(groupClass, className, "sm:p-4")}>
       <h2 className="mb-3 text-base font-bold">{title}</h2>
       {children}
     </section>
@@ -98,13 +99,13 @@ export function Dashboard({ page, stats }: Readonly<{ page: OwnedLinkPage; stats
 
   return (
     <>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 sm:gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:items-start">
         <div className="mx-auto flex w-full max-w-[420px] flex-col gap-3 max-xl:order-last">
           <ClickTags blocks={blocks} links={stats.links}>
             <FramedPage appearance={page} blocks={blocks} />
           </ClickTags>
           {offPage.length > 0 && (
-            <Panel title={t("offPage")}>
+            <Panel title={t("offPage")} className={ruleClass}>
               <Bars
                 rows={offPage.map((link) => ({
                   key: `${link.blockId}:${link.itemId}`,
@@ -169,17 +170,17 @@ export function Dashboard({ page, stats }: Readonly<{ page: OwnedLinkPage; stats
           </Panel>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Panel title={t("countries")}>
+            <Panel title={t("countries")} className={ruleClass}>
               <Bars rows={shares(stats.countries, countryName)} />
             </Panel>
-            <Panel title={t("devices")}>
+            <Panel title={t("devices")} className={ruleClass}>
               <Bars rows={shares(stats.devices, (device) => t(device as "mobile" | "desktop" | "tablet"))} />
             </Panel>
           </div>
         </div>
       </div>
 
-      <Panel title={t("perDay")}>
+      <Panel title={t("perDay")} className={ruleClass}>
         <DailyChart series={stats.series} />
       </Panel>
     </>
