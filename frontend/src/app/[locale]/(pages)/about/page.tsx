@@ -46,7 +46,7 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const [t, format, stats] = await Promise.all([getTranslations("StaticPages.about"), getFormatter(), getWebsiteStats().catch(() => null)]);
 
   return (
-    <main className="w-full flex-1 py-8 md:py-10">
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8 md:py-10">
       <div className="text-center">
         <PageTitle>{t("title")}</PageTitle>
         <p className="mx-auto mt-3 max-w-[36ch] text-xl leading-snug font-semibold tracking-tight text-balance text-ink md:text-[27px]">

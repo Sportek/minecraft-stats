@@ -24,7 +24,7 @@ export function ClaimHandleForm() {
       <label htmlFor="wanted-handle" className="sr-only">
         {t("claimLabel")}
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:gap-2">
         <div className="min-w-0 flex-1">
           <HandleInput id="wanted-handle" locale={locale} value={handle} onChange={setHandle} />
         </div>

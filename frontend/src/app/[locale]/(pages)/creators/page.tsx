@@ -38,7 +38,7 @@ export default async function CreatorsPage({ params }: Props) {
   );
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 py-8 md:py-12">
+    <main className="flex w-full flex-1 flex-col gap-6 pt-8 pb-10 sm:pb-8 md:py-12">
       <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <PageTitle>{t("title")}</PageTitle>

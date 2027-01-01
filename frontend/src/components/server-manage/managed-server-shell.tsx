@@ -73,7 +73,7 @@ export function ManagedServerShell({ serverId, tab, titleRef, actions, children 
         )}
       </div>
 
-      <div className="flex flex-col gap-3.5 border-line sm:flex-row sm:items-end sm:justify-between sm:border-b">
+      <div className="flex flex-col gap-6 border-line max-sm:mb-1 sm:gap-3.5 sm:flex-row sm:items-end sm:justify-between sm:border-b">
         <nav aria-label={t("tabs")} className="flex gap-1 max-sm:border-b max-sm:border-line">
           {tabs.map((entry) => (
             <Link

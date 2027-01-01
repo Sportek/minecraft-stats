@@ -75,7 +75,7 @@ export default async function ComparisonPage({ params }: Props) {
   const title = await getTitle(entries.map(({ server }) => server.name));
 
   return (
-    <main className="flex-1 space-y-8 py-4 sm:space-y-6 sm:py-6">
+    <main className="flex-1 space-y-8 pt-4 pb-10 sm:space-y-6 sm:py-6">
       <BreadcrumbStructuredData
         locale={locale}
         items={[

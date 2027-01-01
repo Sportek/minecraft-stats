@@ -99,7 +99,7 @@ export function Dashboard({ page, stats }: Readonly<{ page: OwnedLinkPage; stats
 
   return (
     <>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 sm:gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:items-start">
         <div className="mx-auto flex w-full max-w-[420px] flex-col gap-3 max-xl:order-last">
           <ClickTags blocks={blocks} links={stats.links}>
             <FramedPage appearance={page} blocks={blocks} />

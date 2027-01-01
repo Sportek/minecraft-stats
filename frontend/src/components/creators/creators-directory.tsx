@@ -31,7 +31,7 @@ export function CreatorsDirectory({ creators }: Readonly<{ creators: Creator[] }
   return (
     <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <BlockButtonGroup className="max-sm:-mx-2 max-sm:max-w-[calc(100%+1rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-2 max-sm:py-2 [&>*]:shrink-0">
+        <BlockButtonGroup className="max-sm:-mx-5 max-sm:max-w-[calc(100%+2.5rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:py-2 [&>*]:shrink-0">
           <BlockButton size="sm" variant="stone" aria-pressed={platform === null} onClick={() => setPlatform(null)}>
             {t("allPlatforms")}
           </BlockButton>

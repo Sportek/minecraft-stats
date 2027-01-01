@@ -1,6 +1,7 @@
 import { ClaimHandleForm } from "@/components/creators/claim-handle-form";
 import { CreatorCard } from "@/components/creators/creator-card";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
+import { ruleClass } from "@/components/serveur/page/panel";
 import { FaqStructuredData } from "@/components/seo/structured-data";
 import { FaqList } from "@/components/ui/faq-list";
 import { getCreators } from "@/http/link-page";
@@ -83,7 +84,7 @@ export default async function LinksLandingPage({ params }: Props) {
         </section>
       )}
 
-      <section>
+      <section className={ruleClass}>
         <SectionTitle>{t("faqTitle")}</SectionTitle>
         <FaqStructuredData items={questions} />
         <FaqList items={questions} />

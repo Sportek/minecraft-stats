@@ -22,7 +22,7 @@ export const LegalPage = async ({ current, title, lastUpdated, sections }: Legal
   const t = await getTranslations("StaticPages.legal");
 
   return (
-    <main className="w-full flex-1 py-8">
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8">
       <BlockButtonGroup aria-label={t("documents")} className="mb-6">
         {DOCUMENTS.map(({ href, label }) => (
           <BlockButton key={href} asChild variant="stone" size="sm" aria-current={href === current ? "page" : undefined}>

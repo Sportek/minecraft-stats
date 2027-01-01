@@ -56,7 +56,7 @@ const LinkStatsPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-5 sm:gap-3">
         <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
         <BlockButtonGroup aria-label={t("period")}>
           {PERIODS.map((value) => (

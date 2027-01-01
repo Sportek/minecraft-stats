@@ -85,7 +85,7 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
         {ranks && <VoteRank votes={ranks.votes} />}
       </div>
 
-      <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+      <div className="flex shrink-0 flex-col gap-4 sm:items-end sm:gap-2">
         <PlayerCount players={players} monthlyGrowth={growthStat?.monthlyGrowth ?? null} />
         <VoteButton serverId={server.id} serverName={server.name} initialVoteCount={server.voteCount} onVoted={onVoted} />
       </div>

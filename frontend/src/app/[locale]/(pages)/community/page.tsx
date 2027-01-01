@@ -39,7 +39,7 @@ const Community = async ({ params }: { params: Promise<{ locale: string }> }) =>
   const t = await getTranslations("Community");
 
   return (
-    <main className="w-full flex-1 py-8 md:py-10">
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8 md:py-10">
       <PageTitle>{t("hero.title")}</PageTitle>
       <p className="mt-2 max-w-[62ch] text-[17px] text-ink-muted">{t("hero.subtitle")}</p>
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

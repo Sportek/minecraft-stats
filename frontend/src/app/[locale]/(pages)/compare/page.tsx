@@ -27,7 +27,7 @@ export default async function ComparePage({ params }: Props) {
   ]);
 
   return (
-    <main className="flex-1 space-y-8 py-4 sm:space-y-6 sm:py-6">
+    <main className="flex-1 space-y-8 pt-4 pb-10 sm:space-y-6 sm:py-6">
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("title")}</h1>
       <section className="space-y-5 bg-sky px-5 py-8 max-sm:-mx-5 sm:space-y-3 sm:rounded-lg sm:p-6">
         <p>{t("text")}</p>

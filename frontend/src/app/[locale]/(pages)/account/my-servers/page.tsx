@@ -63,7 +63,7 @@ const MyServersPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-5 sm:gap-3">
         <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("myServers.title")}</h1>
         <BlockButton asChild size="sm" className="max-sm:w-full">
           <Link href="/account/add-server">{t("myServers.addServer")}</Link>

@@ -28,7 +28,7 @@ export function TrackedLink({ pageUrl }: Readonly<{ pageUrl: string }>) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-ink-muted">{t("trackedHelp")}</p>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-2">
         <input
           aria-label={t("trackedLabel")}
           placeholder={t("trackedPlaceholder")}

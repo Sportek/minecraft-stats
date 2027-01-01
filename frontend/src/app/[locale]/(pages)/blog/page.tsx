@@ -75,7 +75,7 @@ export default async function BlogPage({ params, searchParams }: Readonly<Props>
     );
 
   return (
-    <main className="w-full flex-1 space-y-8 py-8 sm:space-y-5">
+    <main className="w-full flex-1 space-y-8 pt-8 pb-10 sm:space-y-5 sm:pb-8">
       <PageTitle>{t("title")}</PageTitle>
 
       {posts.data.length === 0 ? (

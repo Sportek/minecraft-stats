@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
     const others = (latest?.data ?? []).filter((other) => other.id !== post.id).slice(0, OTHER_ARTICLES);
 
     return (
-      <main className="w-full flex-1 py-6 lg:py-10">
+      <main className="w-full flex-1 pt-6 pb-10 sm:pb-6 lg:py-10">
         {/* Records a best-effort, consent-exempt view once per session. */}
         <ArticleViewTracker slug={post.slug} />
 

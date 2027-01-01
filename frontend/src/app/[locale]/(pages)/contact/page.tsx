@@ -57,7 +57,7 @@ const Contact = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const t = await getTranslations("StaticPages.contact");
 
   return (
-    <main className="w-full flex-1 py-8 md:py-10">
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8 md:py-10">
       <PageTitle>{t("title")}</PageTitle>
 
       <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-[18px]">
