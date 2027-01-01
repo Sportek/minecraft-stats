@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { ServerStat } from "@/types/server";
 import { useTranslations } from "next-intl";
 import { KeyboardEvent, useState } from "react";
-import { panelClass } from "./panel";
+import { groupClass, ruleClass } from "./panel";
 import { buildWeek, shadeOf, summarizeWeek, WeekCell } from "./week-grid";
 
 const SHADES = ["bg-data/10", "bg-data/30", "bg-data/50", "bg-data/75", "bg-data"];
@@ -25,9 +25,9 @@ export function WhenToPlay({ stats, onRetry }: Readonly<{ stats: ServerStat[] | 
   const now = useNow();
 
   return (
-    <section className={cn(panelClass, "p-4 sm:p-5")}>
+    <section className={cn(groupClass, ruleClass, "sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
-      <p className="text-sm text-ink-muted">{t("subtitle")}</p>
+      <p className="text-sm text-ink-muted max-sm:mb-5">{t("subtitle")}</p>
       {stats && now !== null && <WeekMap stats={stats} now={now} />}
       {!stats && onRetry && (
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">

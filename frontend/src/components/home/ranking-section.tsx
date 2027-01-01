@@ -1,7 +1,7 @@
 "use client";
 
 import { Podium } from "@/components/rankings/podium";
-import { RankRow } from "@/components/rankings/rank-row";
+import { rankListClass, RankRow } from "@/components/rankings/rank-row";
 import { NO_FILTERS } from "@/components/rankings/filters";
 import type { RankingPage } from "@/components/rankings/server-row";
 import { useRanking } from "@/components/rankings/use-ranking";
@@ -29,7 +29,7 @@ export function RankingSection({ initial }: Readonly<{ initial: RankingPage | nu
 
   return (
     <HomeSection title={t("title")} link={{ href: `/rankings/${sort}`, label: t("all") }}>
-      <div className="overflow-x-auto [scrollbar-width:none] max-sm:-mx-4 max-sm:px-4">
+      <div className="overflow-x-auto [scrollbar-width:none] max-sm:-mx-5 max-sm:px-5">
         <BlockButtonGroup className="w-max min-w-full flex-nowrap py-1.5">
           {RANKING_SORTS.map((item) => (
             <BlockButton key={item} size="sm" variant="stone" aria-pressed={item === sort} onClick={() => setSort(item)}>
@@ -48,9 +48,9 @@ export function RankingSection({ initial }: Readonly<{ initial: RankingPage | nu
       )}
       <div className={cn("@container", isLoading && "opacity-60")}>
         <Podium rows={rows.slice(0, PODIUM_SIZE)} sort={sort} className="mb-3 @min-[761px]:hidden" />
-        <ol className="overflow-hidden rounded-lg border border-line empty:hidden">
+        <ol className={cn(rankListClass, "empty:hidden")}>
           {rows.map((row, index) => (
-            <RankRow key={row.id} rank={index + 1} row={row} sort={sort} className={index < PODIUM_SIZE ? "@max-[760px]:hidden" : undefined} />
+            <RankRow key={row.id} rank={index + 1} row={row} sort={sort} className={cn(index < PODIUM_SIZE && "@max-[760px]:hidden", index === PODIUM_SIZE && "@max-[760px]:border-t-0")} />
           ))}
         </ol>
       </div>

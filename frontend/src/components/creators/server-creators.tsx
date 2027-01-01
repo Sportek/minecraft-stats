@@ -1,4 +1,4 @@
-import { linkClass, panelClass } from "@/components/serveur/page/panel";
+import { linkClass, groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { Link } from "@/i18n/navigation";
 import { getCreators } from "@/http/link-page";
 import { CreatorAvatar } from "@/components/creators/creator-avatar";
@@ -12,7 +12,7 @@ export async function ServerCreators({ serverId }: Readonly<{ serverId: number }
   const t = await getTranslations("Creators.server");
 
   return (
-    <section className={cn(panelClass, "flex flex-col gap-3 p-4 sm:p-5")}>
+    <section className={cn(groupClass, ruleClass, "flex flex-col gap-5 sm:gap-3 sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
       <ul className="space-y-2">
         {creators.map((creator) => (

@@ -15,7 +15,7 @@ import { CategoryBar } from "./category-bar";
 import { EDITION_LABELS, type Filters, NO_FILTERS, parseFilters, toggleId, toPageQuery } from "./filters";
 import { LanguageFilter, useLanguageName } from "./language-filter";
 import { Podium } from "./podium";
-import { RankRow } from "./rank-row";
+import { rankListClass, RankRow } from "./rank-row";
 import { RankingPagination } from "./ranking-pagination";
 import { RankingTabs } from "./ranking-tabs";
 import { SearchBox } from "./search-box";
@@ -87,7 +87,7 @@ function ExplorerView({ sort, initial, filters, ...options }: Readonly<ExplorerP
   const hiddenFilterCount = filters.languageIds.length + (filters.edition ? 1 : 0);
 
   return (
-    <div ref={topRef} className="scroll-mt-20 space-y-3.5">
+    <div ref={topRef} className="scroll-mt-20 space-y-6 sm:space-y-3.5">
       <RankingTabs sort={sort} query={toPageQuery({ ...filters, page: 1 })} />
 
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
@@ -155,7 +155,7 @@ function ExplorerView({ sort, initial, filters, ...options }: Readonly<ExplorerP
         {hasPodium && <Podium rows={rows.slice(0, PODIUM_SIZE)} sort={sort} className="@min-[760px]:hidden" />}
 
         {rows.length > 0 && (
-          <ol start={firstRank} className={cn("overflow-hidden rounded-lg border border-line", hasPodium && "@max-[760px]:mt-3.5")}>
+          <ol start={firstRank} className={cn(rankListClass, hasPodium && "@max-[760px]:mt-3.5")}>
             {rows.map((row, i) => (
               <RankRow
                 key={row.id}

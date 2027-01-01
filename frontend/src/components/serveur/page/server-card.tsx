@@ -41,7 +41,10 @@ export function ServerCard({ server, categories, growthStat, players, ranks, onV
     <section
       className={cn(
         panelClass,
-        "flex flex-col gap-4 bg-linear-to-r from-sky to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+        "flex flex-col gap-4 bg-linear-to-r from-sky to-tile p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5",
+        "max-sm:-mx-5 max-sm:rounded-none max-sm:border-0 max-sm:px-5 max-sm:pt-6 max-sm:pb-8",
+        // No rule right under a colour block.
+        "max-sm:[&+*]:border-t-0 max-sm:[&+*]:pt-0"
       )}
     >
       <div className="min-w-0 space-y-3">

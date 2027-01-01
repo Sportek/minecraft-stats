@@ -8,7 +8,7 @@ export function RankingTabs({ sort, query }: Readonly<{ sort: RankingSort; query
   const t = useTranslations("Rankings");
 
   return (
-    <nav aria-label={t("eyebrow")} className="overflow-x-auto max-sm:-mx-4 max-sm:px-4 [scrollbar-width:none]">
+    <nav aria-label={t("eyebrow")} className="overflow-x-auto max-sm:-mx-5 max-sm:px-5 [scrollbar-width:none]">
       <BlockButtonGroup className="w-max min-w-full flex-nowrap py-1.5">
         {RANKING_SORTS.map((item) => (
           <BlockButton key={item} asChild size="sm" variant="stone">

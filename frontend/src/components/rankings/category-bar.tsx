@@ -33,7 +33,7 @@ export function CategoryBar({ categories, selectedIds, onToggle }: Readonly<Cate
       aria-label={t("categories")}
       // Equal slots: a swiped row on phones, then one or two full rows.
       style={{ "--cols": columns, "--half": Math.ceil(sorted.length / 2) } as CSSProperties}
-      className="flex gap-1 overflow-x-auto rounded-[7px] bg-navy p-1 [scrollbar-width:none] max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:grid sm:grid-cols-[repeat(var(--half),minmax(0,1fr))] xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+      className="flex gap-1 overflow-x-auto rounded-[7px] bg-navy p-1 [scrollbar-width:none] max-sm:-mx-5 max-sm:rounded-none max-sm:px-5 sm:grid sm:grid-cols-[repeat(var(--half),minmax(0,1fr))] xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
     >
       {sorted.map((category) => (
         <button
