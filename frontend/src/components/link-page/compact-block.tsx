@@ -134,7 +134,7 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
 
   if (block.server) {
     return (
-      <Link href={serverPath(block.server.id, block.server.name)} className={className}>
+      <Link href={serverPath(block.server.id, block.server.name)} target="_blank" className={className}>
         {content}
       </Link>
     );
@@ -143,7 +143,7 @@ export function CompactBlock({ block, layout }: Readonly<{ block: LinkBlock; lay
   const video = block.youtube?.videos[0];
   const lastStream = block.twitch?.stream ? null : block.twitch?.lastVideo;
   return (
-    <a href={video?.url ?? lastStream?.url ?? item?.url} rel={EXTERNAL_REL} data-item={item?.id} className={className}>
+    <a href={video?.url ?? lastStream?.url ?? item?.url} target="_blank" rel={EXTERNAL_REL} data-item={item?.id} className={className}>
       {content}
     </a>
   );

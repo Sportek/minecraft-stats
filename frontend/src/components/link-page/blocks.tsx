@@ -54,7 +54,7 @@ function CardBlock({ block }: Readonly<{ block: LinkBlock }>) {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
             {block.items.map((item, index) => (
               <BlockButton key={item.id} asChild size="sm" variant="stone" style={index === 0 ? accentColors() : undefined}>
-                <a href={item.url} rel={EXTERNAL_REL} data-item={item.id}>
+                <a href={item.url} target="_blank" rel={EXTERNAL_REL} data-item={item.id}>
                   {itemName(item)}
                 </a>
               </BlockButton>
@@ -77,7 +77,7 @@ function IconsBlock({ block }: Readonly<{ block: LinkBlock }>) {
           variant="stone"
           style={item.platform?.color ? blockColors(item.platform.color) : undefined}
         >
-          <a href={item.url} rel={EXTERNAL_REL} data-item={item.id} aria-label={itemName(item)}>
+          <a href={item.url} target="_blank" rel={EXTERNAL_REL} data-item={item.id} aria-label={itemName(item)}>
             <PlatformGlyph item={item} className="size-5" />
           </a>
         </BlockButton>

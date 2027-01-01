@@ -52,7 +52,7 @@ export function YoutubeBlock({
             <a
               key={video.id}
               href={video.url}
-              rel={EXTERNAL_REL}
+              target="_blank" rel={EXTERNAL_REL}
               data-item={item.id}
               className={cn("group flex min-w-0 flex-col gap-1", wide && "col-span-2")}
             >

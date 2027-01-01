@@ -37,14 +37,14 @@ export function TwitchBlock({
       </LinkButton>
 
       {stream && (
-        <a href={item.url} rel={EXTERNAL_REL} data-item={item.id} className="group flex flex-col gap-1">
+        <a href={item.url} target="_blank" rel={EXTERNAL_REL} data-item={item.id} className="group flex flex-col gap-1">
           <Thumbnail src={stream.thumbnailUrl} />
           <span className="line-clamp-2 text-[13px] font-bold group-hover:underline">{stream.title}</span>
         </a>
       )}
 
       {!stream && lastVideo && (
-        <a href={lastVideo.url} rel={EXTERNAL_REL} data-item={item.id} className="group flex flex-col gap-1">
+        <a href={lastVideo.url} target="_blank" rel={EXTERNAL_REL} data-item={item.id} className="group flex flex-col gap-1">
           {lastVideo.thumbnailUrl && (
             <Thumbnail src={lastVideo.thumbnailUrl}>
               <span className="absolute right-2 bottom-2 rounded bg-black/70 px-1.5 py-0.5 text-xs text-white">
