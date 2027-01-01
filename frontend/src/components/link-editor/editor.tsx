@@ -265,11 +265,11 @@ export function Editor({
           {t("preview")}
         </BlockButton>
         {dirty && (
-          <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
-            <p role="status" className="text-sm font-bold">
+          <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
+            <p role="status" className="min-w-0 text-sm font-bold">
               {t("unsaved")}
             </p>
-            <BlockButton size="sm" onClick={save} disabled={isSaving}>
+            <BlockButton size="sm" className="shrink-0" onClick={save} disabled={isSaving}>
               {isSaving ? t("saving") : t("save")}
             </BlockButton>
           </div>
