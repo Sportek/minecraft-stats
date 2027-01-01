@@ -6,7 +6,7 @@ export function DiscordBand() {
   const t = useTranslations("Home.discord");
 
   return (
-    <section className="flex flex-col gap-4 rounded-lg bg-(--discord) p-4 text-white sm:p-6 md:flex-row md:items-center md:justify-between">
+    <section className="flex flex-col gap-4 bg-(--discord) px-5 py-8 text-white max-sm:-mx-5 sm:rounded-lg sm:p-6 md:flex-row md:items-center md:justify-between">
       <div>
         <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
         <p className="text-sm text-white/85">{t("text")}</p>

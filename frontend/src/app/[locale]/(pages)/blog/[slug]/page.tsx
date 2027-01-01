@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
 
         <div className="flex flex-col justify-center gap-x-14 lg:grid lg:grid-cols-[16rem_minmax(0,45rem)]">
           {/* Sticky as a direct child of the column, so that the bar follows the whole article on a phone. */}
-          <div className="sticky top-16 z-30 -mx-4 mb-4 bg-page px-4 py-2 max-lg:border-b max-lg:border-line lg:top-24 lg:m-0 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-3 lg:self-start lg:p-0">
+          <div className="sticky top-16 z-30 -mx-5 mb-4 bg-page px-5 py-2 sm:-mx-4 sm:px-4 max-lg:border-b max-lg:border-line lg:top-24 lg:m-0 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-3 lg:self-start lg:p-0">
             <Link href="/blog" className={cn(backLinkClass, "max-lg:hidden")}>
               {t("allArticles")}
             </Link>

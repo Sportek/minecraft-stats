@@ -2,6 +2,7 @@
 
 import { useDayName } from "@/components/serveur/page/when-to-play";
 import { buildWeek, summarizeWeek } from "@/components/serveur/page/week-grid";
+import { ruleClass } from "@/components/serveur/page/panel";
 import { FaqStructuredData } from "@/components/seo/structured-data";
 import { FaqList } from "@/components/ui/faq-list";
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
@@ -19,9 +20,9 @@ export default function ServerFAQ({ server, weekStats, players }: Readonly<Serve
   const items = useFaqItems(server, weekStats, players ?? 0);
 
   return (
-    <section>
+    <section className={ruleClass}>
       <FaqStructuredData items={items} />
-      <h2 className="mb-2 text-xl font-extrabold tracking-tight">{t("heading")}</h2>
+      <h2 className="mb-5 text-xl font-extrabold tracking-tight sm:mb-2">{t("heading")}</h2>
       <FaqList items={items} />
     </section>
   );

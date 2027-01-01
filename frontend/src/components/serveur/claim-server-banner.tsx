@@ -1,6 +1,6 @@
 "use client";
 
-import { panelClass } from "@/components/serveur/page/panel";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { BlockButton } from "@/components/ui/block-button";
 import { PixelTick } from "@/components/ui/pixel-tick";
 import { useAuth } from "@/contexts/auth";
@@ -33,7 +33,7 @@ const ClaimServerBanner = ({ serverId, serverName, verified }: ClaimServerBanner
   };
 
   return (
-    <section className={cn(panelClass, "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between")}>
+    <section className={cn(groupClass, ruleClass, "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:p-4")}>
       <div className="flex items-center gap-3">
         <PixelTick className="size-6 text-ink-muted opacity-70" />
         <div>

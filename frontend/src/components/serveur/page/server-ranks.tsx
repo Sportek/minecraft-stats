@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { Server, ServerRanks } from "@/types/server";
 import { useFormatter, useTranslations } from "next-intl";
-import { linkClass, panelClass } from "./panel";
+import { groupClass, linkClass, ruleClass } from "./panel";
 
 export function ServerRankings({ server, players, ranks }: Readonly<{ server: Server; players: number | null; ranks: ServerRanks }>) {
   const t = useTranslations("Servers.ranks");
@@ -18,9 +18,9 @@ export function ServerRankings({ server, players, ranks }: Readonly<{ server: Se
   ] as const;
 
   return (
-    <section className={cn(panelClass, "flex flex-col gap-3 p-4 sm:p-5")}>
+    <section className={cn(groupClass, ruleClass, "flex flex-col gap-5 sm:gap-3 sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
-      <ul className="space-y-2 md:[section:only-child>&]:grid md:[section:only-child>&]:grid-cols-3 md:[section:only-child>&]:gap-3 md:[section:only-child>&]:space-y-0">
+      <ul className="space-y-2 max-sm:[&>li+li]:border-t max-sm:[&>li+li]:border-line max-sm:[&>li+li]:pt-2 md:[section:only-child>&]:grid md:[section:only-child>&]:grid-cols-3 md:[section:only-child>&]:gap-3 md:[section:only-child>&]:space-y-0">
         {rows.flatMap(({ sort, rank, note }) =>
           rank === null ? [] : [
             <li key={sort}>

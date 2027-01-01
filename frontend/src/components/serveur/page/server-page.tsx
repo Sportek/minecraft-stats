@@ -96,8 +96,8 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
   const players = isCachedPage || now === null || isRecentlyPinged(server.lastStatsAt, now) ? server.lastPlayerCount : null;
 
   return (
-    <main className="flex-1 space-y-4 py-4 sm:py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <main className="flex-1 space-y-8 py-4 sm:space-y-4 sm:py-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 max-sm:mb-4">
         {/* Without `min-w-0` a long server name pushes the breadcrumb off screen. */}
         <nav aria-label={t("detail.breadcrumbAria")} className="flex min-w-0 items-center gap-2 text-sm text-ink-muted">
           <Link href="/" className="underline underline-offset-2 hover:text-ink">
@@ -118,7 +118,7 @@ export function ServerPage({ initialServer, initialRanks }: Readonly<ServerPageP
       <AdSlot placement="server" serverId={serverId} serverCategoryIds={categories.map((category) => category.id)} />
       <WhenToPlay stats={week.stats} onRetry={week.retry} />
 
-      <div className="grid gap-4 empty:hidden md:grid-cols-2 [&>*]:min-w-0 [&>*:only-child]:md:col-span-2">
+      <div className="grid gap-8 empty:hidden sm:gap-4 md:grid-cols-2 [&>*]:min-w-0 [&>*:only-child]:md:col-span-2">
         {ranks && <ServerRankings server={server} players={players} ranks={ranks} />}
         {creators}
       </div>

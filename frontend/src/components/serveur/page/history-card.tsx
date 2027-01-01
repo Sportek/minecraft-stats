@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { comparePath } from "@/lib/compare-url";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { linkClass, panelClass } from "./panel";
+import { groupClass, linkClass, ruleClass } from "./panel";
 import type { usePlayerHistory } from "./use-player-history";
 
 export function HistoryCard({ server, history }: Readonly<{ server: Server; history: ReturnType<typeof usePlayerHistory> }>) {
@@ -17,7 +17,7 @@ export function HistoryCard({ server, history }: Readonly<{ server: Server; hist
   const { previous } = history;
 
   return (
-    <section className={cn(panelClass, "p-3 sm:p-5")}>
+    <section className={cn(groupClass, ruleClass, "sm:p-5")}>
       <h2 className="sr-only">{t("historyTitle")}</h2>
       <StatsChart
         series={[{ id: server.id, label: server.name, color: SERIES_COLORS[0], points: toChartPoints(history.stats, seriesMode) }]}

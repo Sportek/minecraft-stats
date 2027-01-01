@@ -3,7 +3,7 @@ import type { Server, ServerGrowthStat } from "@/types/server";
 import { Growth } from "@/components/rankings/values";
 import { useLocalFormatter } from "@/components/chart/use-local-formatter";
 import { useTranslations } from "next-intl";
-import { panelClass } from "./panel";
+import { groupClass } from "./panel";
 
 export function KeyFigures({ server, growthStat }: Readonly<{ server: Server; growthStat: ServerGrowthStat | null }>) {
   const t = useTranslations("Servers.figures");
@@ -34,9 +34,9 @@ export function KeyFigures({ server, growthStat }: Readonly<{ server: Server; gr
   ];
 
   return (
-    <dl className={cn(panelClass, "grid grid-cols-2 gap-px overflow-hidden bg-line lg:grid-cols-4")}>
+    <dl className={cn(groupClass, "grid grid-cols-2 max-sm:gap-x-5 max-sm:border-t-2 max-sm:border-line sm:gap-px sm:overflow-hidden sm:bg-line lg:grid-cols-4")}>
       {figures.map((figure) => (
-        <div key={figure.label} className="bg-tile px-4 py-3">
+        <div key={figure.label} className="max-sm:border-b max-sm:border-line max-sm:py-4.5 max-sm:[&:nth-last-child(-n+2)]:border-b-0 sm:bg-tile sm:px-4 sm:py-3">
           <dt className="text-sm text-ink-muted">{figure.label}</dt>
           <dd className="text-2xl font-extrabold tracking-tight tabular-nums">{figure.value}</dd>
           <dd className="text-sm text-ink-muted">{figure.note}</dd>

@@ -31,6 +31,8 @@ function Rank({ rank }: Readonly<{ rank: number }>) {
   );
 }
 
+export const rankListClass = "overflow-hidden border-line max-sm:border-t-2 sm:rounded-lg sm:border";
+
 interface RankRowProps {
   rank: number;
   row: ServerRow;
@@ -48,6 +50,7 @@ export function RankRow({ rank, row, sort, className }: Readonly<RankRowProps>) 
       className={cn(
         "relative isolate grid min-h-[68px] grid-cols-[42px_40px_minmax(0,1fr)_250px_150px_92px_126px] items-center gap-3.5 border-t border-line bg-tile px-4.5 py-2.5 first:border-t-0 hover:bg-panel",
         "@max-[1080px]:grid-cols-[42px_40px_minmax(0,1fr)_150px_126px] @max-[760px]:min-h-[57px] @max-[760px]:grid-cols-[30px_36px_minmax(0,1fr)_auto] @max-[760px]:gap-2.5 @max-[760px]:px-3",
+        "max-sm:min-h-[76px]! max-sm:bg-transparent max-sm:px-0!",
         className
       )}
     >

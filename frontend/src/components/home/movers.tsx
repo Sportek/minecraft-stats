@@ -2,6 +2,7 @@ import { buildMetric } from "@/components/rankings/metric";
 import { ServerName } from "@/components/rankings/server-name";
 import type { ServerRow } from "@/components/rankings/server-row";
 import { positiveClass } from "@/components/rankings/values";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import ServerImage from "@/components/serveur/card/server-image";
 import type { RankingSort } from "@/http/rankings";
 import { cn } from "@/lib/utils";
@@ -18,10 +19,10 @@ export async function Movers({ lists }: Readonly<{ lists: MoverList[] }>) {
 
   return (
     <HomeSection title={t("title")}>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid sm:gap-3 md:grid-cols-3">
         {lists.map(({ sort, rows }) => (
-          <div key={sort} className="rounded-lg border border-line bg-tile p-4">
-            <h3 className="mb-2 flex items-center gap-2 text-base font-bold">
+          <div key={sort} className={cn(groupClass, ruleClass, "max-sm:pt-6 max-sm:pb-5 max-sm:last:pb-0 sm:p-4")}>
+            <h3 className="mb-2.5 sm:mb-2 flex items-center gap-2 text-lg font-bold sm:text-base">
               <Image src={`/images/icons/${ICONS[sort]}.webp`} alt="" width={22} height={22} />
               {t(sort)}
             </h3>
@@ -29,7 +30,7 @@ export async function Movers({ lists }: Readonly<{ lists: MoverList[] }>) {
               {rows.map((row) => {
                 const metric = buildMetric(sort, row, format, tRankings);
                 return (
-                  <li key={row.id} className="relative isolate flex items-center gap-2.5 rounded py-1.5 hover:bg-panel">
+                  <li key={row.id} className="relative isolate flex items-center gap-2.5 py-2.5 hover:bg-panel max-sm:border-line max-sm:not-first:border-t sm:rounded sm:py-1.5">
                     <ServerImage imageUrl={row.imageUrl} name={row.name} className="size-7 shrink-0" />
                     <div className="grid min-w-0 flex-1">
                       <ServerName row={row} className="text-sm" />
