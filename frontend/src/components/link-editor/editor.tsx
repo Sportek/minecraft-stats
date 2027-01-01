@@ -6,10 +6,13 @@ import { BlockList } from "@/components/link-editor/block-list";
 import { BlockPicker } from "@/components/link-editor/block-picker";
 import { Preview, type Appearance } from "@/components/link-editor/preview";
 import { ShareTab } from "@/components/link-editor/share-tab";
-import { BlockButton, BlockButtonGroup } from "@/components/ui/block-button";
+import { linkClass } from "@/components/serveur/page/panel";
+import { BlockButton } from "@/components/ui/block-button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { underlineTabClass } from "@/components/ui/underline-tab";
 import { toast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
+import { useOnScreen } from "@/hooks/use-on-screen";
 import { Link } from "@/i18n/navigation";
 import {
   deleteMyLinkPage,
@@ -31,7 +34,7 @@ import { linkPageShareUrl } from "@/lib/link-page";
 import { cn } from "@/lib/utils";
 import type { LinkPlatformType, OwnedLinkPage } from "@/types/link-page";
 import { useTranslations } from "next-intl";
-import { Plus } from "lucide-react";
+import { Copy, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const TABS = ["content", "appearance", "share"] as const;
@@ -71,6 +74,8 @@ export function Editor({
   const [errorIndex, setErrorIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isPreviewShown, setPreviewShown] = useState(false);
+  const [openedActionsRef, openedActionsShown] = useOnScreen();
+  const [newActionsRef, newActionsShown] = useOnScreen();
 
   const blocksChanged = JSON.stringify(toPayload(blocks)) !== JSON.stringify(toPayload(page.blocks.map(toDraft)));
   const appearanceChanged = JSON.stringify(appearance) !== JSON.stringify(appearanceOf(page));
@@ -156,6 +161,7 @@ export function Editor({
       draft={openedBlock}
       platforms={platforms}
       submitLabel={t("apply")}
+      actionsRef={openedActionsRef}
       onChange={(update) => updateBlock(openedBlock.key, update)}
       onSubmit={() => setOpened(null)}
       onCancel={() => {
@@ -168,17 +174,16 @@ export function Editor({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
         <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
-        <div className="flex flex-wrap gap-2">
-          <BlockButton asChild size="sm" variant="stone">
-            <Link href={`/@${page.handle}`} target="_blank">
-              {t("view")}
-            </Link>
-          </BlockButton>
-          <BlockButton size="sm" variant="stone" onClick={copy}>
-            {t("copy")}
-          </BlockButton>
+        <div className="flex items-center text-[15px] text-ink-muted">
+          <span className="min-w-0 truncate">{linkPageShareUrl(page).replace("https://", "")}</span>
+          <button type="button" aria-label={t("copy")} title={t("copy")} onClick={copy} className="flex size-11 shrink-0 cursor-pointer items-center justify-center text-ink hover:text-data focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-(--block-focus)">
+            <Copy aria-hidden="true" className="size-4.5" />
+          </button>
+          <Link href={`/@${page.handle}`} target="_blank" className={cn(linkClass, "ml-auto shrink-0 pl-2 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-(--block-focus)")}>
+            {t("view")}
+          </Link>
         </div>
       </div>
 
@@ -189,19 +194,19 @@ export function Editor({
       )}
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
-        <div className="flex min-w-0 flex-col gap-3">
-          <BlockButtonGroup aria-label={t("title")} className="max-sm:gap-1.5 max-sm:[&_.block-btn]:text-sm max-sm:[&_.block-btn-face]:px-2.5">
+        <div className="flex min-w-0 flex-col gap-5">
+          <div role="group" aria-label={t("title")} className="flex gap-1 border-b border-line">
             {TABS.map((name) => (
-              <BlockButton key={name} size="sm" variant="stone" aria-pressed={tab === name} onClick={() => setTab(name)}>
+              <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)} className={underlineTabClass(tab === name)}>
                 {t(`tabs.${name}`)}
-              </BlockButton>
+              </button>
             ))}
-          </BlockButtonGroup>
+          </div>
 
           <div className={cn("flex flex-col gap-3", isPreviewShown && "max-xl:hidden")}>
             {tab === "content" && (
               <>
-                <div className="flex gap-2">
+                <div className="mb-2 flex gap-2">
                   <BlockButton className="flex-1" aria-label={t("addBlock")} onClick={() => setPicking(true)} disabled={blocks.length >= MAX_BLOCKS}>
                     <Plus aria-hidden="true" className="sm:hidden" />
                     <span className="sm:hidden">{t("addBlockShort")}</span>
@@ -220,6 +225,7 @@ export function Editor({
                       draft={newDraft}
                       platforms={platforms}
                       submitLabel={t("add")}
+                      actionsRef={newActionsRef}
                       onChange={(update) => setNewDraft((current) => current && update(current))}
                       onSubmit={addBlock}
                       onCancel={() => setNewDraft(null)}
@@ -248,18 +254,18 @@ export function Editor({
         </div>
       </div>
 
-      <div className={cn("sticky bottom-3 z-20 flex flex-col gap-2", !dirty && "xl:hidden")}>
+      <div className={cn("pointer-events-none sticky bottom-3 z-20 flex flex-col gap-2", !dirty && "xl:hidden")}>
         <BlockButton
           size="sm"
           variant="white"
-          className="self-end xl:hidden"
+          className={cn("pointer-events-auto self-end xl:hidden", (openedActionsShown || newActionsShown) && "invisible")}
           aria-expanded={isPreviewShown}
           onClick={() => setPreviewShown(!isPreviewShown)}
         >
           {t("preview")}
         </BlockButton>
         {dirty && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
+          <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-tile p-3 shadow-lg">
             <p role="status" className="text-sm font-bold">
               {t("unsaved")}
             </p>

@@ -6,9 +6,9 @@ import ServerImage from "@/components/serveur/card/server-image";
 import { useManagedServer } from "@/components/server-manage/use-managed-server";
 import { BlockButton } from "@/components/ui/block-button";
 import { PixelTick } from "@/components/ui/pixel-tick";
+import { underlineTabClass } from "@/components/ui/underline-tab";
 import { Link } from "@/i18n/navigation";
 import { serverPath } from "@/lib/server-url";
-import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { Ref } from "react";
 
@@ -80,10 +80,7 @@ export function ManagedServerShell({ serverId, tab, titleRef, actions, children 
               key={entry.id}
               href={entry.href}
               aria-current={entry.id === tab ? "page" : undefined}
-              className={cn(
-                "-mb-px border-b-4 px-3.5 py-2.5 text-center font-bold max-sm:flex-1",
-                entry.id === tab ? "border-data text-ink" : "border-transparent text-ink-muted hover:text-ink"
-              )}
+              className={underlineTabClass(entry.id === tab)}
             >
               {entry.label}
             </Link>
