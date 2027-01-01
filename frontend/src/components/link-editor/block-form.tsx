@@ -1,6 +1,7 @@
 "use client";
 
 import { ChannelPicker } from "@/components/link-editor/channel-picker";
+import { DisplayChoice } from "@/components/link-editor/display-choice";
 import { ImageField } from "@/components/link-editor/image-field";
 import { ItemFields } from "@/components/link-editor/item-fields";
 import { ServerPicker } from "@/components/link-editor/server-picker";
@@ -12,7 +13,7 @@ import { COMPACTABLE_TYPES, ITEM_LIMITS, isBlankItem, newItem, type DraftBlock }
 import type { LinkPlatformType } from "@/types/link-page";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId, useState, type Ref } from "react";
 
 const isChannelBlock = (draft: DraftBlock) => draft.type === "youtube" || draft.type === "twitch";
 
@@ -65,6 +66,7 @@ export function BlockForm({
   onSubmit,
   onCancel,
   onRemove,
+  actionsRef,
 }: Readonly<{
   draft: DraftBlock;
   platforms: LinkPlatformType[];
@@ -75,6 +77,7 @@ export function BlockForm({
   onCancel: () => void;
   /** Absent for a block not added yet. */
   onRemove?: () => void;
+  actionsRef?: Ref<HTMLDivElement>;
 }>) {
   const t = useTranslations("LinkEditor.form");
   const editor = useTranslations("LinkEditor");
@@ -184,15 +187,7 @@ export function BlockForm({
 
       {COMPACTABLE_TYPES.includes(draft.type) && (
         <div className="flex flex-col gap-1.5">
-          <Choice
-            label={t("display")}
-            options={[
-              { value: false, label: t("displayLarge") },
-              { value: true, label: t("displayCompact") },
-            ]}
-            value={draft.compact}
-            onChange={(compact) => set({ compact })}
-          />
+          <DisplayChoice compact={draft.compact} onChange={(compact) => set({ compact })} />
           {draft.compact && <p className="text-xs text-ink-muted">{t("compactHint")}</p>}
         </div>
       )}
@@ -223,7 +218,7 @@ export function BlockForm({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-end gap-2">
+      <div ref={actionsRef} className="flex flex-wrap items-center justify-end gap-2">
         {onRemove && (
           <HoldButton size="sm" className="max-sm:order-last max-sm:w-full sm:mr-auto" confirmMessage={editor("list.removeConfirm")} onConfirm={onRemove}>
             {editor("list.holdToRemove")}
