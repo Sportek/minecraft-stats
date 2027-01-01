@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+import { groupClass } from "@/components/serveur/page/panel";
 import { CreatorsDirectory } from "@/components/creators/creators-directory";
 import { PageTitle, SectionTitle } from "@/components/content/headings";
 import { BlockButton } from "@/components/ui/block-button";
@@ -48,9 +50,9 @@ export default async function CreatorsPage({ params }: Props) {
       {listed.length > 0 ? (
         <CreatorsDirectory creators={listed} />
       ) : (
-        <section className="flex flex-col items-center gap-4 rounded-lg border border-line bg-tile px-6 py-16 text-center">
+        <section className={cn(groupClass, "flex flex-col items-center gap-4 py-16 text-center sm:px-6")}>
           <div>
-            <SectionTitle className="mb-1">{t("emptyTitle")}</SectionTitle>
+            <SectionTitle className="mb-1 max-sm:mb-1">{t("emptyTitle")}</SectionTitle>
             <p className="max-w-md text-sm text-ink-muted">{t("emptyText")}</p>
           </div>
           {createButton}

@@ -1,4 +1,4 @@
-import { linkClass, groupClass, ruleClass } from "@/components/serveur/page/panel";
+import { groupClass, linkClass, listRuleClass, ruleClass } from "@/components/serveur/page/panel";
 import { Link } from "@/i18n/navigation";
 import { getCreators } from "@/http/link-page";
 import { CreatorAvatar } from "@/components/creators/creator-avatar";
@@ -14,7 +14,7 @@ export async function ServerCreators({ serverId }: Readonly<{ serverId: number }
   return (
     <section className={cn(groupClass, ruleClass, "flex flex-col gap-5 sm:gap-3 sm:p-5")}>
       <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
-      <ul className="space-y-2">
+      <ul className={cn(listRuleClass, "space-y-2")}>
         {creators.map((creator) => (
           <li key={creator.handle}>
             <a href={linkPageShareUrl(creator)} className="flex items-center gap-3 rounded-md py-1 hover:bg-panel">

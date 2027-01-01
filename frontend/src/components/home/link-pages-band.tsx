@@ -16,8 +16,8 @@ export function LinkPagesBand({ creator }: Readonly<{ creator: FeaturedCreator |
     <section className={cn(bandClass, "grid items-center gap-5 md:grid-cols-2")}>
       <div>
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("title")}</h2>
-        <p className="mt-2 mb-4 text-sm text-ink-muted">{t("text")}</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="mt-2 mb-5 text-sm sm:mb-4 text-ink-muted">{t("text")}</p>
+        <div className="flex flex-wrap gap-3.5 sm:gap-2">
           <BlockButton asChild className="max-sm:w-full">
             <Link href="/links">{t("create")}</Link>
           </BlockButton>

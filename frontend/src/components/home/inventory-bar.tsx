@@ -20,7 +20,7 @@ export function InventoryBar({ servers }: Readonly<{ servers: ServerRow[] }>) {
   const shown = servers[active] ?? servers[0];
 
   return (
-    <div className="mt-5">
+    <div className="mt-7 sm:mt-5">
       <p className="mb-1.5 truncate text-sm" aria-live="polite">
         <b>{shown.name}</b>{" "}
         {shown.players !== null && <span className="text-ink-muted">{t("players", { count: format.number(shown.players) })}</span>}

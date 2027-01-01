@@ -1,3 +1,4 @@
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { Metadata } from "next";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -53,9 +54,9 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
         </p>
       </div>
 
-      <ul className="mt-7 grid gap-3 md:grid-cols-3 md:gap-[18px]">
+      <ul className="mt-7 grid sm:gap-3 md:grid-cols-3 md:gap-[18px]">
         {PRINCIPLES.map(({ key, icon }) => (
-          <li key={key} className="flex gap-3.5 rounded-lg border border-line bg-tile p-4 md:flex-col md:p-6">
+          <li key={key} className={cn(groupClass, "flex gap-3.5 py-4 max-sm:border-line max-sm:not-first:border-t sm:p-4 md:flex-col md:p-6")}>
             <PixelIcon name={icon} className="shrink-0" />
             <div>
               <h2 className="text-lg font-bold tracking-tight text-ink">{t(`principles.${key}.title`)}</h2>
@@ -65,7 +66,7 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
         ))}
       </ul>
 
-      <SectionTitle className="mt-10">{t("path.title")}</SectionTitle>
+      <SectionTitle className={cn(ruleClass, "mt-10 max-sm:mt-8")}>{t("path.title")}</SectionTitle>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[18px]">
         {DATA_PATH.map(({ key, icon }) => (
           <li
@@ -83,7 +84,7 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
 
       {stats && (
         <>
-          <SectionTitle className="mt-10">{t("figures.title")}</SectionTitle>
+          <SectionTitle className={cn(ruleClass, "mt-10 max-sm:mt-8")}>{t("figures.title")}</SectionTitle>
           <dl className="grid grid-cols-3 gap-2 md:gap-3.5">
             {FIGURES.map(({ key, icon, color }) => (
               <div

@@ -13,7 +13,7 @@ export async function Figures({ stats }: Readonly<{ stats: WebsiteStats }>) {
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {figures.map((figure) => (
         <div key={figure.icon} className={cn("flex items-center gap-3 rounded-md border-2 border-navy px-3 py-2.5 shadow-[inset_0_3px_rgb(255_255_255/0.3),inset_0_-5px_rgb(0_0_0/0.2)]", figure.tone)}>
           <Image src={`/images/icons/${figure.icon}.webp`} alt="" width={40} height={40} className="size-8 shrink-0 sm:size-10" />

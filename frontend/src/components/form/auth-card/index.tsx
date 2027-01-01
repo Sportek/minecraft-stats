@@ -18,7 +18,7 @@ const AuthCard = ({ title, subtitle, children }: AuthCardProps) => {
         {subtitle && <p className="text-sm text-ink-muted">{subtitle}</p>}
       </div>
 
-      <div className="rounded-lg border border-line bg-tile p-5 sm:p-6">{children}</div>
+      <div className="sm:rounded-lg sm:border sm:border-line sm:bg-tile sm:p-6">{children}</div>
     </>
   );
 };

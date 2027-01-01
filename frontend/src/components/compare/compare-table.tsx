@@ -4,7 +4,7 @@ import { useCategoryLabel } from "@/components/rankings/categories";
 import { EDITION_LABELS } from "@/components/rankings/filters";
 import { versionRange } from "@/components/rankings/server-row";
 import { Growth, Offline } from "@/components/rankings/values";
-import { panelClass, linkClass } from "@/components/serveur/page/panel";
+import { groupClass, linkClass } from "@/components/serveur/page/panel";
 import ServerImage from "@/components/serveur/card/server-image";
 import VoteButton from "@/components/serveur/vote-button";
 import { getServerRanks } from "@/http/server";
@@ -86,14 +86,14 @@ export function CompareTable({ entries, colors, now }: Readonly<CompareTableProp
   const isPair = entries.length === 2;
 
   return (
-    <div className={cn(panelClass, "relative overflow-x-auto")}>
+    <div className={cn(groupClass, "relative overflow-x-auto")}>
       <table
         className={cn("w-full table-fixed text-sm", isPair && "max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:block max-sm:[&_tr]:grid max-sm:[&_tr]:grid-cols-2")}
         style={isPair ? undefined : { minWidth: `${7 + entries.length * 9}rem` }}
       >
         <thead>
           <tr>
-            <td className={cn("sticky left-0 w-28 bg-tile sm:w-44", isPair && "max-sm:hidden")} />
+            <td className={cn("sticky left-0 w-28 bg-page sm:w-44 sm:bg-tile", isPair && "max-sm:hidden")} />
             {entries.map(({ server }, column) => (
               <th key={server.id} scope="col" className="px-3 py-3 text-left align-bottom font-extrabold break-words" style={{ boxShadow: `inset 0 4px ${colors[column]}` }}>
                 <ServerImage imageUrl={server.imageUrl} name={server.name} className="mb-1.5 size-8 rounded-sm" />
@@ -107,7 +107,7 @@ export function CompareTable({ entries, colors, now }: Readonly<CompareTableProp
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-t border-line">
-              <th scope="row" className={cn("sticky left-0 bg-tile px-3 py-2.5 text-left font-medium text-ink-muted", isPair && "max-sm:col-span-2 max-sm:pb-0")}>
+              <th scope="row" className={cn("sticky left-0 bg-page px-3 sm:bg-tile py-2.5 text-left font-medium text-ink-muted", isPair && "max-sm:col-span-2 max-sm:pb-0")}>
                 {row.label}
               </th>
               {row.cells.map((cell, column) => (
@@ -130,7 +130,7 @@ export function CompareTable({ entries, colors, now }: Readonly<CompareTableProp
             </tr>
           ))}
           <tr className="border-t border-line">
-            <td className={cn("sticky left-0 bg-tile", isPair && "max-sm:hidden")} />
+            <td className={cn("sticky left-0 bg-page sm:bg-tile", isPair && "max-sm:hidden")} />
             {entries.map(({ server }) => (
               <td key={server.id} className="px-2 py-3 align-top">
                 <VoteButton

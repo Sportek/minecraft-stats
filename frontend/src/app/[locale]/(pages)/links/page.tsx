@@ -46,14 +46,14 @@ export default async function LinksLandingPage({ params }: Props) {
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 py-10 md:py-14">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 py-10 sm:gap-12 md:py-14">
       <section className="flex flex-col items-center gap-4 text-center">
         <PageTitle className="max-w-2xl md:text-5xl">{t("title")}</PageTitle>
         <p className="max-w-md text-ink-muted">{t("intro")}</p>
         <ClaimHandleForm />
       </section>
 
-      <ul className="grid gap-6 border-b border-line pb-10 md:grid-cols-3">
+      <ul className="grid gap-6 border-b border-line pb-8 max-sm:border-b-2 sm:pb-10 md:grid-cols-3">
         {FEATURES.map(({ key, icon }) => (
           <li key={key} className="flex items-center gap-3">
             <Image src={`/images/icons/${icon}.webp`} alt="" width={40} height={40} className="size-10 shrink-0" />
@@ -68,7 +68,7 @@ export default async function LinksLandingPage({ params }: Props) {
       {examples.length > 0 && (
         <section>
           <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-3">
-            <SectionTitle className="mb-0">{t("examples")}</SectionTitle>
+            <SectionTitle className="mb-0 max-sm:mb-0">{t("examples")}</SectionTitle>
             <Link href="/creators" className="text-sm font-semibold text-data underline underline-offset-4">
               {t("allCreators")}
             </Link>

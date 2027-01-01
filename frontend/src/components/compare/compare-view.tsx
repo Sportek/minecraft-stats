@@ -3,7 +3,7 @@
 import AdSlot from "@/components/ads/ad-slot";
 import { SERIES_COLORS, StatsChart, toChartPoints } from "@/components/chart/stats-chart";
 import { BlockButton } from "@/components/ui/block-button";
-import { panelClass } from "@/components/serveur/page/panel";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
 import type { ServerData } from "@/types/server";
@@ -24,7 +24,7 @@ export function CompareView({ entries }: Readonly<{ entries: Omit<ServerData, "s
   return (
     <>
       <ServerSlots servers={servers} colors={SERIES_COLORS} now={now} focusedId={focusedId} onFocus={setFocusedId} />
-      <section className={cn(panelClass, "p-3 sm:p-5")}>
+      <section className={cn(groupClass, "sm:p-5")}>
         <h2 className="sr-only">{t("chart")}</h2>
         <StatsChart
           series={servers.map((server, index) => ({
@@ -43,7 +43,7 @@ export function CompareView({ entries }: Readonly<{ entries: Omit<ServerData, "s
         />
       </section>
       <AdSlot placement="compare" />
-      <section className="space-y-3">
+      <section className={cn(ruleClass, "space-y-5 sm:space-y-3")}>
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{t("table")}</h2>
         <CompareTable entries={entries} colors={SERIES_COLORS} now={now} />
       </section>

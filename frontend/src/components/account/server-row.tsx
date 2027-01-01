@@ -47,7 +47,7 @@ export function ServerRow(props: Readonly<ServerRowProps>) {
   if (state?.key === "hiddenBadge" && canChangeVisibility) action = { label: t("unhide"), run: onUnhide };
 
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-3 p-4 lg:flex lg:gap-x-4">
+    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-3 py-4 sm:px-4 lg:flex lg:gap-x-4">
       <ServerImage imageUrl={server.imageUrl} name={server.name} className="size-10" />
       <div className="min-w-0 lg:flex-1">
         <p className="flex items-center gap-1.5 font-bold">

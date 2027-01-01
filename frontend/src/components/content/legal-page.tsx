@@ -48,7 +48,7 @@ export const LegalPage = async ({ current, title, lastUpdated, sections }: Legal
           <p className="mt-1 text-base">{lastUpdated}</p>
           {sections.map((section) => (
             <section key={section.id} aria-labelledby={section.id}>
-              <SectionTitle id={section.id} className="mt-9 mb-2.5 scroll-mt-24">
+              <SectionTitle id={section.id} className="mt-9 mb-2.5 scroll-mt-24 max-sm:mb-2.5">
                 {section.title}
               </SectionTitle>
               {section.content}

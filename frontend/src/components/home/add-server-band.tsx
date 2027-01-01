@@ -8,12 +8,12 @@ export async function AddServerBand({ locale }: Readonly<{ locale: string }>) {
   const t = await getTranslations("Home.addServer");
 
   return (
-    <section className={cn(bandClass, "grid items-center gap-3 md:grid-cols-2")}>
+    <section className={cn(bandClass, "grid items-center gap-5 sm:gap-3 md:grid-cols-2")}>
       <div>
         <h2 className="text-xl font-extrabold tracking-tight">{t("title")}</h2>
         <p className="text-sm text-ink-muted">{t("text")}</p>
       </div>
-      <form action={getPathname({ href: "/account/add-server", locale })} className="flex flex-col gap-2 sm:flex-row">
+      <form action={getPathname({ href: "/account/add-server", locale })} className="flex flex-col gap-3.5 sm:flex-row sm:gap-2">
         <input
           name="address"
           aria-label={t("address")}

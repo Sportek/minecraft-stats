@@ -75,7 +75,7 @@ export default async function ComparisonPage({ params }: Props) {
   const title = await getTitle(entries.map(({ server }) => server.name));
 
   return (
-    <main className="flex-1 space-y-4 py-4 sm:space-y-6 sm:py-6">
+    <main className="flex-1 space-y-8 py-4 sm:space-y-6 sm:py-6">
       <BreadcrumbStructuredData
         locale={locale}
         items={[
@@ -84,7 +84,7 @@ export default async function ComparisonPage({ params }: Props) {
           { name: title, path: canonicalPath(entries) },
         ]}
       />
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 max-sm:mb-4">
         <nav aria-label={t("breadcrumbAria")} className="flex items-center gap-2 text-sm text-ink-muted">
           <Link href="/" className="underline underline-offset-2 hover:text-ink">
             {t("home")}
@@ -96,7 +96,7 @@ export default async function ComparisonPage({ params }: Props) {
         </nav>
         <CopyLinkButton />
       </div>
-      <h1 className="text-3xl font-extrabold tracking-tight break-words sm:text-4xl">{title}</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight break-words max-sm:mb-5 sm:text-4xl">{title}</h1>
       <CompareView key={pair} entries={entries} />
       <PopularComparisons servers={popular?.rows ?? []} />
     </main>

@@ -1,5 +1,6 @@
 "use client";
 
+import { betweenRuleClass, groupClass, ruleClass } from "@/components/serveur/page/panel";
 import { PixelArrow } from "@/components/ui/pixel-arrow";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,7 @@ import { toBuckets } from "./buckets";
 
 const COLORS: Record<ServerEventType, string> = { copy: "var(--data)", website: "var(--chart-2)" };
 const PLACES: ServerEventSource[] = ["server", "rankings", "creator", "home", "compare", "other"];
-const cardClass = "min-w-0 rounded-lg border border-line bg-tile p-4 sm:px-5";
+const cardClass = cn(groupClass, betweenRuleClass, "min-w-0 sm:px-5 sm:py-4");
 
 interface ClicksProps {
   stats: ServerEventStats;
@@ -22,7 +23,7 @@ export function ClicksDashboard({ stats, days, websiteHref }: Readonly<ClicksPro
 
   return (
     <>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-8 sm:gap-5 lg:grid-cols-2">
         <EventCard type="copy" stats={stats} days={days} />
         {websiteHref === null ? (
           <EventCard type="website" stats={stats} days={days} />
@@ -100,7 +101,7 @@ function Places({ stats }: Readonly<{ stats: ServerEventStats }>) {
     .sort((a, b) => b.count - a.count);
 
   return (
-    <section className={cardClass}>
+    <section className={cn(cardClass, ruleClass)}>
       <h2 className="text-base font-bold">{t("placesTitle")}</h2>
       {rows.length === 0 ? (
         <p className="mt-2 text-sm text-ink-muted">{t("placesEmpty")}</p>

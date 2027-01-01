@@ -22,14 +22,14 @@ const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: Pos
   <Link
     href={`/blog/${post.slug}`}
     className={cn(
-      "group flex overflow-hidden rounded-lg border border-line bg-tile text-ink hover:border-data",
+      "group flex text-ink hover:border-data sm:overflow-hidden sm:rounded-lg border-line sm:border sm:bg-tile",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-      featured ? "flex-col md:grid md:grid-cols-2" : "items-center sm:flex-col sm:items-stretch"
+      featured ? "flex-col md:grid md:grid-cols-2" : "items-center max-sm:py-2.5 sm:flex-col sm:items-stretch"
     )}
   >
     <div
       className={cn(
-        "relative shrink-0 self-stretch overflow-hidden bg-sky",
+        "relative shrink-0 self-stretch overflow-hidden bg-sky max-sm:rounded-lg",
         featured ? "aspect-video md:aspect-auto md:min-h-72" : "w-28 sm:aspect-video sm:w-full"
       )}
     >
@@ -39,7 +39,7 @@ const PostCard = ({ post, locale, featured = false, titleAs: Title = "h2" }: Pos
         <Image src={BRAND_LOGO} alt="" width={48} height={48} className="absolute inset-0 m-auto" />
       )}
     </div>
-    <div className={cn("flex min-w-0 flex-1 flex-col gap-2", featured ? "justify-center p-4 md:p-8" : "p-3 sm:p-4")}>
+    <div className={cn("flex min-w-0 flex-1 flex-col gap-2", featured ? "justify-center pt-4 sm:p-4 md:p-8" : "pl-3 sm:p-4")}>
       <Title
         className={cn(
           "font-extrabold tracking-tight text-balance wrap-break-word group-hover:underline",

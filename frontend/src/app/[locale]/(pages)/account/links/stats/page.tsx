@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { Dashboard } from "@/components/link-stats/dashboard";
 import { TrackedLink } from "@/components/link-stats/tracked-link";
@@ -44,7 +46,7 @@ const LinkStatsPage = () => {
     return (
       <>
         <Dashboard page={page.data} stats={stats.data} />
-        <section className="rounded-lg border border-line bg-tile p-4">
+        <section className={cn(groupClass, ruleClass, "sm:p-4")}>
           <h2 className="mb-3 text-base font-bold">{t("trackedTitle")}</h2>
           <TrackedLink pageUrl={linkPageShareUrl(page.data)} />
         </section>
