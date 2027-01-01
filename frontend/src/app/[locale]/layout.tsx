@@ -4,6 +4,7 @@ import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO, IS_STAGING } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { ogImage } from "@/lib/og/image";
+import { THEME_SCRIPT } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
@@ -113,6 +114,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} data-env={BRAND_ENV} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="icon" href={BRAND_FAVICON} sizes="any" />
         <link rel="apple-touch-icon" href={BRAND_LOGO} />
       </head>
