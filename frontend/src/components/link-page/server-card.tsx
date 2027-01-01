@@ -28,7 +28,7 @@ export function ServerCard({
       <div className="flex items-center gap-3">
         <ServerImage key={server.id} imageUrl={server.imageUrl ?? ""} name={server.name} className="size-10 shrink-0 rounded-md" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <Link href={path} className="truncate font-bold hover:underline">
+          <Link href={path} target="_blank" className="truncate font-bold hover:underline">
             {block.title ?? server.name}
           </Link>
           <span className="truncate text-sm text-ink-muted">{address}</span>
@@ -50,7 +50,7 @@ export function ServerCard({
       <div className="flex flex-wrap gap-2 [&>*]:flex-1">
         <CopyAddressButton serverId={server.id} address={address} />
         <BlockButton asChild size="sm" variant="gold">
-          <Link href={path}>{t("vote")}</Link>
+          <Link href={path} target="_blank">{t("vote")}</Link>
         </BlockButton>
       </div>
     </div>

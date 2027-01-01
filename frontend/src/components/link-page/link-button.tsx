@@ -24,7 +24,7 @@ export function LinkButton({ item, title, detail, imageUrl, highlighted, childre
 
   return (
     <BlockButton asChild variant="stone" style={style} className="flow-root w-full [&_.block-btn-face]:justify-start [&_.block-btn-face]:py-2.5 [&_.block-btn-face]:px-4 [&_.block-btn-face]:text-left">
-      <a href={item.url} rel={EXTERNAL_REL} data-item={item.id}>
+      <a href={item.url} target="_blank" rel={EXTERNAL_REL} data-item={item.id}>
         {imageUrl ? (
           <Image src={resolveAssetUrl(imageUrl)} alt="" width={36} height={36} className="my-1 size-9 shrink-0 rounded object-cover" />
         ) : (
