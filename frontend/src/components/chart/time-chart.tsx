@@ -154,67 +154,69 @@ export function TimeChart({ series, from, to, bucketMs, focusedId, previous, onI
   const steps = Array.from({ length: Math.round(scale.max / scale.step) + 1 }, (_, index) => index * scale.step);
 
   return (
-    <div ref={measure} className="relative" style={{ minHeight: height || undefined }}>
-      {width > 0 && (
-        <>
-          <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="block overflow-visible text-[13px] tabular-nums">
-            {/* The first bucket starts before the range: keep it off the axis. */}
-            <clipPath id={`${gradientId}-plot`}>
-              <rect x={left} y="0" width={plotWidth + 6} height={height} />
-            </clipPath>
-            {steps.map((value) => (
-              <g key={value}>
-                <line x1={left} x2={width - right} y1={y(value)} y2={y(value)} stroke="var(--chart-grid)" />
-                {!isPhone && (
-                  <text x={left - 9} y={y(value) + 4} textAnchor="end" className="fill-ink-muted">
-                    {compact(value)}
-                  </text>
-                )}
-              </g>
-            ))}
-            {isPhone && (
-              <text x="0" y={TOP - 6} className="fill-ink-muted text-xs">
-                {compact(scale.max)}
-              </text>
-            )}
-            {timeTicks(from, to, plotWidth)
-              .filter((tick) => x(tick.time) >= left + (isPhone ? 20 : 0) && x(tick.time) <= width - right - (isPhone ? 20 : 0))
-              .map((tick) => (
-                <text key={tick.time} x={x(tick.time)} y={height - 6} textAnchor="middle" className="fill-ink-muted">
-                  {format.date(tick.time, tickFormat(tick.unit))}
-                </text>
+    <div className="@container">
+      <div ref={measure} className="relative min-h-[270px] @min-[500px]:min-h-[360px]">
+        {width > 0 && (
+          <>
+            <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="block overflow-visible text-[13px] tabular-nums">
+              {/* The first bucket starts before the range: keep it off the axis. */}
+              <clipPath id={`${gradientId}-plot`}>
+                <rect x={left} y="0" width={plotWidth + 6} height={height} />
+              </clipPath>
+              {steps.map((value) => (
+                <g key={value}>
+                  <line x1={left} x2={width - right} y1={y(value)} y2={y(value)} stroke="var(--chart-grid)" />
+                  {!isPhone && (
+                    <text x={left - 9} y={y(value) + 4} textAnchor="end" className="fill-ink-muted">
+                      {compact(value)}
+                    </text>
+                  )}
+                </g>
               ))}
-            <g clipPath={`url(#${gradientId}-plot)`}>{series.map(drawSeries)}</g>
-            {averageLine()}
-            {peakMarker()}
-          </svg>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute flex items-center gap-1.5 text-xs font-bold text-ink opacity-60"
-            style={tagPosition()}
-          >
-            <Image src={BRAND_LOGO} alt="" width={16} height={16} />
-            Minecraft Stats
-          </div>
-          <ChartInspector
-            series={series}
-            width={width}
-            height={height}
-            top={TOP - 10}
-            bottom={bottom}
-            x={x}
-            y={y}
-            left={left}
-            plotWidth={plotWidth}
-            from={from}
-            to={to}
-            bucketMs={bucketMs}
-            average={focus?.average}
-            previous={previous}
-            onInspect={onInspect}
-          />
-        </>
-      )}
+              {isPhone && (
+                <text x="0" y={TOP - 6} className="fill-ink-muted text-xs">
+                  {compact(scale.max)}
+                </text>
+              )}
+              {timeTicks(from, to, plotWidth)
+                .filter((tick) => x(tick.time) >= left + (isPhone ? 20 : 0) && x(tick.time) <= width - right - (isPhone ? 20 : 0))
+                .map((tick) => (
+                  <text key={tick.time} x={x(tick.time)} y={height - 6} textAnchor="middle" className="fill-ink-muted">
+                    {format.date(tick.time, tickFormat(tick.unit))}
+                  </text>
+                ))}
+              <g clipPath={`url(#${gradientId}-plot)`}>{series.map(drawSeries)}</g>
+              {averageLine()}
+              {peakMarker()}
+            </svg>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute flex items-center gap-1.5 text-xs font-bold text-ink opacity-60"
+              style={tagPosition()}
+            >
+              <Image src={BRAND_LOGO} alt="" width={16} height={16} />
+              Minecraft Stats
+            </div>
+            <ChartInspector
+              series={series}
+              width={width}
+              height={height}
+              top={TOP - 10}
+              bottom={bottom}
+              x={x}
+              y={y}
+              left={left}
+              plotWidth={plotWidth}
+              from={from}
+              to={to}
+              bucketMs={bucketMs}
+              average={focus?.average}
+              previous={previous}
+              onInspect={onInspect}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 }
