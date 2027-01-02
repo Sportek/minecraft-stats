@@ -4,6 +4,9 @@ import { routing } from "./i18n/routing";
 
 const handleI18n = createMiddleware(routing);
 
+// TLS ends before the app, so next-intl builds its redirects in http: and browsers block them as mixed content.
+const INSECURE_ORIGIN = /^http:(?=\/\/(?:staging\.)?minecraft-stats\.(?:com|fr)\/)/;
+
 const UPPERCASE_LINK_PAGE = /^((?:\/(?:fr|en|es))?\/(?:@|%40))([^/]*[A-Z][^/]*)$/;
 
 export default function proxy(request: NextRequest) {
@@ -13,7 +16,12 @@ export default function proxy(request: NextRequest) {
     url.pathname = `${linkPage[1]}${linkPage[2].toLowerCase()}`;
     return NextResponse.redirect(url, 308);
   }
-  return handleI18n(request);
+  const response = handleI18n(request);
+  const location = response.headers.get("location");
+  if (location) {
+    response.headers.set("location", location.replace(INSECURE_ORIGIN, "https:"));
+  }
+  return response;
 }
 
 export const config = {
