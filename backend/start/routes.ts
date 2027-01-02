@@ -39,9 +39,15 @@ router
       .use([throttleLight('servers.paginate', 50), PUBLIC_PAGINATE])
 
     router
+      .get('servers/:server_id/ranks', '#controllers/servers_controller.ranks')
+      .use([throttleLight('servers.ranks', 60), PUBLIC_PAGINATE])
+    router
       .get('servers/mine', '#controllers/servers_controller.mine')
       .use([middleware.auth(), throttleLight('servers.mine', 30), NO_STORE])
 
+    router
+      .post('servers/preview', '#controllers/servers_controller.preview')
+      .use([middleware.auth(), throttleLight('servers.preview', 10), NO_STORE])
     router
       .resource('servers', '#controllers/servers_controller')
       .except(['create', 'edit'])
@@ -90,6 +96,13 @@ router
     router
       .delete('servers/:id/image', '#controllers/server_images_controller.destroy')
       .use([middleware.auth(), throttleLight('servers.image', 10), NO_STORE])
+
+    router
+      .post('servers/:id/events', '#controllers/server_events_controller.store')
+      .use([throttleLight('servers.events', 60), NO_STORE])
+    router
+      .get('servers/:id/events', '#controllers/server_events_controller.index')
+      .use([middleware.auth(), throttleLight('servers.events.stats', 60), NO_STORE])
 
     router
       .post('servers/:id/report', '#controllers/server_reports_controller.store')
@@ -343,6 +356,12 @@ router
           .get('stats', '#controllers/account_link_pages_controller.stats')
           .use(throttleLight('account.linkPage.stats', 60))
         router
+          .get('youtube-channel', '#controllers/account_link_pages_controller.youtubeChannel')
+          .use(throttleLight('account.linkPage.youtube', 30))
+        router
+          .get('twitch-channel', '#controllers/account_link_pages_controller.twitchChannel')
+          .use(throttleLight('account.linkPage.twitch', 30))
+        router
           .post('/', '#controllers/account_link_pages_controller.store')
           .use(throttleLight('account.linkPage.store', 5))
         router
@@ -488,6 +507,34 @@ router
             middleware.linkPagesEnabled(),
             middleware.moderator(),
             throttleLight('admin.linkPages.write', 20),
+            NO_STORE,
+          ])
+
+        router
+          .get('featured-link-pages', '#controllers/admin_featured_link_pages_controller.index')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.index', 30),
+            NO_STORE,
+          ])
+        router
+          .post('featured-link-pages', '#controllers/admin_featured_link_pages_controller.store')
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.write', 20),
+            NO_STORE,
+          ])
+        router
+          .delete(
+            'featured-link-pages/:id',
+            '#controllers/admin_featured_link_pages_controller.destroy'
+          )
+          .use([
+            middleware.linkPagesEnabled(),
+            middleware.admin(),
+            throttleLight('admin.featuredLinkPages.write', 20),
             NO_STORE,
           ])
 

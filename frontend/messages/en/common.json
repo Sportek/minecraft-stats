@@ -4,7 +4,6 @@
     "loadError": "The captcha failed to load. Disable your ad blocker or check your connection, then try again.",
     "retry": "Try again"
   },
-  "language": "Language",
   "languageName": {
     "fr": "French",
     "en": "English",
@@ -12,13 +11,16 @@
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you are looking for doesn't exist or has been moved.",
-    "backHome": "Back to home"
+    "description": "This page does not exist or has moved.",
+    "backHome": "Back to home",
+    "seeServers": "See the servers",
+    "allBroken": "No blocks left. The page is still missing."
   },
   "imageCrop": {
     "zoom": "Zoom",
     "hint": "Drag the image to position it, and use the slider to zoom.",
     "cancel": "Cancel",
     "save": "Save"
-  }
+  },
+  "holdToConfirm": "Hold to confirm"
 }

@@ -1,7 +1,8 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ className, ...props }
     <div className={cn("flex flex-col", className)}>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-4 rounded-md" {...props} method="POST">
-          <p className="text-sm text-muted-foreground">{t("changePassword.hint")}</p>
+          <p className="text-sm text-ink-muted">{t("changePassword.hint")}</p>
           <FormField
             control={form.control}
             name="oldPassword"
@@ -80,7 +81,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ className, ...props }
               <FormItem>
                 <FormLabel>{t("changePassword.oldPassword")}</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="" {...field} />
+                  <Input className={inputClass} type="password" placeholder="" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -94,7 +95,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ className, ...props }
                 <FormItem>
                   <FormLabel>{t("changePassword.newPassword")}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="" {...field} />
+                    <Input className={inputClass} type="password" placeholder="" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -107,16 +108,16 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ className, ...props }
                 <FormItem>
                   <FormLabel>{t("changePassword.confirmPassword")}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="" {...field} />
+                    <Input className={inputClass} type="password" placeholder="" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-          <Button variant="accent" className="w-full" type="submit">
+          <BlockButton type="submit" size="sm">
             {t("changePassword.submit")}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
     </div>

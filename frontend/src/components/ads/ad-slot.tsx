@@ -85,7 +85,7 @@ function buildSrcDoc(
  * (rotation pondérée) dans une iframe sandboxée, et compte les impressions.
  */
 const AdSlot = ({ placement, serverId, serverCategoryIds, className }: AdSlotProps) => {
-  const t = useTranslations("Admin");
+  const t = useTranslations("Ads");
   const [ads, setAds] = useState<PublicAd[] | null>(null);
 
   useEffect(() => {
@@ -124,11 +124,12 @@ const AdSlot = ({ placement, serverId, serverCategoryIds, className }: AdSlotPro
   return (
     <div className={`w-full ${className ?? ""}`}>
       <p className="mb-1 text-center text-[10px] uppercase tracking-wider text-muted-foreground/70">
-        {t("adSlot.label")}
+        {t("label")}
       </p>
       <iframe
-        title={t("adSlot.title", { name: selectedAd.name })}
+        title={t("title", { name: selectedAd.name })}
         srcDoc={srcDoc}
+        style={{ colorScheme: "light" }}
         sandbox="allow-popups allow-popups-to-escape-sandbox"
         loading="lazy"
         className="block h-[110px] w-full bg-transparent sm:h-[130px]"

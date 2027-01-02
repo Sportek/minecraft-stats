@@ -1,6 +1,7 @@
 import LinkPage from '#models/link_page'
 import LinkPageReport from '#models/link_page_report'
 import type User from '#models/user'
+import CacheService from '#services/cache_service'
 import FrontendCacheService from '#services/frontend_cache_service'
 import WebhookService from '#services/webhook_service'
 import WebRiskService from '#services/web_risk_service'
@@ -117,6 +118,7 @@ export default class LinkModerationService {
   private static async setSuspension(page: LinkPage, suspendedAt: DateTime | null) {
     page.suspendedAt = suspendedAt
     await page.save()
+    await CacheService.invalidate(CacheService.WEBSITE_STATS_KEY)
     await page.load('handles')
     await FrontendCacheService.revalidateLinkPages(page.handles.map((owned) => owned.handle))
   }

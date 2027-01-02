@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_STAGING } from "@/lib/brand";
+import { ORANGE_THEME } from "@/lib/brand";
 import { ALPHA2_TO_NUMERIC } from "@/lib/country-alpha2-to-numeric";
 import { AnalyticsCountry } from "@/types/analytics";
 import { useFormatter, useTranslations } from "next-intl";
@@ -10,7 +10,7 @@ import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 
 const GEO_URL = "/world-countries.json";
 
-const MAP_SCALE = IS_STAGING
+const MAP_SCALE = ORANGE_THEME
   ? { light: { low: "#ffedd5", high: "#995c00" }, dark: { low: "#3a2410", high: "#ff9900" } }
   : { light: { low: "#dbeafe", high: "#1d4ed8" }, dark: { low: "#10243f", high: "#3b82f6" } };
 

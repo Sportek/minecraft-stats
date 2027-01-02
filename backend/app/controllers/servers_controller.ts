@@ -2,6 +2,7 @@ import ServerStat from '#models/server_stat'
 import ServerPolicy from '#policies/server_policy'
 import {
   CreateServerValidator,
+  PreviewServerValidator,
   UpdateServerValidator,
   UpdateServerVisibilityValidator,
 } from '#validators/server'
@@ -78,6 +79,33 @@ export default class ServersController {
   }
 
   /**
+   * @preview
+   * @operationId previewServer
+   * @tag SERVERS
+   * @summary Check an address before adding it
+   * @description Pings the address without storing anything. `tracked` means the server is already listed; `server` is null when its page is not public. Addresses resolving to a private network are reported as unreachable. Requires authentication.
+   * @requestBody {"address": "mc.hypixel.net", "port": 25565, "type": "java"}
+   * @responseBody 200 - {"status": "found", "version": "1.21", "players": 128, "maxPlayers": 500}
+   */
+  async preview({ request }: HttpContext) {
+    const data = await request.validateUsing(PreviewServerValidator)
+    const result = await ServerRegistrationService.preview(data)
+    if (result.status !== 'tracked') return result
+
+    const { server } = result
+    return {
+      status: result.status,
+      server: server && {
+        id: server.id,
+        name: server.name,
+        address: server.address,
+        imageUrl: server.imageUrl,
+        lastPlayerCount: server.lastPlayerCount,
+      },
+    }
+  }
+
+  /**
    * @createServer
    * @operationId createServer
    * @tag SERVERS
@@ -115,9 +143,9 @@ export default class ServersController {
       case 'unreachable':
         return response.badRequest({ message: i18n.t('messages.servers.notReachable') })
       case 'duplicate':
-        // Serveur masqué par son propriétaire : on refuse l'ajout sans révéler
+        // Serveur masqué ou pas encore approuvé : on refuse l'ajout sans révéler
         // lequel des serveurs référencés correspond (ni nom, ni id, ni signaux).
-        if (result.duplicate.server.hiddenAt) {
+        if (!result.duplicate.server.isPublic) {
           return response.conflict({
             message: i18n.t('messages.servers.duplicateHidden'),
             hidden: true,
@@ -215,6 +243,30 @@ export default class ServersController {
       return response.gone({ message: i18n.t('messages.servers.blocked'), blocked: true })
     }
     return result.body
+  }
+
+  /**
+   * @ranks
+   * @operationId getServerRanks
+   * @tag SERVERS
+   * @summary Position of a server in the rankings
+   * @description Where a public server stands in the current player count, all-time record and monthly vote rankings, and how many votes it needs to pass the server above. `peak` is null without a record, `votes.rank` is null without a vote this month. Cached for 5 minutes. Publicly accessible.
+   * @paramPath server_id - The server id - @type(number) @example(134) @required
+   * @responseBody 200 - {"players": 3, "peak": 2, "votes": {"count": 41, "rank": 11, "next": {"name": "Mystara MC", "votesToPass": 2}}}
+   * @responseBody 404 - {"message": "Server not found"}
+   */
+  async ranks({ params, response, i18n }: HttpContext) {
+    const serverId = Number(params.server_id)
+    const ranks =
+      Number.isInteger(serverId) && serverId > 0
+        ? await CacheService.cacheOrFetch(CacheService.ranksKey(serverId), 300, () =>
+            ServerListingService.ranks(serverId)
+          )
+        : null
+    if (!ranks) {
+      return response.notFound({ message: i18n.t('messages.servers.notFound') })
+    }
+    return ranks
   }
 
   /**
@@ -340,8 +392,8 @@ export default class ServersController {
     const { request } = ctx
     const page = Math.max(1, Number.parseInt(request.input('page', 1), 10) || 1)
     const limit = Math.min(100, Math.max(1, Number.parseInt(request.input('limit', 10), 10) || 10))
-    const categoryIds = request.input('categoryIds')
-    const languageIds = request.input('languageIds')
+    const categoryIds = ServersController.toTokens(request.input('categoryIds')).join(',')
+    const languageIds = ServersController.toTokens(request.input('languageIds')).join(',')
     const search = request.input('search', '')
     const version = String(request.input('version', '')).slice(0, 32)
     const idsParam = request.input('ids')

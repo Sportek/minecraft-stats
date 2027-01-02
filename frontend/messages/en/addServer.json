@@ -1,0 +1,42 @@
+{
+  "title": "Add a server",
+  "intro": "The player count is read every 10 minutes, as soon as the server is approved.",
+  "progress": "Progress",
+  "steps": {
+    "address": "Address",
+    "categories": "Categories",
+    "languages": "Languages"
+  },
+  "address": {
+    "label": "Server address",
+    "check": "Check",
+    "checking": "Searching…",
+    "found": "Server found",
+    "players": "{count} players online",
+    "silent": "No answer at this address",
+    "silentHint": "The server may be off, or use another port.",
+    "tracked": "This server is already tracked",
+    "trackedHint": "It does not need to be added again.",
+    "view": "View its page",
+    "claim": "Claim this server",
+    "advanced": "Change the edition or port",
+    "edition": "Edition",
+    "port": "Port",
+    "name": "Server name",
+    "error": "The check failed. Try again in a moment."
+  },
+  "website": "Website",
+  "optional": "(optional)",
+  "back": "Back",
+  "next": "Continue",
+  "submit": "Add the server",
+  "submitError": "The server could not be added.",
+  "done": {
+    "title": "Server sent",
+    "text": "{name} will be visible once approved. An email will be sent then.",
+    "ownTitle": "Is this your server?",
+    "ownText": "Claiming it lets you manage its page and get the verified check.",
+    "claim": "Claim this server",
+    "again": "Add another server"
+  }
+}

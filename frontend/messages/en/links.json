@@ -2,12 +2,11 @@
   "share": "Share this page",
   "copyAddress": "Copy address",
   "copied": "Copied!",
-  "online": "Online",
   "offline": "Offline",
   "playersOnline": "players online",
   "vote": "Vote",
   "chartLabel": "Players over the last 24 hours",
-  "createYours": "Create your page on Minecraft Stats",
+  "createYours": "Create a link page",
   "privacy": "Privacy",
   "metaDescription": "All of {name}'s links in one place.",
   "notFound": {
@@ -31,5 +30,15 @@
     "sentTitle": "Report sent",
     "sentBody": "Thank you, the team will look into it.",
     "error": "The report could not be sent."
-  }
+  },
+  "latestVideos": "Latest videos",
+  "playersShort": "{count} online",
+  "views": "{count, plural, one {# view} other {# views}}",
+  "twitch": {
+    "live": "Live",
+    "viewers": "{count, plural, one {# viewer} other {# viewers}}",
+    "lastStream": "Last stream",
+    "channel": "Twitch channel"
+  },
+  "latestVideo": "Latest video"
 }

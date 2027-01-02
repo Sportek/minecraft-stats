@@ -15,11 +15,12 @@ export default class LinkPagesController {
    * @summary List the link pages search engines may index
    * @description A page qualifies with an avatar, a bio, 3 links, 7 days of age and no open report. `listed` says whether its owner wants it in the creator directory. With `serverId`, only listed pages showing that server.
    * @paramQuery serverId - Only pages with a block for this server - @type(number)
-   * @responseBody 200 - [{"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "listed": true, "updatedAt": "", "platforms": [{"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}]}]
+   * @paramQuery limit - Only the latest listed pages - @type(number)
+   * @responseBody 200 - [{"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "listed": true, "updatedAt": "", "server": {"id": 1, "name": "Demo", "imageUrl": ""}, "platforms": [{"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}]}]
    */
   async index({ request }: HttpContext) {
-    const { serverId } = await request.validateUsing(LinkDirectoryValidator)
-    return LinkDirectoryService.list(serverId)
+    const { serverId, limit } = await request.validateUsing(LinkDirectoryValidator)
+    return LinkDirectoryService.list(serverId, limit)
   }
 
   /**
@@ -29,7 +30,7 @@ export default class LinkPagesController {
    * @summary Get a public link page
    * @description Returns the published page behind a handle, with its visible blocks. An old handle returns the page too: `handle` is then the current one, which clients should redirect to.
    * @paramPath handle - The page handle - @type(string) @example(novabuilds) @required
-   * @responseBody 200 - {"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "theme": "auto", "accentColor": "#22c55e", "indexable": true, "blocks": [{"id": 1, "type": "link", "title": "YouTube channel", "description": "", "imageUrl": "", "highlighted": false, "badge": "", "server": {}, "items": [{"id": 1, "label": "", "url": "https://youtube.com/@novabuilds", "platform": {"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}}]}]}
+   * @responseBody 200 - {"handle": "novabuilds", "displayName": "NovaBuilds", "bio": "Survival builds", "avatarUrl": "", "locale": "en", "theme": "auto", "accentColor": "#22c55e", "indexable": true, "blocks": [{"id": 1, "type": "link", "title": "YouTube channel", "description": "", "imageUrl": "", "highlighted": false, "badge": "", "server": {}, "youtube": {"channelId": "", "name": "", "videos": [{"id": "", "title": "", "url": "", "publishedAt": "", "views": 120}]}, "twitch": {}, "items": [{"id": 1, "label": "", "url": "https://youtube.com/@novabuilds", "platform": {"id": 1, "name": "YouTube", "iconUrl": "", "color": "#ff0033"}}]}]}
    * @responseBody 404 - {"errors": [{"message": "Page not found"}]}
    * @responseBody 410 - {"errors": [{"message": "This page is no longer available"}]}
    */
@@ -42,7 +43,7 @@ export default class LinkPagesController {
       return response.gone({ errors: [{ message: i18n.t('messages.linkPages.gone') }] })
     }
     return {
-      ...LinkPageService.serializeForPublic(page),
+      ...(await LinkPageService.serializeForPublic(page)),
       indexable: await LinkDirectoryService.isIndexable(page),
     }
   }

@@ -3,7 +3,9 @@
 import DashboardLayout from "@/components/account/dashboard-layout";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminLoadingState, AdminMessageState } from "@/components/admin/admin-states";
-import { Button } from "@/components/ui/button";
+import { FeaturedLinkPages } from "@/components/admin/featured-link-pages";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { getReportedLinkPages, moderateLinkPage } from "@/http/admin-link-pages";
@@ -42,6 +44,7 @@ const AdminLinkPagesPage = () => {
   return (
     <DashboardLayout>
       <AdminPageHeader title={t("title")} description={t("subtitle")} />
+      {user.role === "admin" && <FeaturedLinkPages token={getToken() ?? ""} />}
       {queue.error && <p className="text-sm text-muted-foreground">{t("failed")}</p>}
       {queue.data?.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
       {queue.data?.map((page) => (
@@ -55,25 +58,25 @@ const AdminLinkPagesPage = () => {
             </div>
             <div className="flex flex-wrap gap-2">
               {page.suspendedAt ? (
-                <Button size="sm" variant="secondary" onClick={() => act(page, "restore")}>
+                <BlockButton variant="stone" size="sm" onClick={() => act(page, "restore")}>
                   {t("restore")}
-                </Button>
+                </BlockButton>
               ) : (
                 <>
-                  <Button asChild size="sm" variant="outline">
+                  <BlockButton variant="stone" size="sm" asChild>
                     <Link href={`/@${page.handle}`} target="_blank">
                       {t("view")}
                     </Link>
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => act(page, "suspend")}>
+                  </BlockButton>
+                  <HoldButton size="sm" confirmMessage={t("confirmSuspend", { handle: page.handle })} onConfirm={() => act(page, "suspend")}>
                     {t("suspend")}
-                  </Button>
+                  </HoldButton>
                 </>
               )}
               {page.reports.length > 0 && (
-                <Button size="sm" variant="ghost" onClick={() => act(page, "dismiss")}>
+                <BlockButton variant="stone" size="sm" onClick={() => act(page, "dismiss")}>
                   {t("dismiss")}
-                </Button>
+                </BlockButton>
               )}
             </div>
           </div>

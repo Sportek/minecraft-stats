@@ -1,6 +1,10 @@
-import { getClientDomainConfig, resolveAssetUrl } from "@/lib/domain";
+import { useCategoryLabel } from "@/components/rankings/categories";
+import { DISCORD_INVITE_URL } from "@/lib/discord";
+import { resolveAssetUrl } from "@/lib/domain";
+import { localeHome } from "@/lib/locale-home";
+import { serverPath } from "@/lib/server-url";
 import { Category, Server } from "@/types/server";
-import Script from "next/script";
+import { useTranslations } from "next-intl";
 
 /**
  * Sérialise un objet JSON-LD pour une insertion sûre dans un <script>.
@@ -22,254 +26,173 @@ function bcp47(locale?: string): string {
   return BCP47[locale ?? ""] ?? "en-US";
 }
 
+/**
+ * A plain `<script>` rather than `next/script`, which injects its content after hydration:
+ * crawlers that do not run JavaScript would never see it.
+ */
+const JsonLd = ({ data }: Readonly<{ data: unknown }>) => (
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(data) }} />
+);
+
+interface Crumb {
+  name: string;
+  /** Address without its locale, "" for the home page. */
+  path: string;
+}
+
+const breadcrumbList = (locale: string, items: Crumb[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(({ name, path }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    item: `${localeHome(locale)}${path}`,
+  })),
+});
+
+export function BreadcrumbStructuredData({ locale, items }: Readonly<{ locale: string; items: Crumb[] }>) {
+  return <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbList(locale, items) }} />;
+}
+
+export function FaqStructuredData({ items }: Readonly<{ items: { question: string; answer: string }[] }>) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+
+  return <JsonLd data={data} />;
+}
+
 interface ServerStructuredDataProps {
   server: Server;
   categories: Category[];
-  playerCount: number;
-  maxPlayers?: number;
-  lastStatsAt?: Date;
-  locale?: string;
+  locale: string;
 }
 
-export function ServerStructuredData({
-  server,
-  categories,
-  playerCount,
-  maxPlayers = 0,
-  lastStatsAt,
-  locale,
-}: Readonly<ServerStructuredDataProps>) {
-  const { baseUrl } = getClientDomainConfig();
-  const imageUrl = resolveAssetUrl(`${server.imageUrl}.webp`);
+export function ServerStructuredData({ server, categories, locale }: Readonly<ServerStructuredDataProps>) {
+  const categoryLabel = useCategoryLabel();
+  const t = useTranslations("Servers.meta");
+  const tBreadcrumb = useTranslations("Rankings.breadcrumb");
+  const path = serverPath(server.id, server.name);
+  const url = `${localeHome(locale)}${path}`;
 
-  const slug = server.name
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .replaceAll(/(^-|-$)/g, "");
-
-  const structuredData = {
+  const data = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `${server.name} - Minecraft Server Stats`,
-    description: `Statistics and analytics for ${server.name} Minecraft server. Currently ${playerCount} players online.`,
-    url: `${baseUrl}/servers/${server.id}/${slug}`,
+    "@id": url,
+    url,
+    name: t("title", { name: server.name }),
     inLanguage: bcp47(locale),
-    image: imageUrl,
+    isPartOf: { "@id": `${localeHome(locale)}#website` },
     datePublished: server.createdAt,
-    dateModified: lastStatsAt ?? server.createdAt,
+    dateModified: server.lastStatsAt ?? server.createdAt,
+    keywords: categories.map((category) => categoryLabel(category.name)).join(", ") || undefined,
     mainEntity: {
-      "@type": "Game",
+      "@type": "GameServer",
       name: server.name,
-      applicationCategory: "Game Server",
-      gamePlatform: "Minecraft",
-      genre: categories.map((c) => c.name),
-      numberOfPlayers: {
-        "@type": "QuantitativeValue",
-        value: playerCount,
-        maxValue: maxPlayers || undefined,
-      },
-      url: `${baseUrl}/servers/${server.id}/${slug}`,
-      image: imageUrl,
+      url,
+      image: server.imageUrl ? resolveAssetUrl(`${server.imageUrl}.webp`) : undefined,
+      game: { "@type": "VideoGame", name: "Minecraft" },
     },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: baseUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Servers",
-          item: `${baseUrl}/servers`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: server.name,
-          item: `${baseUrl}/servers/${server.id}/${slug}`,
-        },
-      ],
-    },
+    breadcrumb: breadcrumbList(locale, [
+      { name: tBreadcrumb("home"), path: "" },
+      { name: tBreadcrumb("servers"), path: "/rankings/players" },
+      { name: server.name, path },
+    ]),
   };
 
-  return (
-    <Script
-      id={`structured-data-${server.id}`}
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
-interface WebsiteStructuredDataProps {
-  totalServers?: number;
-  totalPlayers?: number;
-  locale?: string;
-}
-
-export function WebsiteStructuredData({ totalServers, totalPlayers, locale }: WebsiteStructuredDataProps = {}) {
-  const { baseUrl } = getClientDomainConfig();
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Minecraft Stats",
-    description:
-      "Track and analyze Minecraft server statistics. Monitor player counts, growth trends, and server performance in real-time.",
-    url: baseUrl,
-    inLanguage: bcp47(locale),
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Minecraft Stats",
-      url: baseUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/images/minecraft-stats/logo.svg`,
-      },
-    },
-  };
-
-  // Add aggregate data if provided
-  if (totalServers || totalPlayers) {
-    Object.assign(structuredData, {
-      about: {
-        "@type": "Thing",
-        name: "Minecraft Server Statistics",
-        description: `Tracking ${totalServers || "multiple"} Minecraft servers with ${
-          totalPlayers || "thousands of"
-        } players.`,
-      },
-    });
-  }
-
-  return (
-    <Script
-      id="website-structured-data"
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
-    />
-  );
-}
-
-interface OrganizationStructuredDataProps {
-  name?: string;
-}
-
-export function OrganizationStructuredData({ name = "Minecraft Stats" }: OrganizationStructuredDataProps = {}) {
-  const { baseUrl } = getClientDomainConfig();
-
-  const structuredData = {
-    "@context": "https://schema.org",
+const publisher = (locale: string) => {
+  const home = localeHome(locale);
+  return {
     "@type": "Organization",
-    name,
-    url: baseUrl,
-    logo: `${baseUrl}/images/minecraft-stats/logo.svg`,
-    sameAs: [
-      // Add social media links here when available
-      // 'https://twitter.com/minecraftstats',
-      // 'https://github.com/yourusername/minecraft-stats',
+    "@id": `${home}#organization`,
+    name: "Minecraft Stats",
+    url: home,
+    logo: `${new URL(home).origin}/images/minecraft-stats/logo.svg`,
+    sameAs: ["https://github.com/Sportek/minecraft-stats", DISCORD_INVITE_URL],
+  };
+};
+
+export function WebsiteStructuredData({ locale }: Readonly<{ locale: string }>) {
+  const t = useTranslations("Home.meta");
+  const home = localeHome(locale);
+
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${home}#website`,
+        name: "Minecraft Stats",
+        description: t("description"),
+        url: home,
+        inLanguage: bcp47(locale),
+        publisher: { "@id": `${home}#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${home}/rankings/players?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      publisher(locale),
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Support",
-      url: baseUrl,
-    },
   };
 
-  return (
-    <Script
-      id="organization-structured-data"
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
-    />
-  );
-}
-
-interface BlogPost {
-  id: number;
-  title: string;
-  slug: string;
-  excerpt?: string;
-  content: string;
-  coverImage?: string;
-  publishedAt: string;
-  updatedAt: string;
-  author?: {
-    name: string;
-  };
+  return <JsonLd data={data} />;
 }
 
 interface BlogPostStructuredDataProps {
-  post: BlogPost;
-  locale?: string;
+  post: {
+    title: string;
+    slug: string;
+    description: string;
+    coverImage: string | null;
+    publishedAt: string;
+    updatedAt: string;
+    author: string;
+  };
+  locale: string;
 }
 
 export function BlogPostStructuredData({ post, locale }: Readonly<BlogPostStructuredDataProps>) {
-  const { baseUrl } = getClientDomainConfig();
-  const postUrl = `${baseUrl}/blog/${post.slug}`;
-  const inLanguage = bcp47(locale);
+  const path = `/blog/${post.slug}`;
+  const url = `${localeHome(locale)}${path}`;
 
-  const structuredData = {
+  const data = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt || post.content.substring(0, 160),
-    image: post.coverImage
-      ? resolveAssetUrl(post.coverImage)
-      : `${baseUrl}/images/minecraft-stats/og-image.webp`,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author?.name || "Sportek",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Minecraft Stats",
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/images/minecraft-stats/logo.svg`,
-        width: 600,
-        height: 60,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        image: post.coverImage
+          ? resolveAssetUrl(post.coverImage)
+          : `${new URL(url).origin}/og/${locale}/blog/${post.slug}`,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        author: { "@type": "Person", name: post.author },
+        publisher: publisher(locale),
+        mainEntityOfPage: url,
+        url,
+        inLanguage: bcp47(locale),
       },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": postUrl,
-    },
-    url: postUrl,
-    articleSection: "Minecraft Server News & Guides",
-    inLanguage,
-    keywords: "minecraft server, server stats, gaming, minecraft",
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
-      ],
-    },
+      breadcrumbList(locale, [
+        { name: "Minecraft Stats", path: "" },
+        { name: "Blog", path: "/blog" },
+        { name: post.title, path },
+      ]),
+    ],
   };
 
-  return (
-    <Script
-      id={`blog-post-structured-data-${post.id}`}
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 interface RankingsStructuredDataProps {
@@ -285,9 +208,7 @@ interface RankingsStructuredDataProps {
 
 /**
  * JSON-LD d'une page de classement : `CollectionPage` portant l'`ItemList` (l'ordre
- * exact et l'URL de chaque serveur classé) et le fil d'Ariane. Balise `<script>`
- * classique et non `next/script` : ce dernier injecte après l'hydratation, donc le
- * JSON-LD serait absent du HTML initial lu par les crawlers qui n'exécutent pas le JS.
+ * exact et l'URL de chaque serveur classé) et le fil d'Ariane.
  */
 export function RankingsStructuredData({
   name,
@@ -307,7 +228,7 @@ export function RankingsStructuredData({
         name,
         description,
         inLanguage: bcp47(locale),
-        isPartOf: { "@type": "WebSite", name: "Minecraft Stats", url: homeUrl },
+        isPartOf: { "@id": `${homeUrl}#website` },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         ...(items.length > 0 && {
           mainEntity: {
@@ -335,72 +256,5 @@ export function RankingsStructuredData({
     ],
   };
 
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />;
-}
-
-interface ServerFAQStructuredDataProps {
-  server: Server;
-  currentPlayers?: number;
-  maxPlayers?: number;
-  locale?: string;
-}
-
-export function ServerFAQStructuredData({
-  server,
-  currentPlayers = 0,
-  maxPlayers = 0,
-  locale,
-}: Readonly<ServerFAQStructuredDataProps>) {
-  const faqItems = [
-    {
-      question: `How do I join the ${server.name} Minecraft server?`,
-      answer: `To join ${server.name}, launch Minecraft and use the server address: ${server.address}${
-        server.port == 25565 ? "" : `:${server.port}`
-      }. Click "Multiplayer" in the main menu, then "Add Server", paste the address, and click "Done" to save. Then select the server and click "Join Server" to connect.`,
-    },
-    {
-      question: `How many players are online on ${server.name}?`,
-      answer: `Currently, ${currentPlayers} ${currentPlayers === 1 ? "player is" : "players are"} online on ${
-        server.name
-      } out of a maximum capacity of ${maxPlayers} players. You can view real-time player statistics and historical data on this page.`,
-    },
-    {
-      question: `What version of Minecraft does ${server.name} support?`,
-      answer: server.version
-        ? `${server.name} is running Minecraft version ${server.version}. Make sure your Minecraft client is compatible with this version to join the server.`
-        : `${server.name} supports multiple Minecraft versions. Check the server information above for the current version details.`,
-    },
-    {
-      question: `Is ${server.name} online and accessible?`,
-      answer: `Yes, ${server.name} is currently monitored every 10 minutes. The latest statistics show the server is ${
-        currentPlayers > 0 ? "online with active players" : "online"
-      }. Historical uptime and player count data is available on this page.`,
-    },
-    {
-      question: `Can I see player statistics for ${server.name}?`,
-      answer: `Yes, this page provides comprehensive statistics for ${server.name} including current player count, maximum players, historical player trends, daily and weekly growth statistics, and server uptime monitoring. Stats are updated every 10 minutes.`,
-    },
-  ];
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: bcp47(locale),
-    mainEntity: faqItems.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
-  return (
-    <Script
-      id={`faq-structured-data-${server.id}`}
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
-    />
-  );
+  return <JsonLd data={structuredData} />;
 }

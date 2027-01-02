@@ -28,11 +28,13 @@
     "searchPlaceholder": "Rechercher une publicité…",
     "loadingList": "Chargement des publicités…",
     "emptyTitle": "Aucune publicité",
-    "emptyDescription": "Cliquez sur « Nouvelle publicité » pour commencer.",
+    "emptyDescription": "Cliquez sur « Nouvelle publicité » pour commencer.",
     "placements": {
       "home": "Accueil",
       "servers": "Serveurs",
-      "none": "Aucun"
+      "rankings": "Classements",
+      "none": "Aucun",
+      "compare": "Comparaison"
     },
     "viewsClicks": "{views} vues / {clicks} clics",
     "statusActive": "Active",
@@ -45,7 +47,7 @@
       "delete": "Supprimer"
     },
     "toggleError": "Impossible de mettre à jour la publicité",
-    "deleteConfirm": "Supprimer définitivement cette publicité et ses statistiques ?",
+    "deleteConfirm": "Supprimer définitivement cette publicité et ses statistiques ?",
     "deleteError": "Impossible de supprimer la publicité",
     "newPageTitle": "Nouvelle publicité",
     "createSubmit": "Créer la publicité",
@@ -77,13 +79,14 @@
     "name": "Nom de la publicité",
     "namePlaceholder": "ex. bannière partenaire Hypixel",
     "html": "Code HTML / CSS",
-    "htmlHelp": "Le CSS peut être inclus dans une balise <styleTag></styleTag>. Le rendu est isolé : il ne peut pas casser la mise en page du site. Les liens <linkTag></linkTag> sont suivis automatiquement.",
+    "htmlHelp": "Le CSS peut être inclus dans une balise <styleTag></styleTag>. Le rendu est isolé : il ne peut pas casser la mise en page du site. Les liens <linkTag></linkTag> sont suivis automatiquement.",
     "preview": "Aperçu",
     "previewHelp": "Aperçu à la largeur réelle de l'emplacement publicitaire sur le site.",
     "previewTitle": "Aperçu de la publicité",
     "placements": "Emplacements",
     "homePage": "Page d'accueil",
     "serverPages": "Pages serveur",
+    "rankingPages": "Classements",
     "categoryTargeting": "Ciblage par catégorie (pages serveur)",
     "categoryTargetingHelp": "Aucune catégorie sélectionnée = la publicité est affichée sur toutes les pages serveur.",
     "weight": "Poids (rotation)",
@@ -91,11 +94,8 @@
     "start": "Début (optionnel)",
     "end": "Fin (optionnel)",
     "enable": "Activer la publicité (visible sur le site)",
-    "saving": "Enregistrement…"
-  },
-  "adSlot": {
-    "label": "Publicité",
-    "title": "Publicité — {name}"
+    "saving": "Enregistrement…",
+    "comparePage": "Comparaison"
   },
   "coverImage": {
     "label": "Image de couverture (optionnelle)",
@@ -152,7 +152,7 @@
       "edit": "Modifier",
       "delete": "Supprimer"
     },
-    "deleteTitle": "Supprimer cet article ?",
+    "deleteTitle": "Supprimer cet article ?",
     "deleteDescription": "<strong>{name}</strong> sera définitivement supprimé. Cette action est irréversible.",
     "deleting": "Suppression…",
     "deleteConfirm": "Supprimer l'article",
@@ -228,16 +228,16 @@
       "admin": "Administrateur"
     },
     "ownRoleError": "Vous ne pouvez pas modifier votre propre rôle.",
-    "confirmAdmin": "Voulez-vous vraiment faire de {username} un administrateur ? Il aura un accès complet à la plateforme.",
-    "confirmRole": "Voulez-vous vraiment changer le rôle de {username} en {role} ?",
+    "confirmAdmin": "Voulez-vous vraiment faire de {username} un administrateur ? Il aura un accès complet à la plateforme.",
+    "confirmRole": "Voulez-vous vraiment changer le rôle de {username} en {role} ?",
     "updateRoleError": "Échec de la mise à jour du rôle de l'utilisateur",
     "blacklisted": "Banni",
     "blacklistAction": "Bannir",
     "unblacklistAction": "Débannir",
     "ownBlacklistError": "Vous ne pouvez pas bannir votre propre compte.",
-    "confirmBlacklist": "Voulez-vous vraiment bannir {username} ? Ses sessions seront révoquées immédiatement et toute réinscription avec son e-mail ou son IP sera bloquée.",
-    "confirmUnblacklist": "Voulez-vous vraiment débannir {username} ?",
-    "blacklistReasonPrompt": "Motif (optionnel) :",
+    "confirmBlacklist": "Voulez-vous vraiment bannir {username} ? Ses sessions seront révoquées immédiatement et toute réinscription avec son courriel ou son IP sera bloquée.",
+    "confirmUnblacklist": "Voulez-vous vraiment débannir {username} ?",
+    "blacklistReasonPrompt": "Motif (optionnel) :",
     "updateBlacklistError": "Échec de la mise à jour du statut de bannissement",
     "backToUsers": "Retour aux utilisateurs",
     "detail": {
@@ -248,7 +248,7 @@
       "couldNotLoad": "Impossible de charger l'utilisateur",
       "notFoundTitle": "Utilisateur introuvable",
       "notFoundDescription": "Cet utilisateur n'existe pas.",
-      "emailPassword": "E-mail et mot de passe",
+      "emailPassword": "Courriel et mot de passe",
       "tiles": {
         "servers": "Serveurs",
         "onlineNow": "En ligne",
@@ -258,14 +258,14 @@
       "accountInfo": "Informations du compte",
       "userId": "ID utilisateur",
       "username": "Nom d'utilisateur",
-      "email": "E-mail",
+      "email": "Courriel",
       "role": "Rôle",
       "blacklistStatus": "Statut du compte",
       "banned": "Banni",
       "active": "Actif",
       "blacklistReason": "Motif du bannissement",
       "registration": "Inscription",
-      "emailVerified": "E-mail vérifié",
+      "emailVerified": "Courriel vérifié",
       "verified": "Vérifié",
       "notVerified": "Non vérifié",
       "joined": "Inscription",
@@ -286,7 +286,7 @@
       "view": "Voir",
       "activity": {
         "title": "Activité (30 derniers jours)",
-        "help": "Une connexion est une visite : 30 minutes d'inactivité en ouvrent une nouvelle. Calculé depuis les pages vues attribuées au compte, pas depuis les logins.",
+        "help": "Une connexion est une visite : 30 minutes d'inactivité en ouvrent une nouvelle. Calculé depuis les pages vues attribuées au compte, pas depuis les logins.",
         "empty": "Aucune activité enregistrée sur les 30 derniers jours.",
         "lastSeen": "Dernière activité",
         "viewsPerConnection": "Pages par connexion",
@@ -344,10 +344,10 @@
       "badge": "{count} comptes actifs",
       "backToAnalytics": "Retour aux statistiques",
       "cardTitle": "Utilisateurs les plus actifs",
-      "cardSubtitle": "Une connexion = une visite : 30 minutes d'inactivité en ouvrent une nouvelle. Ce n'est pas un nombre de logins.",
+      "cardSubtitle": "Une connexion = une visite : 30 minutes d'inactivité en ouvrent une nouvelle. Ce n'est pas un nombre de logins.",
       "viewAll": "Voir tout",
       "rowValue": "{connections} connexions · {views} pages vues",
-      "searchPlaceholder": "Rechercher par nom ou e-mail…",
+      "searchPlaceholder": "Rechercher par nom ou courriel…",
       "loading": "Chargement de l'activité…",
       "emptyTitle": "Aucune activité",
       "emptyDescription": "Aucun compte connecté n'a été vu sur cette période.",
@@ -392,8 +392,8 @@
     "discordMissing": "Demande d'ami Discord non confirmée",
     "approve": "Approuver",
     "reject": "Refuser",
-    "confirmApprove": "Transférer la propriété de « {server} » à {user} ?",
-    "rejectPrompt": "Motif du refus (optionnel) :",
+    "confirmApprove": "Transférer la propriété de « {server} » à {user} ?",
+    "rejectPrompt": "Motif du refus (optionnel) :",
     "approved": "Demande approuvée — propriété transférée.",
     "rejected": "Demande refusée.",
     "error": "L'action a échoué. Veuillez réessayer.",
@@ -425,9 +425,9 @@
     "statusClean": "Vérifié sain",
     "statusInconclusive": "Non concluant",
     "reviewedOn": "Revu le {date}",
-    "notePrompt": "Note pour le journal (optionnelle) :",
+    "notePrompt": "Note pour le journal (optionnelle) :",
     "noteTooLong": "La note ne peut pas dépasser {max} caractères.",
-    "confirmBoosting": "Confirmer que « {server} » gonfle ses connectés ? Le serveur recevra un badge public et sera rétrogradé dans les classements par nombre de joueurs.",
+    "confirmBoosting": "Confirmer que « {server} » gonfle ses connectés ? Le serveur recevra un badge public et sera rétrogradé dans les classements par nombre de joueurs.",
     "saved": "Verdict enregistré.",
     "error": "L'action a échoué. Veuillez réessayer.",
     "signals": {
@@ -442,7 +442,7 @@
     "serverVerdict": {
       "title": "Connectés suspects",
       "description": "Verdict admin sur le gonflage du nombre de joueurs, même si la détection n'a pas signalé ce serveur.",
-      "current": "Verdict actuel :",
+      "current": "Verdict actuel :",
       "none": "Aucun"
     }
   },
@@ -466,14 +466,14 @@
     "verdictApprove": "Approuver",
     "verdictBlock": "Bloquer",
     "verdictUnblock": "Débloquer",
-    "notePrompt": "Note pour le journal (optionnelle) :",
+    "notePrompt": "Note pour le journal (optionnelle) :",
     "noteTooLong": "La note ne peut pas dépasser {max} caractères.",
-    "confirmBlock": "Bloquer « {server} » ? Il disparaîtra de toutes les pages publiques et ne sera plus pingué jusqu'à ce qu'un admin ou le support lève le blocage.",
+    "confirmBlock": "Bloquer « {server} » ? Il disparaîtra de toutes les pages publiques et ne sera plus pingué jusqu'à ce qu'un admin ou le support lève le blocage.",
     "saved": "Verdict enregistré.",
     "error": "L'action a échoué. Veuillez réessayer.",
     "reportsTitle": "Signalements ({count})",
     "reportsEmpty": "Aucun signalement ouvert — les serveurs signalés apparaîtront ici.",
-    "reportReason": "Motif : {reason}",
+    "reportReason": "Motif : {reason}",
     "reportReasons": {
       "scam": "Arnaque",
       "inappropriate_content": "Contenu inapproprié",
@@ -502,10 +502,18 @@
     "eventsLabel": "Événements à recevoir",
     "add": "Ajouter",
     "events": {
-      "ownership_claim.created": "Nouvelle demande de propriété",
-      "server.submitted": "Nouveau serveur à modérer",
-      "server_report.created": "Nouveau signalement",
-      "link_page_report.created": "Signalement d’une page de liens"
+      "ownership_claim": {
+        "created": "Nouvelle demande de propriété"
+      },
+      "server": {
+        "submitted": "Nouveau serveur à modérer"
+      },
+      "server_report": {
+        "created": "Nouveau signalement"
+      },
+      "link_page_report": {
+        "created": "Signalement d’une page de liens"
+      }
     },
     "created": "Webhook ajouté",
     "deleted": "Webhook supprimé",
@@ -515,14 +523,14 @@
     "paused": "En pause",
     "neverSent": "Aucun envoi pour l'instant.",
     "lastOk": "Dernier envoi réussi le {date}.",
-    "lastFailed": "Dernier envoi en échec le {date} : {error}",
+    "lastFailed": "Dernier envoi en échec le {date} : {error}",
     "test": "Envoyer un test",
     "testSent": "Message de test envoyé",
-    "testFailed": "Échec de l'envoi : {error}",
+    "testFailed": "Échec de l'envoi : {error}",
     "pause": "Mettre en pause",
     "resume": "Réactiver",
     "delete": "Supprimer",
-    "confirmDelete": "Supprimer le webhook « {name} » ?"
+    "confirmDelete": "Supprimer le webhook « {name} » ?"
   },
   "voteReports": {
     "title": "Votes suspects",
@@ -546,7 +554,8 @@
     "noNetwork": "Réseau inconnu",
     "truncated": "Seuls les {count} votes les plus récents sont affichés. Les actions sur la journée ou un réseau les couvrent tous.",
     "changed": "{count, plural, =0 {Aucun vote modifié} one {# vote modifié} other {# votes modifiés}}",
-    "failed": "La mise à jour des votes a échoué."
+    "failed": "La mise à jour des votes a échoué.",
+    "confirmInvalidateDay": "Invalider les votes de ce jour pour « {server} » ?"
   },
   "linkPlatforms": {
     "title": "Types de liens",
@@ -555,7 +564,7 @@
     "editTitle": "Modifier le type",
     "edit": "Modifier {name}",
     "delete": "Supprimer {name}",
-    "deleteConfirm": "Supprimer le type {name} ?",
+    "deleteConfirm": "Supprimer le type {name} ?",
     "enabledLabel": "Activer {name}",
     "anyDomain": "tous les domaines",
     "name": "Nom",
@@ -565,7 +574,7 @@
     "group": "Groupe",
     "position": "Ordre",
     "domains": "Domaines acceptés",
-    "domainsHint": "Séparés par des virgules. Vide : n’importe quel domaine.",
+    "domainsHint": "Séparés par des virgules. Vide : n’importe quel domaine.",
     "urlExample": "Exemple d’adresse",
     "save": "Enregistrer",
     "failed": "Une erreur est survenue"
@@ -582,7 +591,7 @@
     "suspend": "Suspendre",
     "restore": "Rétablir",
     "dismiss": "Classer",
-    "suspended": "Page suspendue : elle n’est plus visible.",
+    "suspended": "Page suspendue : elle n’est plus visible.",
     "links": "{count, plural, one {# lien} other {# liens}}",
     "done": {
       "suspend": "Page suspendue",
@@ -595,6 +604,18 @@
       "inappropriate_content": "Contenu inapproprié",
       "other": "Autre",
       "unsafe_link": "Lien dangereux détecté"
-    }
+    },
+    "featured": {
+      "title": "Pages mises en avant",
+      "subtitle": "Une page mise en avant est tout de suite ouverte à Google et au répertoire des créateurs, sans attendre l’avatar, la bio, les 3 liens ni les 7 jours.",
+      "handle": "Nom ou adresse de la page",
+      "add": "Mettre en avant",
+      "remove": "Retirer",
+      "added": "Page mise en avant",
+      "removed": "Mise en avant retirée",
+      "blocked": "Toujours cachée : brouillon, signalement ouvert, suspension ou compte bloqué.",
+      "failed": "Une erreur est survenue"
+    },
+    "confirmSuspend": "Suspendre la page @{handle} ?"
   }
 }

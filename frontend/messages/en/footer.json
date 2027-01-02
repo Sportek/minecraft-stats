@@ -1,28 +1,26 @@
 {
-  "tagline": "The free, open-source Minecraft server directory with real-time player statistics and historical data.",
+  "tagline": "Free and open-source Minecraft server statistics.",
   "sections": {
     "product": "Product",
     "resources": "Resources",
-    "company": "Company"
+    "site": "Site"
   },
   "links": {
-    "allServers": "All servers",
-    "rankings": "Rankings",
     "addServer": "Add a server",
     "blog": "Blog",
-    "apiDocs": "API documentation",
     "github": "GitHub",
     "community": "Community",
     "status": "Status",
     "about": "About",
     "contact": "Contact",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of service",
+    "privacy": "Privacy",
+    "terms": "Terms",
     "linkPage": "Link page",
-    "creators": "Creators"
+    "creators": "Creators",
+    "servers": "Servers",
+    "api": "API"
   },
   "copyright": "© {year} Minecraft Stats. Not affiliated with Mojang.",
-  "craftedWith": "Crafted with",
-  "craftedBy": "by",
+  "craftedBy": "Made by",
   "domainDonatedBy": "Domain name donated by"
 }

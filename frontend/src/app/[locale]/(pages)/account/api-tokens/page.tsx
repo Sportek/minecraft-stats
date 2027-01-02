@@ -1,16 +1,17 @@
 "use client";
 
 import DashboardLayout from "@/components/account/dashboard-layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { settingsCardClass, SettingsRow } from "@/components/account/settings-row";
+import { BlockButton } from "@/components/ui/block-button";
+import { HoldButton } from "@/components/ui/hold-button";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { createApiToken, getApiTokens, revokeApiToken } from "@/http/api-token";
+import { inputClass, labelClass } from "@/lib/form-classes";
 import { ApiToken, CreatedApiToken } from "@/types/api-token";
-import { Check, Copy, KeyRound, Trash2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
+import useSWR from "swr";
 
 const ApiTokensPage = () => {
   const t = useTranslations("Account");
@@ -20,174 +21,148 @@ const ApiTokensPage = () => {
   const formatDate = (value: string | null) =>
     value ? formatter.dateTime(new Date(value), { dateStyle: "medium" }) : "—";
 
-  const [tokens, setTokens] = useState<ApiToken[]>([]);
   const [name, setName] = useState("");
   const [expiresInDays, setExpiresInDays] = useState("365");
-  const [isCreating, setIsCreating] = useState(false);
+  const [isBusy, setBusy] = useState(false);
   const [createdToken, setCreatedToken] = useState<CreatedApiToken | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [isCopied, setCopied] = useState(false);
 
-  const loadTokens = useCallback(async () => {
-    const token = getToken();
-    if (!token) return;
+  const accessToken = getToken();
+  // The pressed button leaves with its token: focus goes back to the top of the page.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const showError = (error: unknown, fallback: string) =>
+    toast({ title: t("common.error"), description: error instanceof Error ? error.message : fallback, variant: "error" });
+
+  const { data: tokens, error, mutate } = useSWR(accessToken ? (["api-tokens", accessToken] as const) : null, ([, token]) =>
+    getApiTokens(token)
+  );
+
+  const create = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!name.trim()) return;
+    setBusy(true);
     try {
-      setTokens(await getApiTokens(token));
-    } catch (error) {
-      toast({
-        title: t("common.error"),
-        description: error instanceof Error ? error.message : t("apiTokens.loadError"),
-        variant: "error",
-      });
-    }
-  }, [getToken, toast, t]);
-
-  useEffect(() => {
-    loadTokens();
-  }, [loadTokens]);
-
-  const handleCreate = async () => {
-    const token = getToken();
-    if (!token || !name.trim()) return;
-    setIsCreating(true);
-    try {
-      const created = await createApiToken(
-        { name: name.trim(), expiresInDays: Number(expiresInDays) || undefined },
-        token
+      setCreatedToken(
+        await createApiToken({ name: name.trim(), expiresInDays: Number(expiresInDays) || undefined }, accessToken ?? "")
       );
-      setCreatedToken(created);
+      setCopied(false);
       setName("");
-      await loadTokens();
+      await mutate();
     } catch (error) {
-      toast({
-        title: t("common.error"),
-        description: error instanceof Error ? error.message : t("apiTokens.createError"),
-        variant: "error",
-      });
+      showError(error, t("apiTokens.createError"));
     } finally {
-      setIsCreating(false);
+      setBusy(false);
     }
   };
 
-  const handleCopy = async () => {
-    if (!createdToken) return;
-    await navigator.clipboard.writeText(createdToken.token);
+  const copy = async (value: string) => {
+    await navigator.clipboard.writeText(value);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleRevoke = async (id: ApiToken["id"], tokenName: string) => {
-    const token = getToken();
-    if (!token) return;
-    if (!window.confirm(t("apiTokens.revokeConfirm", { name: tokenName }))) return;
+  const revoke = async (id: ApiToken["id"]) => {
+    setBusy(true);
     try {
-      await revokeApiToken(id, token);
+      await revokeApiToken(id, accessToken ?? "");
       toast({ title: t("apiTokens.revoked"), variant: "success" });
-      await loadTokens();
+      await mutate();
+      titleRef.current?.focus();
     } catch (error) {
-      toast({
-        title: t("common.error"),
-        description: error instanceof Error ? error.message : t("apiTokens.revokeError"),
-        variant: "error",
-      });
+      showError(error, t("apiTokens.revokeError"));
+    } finally {
+      setBusy(false);
     }
   };
 
   if (!user) {
-    return <div className="text-muted-foreground">{t("common.loading")}</div>;
+    return <div className="text-ink-muted">{t("common.loading")}</div>;
   }
+
+  const listStatus = () => {
+    if (tokens) return tokens.length === 0 ? t("apiTokens.empty") : null;
+    return error ? t("apiTokens.loadError") : t("common.loading");
+  };
+  const status = listStatus();
 
   return (
     <DashboardLayout>
-      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="flex items-center gap-2.5 border-b border-border px-6 py-4">
-          <KeyRound className="h-5 w-5 shrink-0 text-muted-foreground" />
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">{t("apiTokens.title")}</h2>
-            <p className="text-sm text-muted-foreground">
-              {t("apiTokens.subtitle")}
-            </p>
-          </div>
-        </div>
+      <div>
+        <h1 ref={titleRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight outline-none">{t("apiTokens.title")}</h1>
+        <p className="text-ink-muted max-sm:mt-2">{t("apiTokens.subtitle")}</p>
+      </div>
 
-        <div className="flex flex-col gap-4 px-6 py-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_140px_auto] sm:items-end">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="token-name">{t("apiTokens.nameLabel")}</Label>
-              <Input
-                id="token-name"
-                placeholder={t("apiTokens.namePlaceholder")}
+      <div className={settingsCardClass}>
+        <SettingsRow title={t("apiTokens.newToken")}>
+          <form onSubmit={create} className="flex flex-wrap items-end gap-3">
+            <label className="min-w-48 flex-1">
+              <span className={labelClass}>{t("apiTokens.nameLabel")}</span>
+              <input
                 value={name}
                 maxLength={100}
+                placeholder={t("apiTokens.namePlaceholder")}
                 onChange={(event) => setName(event.target.value)}
+                className={inputClass}
               />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="token-expiry">{t("apiTokens.expiryLabel")}</Label>
-              <Input
-                id="token-expiry"
+            </label>
+            <label className="w-32">
+              <span className={labelClass}>{t("apiTokens.expiryLabel")}</span>
+              <input
                 type="number"
                 min={1}
                 max={3650}
                 value={expiresInDays}
                 onChange={(event) => setExpiresInDays(event.target.value)}
+                className={inputClass}
               />
-            </div>
-            <Button onClick={handleCreate} disabled={isCreating || !name.trim()}>
-              {isCreating ? t("apiTokens.creating") : t("apiTokens.create")}
-            </Button>
-          </div>
+            </label>
+            <BlockButton type="submit" disabled={isBusy || !name.trim()}>
+              {t("apiTokens.create")}
+            </BlockButton>
+          </form>
 
           {createdToken && (
-            <div className="rounded-lg border border-accent/30 bg-accent/10 p-4">
-              <p className="text-sm font-medium text-foreground">
-                {t("apiTokens.copyWarning")}
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <code className="min-w-0 flex-1 truncate rounded-md bg-background px-3 py-2 font-mono text-sm">
-                  {createdToken.token}
-                </code>
-                <Button variant="outline" size="sm" onClick={handleCopy}>
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
+            <div className="space-y-2 rounded-md border border-line bg-panel p-3">
+              <p className="text-sm font-bold">{t("apiTokens.copyWarning")}</p>
+              <code className="block text-sm break-all">{createdToken.token}</code>
+              <BlockButton variant="stone" size="sm" onClick={() => void copy(createdToken.token)}>
+                {isCopied ? t("apiTokens.copied") : t("apiTokens.copy")}
+              </BlockButton>
             </div>
           )}
-        </div>
-      </section>
+        </SettingsRow>
 
-      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="border-b border-border px-6 py-4">
-          <h2 className="text-base font-semibold tracking-tight text-foreground">{t("apiTokens.yourTokens")}</h2>
-        </div>
-        {tokens.length === 0 ? (
-          <p className="px-6 py-5 text-sm text-muted-foreground">{t("apiTokens.empty")}</p>
-        ) : (
-          <ul className="divide-y divide-border">
-            {tokens.map((token) => (
-              <li key={token.id} className="flex items-center justify-between gap-4 px-6 py-4">
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-foreground">{token.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("apiTokens.meta", {
-                      created: formatDate(token.createdAt),
-                      lastUsed: formatDate(token.lastUsedAt),
-                      expires: formatDate(token.expiresAt),
-                    })}
-                  </p>
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                  onClick={() => handleRevoke(token.id, token.name)}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <SettingsRow title={t("apiTokens.yourTokens")}>
+          {status ? (
+            <p className="text-sm text-ink-muted">{status}</p>
+          ) : (
+            <ul className="divide-y divide-line">
+              {tokens?.map((token) => (
+                <li key={token.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                  <div className="min-w-0">
+                    <p className="font-bold break-words">{token.name}</p>
+                    <p className="text-xs text-ink-muted">
+                      {t("apiTokens.meta", {
+                        created: formatDate(token.createdAt),
+                        lastUsed: token.lastUsedAt ? formatDate(token.lastUsedAt) : t("apiTokens.neverUsed"),
+                        expires: formatDate(token.expiresAt),
+                      })}
+                    </p>
+                  </div>
+                  <HoldButton
+                    size="sm"
+                    disabled={isBusy}
+                    aria-label={`${t("apiTokens.revoke")} ${token.name}`}
+                    confirmMessage={t("apiTokens.revokeConfirm", { name: token.name })}
+                    onConfirm={() => void revoke(token.id)}
+                  >
+                    {t("apiTokens.holdToRevoke")}
+                  </HoldButton>
+                </li>
+              ))}
+            </ul>
+          )}
+        </SettingsRow>
+      </div>
     </DashboardLayout>
   );
 };

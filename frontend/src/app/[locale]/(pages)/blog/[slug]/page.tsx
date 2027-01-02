@@ -1,8 +1,10 @@
-import { PostAuthor, PostViews, formatPostDate } from "@/components/blog/post-meta";
-import { Badge } from "@/components/ui/badge";
+import PostCard from "@/components/blog/post-card";
+import { PostDate } from "@/components/blog/post-meta";
+import { ReadingProgress } from "@/components/blog/reading-progress";
+import { PageTitle, SectionTitle } from "@/components/content/headings";
+import { TableOfContents } from "@/components/content/table-of-contents";
 import { ApiError } from "@/http/client";
-import { getPostBySlug } from "@/http/post";
-import { ChevronLeft } from "lucide-react";
+import { getPostBySlug, getPosts } from "@/http/post";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
@@ -13,9 +15,12 @@ import { BlogPostStructuredData } from "@/components/seo/structured-data";
 import ArticleBody from "@/components/blog/article-body";
 import ArticleFeedback from "@/components/blog/article-feedback";
 import ArticleViewTracker from "@/components/blog/article-view-tracker";
-import { resolveAssetUrl } from "@/lib/domain";
+import { keepPunctuation, withHeadingIds } from "@/lib/article";
+import { cn } from "@/lib/utils";
+import { isStoredAsset, resolveAssetUrl } from "@/lib/domain";
 import { buildAlternatesForSlugs, getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { renderMarkdown } from "@/lib/markdown";
+import { ogImage } from "@/lib/og/image";
 import { PostLocale } from "@/types/post";
 
 // ISR — chaque page d'article est rebuild en arrière-plan toutes les 10 minutes (P.4.3)
@@ -32,6 +37,24 @@ export function generateStaticParams() {
 // cache, sinon le contenu fallback d'une locale fuiterait sur une autre.
 const loadPost = cache((slug: string, locale: PostLocale) => getPostBySlug(slug, locale));
 
+const OTHER_ARTICLES = 3;
+
+const backLinkClass = "text-sm font-medium text-accent underline underline-offset-[3px]";
+
+const ARTICLE_PROSE = [
+  "prose prose-lg dark:prose-invert max-w-none text-ink",
+  "prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-ink",
+  "prose-h2:mt-9 prose-h2:mb-3 prose-h2:scroll-mt-36 prose-h2:text-2xl lg:prose-h2:scroll-mt-24",
+  "prose-h3:mt-6 prose-h3:mb-2 prose-h3:scroll-mt-36 prose-h3:text-xl lg:prose-h3:scroll-mt-24",
+  "prose-p:mb-5 prose-p:leading-8 prose-p:text-ink prose-li:text-ink prose-strong:text-ink",
+  "prose-a:font-medium prose-a:text-accent prose-a:underline-offset-[3px]",
+  "prose-img:rounded-lg prose-img:border prose-img:border-line",
+  "prose-blockquote:border-l-data prose-blockquote:bg-panel prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:not-italic prose-blockquote:text-ink-muted",
+  "prose-code:rounded-md prose-code:bg-panel prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:text-ink prose-code:before:content-none prose-code:after:content-none",
+  "prose-pre:border prose-pre:border-line prose-pre:bg-panel prose-pre:text-sm prose-pre:text-ink [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "max-sm:[&_table]:block max-sm:[&_table]:overflow-x-auto",
+].join(" ");
+
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
@@ -44,11 +67,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const post = await loadPost(slug, locale as PostLocale);
 
-    const { canonical, languages } = buildAlternatesForSlugs(locale, post.slugs);
-    // Fall back to the site OG image so cover-less posts still get a social card.
-    const image = post.coverImage
-      ? resolveAssetUrl(post.coverImage)
-      : `${origin}/images/minecraft-stats/og-image.webp`;
+    const { canonical, languages } = buildAlternatesForSlugs(post.localeUsed, post.slugs);
+    const image = ogImage(locale, `blog/${post.slug}`, post.title);
 
     return {
       title: post.title,
@@ -96,9 +116,12 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
 
   try {
     const post = await loadPost(slug, locale as PostLocale);
+    const { html, entries } = withHeadingIds(renderMarkdown(post.content));
+    const latest = await getPosts(1, OTHER_ARTICLES + 1, locale as PostLocale, { revalidate: 600 }).catch(() => null);
+    const others = (latest?.data ?? []).filter((other) => other.id !== post.id).slice(0, OTHER_ARTICLES);
 
     return (
-      <div className="min-h-screen animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
+      <main className="w-full flex-1 pt-6 pb-10 sm:pb-6 lg:py-10">
         {/* Records a best-effort, consent-exempt view once per session. */}
         <ArticleViewTracker slug={post.slug} />
 
@@ -106,109 +129,65 @@ export default async function BlogPostPage({ params }: Readonly<Props>) {
         <BlogPostStructuredData
           locale={post.localeUsed}
           post={{
-            id: post.id,
             title: post.title,
             slug: post.slug,
-            excerpt: post.excerpt || undefined,
-            content: post.content,
-            coverImage: post.coverImage || undefined,
-            publishedAt: post.publishedAt?.toString() || post.createdAt.toString(),
-            updatedAt: post.updatedAt?.toString() || post.createdAt.toString(),
-            author: {
-              name: post.author.username,
-            },
+            description: post.excerpt || post.title,
+            coverImage: post.coverImage,
+            publishedAt: (post.publishedAt ?? post.createdAt).toString(),
+            updatedAt: (post.updatedAt ?? post.createdAt).toString(),
+            author: post.author.username,
           }}
         />
 
-        {/* Navigation */}
-        <div className="container mx-auto max-w-3xl px-4 py-6">
-          <Link
-            href="/blog"
-            className="group -ml-2 inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            <span>{t("backToBlog")}</span>
-          </Link>
+        <div className="flex flex-col justify-center gap-x-14 lg:grid lg:grid-cols-[16rem_minmax(0,45rem)]">
+          {/* Sticky as a direct child of the column, so that the bar follows the whole article on a phone. */}
+          <div className="sticky top-16 z-30 -mx-5 mb-4 bg-page px-5 py-2 sm:-mx-4 sm:px-4 max-lg:border-b max-lg:border-line lg:top-24 lg:m-0 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-3 lg:self-start lg:p-0">
+            <Link href="/blog" className={cn(backLinkClass, "max-lg:hidden")}>
+              {t("allArticles")}
+            </Link>
+            <ReadingProgress targetId="article-body" label={t("progress")} />
+            {entries.length > 0 && (
+              <TableOfContents label={t("contents")} entries={entries} className="min-h-0 max-lg:hidden lg:static lg:max-h-none" />
+            )}
+          </div>
+
+          <article className="min-w-0 max-w-[45rem] wrap-break-word">
+            <Link href="/blog" className={cn(backLinkClass, "mb-3 inline-block lg:hidden")}>
+              {t("allArticles")}
+            </Link>
+            <PageTitle className="md:text-[2.6rem] md:leading-[1.1]">{keepPunctuation(post.title)}</PageTitle>
+            <p className="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-ink-muted">
+              <span>
+                {t.rich("by", { name: post.author.username, strong: (name) => <strong className="text-ink">{name}</strong> })}
+              </span>
+              <PostDate post={post} locale={locale} />
+            </p>
+
+            {post.coverImage && (
+              <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-lg bg-panel">
+                <Image src={resolveAssetUrl(post.coverImage)} alt={post.title} className="object-cover" sizes="(max-width: 767px) 100vw, 720px" priority unoptimized={!isStoredAsset(post.coverImage)} fill />
+              </div>
+            )}
+
+            <div id="article-body">
+              <ArticleBody html={html} className={ARTICLE_PROSE} />
+            </div>
+
+            <ArticleFeedback slug={post.slug} />
+          </article>
         </div>
 
-        <article className="container mx-auto max-w-3xl px-4">
-          {/* Header */}
-          <header className="mb-8 text-center">
-            <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              {t("news")} · {formatPostDate(post.publishedAt ?? post.createdAt, locale)}
+        {others.length > 0 && (
+          <section className="mt-14">
+            <SectionTitle>{t("otherArticles")}</SectionTitle>
+            <div className="grid max-sm:divide-y max-sm:divide-line max-sm:border-t-2 max-sm:border-line max-sm:pt-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              {others.map((other) => (
+                <PostCard key={other.id} post={other} locale={locale} titleAs="h3" />
+              ))}
             </div>
-            <h1 className="mb-6 text-3xl font-black leading-tight tracking-tight text-balance text-foreground sm:text-4xl md:text-5xl">
-              {post.title}
-            </h1>
-
-            {/* Author + category meta */}
-            <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
-              <PostAuthor username={post.author.username} avatarUrl={post.author.avatarUrl} />
-              <span className="text-border">•</span>
-              <Badge variant="accent" className="uppercase tracking-wide">
-                {t("news")}
-              </Badge>
-              <span className="text-border">•</span>
-              <PostViews count={post.viewCount} locale={locale} />
-            </div>
-          </header>
-
-          {/* Cover image */}
-          {post.coverImage && (
-            <div className="relative mb-10 h-[220px] w-full overflow-hidden rounded-xl border border-border bg-secondary sm:h-[320px] md:h-[400px]">
-              <Image src={resolveAssetUrl(post.coverImage)} alt={post.title} className="h-full w-full object-cover" priority unoptimized fill />
-            </div>
-          )}
-
-          {/* Content body */}
-          <div>
-            <div className="mx-auto max-w-prose">
-              {/* Summary / Lead */}
-              {post.excerpt && (
-                <p className="relative mb-10 border-l-4 border-accent py-1 pl-6 font-sans text-lg font-medium italic leading-relaxed text-muted-foreground md:text-xl">
-                  {post.excerpt}
-                </p>
-              )}
-
-              {/* Article Content */}
-              <ArticleBody
-                html={renderMarkdown(post.content)}
-                className="prose prose-lg dark:prose-invert max-w-none
-                prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-foreground
-                prose-h1:text-3xl prose-h1:mt-8 prose-h1:mb-4
-                prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4 prose-h2:border-b prose-h2:border-border prose-h2:pb-2
-                prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3
-                prose-p:leading-8 prose-p:mb-6 prose-p:text-foreground
-                prose-a:text-accent prose-a:font-medium prose-a:no-underline hover:prose-a:underline
-                prose-strong:font-bold prose-strong:text-foreground
-                prose-img:rounded-lg prose-img:shadow-xs prose-img:border prose-img:border-border
-                prose-blockquote:border-l-accent prose-blockquote:bg-secondary prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-md prose-blockquote:not-italic prose-blockquote:text-muted-foreground
-                prose-ul:list-disc prose-ul:pl-6
-                prose-ol:list-decimal prose-ol:pl-6
-                prose-li:mb-2 prose-li:text-foreground
-                prose-code:bg-secondary prose-code:text-secondary-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
-                prose-pre:bg-secondary prose-pre:border prose-pre:border-border prose-pre:rounded-md prose-pre:text-sm prose-pre:leading-relaxed prose-pre:text-secondary-foreground
-                [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit [&_pre_code]:text-sm
-              "
-              />
-
-              {/* "Was this article helpful?" feedback */}
-              <ArticleFeedback slug={post.slug} />
-
-              {/* Footer Divider */}
-              <div className="mt-16 flex items-center justify-between border-t border-border pt-8">
-                <div className="flex items-center gap-4"></div>
-                <Link
-                  href="/blog"
-                  className="text-sm font-bold text-accent transition-colors hover:text-accent/80"
-                >
-                  {t("readMoreArticles")} &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
+          </section>
+        )}
+      </main>
     );
   } catch (error) {
     // Any other failure must bubble up: with ISR, Next then keeps serving the last

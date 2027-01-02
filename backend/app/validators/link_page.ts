@@ -48,6 +48,8 @@ export const SaveLinkBlocksValidator = vine.compile(
           serverId: id().nullable().optional(),
           visible: vine.boolean().optional(),
           highlighted: vine.boolean().optional(),
+          latestOnly: vine.boolean().optional(),
+          compact: vine.boolean().optional(),
           badge: text(20),
           items: vine
             .array(
@@ -69,6 +71,15 @@ export type LinkBlockInput = Awaited<
   ReturnType<typeof SaveLinkBlocksValidator.validate>
 >['blocks'][number]
 
+export const YoutubeChannelValidator = vine.create({
+  url: vine.string().trim().maxLength(MAX_LINK_URL_LENGTH),
+})
+
+export const TwitchChannelValidator = vine.create({
+  url: vine.string().trim().maxLength(MAX_LINK_URL_LENGTH),
+})
+
 export const LinkDirectoryValidator = vine.create({
   serverId: vine.number().positive().withoutDecimals().optional(),
+  limit: vine.number().positive().withoutDecimals().max(50).optional(),
 })

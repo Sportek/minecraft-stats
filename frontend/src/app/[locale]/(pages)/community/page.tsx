@@ -1,33 +1,25 @@
+import { cn } from "@/lib/utils";
+import { groupClass, ruleClass } from "@/components/serveur/page/panel";
 import type { Metadata } from "next";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BotPreviews } from "@/components/community/bot-previews";
-import { Button } from "@/components/ui/button";
+import { PageTitle, SectionTitle } from "@/components/content/headings";
+import { BlockButton } from "@/components/ui/block-button";
 import { BOT_INVITE_URL, DISCORD_INVITE_URL } from "@/lib/discord";
-import { buildAlternates } from "@/lib/domain-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
-  const alternates = buildAlternates(locale, "/community");
-  const t = await getTranslations({ locale, namespace: "Community" });
-  const title = t("meta.title");
-  const description = t("meta.description");
+  const t = await getTranslations({ locale, namespace: "Community.meta" });
 
-  const images = ["/images/minecraft-stats/og-image.webp"];
-
-  return {
-    title,
-    description,
-    openGraph: { title, description, images, type: "website", siteName: "Minecraft Stats", url: alternates.canonical },
-    twitter: { card: "summary_large_image", title, description, images },
-    alternates,
-  };
+  return pageMetadata({ locale, path: "/community", title: t("title"), description: t("description") });
 };
 
 const STEPS = [
-  { key: "invite", commands: null },
-  { key: "server", commands: "/setup server" },
-  { key: "live", commands: "/setup status · alerts · weekly" },
+  { key: "invite", command: null },
+  { key: "server", command: "/setup server" },
+  { key: "live", command: "/setup status" },
 ] as const;
 
 const MORE_COMMANDS = [
@@ -46,74 +38,59 @@ const Community = async ({ params }: { params: Promise<{ locale: string }> }) =>
   setRequestLocale(locale);
   const t = await getTranslations("Community");
 
-  const joinButton = (
-    <Button asChild variant="outline" size="lg" className="gap-2 px-5">
-      <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-        <Icon icon="mdi:discord" className="h-5 w-5" />
-        {t("hero.join")}
-      </a>
-    </Button>
-  );
-
   return (
-    <main className="flex w-full flex-1 flex-col gap-10 pb-12">
-      <section className="w-full pt-10 md:pt-14">
-        <h1 className="max-w-3xl text-3xl font-extrabold leading-[1.08] tracking-tight text-balance text-foreground sm:text-4xl md:text-5xl">
-          {t.rich("hero.title", { accent: (chunks) => <span className="text-accent">{chunks}</span> })}
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">{t("hero.subtitle")}</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <Button asChild variant="accent" size="lg" className="gap-2 px-5 font-semibold">
-            <a href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">
-              <Icon icon="mdi:discord" className="h-5 w-5" />
-              {t("hero.addBot")}
-            </a>
-          </Button>
-          {joinButton}
-        </div>
-      </section>
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8 md:py-10">
+      <PageTitle>{t("hero.title")}</PageTitle>
+      <p className="mt-2 max-w-[62ch] text-[17px] text-ink-muted">{t("hero.subtitle")}</p>
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        <BlockButton asChild glint>
+          <a href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">
+            <Icon icon="mdi:discord" />
+            {t("hero.addBot")}
+          </a>
+        </BlockButton>
+        <BlockButton asChild variant="discord">
+          <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+            <Icon icon="mdi:discord" />
+            {t("hero.join")}
+          </a>
+        </BlockButton>
+      </div>
 
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("commands.title")}</h2>
-          <p className="text-xs text-muted-foreground">{t("commands.example")}</p>
-        </div>
+      <div className="mt-8">
         <BotPreviews locale={locale} />
-      </section>
+      </div>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("more.title")}</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {MORE_COMMANDS.map(({ key, command }) => (
-            <li key={key} className="rounded-xl border border-border bg-card p-4">
-              <code className="text-sm font-semibold text-accent">{command}</code>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t(`more.${key}`)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SectionTitle className="mt-10">{t("steps.title")}</SectionTitle>
+      <ol className="grid sm:gap-3 md:grid-cols-3 md:gap-[18px]">
+        {STEPS.map(({ key, command }, index) => (
+          <li key={key} className={cn(groupClass, "flex items-start gap-3.5 py-4 max-sm:border-line max-sm:not-first:border-t sm:p-4 md:flex-col md:p-6")}>
+            <span
+              aria-hidden="true"
+              className="grid size-9 shrink-0 place-items-center rounded-[5px] border-[3px] border-navy bg-(--medal-gold) pb-[3px] text-[17px] font-extrabold text-(--medal-gold-ink) shadow-[inset_0_3px_var(--medal-gold-light),inset_0_-4px_var(--medal-gold-shade)]"
+            >
+              {index + 1}
+            </span>
+            <div>
+              <h3 className="text-lg font-bold tracking-tight text-ink">{t(`steps.${key}.title`)}</h3>
+              <p className="mt-1 text-[15px] text-ink-muted">{t(`steps.${key}.text`)}</p>
+              {command && <code className="mt-2 block text-[15px] font-bold text-accent">{command}</code>}
+            </div>
+          </li>
+        ))}
+      </ol>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("steps.title")}</h2>
-
-        <ol className="grid divide-y divide-border rounded-xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
-          {STEPS.map(({ key, commands }) => (
-            <li key={key} className="px-6 py-5">
-              <h3 className="text-sm font-semibold text-foreground">{t(`steps.${key}.title`)}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${key}.text`)}</p>
-              {commands && <code className="mt-3 block text-xs font-semibold text-accent">{commands}</code>}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="flex flex-col gap-4 rounded-xl border border-border bg-card px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">{t("help.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("help.text")}</p>
-        </div>
-        {joinButton}
-      </section>
+      <SectionTitle className={cn(ruleClass, "mt-10 max-sm:mt-8")}>{t("more.title")}</SectionTitle>
+      <dl className="grid md:grid-cols-2 md:gap-x-10">
+        {MORE_COMMANDS.map(({ key, command }) => (
+          <div key={key} className="grid grid-cols-[7.75rem_minmax(0,1fr)] gap-3.5 border-t border-line py-3 text-[15px] md:grid-cols-[9.5rem_minmax(0,1fr)]">
+            <dt>
+              <code className="text-sm font-bold text-accent">{command}</code>
+            </dt>
+            <dd className="text-ink-muted">{t(`more.${key}`)}</dd>
+          </div>
+        ))}
+      </dl>
     </main>
   );
 };

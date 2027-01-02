@@ -120,6 +120,9 @@
   "serverCategories": {
     "unauthorized": "Unauthorized"
   },
+  "serverEvents": {
+    "ownerOnly": "Verify ownership of this server to see its statistics."
+  },
   "voteRewards": {
     "ownerOnly": "Verify ownership of this server to configure vote rewards.",
     "tokenRequired": "The Votifier token is required."
@@ -144,6 +147,15 @@
       "host": "The address must point to a public domain name",
       "shortener": "Link shorteners are not allowed",
       "platform": "This address does not match the link type"
+    },
+    "youtube": {
+      "invalid": "Invalid YouTube channel address",
+      "notFound": "YouTube channel not found",
+      "unavailable": "YouTube is not responding"
+    },
+    "twitch": {
+      "invalid": "Invalid Twitch channel address",
+      "notFound": "Twitch channel not found"
     },
     "unknownBlock": "Unknown block",
     "unknownItem": "Unknown link",

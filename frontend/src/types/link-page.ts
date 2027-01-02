@@ -1,4 +1,4 @@
-import type { ServerType } from "./server";
+import type { Server, ServerType } from "./server";
 
 export interface LinkPlatform {
   id: number;
@@ -25,14 +25,48 @@ export interface LinkServer {
   lastStatsAt: string | null;
 }
 
+export interface YoutubeVideo {
+  id: string;
+  title: string;
+  url: string;
+  publishedAt: string;
+  views: number | null;
+}
+
+export interface YoutubeChannel {
+  channelId: string;
+  name: string;
+  videos: YoutubeVideo[];
+}
+
+export interface TwitchChannel {
+  login: string;
+  name: string;
+  avatarUrl: string | null;
+  /** `false` when Twitch could not be asked: nothing is known about the stream. */
+  available: boolean;
+  stream: { title: string; game: string; viewers: number; startedAt: string; thumbnailUrl: string } | null;
+  lastVideo: {
+    title: string;
+    url: string;
+    publishedAt: string;
+    duration: string;
+    thumbnailUrl: string | null;
+  } | null;
+}
+
 export interface LinkBlock {
   id: number;
-  type: "section" | "link" | "card" | "server" | "icons";
+  type: "section" | "link" | "card" | "server" | "icons" | "youtube" | "twitch";
   title: string | null;
   description: string | null;
   imageUrl: string | null;
   server: LinkServer | null;
+  youtube: YoutubeChannel | null;
+  twitch: TwitchChannel | null;
   highlighted: boolean;
+  latestOnly: boolean;
+  compact: boolean;
   badge: string | null;
   items: LinkItem[];
 }
@@ -76,12 +110,18 @@ export interface LinkPage {
 export interface Creator {
   handle: string;
   displayName: string;
-  bio: string;
-  avatarUrl: string;
+  bio: string | null;
+  avatarUrl: string | null;
   locale: string;
   listed: boolean;
   updatedAt: string;
   platforms: LinkPlatform[];
+  /** The first public server shown on the page. */
+  server: Pick<Server, "id" | "name" | "imageUrl"> | null;
+}
+
+export interface FeaturedCreator extends Creator {
+  links: Pick<LinkItem, "id" | "label" | "url" | "platform">[];
 }
 
 export interface LinkCounts {
@@ -113,4 +153,12 @@ export interface ReportedLinkPage {
     details: string | null;
     createdAt: string;
   }[];
+}
+
+export interface FeaturedLinkPage {
+  id: number;
+  handle: string;
+  displayName: string;
+  featuredAt: string;
+  indexable: boolean;
 }

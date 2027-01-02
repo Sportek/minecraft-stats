@@ -183,10 +183,13 @@ export function getClientAssetsUrl(): string {
  */
 export function resolveAssetUrl(path?: string | null): string {
   if (!path) return "";
-  if (/^https?:\/\//i.test(path)) return path;
+  if (!isStoredAsset(path)) return path;
   const base = getClientAssetsUrl();
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/** Whether an image is one of ours: the optimizer refuses hosts it does not know. */
+export const isStoredAsset = (path: string) => !/^https?:\/\//i.test(path);
 
 // Re-export domain config for use in other modules
 export { DEFAULT_DOMAIN, DOMAIN_CONFIG, extractDomainKey, getLocalhostConfig, isLocalhost };

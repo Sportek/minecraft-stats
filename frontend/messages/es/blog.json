@@ -1,12 +1,9 @@
 {
   "title": "Blog",
-  "description": "Últimas noticias, servidores destacados y novedades del desarrollo.",
-  "news": "Noticias",
-  "recentStories": "Artículos recientes",
+  "metaTitle": "Blog de servidores de Minecraft: guías y datos",
+  "metaTitlePage": "Blog de servidores de Minecraft: página {page}",
+  "description": "Guías sobre servidores de Minecraft, clasificaciones basadas en jugadores reales, tendencias y novedades de las versiones de Minecraft.",
   "empty": "No se encontraron artículos.",
-  "readArticle": "Leer artículo",
-  "readMoreArticles": "Leer más artículos",
-  "backToBlog": "Volver al blog",
   "viewsCount": "{count, plural, one {# visualización} other {# visualizaciones}}",
   "pagination": {
     "label": "Paginación del blog",
@@ -15,16 +12,24 @@
     "pageOf": "Página {currentPage} de {lastPage}"
   },
   "feedback": {
-    "prompt": "¿Te resultó útil este artículo?",
-    "thanks": "¡Gracias por tu opinión!",
+    "prompt": "¿Artículo útil?",
+    "thanks": "Gracias, la respuesta se ha guardado.",
     "yes": "Sí",
     "no": "No",
-    "error": "Algo salió mal. Por favor, inténtalo de nuevo."
+    "error": "Algo salió mal."
   },
   "notFound": {
     "title": "Artículo no encontrado",
     "description": "El artículo que buscas no existe o ha sido eliminado.",
     "metaTitle": "Artículo no encontrado",
     "metaDescription": "El artículo solicitado no existe"
-  }
+  },
+  "minutes": "{minutes} min de lectura",
+  "by": "Por <strong>{name}</strong>",
+  "allArticles": "Todos los artículos",
+  "otherArticles": "Más artículos",
+  "progress": "Lectura",
+  "contents": "Índice",
+  "copyLink": "Copiar enlace",
+  "copied": "Enlace copiado"
 }

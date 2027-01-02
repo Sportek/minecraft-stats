@@ -1,9 +1,10 @@
 "use client";
 import EmailDivider from "@/components/form/auth-card/email-divider";
 import OAuthButtons from "@/components/form/auth-card/oauth-buttons";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/use-toast";
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
@@ -82,7 +83,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.email")}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
+                  <Input className={inputClass} type="email" autoComplete="email" placeholder={t("fields.emailPlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -95,7 +96,7 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
               <FormItem>
                 <FormLabel>{t("fields.password")}</FormLabel>
                 <FormControl>
-                  <Input type="password" autoComplete="current-password" placeholder="••••••••" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="current-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -103,28 +104,27 @@ const LoginForm: FC<LoginFormProps> = ({ className, ...props }) => {
           />
 
           <div className="flex justify-end">
-            <Link href="/forgot-password" className="text-sm font-medium text-accent hover:underline">
+            <Link href="/forgot-password" className="text-sm font-medium underline underline-offset-4">
               {t("login.forgotPassword")}
             </Link>
           </div>
 
           <Turnstile key={captchaKey} onToken={setCaptchaToken} className="flex justify-center" />
 
-          <Button
-            variant="accent"
-            className="h-11 w-full text-[15px]"
+          <BlockButton
+            className="w-full"
             type="submit"
             disabled={isSubmitting || captchaMissing}
           >
             {isSubmitting ? (
               <>
-                <Spinner size="xs" tone="current" className="mr-2" />
+                <Spinner size="xs" tone="current" />
                 {t("loginForm.submitting")}
               </>
             ) : (
               t("loginForm.submit")
             )}
-          </Button>
+          </BlockButton>
         </form>
       </Form>
     </div>

@@ -6,6 +6,7 @@ import type ServerReport from '#models/server_report'
 import type User from '#models/user'
 import type Webhook from '#models/webhook'
 import env from '#start/env'
+import { displayAddress, serverIconUrl } from '#utils/server_presentation'
 import type { LinkReportReason } from '../constants/link_report.js'
 import type { ReportReason } from '../constants/server_report.js'
 import type { WebhookEvent } from '../constants/webhook.js'
@@ -51,8 +52,6 @@ const EVENT_LABELS: Record<WebhookEvent, string> = {
   'link_page_report.created': 'Signalements de pages de liens',
 }
 
-const DEFAULT_PORT = 25565
-
 const truncate = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1)}…` : text
 
@@ -69,11 +68,10 @@ const withBase = (base: string | undefined, path: string) =>
 
 const siteUrl = (path: string) => withBase(env.get('WEBSITE_URL'), path)
 
-const serverAddress = (server: Server) =>
-  `\`${server.port === DEFAULT_PORT ? server.address : `${server.address}:${server.port}`}\``
+const serverAddress = (server: Server) => `\`${displayAddress(server)}\``
 
 const serverThumbnail = (server: Server) => {
-  const url = server.imageUrl && withBase(env.get('S3_CDN_URL'), `${server.imageUrl}.png`)
+  const url = serverIconUrl(server)
   return url ? { url } : undefined
 }
 

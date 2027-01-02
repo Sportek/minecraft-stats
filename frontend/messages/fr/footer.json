@@ -1,28 +1,26 @@
 {
-  "tagline": "L'annuaire de serveurs Minecraft gratuit et open-source, avec des statistiques de joueurs en temps réel et un historique complet.",
+  "tagline": "Statistiques de serveurs Minecraft, gratuites et open source.",
   "sections": {
     "product": "Produit",
     "resources": "Ressources",
-    "company": "Entreprise"
+    "site": "Site"
   },
   "links": {
-    "allServers": "Tous les serveurs",
-    "rankings": "Classements",
     "addServer": "Ajouter un serveur",
     "blog": "Blog",
-    "apiDocs": "Documentation de l'API",
     "github": "GitHub",
     "community": "Communauté",
     "status": "Statut",
     "about": "À propos",
     "contact": "Contact",
-    "privacy": "Politique de confidentialité",
-    "terms": "Conditions d'utilisation",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
     "linkPage": "Page de liens",
-    "creators": "Créateurs"
+    "creators": "Créateurs",
+    "servers": "Serveurs",
+    "api": "API"
   },
   "copyright": "© {year} Minecraft Stats. Non affilié à Mojang.",
-  "craftedWith": "Conçu avec",
-  "craftedBy": "par",
+  "craftedBy": "Conçu par",
   "domainDonatedBy": "Nom de domaine offert par"
 }

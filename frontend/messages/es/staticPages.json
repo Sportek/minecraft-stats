@@ -2,56 +2,55 @@
   "about": {
     "meta": {
       "title": "Acerca de nosotros",
-      "description": "Conoce nuestra misión: ofrecer una comparación transparente, pública y gratuita de servidores de Minecraft, basada en datos objetivos. Descubre cómo ayudamos a los jugadores a encontrar y comparar servidores.",
-      "keywords": "acerca de, minecraft stats, comparación de servidores, transparencia, lista de servidores de minecraft, clasificación justa",
-      "ogTitle": "Acerca de nosotros - Minecraft Stats",
-      "ogDescription": "Nuestra plataforma ofrece una comparación transparente, pública y gratuita de servidores de Minecraft, basada en datos objetivos y accesibles."
+      "description": "Cómo Minecraft Stats mide y clasifica los servidores de Minecraft: un mismo método para todos, puestos que no se compran y datos públicos."
     },
-    "eyebrow": "Empresa",
     "title": "Acerca de",
-    "aboutUs": {
-      "title": "Acerca de nosotros",
-      "p1": "Nuestra plataforma se creó con un objetivo sencillo:",
-      "p2": "ofrecer <strong>una comparación transparente, pública y gratuita de servidores de Minecraft</strong>, basada en datos objetivos y accesibles.",
-      "p3": "A diferencia de las listas de servidores tradicionales, cuyo propósito principal es la promoción, nos centramos ante todo en la <strong>comparación y la visibilidad</strong>.",
-      "p4": "Queremos ayudar a los jugadores a comprender el rendimiento de los servidores, su nivel de actividad y su evolución a lo largo del tiempo, mediante indicadores claros como la actividad de los jugadores y las tendencias."
+    "lead": "Minecraft Stats compara los servidores de Minecraft con datos públicos, gratis.",
+    "principles": {
+      "sameMethod": {
+        "title": "El mismo cálculo para todos",
+        "text": "Cada servidor se mide y se clasifica con el mismo método."
+      },
+      "noPaidRank": {
+        "title": "El puesto no se compra",
+        "text": "Ningún pago cambia una clasificación ni una estadística."
+      },
+      "labelledAds": {
+        "title": "Publicidad identificada",
+        "text": "Siempre se indica como tal, aparte de las clasificaciones."
+      }
     },
-    "playersFirst": {
-      "title": "Una herramienta pensada primero para los jugadores",
-      "p1": "Minecraft cuenta con miles de servidores, pero a menudo es difícil encontrar información fiable y neutral.",
-      "p2": "Nuestra plataforma permite a los jugadores:",
-      "item1": "Comparar servidores con criterios públicos y coherentes",
-      "item2": "Seguir la actividad de los jugadores y las tendencias a lo largo del tiempo",
-      "item3": "Obtener una visión más clara del ecosistema de servidores de Minecraft",
-      "p3": "El descubrimiento forma parte naturalmente de la experiencia, pero <strong>no es nuestro objetivo principal</strong>.",
-      "p4": "Nuestra prioridad es ofrecer a los jugadores una <strong>visión justa e imparcial</strong>, no destacar servidores concretos."
+    "path": {
+      "title": "Del servidor a la clasificación",
+      "ping": {
+        "title": "Se consulta el servidor",
+        "text": "Varias veces por hora, día y noche."
+      },
+      "count": {
+        "title": "Se cuentan los jugadores",
+        "text": "Se registra el número anunciado por el servidor."
+      },
+      "chart": {
+        "title": "Se dibuja la curva",
+        "text": "Cada medida sigue disponible."
+      },
+      "rank": {
+        "title": "Se actualiza la clasificación",
+        "text": "Con el mismo cálculo para todos."
+      }
     },
-    "transparency": {
-      "title": "Transparencia y clasificación justa",
-      "p1": "Todas las clasificaciones y estadísticas se generan con la misma metodología para cada servidor.",
-      "p2": "Ningún servidor puede mejorar artificialmente su posición en las clasificaciones mediante pago o promoción.",
-      "p3": "En el futuro, podríamos ofrecer <strong>visibilidad promocional opcional</strong> a los propietarios de servidores (como espacios de visualización dedicados), pero:",
-      "item1": "el contenido promocional siempre estará <strong>claramente identificado</strong>, y",
-      "item2": "<strong>nunca influirá en las clasificaciones ni en las estadísticas</strong>."
-    },
-    "evolving": {
-      "title": "Un proyecto en evolución",
-      "p1": "Esta plataforma evoluciona constantemente.",
-      "p2": "Mejoramos la precisión de los datos, el rendimiento y la experiencia de usuario basándonos en los comentarios de la comunidad y en un desarrollo técnico continuo.",
-      "p3": "Nuestro objetivo es a largo plazo:",
-      "p4": "seguir siendo una <strong>referencia útil, fiable e independiente</strong> para los jugadores de Minecraft de todo el mundo.",
-      "p5": "Si tienes preguntas, sugerencias o comentarios, no dudes en contactarnos."
+    "figures": {
+      "title": "En cifras",
+      "totalServers": "Servidores seguidos",
+      "playersOnline": "Jugadores en línea",
+      "totalRecords": "Medidas registradas"
     }
   },
   "cgu": {
     "meta": {
       "title": "Condiciones de uso",
-      "description": "Consulta nuestras condiciones de uso para entender las condiciones de acceso a la plataforma Minecraft Stats, las responsabilidades de los usuarios y tus derechos en virtud del RGPD.",
-      "keywords": "condiciones de uso, términos y condiciones, RGPD, protección de datos, aviso legal minecraft stats",
-      "ogTitle": "Condiciones de uso - Minecraft Stats",
-      "ogDescription": "Condiciones de uso detalladas de la plataforma Minecraft Stats. Conoce las responsabilidades de los usuarios y las condiciones de uso del servicio."
+      "description": "Consulta nuestras condiciones de uso para entender las condiciones de acceso a la plataforma Minecraft Stats, las responsabilidades de los usuarios y tus derechos en virtud del RGPD."
     },
-    "eyebrow": "Aviso legal",
     "title": "Condiciones de uso",
     "lastUpdated": "Última actualización: 28 de diciembre de 2026",
     "legalInfo": {
@@ -96,9 +95,9 @@
     },
     "voting": {
       "title": "11. Votos para servidores",
-      "intro": "Puedes votar por un servidor sin crear una cuenta, indicando solo tu nombre de Minecraft. Al votar, aceptas lo siguiente:",
+      "intro": "Puedes votar por un servidor sin crear una cuenta, indicando solo tu nick de Minecraft. Al votar, aceptas lo siguiente:",
       "item1": "Un voto está limitado a una vez cada 90 minutos por servidor (control por nombre, huella de dirección IP e identificador de visitante).",
-      "item2": "Se conservan los datos del voto: el nombre de Minecraft introducido, una huella no reversible de tu dirección IP, el identificador anónimo de visitante y el código de país. Tu nombre puede completarse mediante la API pública de Mojang (UUID e imagen de tu cabeza). Pasados 90 días, el voto se anonimiza: solo se conservan su fecha y el código de país.",
+      "item2": "Se conservan los datos del voto: el nick de Minecraft introducido, una huella no reversible de tu dirección IP, el identificador anónimo de visitante y el código de país. Tu nick puede completarse mediante la API pública de Mojang (UUID e imagen de tu cabeza). Pasados 90 días, el voto se anonimiza: solo se conservan su fecha y el código de país.",
       "item3": "Tu voto se vincula a tu identificador anónimo de visitante y a tu cuenta si has iniciado sesión. Si el servidor tiene activadas las recompensas por voto, se le envía tu nombre (y tu UUID si se conoce).",
       "consent": "Votar no supone consentir las estadísticas: ese consentimiento solo se da mediante el aviso de consentimiento, como se describe en nuestra <link>Política de privacidad</link>."
     },
@@ -139,12 +138,8 @@
   "privacy": {
     "meta": {
       "title": "Política de privacidad",
-      "description": "Descubre qué datos recopila Minecraft Stats, nuestras estadísticas internas basadas en el consentimiento, cómo utilizamos las cookies, los servicios de terceros que empleamos (Google Analytics, Google AdSense), tus derechos en virtud del RGPD y cómo contactarnos.",
-      "keywords": "política de privacidad, RGPD, protección de datos, cookies, estadísticas internas, consentimiento, google analytics, google adsense, minecraft stats",
-      "ogTitle": "Política de privacidad - Minecraft Stats",
-      "ogDescription": "Cómo Minecraft Stats recopila y trata los datos, las cookies y los servicios de terceros que utiliza, y tus derechos de privacidad."
+      "description": "Datos que recopila Minecraft Stats, cookies, estadísticas con consentimiento, servicios de terceros, derechos del RGPD y contacto."
     },
-    "eyebrow": "Aviso legal",
     "title": "Política de privacidad",
     "lastUpdated": "Última actualización: 28 de diciembre de 2026",
     "overview": {
@@ -247,72 +242,31 @@
   "contact": {
     "meta": {
       "title": "Contacto",
-      "description": "Ponte en contacto con el equipo de Minecraft Stats. Contáctanos a través de Discord, GitHub o correo electrónico para preguntas, comentarios, solicitudes de eliminación de servidor y soporte.",
-      "keywords": "contacto, soporte, minecraft stats, discord, github, comentarios",
-      "ogTitle": "Contacto - Minecraft Stats",
-      "ogDescription": "Contacta con el equipo de Minecraft Stats a través de Discord, GitHub o correo electrónico para preguntas, comentarios y soporte."
+      "description": "Ponte en contacto con el equipo de Minecraft Stats. Contáctanos a través de Discord, GitHub o correo electrónico para preguntas, comentarios, solicitudes de eliminación de servidor y soporte."
     },
-    "eyebrow": "Contacto",
-    "title": "Ponte en contacto",
-    "subtitle": "¿Una pregunta, un comentario o una solicitud de eliminación de servidor? Contáctanos a través de cualquiera de los canales indicados a continuación; Discord suele ser el más rápido.",
+    "title": "Contacto",
     "channels": {
       "discord": {
         "name": "Discord",
-        "description": "Únete a nuestra comunidad para obtener la respuesta más rápida, soporte y conversaciones sobre funcionalidades.",
+        "description": "La respuesta más rápida.",
         "cta": "Abrir Discord"
       },
       "github": {
         "name": "GitHub",
-        "description": "Informa de un error, propón una funcionalidad o contribuye al proyecto de código abierto.",
+        "description": "Informar de un error o proponer una función.",
         "cta": "Abrir GitHub"
       },
       "email": {
-        "name": "Correo electrónico",
-        "description": "Para consultas privadas, solicitudes RGPD o solicitudes de eliminación de servidor.",
-        "cta": "Enviar un correo electrónico"
+        "name": "Correo",
+        "description": "Solicitudes privadas y datos personales.",
+        "cta": "Escribir un correo"
       }
     }
   },
-  "consent": {
-    "description": "Medimos el uso del sitio (páginas visitadas, tráfico) para mejorarlo. Estas estadísticas utilizan tu dirección IP (almacenada de forma anonimizada) y tu navegador. <link>Más información</link>.",
-    "accept": "Aceptar todo",
-    "moreInfo": "Más información",
-    "purposes": {
-      "audience": {
-        "title": "Medición de audiencia",
-        "description": "Contar las visitas y las páginas vistas para saber qué se usa realmente en el sitio."
-      },
-      "improvement": {
-        "title": "Mejora del sitio",
-        "description": "Detectar páginas lentas, recorridos que fallan y funciones que hay que rehacer."
-      },
-      "personalization": {
-        "title": "Contenidos adaptados",
-        "description": "Destacar los servidores y las clasificaciones que encajan con tu uso del sitio."
-      }
-    },
-    "info": {
-      "title": "¿Para qué sirven estas estadísticas?",
-      "body": "Minecraft Stats es gratuito y lo mantiene un equipo pequeño. Estas mediciones nos dicen qué páginas son útiles, qué se rompe y qué mejorar primero. Nunca vendemos datos y tu dirección IP nunca se almacena en claro. <link>Política de privacidad</link>.",
-      "manage": "Gestionar mis preferencias"
-    },
-    "preferences": {
-      "title": "Tus preferencias",
-      "body": "Elige las finalidades que aceptas. Desmarcarlo todo equivale a rechazar las estadísticas detalladas.",
-      "alwaysOn": "Siempre activo",
-      "necessary": {
-        "title": "Funcionamiento del sitio",
-        "description": "Inicio de sesión, tema, favoritos. Imprescindible para el sitio, así que no se puede desactivar."
-      },
-      "save": "Aceptar y continuar",
-      "refuse": "Continuar sin aceptar"
-    },
-    "confirm": {
-      "title": "¿Estás seguro?",
-      "body": "Sin estas estadísticas vamos a ciegas: no podemos saber qué páginas merecen trabajo. No cuesta nada y sigue siendo anónimo, y puedes cambiar de opinión cuando quieras.",
-      "reconsider": "Pensándolo bien, acepto",
-      "refuse": "Confirmar el rechazo",
-      "refuseCountdown": "Confirmar el rechazo ({seconds})"
-    }
+  "legal": {
+    "documents": "Documento",
+    "contents": "Índice",
+    "terms": "Condiciones",
+    "privacy": "Privacidad"
   }
 }

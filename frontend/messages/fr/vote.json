@@ -15,8 +15,7 @@
     "generic": "Le vote a échoué. Veuillez réessayer."
   },
   "success": {
-    "toast": "Merci pour votre vote !",
-    "title": "Merci pour votre vote !",
+    "title": "Merci pour votre vote !",
     "body": "{username}, votre soutien a bien été comptabilisé.",
     "close": "Fermer"
   }

@@ -31,6 +31,11 @@ const cspReportOnly = [
   "connect-src 'self' https://*.google-analytics.com https://*.clarity.ms https://*.umami.is https://static.cloudflareinsights.com https://challenges.cloudflare.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://*.minecraft-stats.fr https://*.minecraft-stats.com https://*.amazonaws.com",
 ].join("; ");
 
+const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
+// Pages that only make sense for one signed-in visitor or one emailed link.
+const PRIVATE_PAGES = "account|admin|callback|link-provider|reset-password|verify-email";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Don't let `next dev` write/restore a managed AGENTS.md when it detects an AI agent.
@@ -68,6 +73,7 @@ const nextConfig = {
       { hostname: "api-prod.minecraft-stats.com" },
       { hostname: "upload.wikimedia.org" },
       { hostname: "i.imgur.com" },
+      { hostname: "i.ytimg.com" },
       { hostname: "picsum.photos" },
       ...assetsRemotePattern,
     ],
@@ -122,6 +128,12 @@ const nextConfig = {
           { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
         ],
       },
+      // Matched on the host, so an image built for staging can never hide production.
+      { source: "/:path*", has: [{ type: "host", value: String.raw`staging\..+` }], headers: noIndex },
+      ...["", "/:locale(fr|en|es)"].map((prefix) => ({
+        source: `${prefix}/:section(${PRIVATE_PAGES})/:path*`,
+        headers: noIndex,
+      })),
     ];
   },
 };

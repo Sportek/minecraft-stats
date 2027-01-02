@@ -3,61 +3,103 @@
   "aboutTitle": "How is this ranking calculated?",
   "sections": {
     "players": {
-      "nav": "Top players",
+      "nav": "Players",
       "title": "Best Minecraft servers, ranked by players online",
-      "description": "The best Minecraft servers right now, ranked by players connected. The reference top servers list, updated in real time.",
       "empty": "No player data available yet.",
       "metaTitle": "Best Minecraft Servers: Top 25 Live Ranking",
       "metaDescription": "The best Minecraft servers right now: the top 25 ranked by players online, updated every 10 minutes from real data, with inflated counts demoted.",
-      "metaKeywords": "best minecraft servers, top minecraft servers, top servers minecraft, most played minecraft servers, minecraft server list, biggest minecraft servers",
       "about": "Servers are ranked by the number of players connected at their last ping, refreshed every 10 minutes. A server whose last successful ping is more than 30 minutes old drops to the bottom, so an offline server never stays on top on the strength of an old count. Servers reviewed and confirmed as inflating their player count are demoted to the end of the ranking."
     },
     "trending": {
       "nav": "Trending",
       "title": "Trending Minecraft servers",
-      "description": "The fastest growing servers, ranked by player-count growth over the past week.",
       "empty": "Not enough growth data yet to build this ranking.",
       "metaTitle": "Top Trending Minecraft Servers This Week",
       "metaDescription": "The fastest growing Minecraft servers this week, ranked by player growth. Spot the next best server before everyone else — updated every 10 minutes.",
-      "metaKeywords": "trending minecraft servers, growing minecraft servers, new popular minecraft servers, rising minecraft servers",
       "about": "Servers are ranked by the growth of their player count over the past week. Only servers with at least 75 players online are eligible, so a small server going from 1 to 5 players does not top the list. Servers reviewed and confirmed as inflating their player count are demoted."
     },
     "peak": {
       "nav": "Records",
       "title": "Biggest Minecraft servers: all-time player records",
-      "description": "The highest player peaks ever recorded on a Minecraft server. The biggest servers in the game's history, by attendance.",
       "empty": "No attendance records available yet.",
       "metaTitle": "Biggest Minecraft Servers: Player Records",
       "metaDescription": "The biggest Minecraft servers of all time, ranked by their highest recorded player count. All-time records measured from real data.",
-      "metaKeywords": "minecraft server records, minecraft server peak players, most players minecraft server, minecraft player count record",
       "about": "Servers are ranked by the highest number of players ever recorded on them since Minecraft Stats started tracking them, from pings taken every 10 minutes. Servers reviewed and confirmed as inflating their player count are demoted to the end of the ranking."
     },
     "newest": {
-      "nav": "Newest",
+      "nav": "New",
       "title": "New Minecraft servers",
-      "description": "The latest servers added to Minecraft Stats. Discover them before everyone else.",
       "empty": "No recent servers to show yet.",
       "metaTitle": "New Minecraft Servers: Latest Additions",
       "metaDescription": "Discover new Minecraft servers, freshly added to Minecraft Stats. Follow their player growth from day one.",
-      "metaKeywords": "new minecraft servers, newest minecraft servers, latest minecraft servers, recently added minecraft servers",
       "about": "Servers are listed by the date they were added to Minecraft Stats, most recent first. Each one is pinged every 10 minutes from the moment it is added, so you can follow its player count from day one."
     },
     "votes": {
       "nav": "Votes",
       "title": "Top Minecraft servers by votes this month",
-      "description": "The servers most backed by the community this month. Anyone can vote every 90 minutes — the ranking resets at the start of each month.",
       "empty": "No votes yet this month. Be the first to back your server!",
       "metaTitle": "Top Voted Minecraft Servers This Month",
       "metaDescription": "The most voted Minecraft servers this month, chosen by the community. Vote for your favorite server — no account needed, just your Minecraft username.",
-      "metaKeywords": "vote minecraft server, top minecraft servers votes, minecraft server vote ranking, best minecraft server",
       "about": "Servers are ranked by the number of votes received since the 1st of the current month, and the ranking resets at the start of each month. Anyone can vote every 90 minutes with their Minecraft username, no account required."
     }
   },
-  "metrics": {
-    "playersOnline": "online",
-    "weeklyGrowth": "this week",
-    "allTimePeak": "all-time peak",
-    "added": "added on",
-    "votesThisMonth": "votes this month"
-  }
+  "breadcrumb": {
+    "home": "Home",
+    "servers": "Servers"
+  },
+  "filters": {
+    "otherLanguage": "Other",
+    "search": "Server name or address",
+    "more": "Filters",
+    "edition": "Edition",
+    "allEditions": "All",
+    "language": "Language",
+    "languageCount": "{count} languages",
+    "categories": "Categories",
+    "count": "{count, plural, one {# server} other {# servers}}",
+    "remove": "Remove filter {name}",
+    "clear": "Clear all"
+  },
+  "empty": {
+    "title": "No server found",
+    "clear": "Clear filters",
+    "addServer": "Add a server"
+  },
+  "error": "Could not load the list.",
+  "retry": "Try again",
+  "row": {
+    "offline": "Offline",
+    "stable": "stable",
+    "overMonth": "Over one month",
+    "chart": "Players over the last 24 hours",
+    "copy": "Copy address {address}",
+    "copied": "Address copied",
+    "votes": "{count, plural, one {vote} other {votes}}",
+    "players": "{count, plural, one {# player} other {# players}}",
+    "thisWeek": "this week",
+    "votesThisMonth": "{count, plural, one {vote this month} other {votes this month}}",
+    "added": "added"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}",
+    "position": "Page {page} of {lastPage}"
+  },
+  "categories": {
+    "survival": "Survival",
+    "pvpfaction": "PvP and factions",
+    "minigames": "Minigames",
+    "skyblock": "Skyblock",
+    "roleplay": "Roleplay",
+    "mmorpg": "MMORPG",
+    "creative": "Creative",
+    "boxed": "Boxed",
+    "oneblock": "OneBlock",
+    "prison": "Prison",
+    "genstycoon": "Gens",
+    "other": "Other"
+  },
+  "subtitle": "Updated every 10 minutes."
 }

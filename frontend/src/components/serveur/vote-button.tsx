@@ -1,7 +1,7 @@
 "use client";
 
 import { Turnstile, isTurnstileEnabled } from "@/components/form/turnstile";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -12,70 +12,57 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Link } from "@/i18n/navigation";
-import { Check, Loader2, ThumbsUp } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Loader2, ThumbsUp } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import Image from "next/image";
 import { useVote } from "./use-vote";
 
 interface VoteButtonProps {
   serverId: number;
   serverName: string;
   initialVoteCount: number;
+  onVoted: () => void;
+  className?: string;
+  /** A small bare button, where the votes are already listed beside it. */
+  compact?: boolean;
 }
 
-/**
- * Vote control for the server detail page: a split "action + counter" control
- * (GitHub-star style) showing the monthly vote count — the metric used by the
- * rankings — and opening a dialog where a visitor votes with just a Minecraft
- * username. The signature moment is the player's own rendered head on success.
- * Presentational only — all logic lives in {@link useVote}.
- */
-const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps) => {
+const VoteButton = ({ serverId, serverName, initialVoteCount, onVoted, className, compact }: VoteButtonProps) => {
   const t = useTranslations("Vote");
   const format = useFormatter();
-  const vote = useVote(serverId, initialVoteCount);
+  const vote = useVote(serverId, initialVoteCount, onVoted);
+  const monthly = typeof vote.monthly === "number" ? format.number(vote.monthly) : null;
+  const title = [t("totalVotes", { count: format.number(vote.total) }), vote.countdown && t("nextVoteIn", { time: vote.countdown })]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <div className="flex w-full items-stretch sm:w-auto">
+    <div className={cn("w-full sm:w-52", className)} title={title}>
       {vote.canVote ? (
-        <Button
-          variant="accent"
-          onClick={() => vote.setOpen(true)}
-          className="flex-1 gap-2 rounded-r-none sm:flex-none"
-        >
-          <ThumbsUp className="h-4 w-4" />
+        <BlockButton variant="gold" size={compact ? "sm" : "lg"} onClick={() => vote.setOpen(true)} className="w-full">
+          {!compact && <Image src="/images/icons/votes.webp" alt="" width={22} height={22} className="[image-rendering:pixelated]" />}
           {t("button")}
-        </Button>
-      ) : (
-        <Button
-          variant="secondary"
-          disabled
-          className="flex-1 gap-2 rounded-r-none border-r-0 sm:flex-none"
-        >
-          <Check className="h-4 w-4" />
-          {t("alreadyVoted")}
-        </Button>
-      )}
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <span className="flex min-w-12 items-center justify-center rounded-r-md border border-border bg-card px-3 text-sm font-bold tabular-nums text-foreground">
-              {vote.monthly === undefined && (
-                <span className="h-3.5 w-5 animate-pulse rounded-md bg-foreground/10" />
-              )}
-              {vote.monthly === null && "—"}
-              {typeof vote.monthly === "number" && format.number(vote.monthly)}
+          {monthly && !compact && (
+            <span className="absolute right-3 rounded-sm bg-black/15 px-2 py-1 text-sm tabular-nums" title={t("votesThisMonth")}>
+              {monthly}
             </span>
-          </TooltipTrigger>
-          <TooltipContent className="text-center">
-            <p>
-              {t("votesThisMonth")} · {t("totalVotes", { count: format.number(vote.total) })}
-            </p>
-            {!vote.canVote && vote.countdown && <p>{t("nextVoteIn", { time: vote.countdown })}</p>}
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+          )}
+        </BlockButton>
+      ) : (
+        <div className={cn("relative overflow-hidden rounded-md border-2 border-navy bg-(--stone) px-3 py-3 text-center font-bold text-(--stone-ink)", compact && "px-1 py-1.5 text-[13px]")}>
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 bg-(--gold-face) transition-[width] duration-700"
+            style={{ width: `max(10px, ${vote.cooldownProgress * 100}%)` }}
+          />
+          <span className="relative">
+            {t("alreadyVoted")}
+            {vote.countdown && <span className="font-semibold tabular-nums"> · {vote.countdown}</span>}
+          </span>
+        </div>
+      )}
 
       <Dialog
         open={vote.open}
@@ -113,15 +100,17 @@ const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps)
                   {t("nextVoteIn", { time: vote.countdownFor(vote.result.nextVoteAt) })}
                 </span>
               )}
-              <Button variant="secondary" onClick={() => vote.setOpen(false)} className="w-full">
+              <BlockButton variant="stone" size="sm" onClick={() => vote.setOpen(false)} className="w-full">
                 {t("success.close")}
-              </Button>
+              </BlockButton>
             </div>
           ) : (
             <>
               <DialogHeader>
                 <DialogTitle>{t("dialogTitle", { name: serverName })}</DialogTitle>
-                <DialogDescription>{t("dialogDescription")}</DialogDescription>
+                <DialogDescription>
+                  {t("dialogDescription")} {t("totalVotes", { count: format.number(vote.total) })}.
+                </DialogDescription>
               </DialogHeader>
 
               <div className="flex flex-col gap-4">
@@ -158,11 +147,9 @@ const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps)
                   </label>
                 )}
 
-                <Button
-                  variant="accent"
+                <BlockButton size="sm"
                   onClick={vote.submit}
-                  disabled={vote.submitting || vote.username.length < 3}
-                  className="w-full gap-2"
+                  disabled={vote.submitting || vote.username.length < 3} className="w-full"
                 >
                   {vote.submitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -170,7 +157,7 @@ const VoteButton = ({ serverId, serverName, initialVoteCount }: VoteButtonProps)
                     <ThumbsUp className="h-4 w-4" />
                   )}
                   {t("button")}
-                </Button>
+                </BlockButton>
               </div>
             </>
           )}

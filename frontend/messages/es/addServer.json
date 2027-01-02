@@ -1,0 +1,42 @@
+{
+  "title": "Añadir un servidor",
+  "intro": "El número de jugadores se mide cada 10 minutos, desde la aprobación del servidor.",
+  "progress": "Progreso",
+  "steps": {
+    "address": "Dirección",
+    "categories": "Categorías",
+    "languages": "Idiomas"
+  },
+  "address": {
+    "label": "Dirección del servidor",
+    "check": "Comprobar",
+    "checking": "Buscando…",
+    "found": "Servidor encontrado",
+    "players": "{count} jugadores en línea",
+    "silent": "Sin respuesta en esta dirección",
+    "silentHint": "El servidor puede estar apagado o usar otro puerto.",
+    "tracked": "Este servidor ya está en seguimiento",
+    "trackedHint": "No hace falta añadirlo de nuevo.",
+    "view": "Ver su página",
+    "claim": "Reclamar este servidor",
+    "advanced": "Cambiar la edición o el puerto",
+    "edition": "Edición",
+    "port": "Puerto",
+    "name": "Nombre del servidor",
+    "error": "La comprobación ha fallado. Volver a intentarlo en un momento."
+  },
+  "website": "Sitio web",
+  "optional": "(opcional)",
+  "back": "Volver",
+  "next": "Continuar",
+  "submit": "Añadir el servidor",
+  "submitError": "No se ha podido añadir el servidor.",
+  "done": {
+    "title": "Servidor enviado",
+    "text": "{name} será visible tras su aprobación. Se enviará un correo en ese momento.",
+    "ownTitle": "¿Es tu servidor?",
+    "ownText": "Reclamarlo permite gestionar su ficha y obtener la marca de verificado.",
+    "claim": "Reclamar este servidor",
+    "again": "Añadir otro servidor"
+  }
+}

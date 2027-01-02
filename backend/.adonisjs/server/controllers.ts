@@ -5,6 +5,7 @@
 
 export const controllers = {
   AccountLinkPages: () => import('#controllers/account_link_pages_controller'),
+  AdminFeaturedLinkPages: () => import('#controllers/admin_featured_link_pages_controller'),
   AdminLinkPages: () => import('#controllers/admin_link_pages_controller'),
   AdminVotes: () => import('#controllers/admin_votes_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),
@@ -21,6 +22,7 @@ export const controllers = {
   Posts: () => import('#controllers/posts_controller'),
   ServerBoost: () => import('#controllers/server_boost_controller'),
   ServerCategories: () => import('#controllers/server_categories_controller'),
+  ServerEvents: () => import('#controllers/server_events_controller'),
   ServerImages: () => import('#controllers/server_images_controller'),
   ServerModeration: () => import('#controllers/server_moderation_controller'),
   ServerOwnership: () => import('#controllers/server_ownership_controller'),

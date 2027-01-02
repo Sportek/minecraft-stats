@@ -1,10 +1,12 @@
 import { DISCORD_INVITE_URL } from "@/lib/discord";
-import { Card } from "@/components/ui/card";
-import { buildAlternates } from "@/lib/domain-server";
+import Image from "next/image";
+import { PageTitle } from "@/components/content/headings";
+import { BlockButton } from "@/components/ui/block-button";
 import { Icon } from "@iconify/react";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = async ({
   params,
@@ -12,96 +14,70 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const { canonical, languages } = buildAlternates(locale, "/contact");
-  const t = await getTranslations({ locale, namespace: "StaticPages" });
+  const t = await getTranslations({ locale, namespace: "StaticPages.contact.meta" });
 
-  return {
-    title: t("contact.meta.title"),
-    description: t("contact.meta.description"),
-    keywords: t("contact.meta.keywords"),
-    openGraph: {
-      title: t("contact.meta.ogTitle"),
-      description: t("contact.meta.ogDescription"),
-      type: "website",
-      url: canonical,
-    },
-    alternates: {
-      canonical,
-      languages,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+  return pageMetadata({ locale, path: "/contact", title: t("title"), description: t("description") });
 };
 
 // Real contact channels, since there is no contact-form backend.
-const channels = [
+const CHANNELS = [
   {
     key: "discord",
     href: DISCORD_INVITE_URL,
-    icon: "mdi:discord",
     external: true,
+    button: "discord",
+    icon: (
+      <span className="grid size-10 place-items-center rounded-lg bg-(--discord) text-(--block-on-color)">
+        <Icon icon="mdi:discord" className="size-6" />
+      </span>
+    ),
   },
   {
     key: "github",
     href: "https://github.com/Sportek/minecraft-stats",
-    icon: "mdi:github",
     external: true,
+    button: "stone",
+    icon: (
+      <span className="grid size-10 place-items-center rounded-lg bg-ink text-page">
+        <Icon icon="mdi:github" className="size-6" />
+      </span>
+    ),
   },
   {
     key: "email",
     href: "mailto:contact@minecraft-stats.com",
-    icon: "mdi:email-outline",
     external: false,
+    button: "blue",
+    icon: <Image src="/images/icons/email.webp" alt="" width={40} height={40} className="size-10" />,
   },
-];
+] as const;
 
 const Contact = async ({ params }: { params: Promise<{ locale: string }> }) => {
   setRequestLocale((await params).locale);
-  const t = await getTranslations("StaticPages");
+  const t = await getTranslations("StaticPages.contact");
 
   return (
-    <main className="flex-1 space-y-6 py-8">
-      <div className="flex flex-col gap-6">
-        <div className="space-y-1">
-          <div className="text-xs font-bold uppercase tracking-[0.12em] text-accent">{t("contact.eyebrow")}</div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("contact.title")}</h1>
-          <p className="text-muted-foreground">{t("contact.subtitle")}</p>
-        </div>
+    <main className="w-full flex-1 pt-8 pb-10 sm:pb-8 md:py-10">
+      <PageTitle>{t("title")}</PageTitle>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {channels.map((channel) => (
-            <Link
-              href={channel.href}
-              key={channel.key}
-              target={channel.external ? "_blank" : undefined}
-              rel={channel.external ? "noopener noreferrer" : undefined}
-              className="group rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Card className="flex h-full flex-col gap-4 p-6 transition-all hover:border-accent/50 hover:shadow-md">
-                <div className="flex items-center gap-2.5">
-                  <Icon icon={channel.icon} className="h-6 w-6 shrink-0 text-muted-foreground" />
-                  <h2 className="font-semibold tracking-tight text-foreground">
-                    {t(`contact.channels.${channel.key}.name`)}
-                  </h2>
-                </div>
-                <p className="flex-1 text-sm text-muted-foreground">
-                  {t(`contact.channels.${channel.key}.description`)}
-                </p>
-                <div className="flex items-center text-sm font-medium text-accent">
-                  {t(`contact.channels.${channel.key}.cta`)}
-                  <Icon
-                    icon="lucide:arrow-right"
-                    className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1"
-                  />
-                </div>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </div>
+      <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-[18px]">
+        {CHANNELS.map(({ key, href, external, button, icon }) => (
+          <li key={key} className="flex min-w-0 flex-col rounded-lg border border-line bg-tile p-4 md:p-6">
+            <div className="flex flex-1 gap-3.5 md:flex-col">
+              <span className="shrink-0">{icon}</span>
+              <div>
+                <h2 className="text-lg font-bold tracking-tight text-ink">{t(`channels.${key}.name`)}</h2>
+                <p className="mt-1 text-[15px] text-ink-muted">{t(`channels.${key}.description`)}</p>
+              </div>
+            </div>
+            <BlockButton asChild variant={button} className="mt-4 w-full">
+              <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+                {t(`channels.${key}.cta`)}
+              </a>
+            </BlockButton>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 };

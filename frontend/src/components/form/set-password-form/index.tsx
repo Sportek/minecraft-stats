@@ -1,7 +1,8 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { inputClass } from "@/lib/form-classes";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/contexts/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -52,7 +53,7 @@ const SetPasswordForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-4" method="POST">
-        <p className="text-sm text-muted-foreground">{t("setPassword.hint")}</p>
+        <p className="text-sm text-ink-muted">{t("setPassword.hint")}</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
@@ -61,7 +62,7 @@ const SetPasswordForm = () => {
               <FormItem>
                 <FormLabel>{t("setPassword.password")}</FormLabel>
                 <FormControl>
-                  <Input type="password" autoComplete="new-password" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="new-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -74,16 +75,16 @@ const SetPasswordForm = () => {
               <FormItem>
                 <FormLabel>{t("setPassword.confirmPassword")}</FormLabel>
                 <FormControl>
-                  <Input type="password" autoComplete="new-password" {...field} />
+                  <Input className={inputClass} type="password" autoComplete="new-password" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
-        <Button variant="accent" className="w-full" type="submit" disabled={form.formState.isSubmitting}>
+        <BlockButton type="submit" size="sm" disabled={form.formState.isSubmitting}>
           {t("setPassword.submit")}
-        </Button>
+        </BlockButton>
       </form>
     </Form>
   );

@@ -2,16 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasLocale } from "next-intl";
 import { CARD_WIDTH } from "@/components/discord/card-frame";
 import { routing } from "@/i18n/routing";
+import { RANKING_SORTS } from "@/http/rankings";
 import { ApiError } from "@/http/client";
 import { loadCardCss } from "./assets";
-import { ALERT_KINDS, alertCard, compareCard, GRAPH_PERIODS, graphCard, type GraphPeriod, serverCard, TOP_SORTS, topCard, voteCard, votersCard } from "./cards";
+import { ALERT_KINDS, alertCard, compareCard, GRAPH_PERIODS, graphCard, type GraphPeriod, serverCard, topCard, voteCard, votersCard } from "./cards";
 
 const isId = (value: number) => Number.isInteger(value) && value > 0;
 
 function buildCard(params: URLSearchParams, locale: string) {
   const card = params.get("card");
   const id = Number(params.get("id"));
-  const sort = TOP_SORTS.find((value) => value === params.get("sort"));
+  const sort = RANKING_SORTS.find((value) => value === params.get("sort"));
   const type = params.get("type");
 
   const other = Number(params.get("other"));

@@ -3,6 +3,8 @@ import type {
   LinkPlatformType,
   LinkServer,
   OwnedLinkBlock,
+  TwitchChannel,
+  YoutubeChannel,
 } from "@/types/link-page";
 
 export type BlockType = LinkBlock["type"];
@@ -15,7 +17,11 @@ export const ITEM_LIMITS: Record<BlockType, number> = {
   card: 4,
   server: 0,
   icons: 10,
+  youtube: 1,
+  twitch: 1,
 };
+
+export const COMPACTABLE_TYPES: BlockType[] = ["link", "server", "youtube", "twitch"];
 
 export interface DraftItem {
   key: string;
@@ -34,8 +40,12 @@ export interface DraftBlock {
   imageUrl: string | null;
   serverId: number | null;
   server: LinkServer | null;
+  youtube: YoutubeChannel | null;
+  twitch: TwitchChannel | null;
   visible: boolean;
   highlighted: boolean;
+  latestOnly: boolean;
+  compact: boolean;
   badge: string;
   items: DraftItem[];
 }
@@ -55,12 +65,20 @@ export function newBlock(type: BlockType, items: DraftItem[] = []): DraftBlock {
     imageUrl: null,
     serverId: null,
     server: null,
+    youtube: null,
+    twitch: null,
     visible: true,
     highlighted: false,
+    latestOnly: false,
+    compact: false,
     badge: "",
     items,
   };
 }
+
+export const isBlankItem = (item: DraftItem) => !item.url.trim() || item.url.trim() === "mailto:";
+
+const filledItems = (items: DraftItem[]) => items.filter((item) => !isBlankItem(item));
 
 export function toDraft(block: OwnedLinkBlock): DraftBlock {
   return {
@@ -72,8 +90,12 @@ export function toDraft(block: OwnedLinkBlock): DraftBlock {
     imageUrl: block.imageUrl,
     serverId: block.serverId,
     server: block.server,
+    youtube: block.youtube,
+    twitch: block.twitch,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
+    compact: block.compact,
     badge: block.badge ?? "",
     items: block.items.map((item) => ({
       key: String(item.id),
@@ -95,12 +117,14 @@ export function toPayload(blocks: DraftBlock[]) {
     serverId: block.serverId,
     visible: block.visible,
     highlighted: block.highlighted,
+    latestOnly: block.latestOnly,
+    compact: block.compact,
     badge: block.badge.trim() || null,
-    items: block.items.map((item) => ({
+    items: filledItems(block.items).map((item) => ({
       id: item.id,
       platformId: item.platformId,
       label: item.label.trim() || null,
-      url: normalizeUrl(item.url),
+      url: blockUrl(block.type, item.url),
     })),
   }));
 }
@@ -113,19 +137,30 @@ export function toPreviewBlock(draft: DraftBlock, platforms: LinkPlatformType[])
     description: draft.description.trim() || null,
     imageUrl: draft.imageUrl,
     server: draft.server,
+    youtube: draft.youtube,
+    twitch: draft.twitch,
     highlighted: draft.highlighted,
+    latestOnly: draft.latestOnly,
+    compact: draft.compact,
     badge: draft.badge.trim() || null,
-    items: draft.items.map((item, index) => ({
+    items: filledItems(draft.items).map((item, index) => ({
       id: item.id ?? -index - 1,
       label: item.label.trim() || null,
-      url: normalizeUrl(item.url),
+      url: blockUrl(draft.type, item.url),
       platform: platforms.find((platform) => platform.id === item.platformId) ?? null,
     })),
   };
 }
 
+// A Twitch block also takes the bare username.
+export function blockUrl(type: BlockType, raw: string): string {
+  const username = type === "twitch" ? /^@?(\w{3,25})$/.exec(raw.trim())?.[1] : null;
+  return username ? `https://www.twitch.tv/${username}` : normalizeUrl(raw);
+}
+
 export function normalizeUrl(raw: string): string {
   const url = raw.trim();
+  if (/^@[^\s/@]+$/.test(url)) return `https://www.youtube.com/${url}`;
   if (!url || /^[a-z][a-z0-9+.-]*:/i.test(url)) return url;
   if (/^[^\s/@]+@[^\s/@]+\.[a-z]{2,}$/i.test(url)) return `mailto:${url}`;
   return `https://${url}`;

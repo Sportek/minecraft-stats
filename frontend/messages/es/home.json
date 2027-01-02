@@ -1,78 +1,81 @@
 {
   "meta": {
-    "title": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "description": "Plataforma gratuita de estadísticas y análisis de servidores de Minecraft. Sigue el número de jugadores, supervisa las tendencias de crecimiento y analiza el rendimiento de tu servidor en tiempo real. Ideal para propietarios y administradores de servidores que quieren conocer mejor a su comunidad.",
-    "keywords": "estadísticas servidor minecraft, seguimiento servidor minecraft, contador de jugadores, rendimiento servidor, análisis minecraft, supervisión servidor, estadísticas minecraft, panel de análisis, estadísticas en tiempo real, crecimiento servidor minecraft",
-    "ogTitle": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "ogDescription": "Plataforma gratuita de análisis de servidores de Minecraft. Supervisa el número de jugadores, sigue las tendencias de crecimiento y analiza el rendimiento en tiempo real. Únete a miles de propietarios de servidores.",
-    "twitterTitle": "Minecraft Stats - Sigue y analiza el rendimiento de tu servidor",
-    "twitterDescription": "Análisis gratuito de servidores de Minecraft. Supervisa el número de jugadores, sigue las tendencias de crecimiento y analiza el rendimiento en tiempo real."
+    "title": "Minecraft Stats: jugadores y ranking de servidores",
+    "description": "Jugadores en línea, récords y clasificaciones de servidores de Minecraft, medidos cada 10 minutos. Comparación, mejores horas para jugar y tendencias."
   },
   "hero": {
-    "badge": "Supervisión en directo · cada 10 minutos",
-    "title": "Sigue la popularidad de los servidores de Minecraft <accent>en tiempo real.</accent>",
-    "subtitle": "Número real de jugadores, tendencias de crecimiento y comparaciones lado a lado, todo respaldado por años de datos históricos.",
-    "addServer": "Añade tu servidor",
-    "exploreServers": "Explorar servidores"
+    "title": "La popularidad de los servidores de Minecraft, en tiempo real",
+    "subtitle": "{count, plural, one {# servidor seguido} other {# servidores seguidos}} cada 10 minutos, con todo su historial.",
+    "searchPlaceholder": "Nombre o dirección",
+    "search": "Buscar",
+    "players": "{count} jugadores",
+    "addServer": "Añadir un servidor"
   },
-  "stats": {
-    "monitoredServers": "Servidores supervisados",
-    "playersOnlineNow": "Jugadores en línea ahora",
-    "totalDataRows": "Filas de datos en total",
-    "error": "Error al cargar las estadísticas"
+  "figures": {
+    "players": "Jugadores en línea",
+    "servers": "Servidores seguidos",
+    "votes": "Votos",
+    "interval": "Actualización",
+    "intervalValue": "10 min"
   },
-  "globalInsight": {
-    "title": "Visión global",
-    "description": "Compara el número agregado de jugadores entre servidores, categorías e idiomas.",
-    "followingFavorites": "Sigues <strong>{count}</strong> {count, plural, one {favorito} other {favoritos}}.",
-    "showAllServers": "Mostrar todos los servidores",
-    "customSelection": "Selección personalizada.",
-    "resetToFavorites": "Restablecer a favoritos"
+  "ranking": {
+    "title": "Clasificación",
+    "all": "Clasificación completa",
+    "error": "No se ha podido cargar esta clasificación.",
+    "retry": "Reintentar"
   },
-  "allMonitoredServers": "Todos los servidores supervisados",
-  "players": "jugadores",
-  "categorySelect": {
-    "ariaLabel": "Filtrar por categoría",
-    "all": "Todas las categorías"
-  },
-  "languageSelect": {
-    "ariaLabel": "Filtrar por idioma",
-    "all": "Todos los idiomas"
-  },
-  "serverSelect": {
-    "ariaLabel": "Seleccionar servidores para comparar",
-    "placeholder": "Buscar un servidor...",
-    "empty": "No se encontró ningún servidor.",
-    "selected": "{count, plural, one {# servidor seleccionado} other {# servidores seleccionados}}",
-    "serverFallback": "Servidor {id}",
-    "unknown": "Desconocido"
-  },
-  "articles": {
-    "title": "Del blog",
-    "seeAll": "Ver todo →",
-    "category": "Noticias"
+  "votes": {
+    "title": "Votos de {month}",
+    "text": "El mes termina el {date} y todo vuelve a cero. Un voto por servidor cada 90 minutos.",
+    "button": "Votar por un servidor"
   },
   "favorites": {
-    "title": "Tus favoritos"
+    "title": "Favoritos",
+    "error": "No se han podido cargar los favoritos.",
+    "retry": "Reintentar"
   },
-  "browse": {
-    "title": "Explorar servidores",
-    "tracked": "{count, number} seguidos",
-    "searchPlaceholder": "Buscar por nombre o IP...",
-    "categories": "Categorías",
-    "searchCategories": "Buscar categorías...",
-    "noCategories": "No se encontraron categorías.",
-    "languages": "Idiomas",
-    "searchLanguages": "Buscar idiomas...",
-    "noLanguages": "No se encontraron idiomas.",
-    "editionAriaLabel": "Edición",
-    "allEditions": "Todas las ediciones",
-    "clearFilters": "Borrar filtros",
-    "showing": "Mostrando <strong>{start}–{end}</strong> de <strong>{total, number}</strong>",
-    "page": "Página <strong>{current}</strong> de <strong>{total}</strong>",
-    "perPage": "Por página",
-    "perPageAriaLabel": "Servidores por página",
-    "noServersFound": "No se encontraron servidores",
-    "noServersHint": "Prueba a borrar los filtros o a buscar otro término."
+  "movers": {
+    "title": "Ahora mismo",
+    "trending": "En alza",
+    "newest": "Nuevos",
+    "peak": "Récords"
+  },
+  "addServer": {
+    "title": "Añadir un servidor",
+    "text": "Basta una dirección. El seguimiento empieza tras la aprobación.",
+    "address": "Dirección del servidor",
+    "button": "Añadir"
+  },
+  "globalChart": {
+    "title": "Todos los jugadores seguidos",
+    "series": "Todos los servidores",
+    "period": "Últimos 30 días",
+    "error": "No se ha podido cargar este gráfico.",
+    "retry": "Reintentar"
+  },
+  "categories": {
+    "title": "Categorías",
+    "all": "Todos los servidores",
+    "servers": "{count, plural, one {# servidor} other {# servidores}}"
+  },
+  "linkPages": {
+    "title": "Una página para todos los enlaces",
+    "text": "Canales, Discord y servidor con sus jugadores en directo, en una sola dirección. Gratis y abierto a todos.",
+    "create": "Crear una página",
+    "directory": "Ver los creadores",
+    "mostViewed": "La más visitada esta semana"
+  },
+  "articles": {
+    "title": "Blog",
+    "seeAll": "Todos los artículos"
+  },
+  "discord": {
+    "title": "Las estadísticas en Discord",
+    "text": "Jugadores, clasificaciones y alertas directamente en los canales.",
+    "addBot": "Añadir el bot",
+    "join": "Unirse al Discord"
+  },
+  "compare": {
+    "title": "Comparar dos servidores"
   }
 }

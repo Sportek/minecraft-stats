@@ -5,8 +5,8 @@
   "alreadyVoted": "Ya votaste",
   "nextVoteIn": "Próximo voto en {time}",
   "dialogTitle": "Votar por {name}",
-  "dialogDescription": "Introduce tu nombre de Minecraft. Puedes votar una vez cada 90 minutos, sin crear una cuenta.",
-  "usernameLabel": "Nombre de Minecraft",
+  "dialogDescription": "Introduce tu nick de Minecraft. Puedes votar una vez cada 90 minutos, sin crear una cuenta.",
+  "usernameLabel": "Nick de Minecraft",
   "usernamePlaceholder": "Ej. Notch",
   "termsLabel": "Acepto las <link>condiciones de uso</link>.",
   "errors": {
@@ -15,7 +15,6 @@
     "generic": "El voto falló. Inténtalo de nuevo."
   },
   "success": {
-    "toast": "¡Gracias por tu voto!",
     "title": "¡Gracias por tu voto!",
     "body": "{username}, tu apoyo ha sido registrado.",
     "close": "Cerrar"

@@ -1,0 +1,63 @@
+{
+  "question": "¿{names}?",
+  "meta": {
+    "title": "Comparar servidores de Minecraft",
+    "description": "Comparación de servidores de Minecraft: jugadores en línea, récords, tendencias, votos y horas punta, lado a lado.",
+    "pairTitle": "{names} Comparación de jugadores",
+    "pairDescription": "Jugadores, récords, tendencias, votos y mejores horas de {names}, lado a lado."
+  },
+  "empty": {
+    "title": "Comparar servidores",
+    "text": "Elegir dos servidores para ver sus jugadores, récords y votos lado a lado."
+  },
+  "picker": {
+    "first": "Primer servidor",
+    "second": "Segundo servidor",
+    "submit": "Comparar"
+  },
+  "search": {
+    "none": "No se ha encontrado ningún servidor."
+  },
+  "slots": {
+    "add": "Añadir un servidor",
+    "remove": "Quitar {name}",
+    "players": "{count} jugadores",
+    "offline": "Sin conexión",
+    "addShort": "Añadir"
+  },
+  "view": {
+    "breadcrumbAria": "Ruta de navegación",
+    "home": "Inicio",
+    "compare": "Comparar",
+    "copy": "Copiar el enlace",
+    "copied": "Enlace copiado",
+    "chart": "Jugadores a lo largo del tiempo",
+    "table": "Lado a lado"
+  },
+  "table": {
+    "players": "Jugadores",
+    "average": "Media de 30 días",
+    "record": "Récord",
+    "week": "En una semana",
+    "month": "En un mes",
+    "votes": "Votos este mes",
+    "version": "Versión",
+    "categories": "Categorías",
+    "since": "Seguido desde",
+    "best": "Mejor valor"
+  },
+  "hours": {
+    "title": "¿Cuándo jugar?",
+    "subtitle": "Jugadores de media por hora en 30 días, en hora local.",
+    "cell": "{from}: {players} jugadores",
+    "best": "De {from} a {to}, {players} jugadores",
+    "noPlayers": "Sin jugadores registrados en este período.",
+    "empty": "Aún no hay datos",
+    "error": "No se han podido cargar las horas.",
+    "retry": "Reintentar"
+  },
+  "popular": {
+    "title": "Comparaciones populares",
+    "pair": "{first} o {second}"
+  }
+}

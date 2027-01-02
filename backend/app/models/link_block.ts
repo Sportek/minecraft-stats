@@ -39,6 +39,12 @@ export default class LinkBlock extends BaseModel {
   @column()
   declare badge: string | null
 
+  @column()
+  declare latestOnly: boolean
+
+  @column()
+  declare compact: boolean
+
   @column.dateTime()
   declare archivedAt: DateTime | null
 

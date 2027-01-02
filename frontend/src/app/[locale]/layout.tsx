@@ -1,11 +1,14 @@
+import { PublicMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
-import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO } from "@/lib/brand";
+import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO, IS_STAGING } from "@/lib/brand";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
+import { ogImage } from "@/lib/og/image";
+import { THEME_SCRIPT } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -45,7 +48,6 @@ export const generateMetadata = async ({
       default: t("meta.title"),
     },
     description: t("meta.description"),
-    keywords: t("meta.keywords"),
     authors: [{ name: "Sportek | Gabriel Landry" }],
     creator: "Sportek | Gabriel Landry",
     publisher: "Minecraft Stats",
@@ -59,33 +61,25 @@ export const generateMetadata = async ({
     openGraph: {
       type: "website",
       siteName: "Minecraft Stats",
-      title: t("meta.ogTitle"),
-      description: t("meta.ogDescription"),
-      images: [
-        {
-          url: "/images/minecraft-stats/og-image.webp",
-          width: 1200,
-          height: 630,
-          alt: "Minecraft Stats - Server Performance Tracking & Analytics",
-          type: "image/webp",
-        },
-      ],
+      title: t("meta.title"),
+      description: t("meta.description"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       locale: og.locale,
       alternateLocale: og.alternateLocale,
     },
     twitter: {
       card: "summary_large_image",
-      title: t("meta.twitterTitle"),
-      description: t("meta.twitterDescription"),
-      images: ["/images/minecraft-stats/og-image.webp"],
+      title: t("meta.title"),
+      description: t("meta.description"),
+      images: [ogImage(locale, "site", "Minecraft Stats")],
       creator: "@MinecraftStats",
     },
     robots: {
-      index: true,
-      follow: true,
+      index: !IS_STAGING,
+      follow: !IS_STAGING,
       googleBot: {
-        index: true,
-        follow: true,
+        index: !IS_STAGING,
+        follow: !IS_STAGING,
         "max-video-preview": -1,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -116,18 +110,18 @@ export default async function LocaleLayout({
 
   // Enables static rendering for this layout and its children.
   setRequestLocale(locale);
-  const messages = await getMessages();
 
   return (
     <html lang={locale} data-env={BRAND_ENV} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="icon" href={BRAND_FAVICON} sizes="any" />
         <link rel="apple-touch-icon" href={BRAND_LOGO} />
       </head>
       <body className={cn(inter.className, "h-full min-h-screen w-full flex flex-col")}>
-        <NextIntlClientProvider messages={messages}>
+        <PublicMessages>
           {children}
-        </NextIntlClientProvider>
+        </PublicMessages>
       </body>
     </html>
   );

@@ -1,11 +1,12 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { PixelArrow } from "@/components/ui/pixel-arrow";
+import { MoreHorizontal } from "lucide-react";
 import * as React from "react";
 
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 
-function getPageRange(current: number, total: number): (number | "ellipsis")[] {
+export function getPageRange(current: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
   }
@@ -37,16 +38,13 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, className }:
     <nav aria-label="Pagination" className={className}>
       <ul className="flex flex-wrap items-center justify-center gap-1">
         <li>
-          <Button
-            variant="outline"
-            size="icon"
+          <BlockButton variant="stone" size="sm" iconOnly
             disabled={currentPage === 1}
             onClick={() => onPageChange(currentPage - 1)}
             aria-label="Previous page"
-            className="h-9 w-9"
           >
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
+            <PixelArrow name="arrow-left" />
+          </BlockButton>
         </li>
 
         {pages.map((page, i) =>
@@ -58,31 +56,28 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, className }:
             </li>
           ) : (
             <li key={page}>
-              <Button
-                variant={page === currentPage ? "accent" : "outline"}
-                size="icon"
+              <BlockButton
+                variant={page === currentPage ? "blue" : "stone"}
+                size="sm"
+                iconOnly
                 onClick={() => onPageChange(page)}
                 aria-current={page === currentPage ? "page" : undefined}
                 aria-label={`Page ${page}`}
-                className="h-9 w-9 font-medium"
               >
                 {page}
-              </Button>
+              </BlockButton>
             </li>
           )
         )}
 
         <li>
-          <Button
-            variant="outline"
-            size="icon"
+          <BlockButton variant="stone" size="sm" iconOnly
             disabled={currentPage === totalPages}
             onClick={() => onPageChange(currentPage + 1)}
             aria-label="Next page"
-            className="h-9 w-9"
           >
-            <ChevronRight className="h-4 w-4" />
-          </Button>
+            <PixelArrow name="arrow-right" />
+          </BlockButton>
         </li>
       </ul>
     </nav>

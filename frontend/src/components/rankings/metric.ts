@@ -1,76 +1,55 @@
-import { RankingEntry, RankingSort } from "@/http/rankings";
-import { formatGrowth } from "@/lib/format";
+import type { useFormatter, useTranslations } from "next-intl";
+import type { RankingSort } from "@/http/rankings";
+import type { ServerRow } from "./server-row";
 
-export type MetricTone = "up" | "down" | "neutral";
+type Formatter = ReturnType<typeof useFormatter>;
+type Translate = ReturnType<typeof useTranslations>;
+
+const formatDate = (format: Formatter, date: string) =>
+  format.dateTime(new Date(date), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+const playersLabel = (row: ServerRow, t: Translate) =>
+  row.players === null ? t("row.offline") : t("row.players", { count: row.players });
 
 export interface RankingMetric {
-  /** Valeur mise en avant (déjà formatée selon la locale). */
-  value: string;
-  /** Libellé court sous la valeur (traduit). */
-  label: string;
-  tone: MetricTone;
+  /** `null` when the value is a live reading and the server is offline. */
+  value: string | null;
+  /** Secondary line of a list row. The player ranking shows the monthly growth instead. */
+  detail: string | null;
+  /** Caption under a podium value. */
+  caption: string | null;
+  positive?: boolean;
 }
 
-/** Fonction de traduction minimale (compatible next-intl `getTranslations`). */
-type Translate = (key: string) => string;
-/**
- * Formatteur minimal (compatible next-intl `getFormatter`). Les options de
- * `dateTime` sont volontairement restreintes au sous-ensemble qu'on utilise :
- * le type complet de next-intl (use-intl) est plus étroit que
- * `Intl.DateTimeFormatOptions`, donc on reste sur ce qui est assignable.
- */
-interface Formatter {
-  number: (value: number) => string;
-  dateTime: (value: Date, options?: { dateStyle?: "full" | "long" | "medium" | "short" }) => string;
-}
-
-
-/**
- * Métrique mise en avant pour une entrée de classement, selon le tri. Centralise
- * le choix du champ (joueurs actuels / croissance / pic / date) et son formatage
- * localisé, pour que podium et liste affichent exactement la même chose.
- */
-export function buildMetric(
-  sort: RankingSort,
-  entry: RankingEntry,
-  format: Formatter,
-  t: Translate,
-): RankingMetric {
-  const { server, growthStat } = entry;
+/** The value each ranking puts forward, shared by the list and the podium. */
+export function buildMetric(sort: RankingSort, row: ServerRow, format: Formatter, t: Translate): RankingMetric {
+  const isOffline = row.players === null;
 
   switch (sort) {
-    case "votes":
-      return {
-        value: format.number(entry.monthlyVoteCount),
-        label: t("metrics.votesThisMonth"),
-        tone: "neutral",
-      };
     case "trending": {
-      const growth = growthStat?.weeklyGrowth ?? 0;
+      const growth = row.weeklyGrowth ?? 0;
       return {
-        value: formatGrowth(growth),
-        label: t("metrics.weeklyGrowth"),
-        tone: growth >= 0 ? "up" : "down",
+        value: isOffline
+          ? null
+          : format.number(growth, { style: "percent", signDisplay: "always", maximumFractionDigits: 0 }),
+        detail: isOffline ? null : playersLabel(row, t),
+        caption: t("row.thisWeek"),
+        positive: growth >= 0,
       };
     }
-    case "peak":
+    case "votes":
       return {
-        value: format.number(server.peakPlayerCount ?? 0),
-        label: t("metrics.allTimePeak"),
-        tone: "neutral",
+        value: format.number(row.monthlyVotes),
+        detail: playersLabel(row, t),
+        caption: t("row.votesThisMonth", { count: row.monthlyVotes }),
       };
+    case "peak": {
+      const date = row.peakAt ? formatDate(format, row.peakAt) : null;
+      return { value: format.number(row.peak ?? 0), detail: date, caption: date };
+    }
     case "newest":
-      return {
-        value: format.dateTime(new Date(server.createdAt), { dateStyle: "medium" }),
-        label: t("metrics.added"),
-        tone: "neutral",
-      };
+      return { value: formatDate(format, row.createdAt), detail: playersLabel(row, t), caption: t("row.added") };
     case "players":
-    default:
-      return {
-        value: format.number(server.lastPlayerCount ?? 0),
-        label: t("metrics.playersOnline"),
-        tone: "neutral",
-      };
+      return { value: isOffline ? null : format.number(row.players ?? 0), detail: null, caption: null };
   }
 }

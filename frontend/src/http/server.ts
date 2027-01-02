@@ -1,3 +1,5 @@
+import { withReadings } from "@/lib/readings";
+import type { FeaturedCreator } from "@/types/link-page";
 import {
   AdminBoostReport,
   AdminOwnershipClaim,
@@ -5,19 +7,18 @@ import {
   BoostStatus,
   Category,
   ClaimStatus,
-  DailyRhythm,
   DnsInstructions,
   ModerationVerdict,
   MotdInstructions,
   ReportReason,
   Server,
   ServerGrowthStat,
+  ServerRanks,
   ServerOwnershipClaim,
   ServerStat,
-  ServerType,
-} from "@/types/server";
+  ServerType, ServerData } from "@/types/server";
 import { localeHeaders } from "@/app/_cheatcode";
-import { apiFetch, ApiError } from "./client";
+import { apiFetch, ApiError, type ApiOptions } from "./client";
 
 export interface ServerPayload {
   name: string;
@@ -56,6 +57,14 @@ export class DuplicateServerError extends Error {
   }
 }
 
+export type ServerPreview =
+  | { status: "unreachable" }
+  | { status: "tracked"; server: Pick<Server, "id" | "name" | "address" | "imageUrl" | "lastPlayerCount"> | null }
+  | { status: "found"; version: string | null; players: number; maxPlayers: number };
+
+export const previewServer = (data: { address: string; port: number; type: ServerType }, token: string) =>
+  apiFetch<ServerPreview>("/servers/preview", { method: "POST", token, body: data });
+
 export const addMinecraftServer = async (data: ServerPayload, token: string) => {
   try {
     return await apiFetch<Server>("/servers", { method: "POST", token, body: data });
@@ -75,7 +84,7 @@ export const addMinecraftServer = async (data: ServerPayload, token: string) => 
   }
 };
 
-export const getServers = () => apiFetch<{ server: Server }[]>("/servers");
+export const getServers = (next?: { revalidate: number }) => apiFetch<{ server: Server }[]>("/servers", { next });
 
 export interface MyServerItem {
   server: Server;
@@ -86,8 +95,19 @@ export interface MyServerItem {
 export const getMyServers = (token: string) =>
   apiFetch<MyServerItem[]>("/servers/mine", { token });
 
+/** With a moderator's token, hidden servers are returned too. */
+export const getServerAsModerator = (serverId: number, token: string) =>
+  apiFetch<{ server: Server; categories: Category[] }>(`/servers/${serverId}`, { token });
+
 export const getServer = (serverId: number) =>
-  apiFetch<{ server: Server; stats: ServerStat[]; categories: Category[] }>(`/servers/${serverId}`);
+  apiFetch<ServerData>(`/servers/${serverId}`);
+
+const statsQuery = (fromDate: EpochTimeStamp | undefined, toDate: EpochTimeStamp, interval?: string) => {
+  const params = new URLSearchParams({ toDate: String(toDate) });
+  if (fromDate !== undefined) params.set("fromDate", String(fromDate));
+  if (interval) params.set("interval", interval);
+  return params;
+};
 
 /**
  * `fromDate` omis = depuis la première donnée connue du serveur (vue « Tout »).
@@ -100,29 +120,22 @@ export const getServerStats = (
   toDate: EpochTimeStamp,
   interval?: string,
   token?: string | null
-) => {
-  const params = new URLSearchParams({ toDate: String(toDate) });
-  if (fromDate !== undefined) params.set("fromDate", String(fromDate));
-  if (interval) params.set("interval", interval);
-
-  return apiFetch<ServerStat[]>(`/servers/${serverId}/stats?${params}`, {
+) =>
+  apiFetch<ServerStat[]>(`/servers/${serverId}/stats?${statsQuery(fromDate, toDate, interval)}`, {
     token: token ?? undefined,
-  });
-};
+  }).then(withReadings);
 
-/** Journée type : l'historique replié sur 24 h, découpé dans le fuseau du lecteur. */
-export const getServerDailyRhythm = (
-  serverId: number,
-  days: number,
-  timezone: string,
+export const getGlobalStats = (
+  fromDate: EpochTimeStamp | undefined,
+  toDate: EpochTimeStamp,
+  interval?: string,
   token?: string | null
-) => {
-  const params = new URLSearchParams({ days: String(days), timezone });
+) =>
+  apiFetch<ServerStat[]>(`/global-stats?${statsQuery(fromDate, toDate, interval)}`, { token: token ?? undefined });
 
-  return apiFetch<DailyRhythm>(`/servers/${serverId}/stats/daily-rhythm?${params}`, {
-    token: token ?? undefined,
-  });
-};
+// Skips the browser cache: a vote has to move the ranks straight away.
+export const getServerRanks = (serverId: number, caching: Pick<ApiOptions, "cache" | "next"> = { cache: "no-cache" }) =>
+  apiFetch<ServerRanks>(`/servers/${serverId}/ranks`, caching);
 
 /** URL de téléchargement de l'export — le jeton part en en-tête, pas dans l'URL. */
 export const serverStatsExportPath = (
@@ -288,3 +301,14 @@ export const resolveServerReport = (reportId: number, token: string) =>
     method: "POST",
     token,
   });
+
+export interface WebsiteStats {
+  totalRecords: number;
+  totalServers: number;
+  playersOnline: number;
+  totalVotes: number;
+  categoryCounts: Record<string, number>;
+  topCreator: FeaturedCreator | null;
+}
+
+export const getWebsiteStats = () => apiFetch<WebsiteStats>("/website-stats", { next: { revalidate: 300 } });

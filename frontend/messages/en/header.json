@@ -1,33 +1,34 @@
 {
   "nav": {
     "servers": "Servers",
-    "rankings": "Rankings",
+    "creators": "Creators",
     "community": "Community",
-    "new": "NEW",
-    "blog": "Blog",
-    "api": "API"
+    "blog": "Blog"
   },
   "actions": {
     "addServer": "Add server",
-    "addYourServer": "Add your server",
     "signIn": "Sign in",
-    "signOut": "Sign out",
-    "createAccount": "Create an account",
-    "dashboard": "Dashboard"
+    "signUp": "Sign up",
+    "signOut": "Sign out"
+  },
+  "menu": {
+    "myServers": "My servers",
+    "linkPage": "Link page",
+    "settings": "Settings"
+  },
+  "preferences": {
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Auto"
   },
   "a11y": {
-    "userMenu": "User menu",
-    "userAvatar": "User avatar",
+    "accountMenu": "Account menu",
+    "preferences": "Language and theme",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "navigationMenu": "Navigation menu",
     "mainNav": "Main"
-  },
-  "mobile": {
-    "navigation": "Navigation",
-    "account": "Account",
-    "apiDocs": "API documentation",
-    "theme": "Theme",
-    "connected": "Connected"
   }
 }

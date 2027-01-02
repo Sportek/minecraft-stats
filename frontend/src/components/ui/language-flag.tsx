@@ -8,12 +8,12 @@ import it from "@/images/flags/it.svg";
 import jp from "@/images/flags/jp.svg";
 import kr from "@/images/flags/kr.svg";
 import nl from "@/images/flags/nl.svg";
+import other from "@/images/flags/other.svg";
 import pl from "@/images/flags/pl.svg";
 import pt from "@/images/flags/pt.svg";
 import ru from "@/images/flags/ru.svg";
 import sa from "@/images/flags/sa.svg";
 import tr from "@/images/flags/tr.svg";
-import { Globe } from "lucide-react";
 
 // Images rather than flag emojis: Windows has no flag glyphs, so Chrome and Edge show letters there.
 const FLAGS_BY_LANGUAGE: Partial<Record<string, { src: string }>> = {
@@ -37,19 +37,13 @@ interface LanguageFlagProps {
   code: string;
   /** Accessible name; leave empty when the language name is written next to the flag. */
   label?: string;
-  className?: string;
 }
 
-export function LanguageFlag({ code, label = "", className }: Readonly<LanguageFlagProps>) {
+export function LanguageFlag({ code, label = "" }: Readonly<LanguageFlagProps>) {
   const flag = FLAGS_BY_LANGUAGE[code];
-  const classes = cn("inline-block h-3.5 w-[1.3125rem] shrink-0", className);
-
-  if (!flag) {
-    return <Globe className={classes} aria-hidden={!label} aria-label={label || undefined} role={label ? "img" : undefined} />;
-  }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={flag.src} alt={label} title={label || undefined} className={cn(classes, "rounded-[2px] ring-1 ring-border")} />
+    <img src={(flag ?? other).src} alt={label} title={label || undefined} className={cn("inline-block h-4 shrink-0", flag ? "w-[22px]" : "w-[18px]")} />
   );
 }

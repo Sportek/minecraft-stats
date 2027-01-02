@@ -1,24 +1,15 @@
-"use client";
-import { useAuth } from "@/contexts/auth";
-import { useRouter } from "@/i18n/navigation";
-import Loader from "@/components/loader";
-import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { SignedInGate } from "@/components/account/signed-in-gate";
+import { SignedInMessages } from "@/i18n/client-messages";
+import { setRequestLocale } from "next-intl/server";
+import type { ReactNode } from "react";
 
-const AccountLayout = ({ children }: { children: React.ReactNode }) => {
-  const { isLoggedIn, isAuthLoading } = useAuth();
-  const router = useRouter();
-  const t = useTranslations("Common");
+type Props = Readonly<{ children: ReactNode; params: Promise<{ locale: string }> }>;
 
-  // Wait for the /me read to settle before deciding: redirecting while the
-  // session is still loading would kick out a logged-in user on a hard refresh.
-  useEffect(() => {
-    if (!isAuthLoading && !isLoggedIn) router.push("/login");
-  }, [isAuthLoading, isLoggedIn, router]);
-
-  if (isAuthLoading) return <Loader message={t("loading")} className="min-h-[60vh]" />;
-
-  return <>{children}</>;
-};
-
-export default AccountLayout;
+export default async function AccountLayout({ children, params }: Props) {
+  setRequestLocale((await params).locale);
+  return (
+    <SignedInMessages>
+      <SignedInGate>{children}</SignedInGate>
+    </SignedInMessages>
+  );
+}

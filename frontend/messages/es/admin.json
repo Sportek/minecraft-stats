@@ -32,7 +32,9 @@
     "placements": {
       "home": "Inicio",
       "servers": "Servidores",
-      "none": "Ninguno"
+      "rankings": "Clasificaciones",
+      "none": "Ninguno",
+      "compare": "Comparación"
     },
     "viewsClicks": "{views} visualizaciones / {clicks} clics",
     "statusActive": "Activo",
@@ -84,6 +86,7 @@
     "placements": "Ubicaciones",
     "homePage": "Página de inicio",
     "serverPages": "Páginas de servidor",
+    "rankingPages": "Clasificaciones",
     "categoryTargeting": "Segmentación por categoría (páginas de servidor)",
     "categoryTargetingHelp": "Ninguna categoría seleccionada = el anuncio se muestra en todas las páginas de servidor.",
     "weight": "Peso (rotación)",
@@ -91,11 +94,8 @@
     "start": "Inicio (opcional)",
     "end": "Fin (opcional)",
     "enable": "Activar el anuncio (visible en el sitio)",
-    "saving": "Guardando…"
-  },
-  "adSlot": {
-    "label": "Anuncio",
-    "title": "Anuncio — {name}"
+    "saving": "Guardando…",
+    "comparePage": "Comparación"
   },
   "coverImage": {
     "label": "Imagen de portada (opcional)",
@@ -502,10 +502,18 @@
     "eventsLabel": "Eventos que recibir",
     "add": "Añadir",
     "events": {
-      "ownership_claim.created": "Nueva solicitud de propiedad",
-      "server.submitted": "Nuevo servidor por moderar",
-      "server_report.created": "Nueva denuncia",
-      "link_page_report.created": "Reporte de una página de enlaces"
+      "ownership_claim": {
+        "created": "Nueva solicitud de propiedad"
+      },
+      "server": {
+        "submitted": "Nuevo servidor por moderar"
+      },
+      "server_report": {
+        "created": "Nueva denuncia"
+      },
+      "link_page_report": {
+        "created": "Reporte de una página de enlaces"
+      }
     },
     "created": "Webhook añadido",
     "deleted": "Webhook eliminado",
@@ -546,7 +554,8 @@
     "noNetwork": "Red desconocida",
     "truncated": "Solo se muestran los {count} votos más recientes. Las acciones sobre el día o una red los incluyen todos.",
     "changed": "{count, plural, =0 {Ningún voto modificado} one {# voto modificado} other {# votos modificados}}",
-    "failed": "No se pudieron actualizar los votos."
+    "failed": "No se pudieron actualizar los votos.",
+    "confirmInvalidateDay": "¿Invalidar los votos de este día para «{server}»?"
   },
   "linkPlatforms": {
     "title": "Tipos de enlace",
@@ -595,6 +604,18 @@
       "inappropriate_content": "Contenido inapropiado",
       "other": "Otro",
       "unsafe_link": "Enlace peligroso detectado"
-    }
+    },
+    "featured": {
+      "title": "Páginas destacadas",
+      "subtitle": "Una página destacada se abre enseguida a Google y al directorio de creadores, sin esperar el avatar, la biografía, los 3 enlaces ni los 7 días.",
+      "handle": "Nombre o dirección de la página",
+      "add": "Destacar",
+      "remove": "Quitar",
+      "added": "Página destacada",
+      "removed": "Página ya no destacada",
+      "blocked": "Sigue oculta: borrador, denuncia abierta, suspensión o cuenta bloqueada.",
+      "failed": "Se ha producido un error"
+    },
+    "confirmSuspend": "¿Suspender la página @{handle}?"
   }
 }

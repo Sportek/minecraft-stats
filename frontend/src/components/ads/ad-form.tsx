@@ -2,7 +2,7 @@
 
 import { fetcher, getBaseUrl } from "@/app/_cheatcode";
 import AdPreview from "@/components/ads/ad-preview";
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,6 +40,8 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
   const [weight, setWeight] = useState(initial?.weight ?? 1);
   const [showOnHome, setShowOnHome] = useState(initial?.showOnHome ?? false);
   const [showOnServer, setShowOnServer] = useState(initial?.showOnServer ?? false);
+  const [showOnRankings, setShowOnRankings] = useState(initial?.showOnRankings ?? false);
+  const [showOnCompare, setShowOnCompare] = useState(initial?.showOnCompare ?? false);
   const [startsAt, setStartsAt] = useState(toLocalInput(initial?.startsAt));
   const [endsAt, setEndsAt] = useState(toLocalInput(initial?.endsAt));
   const [categoryIds, setCategoryIds] = useState<number[]>(
@@ -65,7 +67,7 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
       setError(t("adForm.errorHtml"));
       return;
     }
-    if (!showOnHome && !showOnServer) {
+    if (!showOnHome && !showOnServer && !showOnRankings && !showOnCompare) {
       setError(t("adForm.errorPlacement"));
       return;
     }
@@ -77,6 +79,8 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
       weight,
       showOnHome,
       showOnServer,
+      showOnRankings,
+      showOnCompare,
       startsAt: startsAt || null,
       endsAt: endsAt || null,
       categoryIds,
@@ -154,6 +158,20 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
             />
             {t("adForm.serverPages")}
           </Label>
+          <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+            <Checkbox
+              checked={showOnRankings}
+              onCheckedChange={(checked) => setShowOnRankings(checked === true)}
+            />
+            {t("adForm.rankingPages")}
+          </Label>
+          <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+            <Checkbox
+              checked={showOnCompare}
+              onCheckedChange={(checked) => setShowOnCompare(checked === true)}
+            />
+            {t("adForm.comparePage")}
+          </Label>
         </div>
       </div>
 
@@ -225,9 +243,9 @@ const AdForm = ({ initial, submitting, submitLabel, onSubmit }: AdFormProps) => 
 
       {/* Actions */}
       <div className="flex items-center gap-4 border-t border-border pt-4">
-        <Button type="submit" variant="accent" disabled={submitting}>
+        <BlockButton size="sm" type="submit" disabled={submitting}>
           {submitting ? t("adForm.saving") : submitLabel}
-        </Button>
+        </BlockButton>
       </div>
     </form>
   );

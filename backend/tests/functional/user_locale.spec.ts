@@ -88,7 +88,7 @@ test.group('Langue du compte — inscription', (group) => {
     // Pas de traduction espagnole des e-mails : celui de vérification part en anglais.
     mails.assertQueued(
       VerifyENotification,
-      (message) => message.subject === 'Verify your email address'
+      (message) => message.subject === 'Confirm the email address'
     )
   })
 
@@ -122,7 +122,7 @@ test.group('Langue du compte — e-mails', (group) => {
 
     mails.assertQueued(
       ResetPasswordNotification,
-      (message) => message.locale === 'fr' && message.subject !== 'Reset your password'
+      (message) => message.locale === 'fr' && message.subject !== 'New password'
     )
   })
 

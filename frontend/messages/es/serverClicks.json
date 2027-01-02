@@ -1,0 +1,37 @@
+{
+  "period": "Periodo",
+  "days": "{days} d",
+  "all": "Todo",
+  "loading": "Cargando los clics…",
+  "unavailable": "Clics no disponibles por ahora.",
+  "none": "Nada por ahora",
+  "versusPrevious": "respecto a los {days} días anteriores",
+  "noWebsite": "La ficha no tiene sitio web.",
+  "addWebsite": "Añadir un sitio web",
+  "placesTitle": "Dónde se copia la dirección",
+  "placesEmpty": "Nada que mostrar en este periodo.",
+  "types": {
+    "copy": "Copias de la dirección",
+    "website": "Clics al sitio web"
+  },
+  "places": {
+    "server": "Página del servidor",
+    "rankings": "Clasificaciones",
+    "creator": "Páginas de enlaces",
+    "home": "Inicio",
+    "compare": "Comparación",
+    "other": "Otro"
+  },
+  "chart": {
+    "perDay": "{name} por día",
+    "perWeek": "{name} por semana",
+    "today": "{date}, en curso",
+    "untracked": "Aún sin seguimiento",
+    "trackedSince": "Seguimiento desde el {date}"
+  },
+  "locked": {
+    "title": "Clics reservados al propietario verificado",
+    "description": "Cuando el servidor esté verificado, los clics aparecerán aquí.",
+    "verify": "Verificar el servidor"
+  }
+}

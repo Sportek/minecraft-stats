@@ -29,6 +29,12 @@ export default class Advertisement extends BaseModel {
   @column()
   declare showOnServer: boolean
 
+  @column()
+  declare showOnRankings: boolean
+
+  @column()
+  declare showOnCompare: boolean
+
   @column.dateTime()
   declare startsAt: DateTime | null
 

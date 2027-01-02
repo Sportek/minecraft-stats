@@ -1,4 +1,5 @@
 import OwnershipClaimReviewedNotification from '#mails/ownership_claim_reviewed_notification'
+import type { Card } from '#mails/card_mail'
 import Server from '#models/server'
 import ServerOwnershipClaim from '#models/server_ownership_claim'
 import User from '#models/user'
@@ -43,7 +44,7 @@ function reviewMails(mails: ReturnType<typeof mail.fake>['mails']) {
 }
 
 function viewData(notification: OwnershipClaimReviewedNotification) {
-  return notification.message.toJSON().views.html!.data as Record<string, string | null>
+  return notification.message.toJSON().views.html!.data as Card
 }
 
 test.group('Demandes de propriété — emails au demandeur', (group) => {
@@ -99,12 +100,12 @@ test.group('Demandes de propriété — emails au demandeur', (group) => {
     assert.exists(sent)
     assert.equal(sent.decision, 'approved')
     sent.message.assertTo(requester.email)
-    sent.message.assertSubject(`Vous êtes propriétaire de ${server.name}`)
+    sent.message.assertSubject(`Propriété de ${server.name} confirmée`)
 
     const data = viewData(sent)
-    assert.equal(data.serverName, server.name)
-    assert.equal(data.serverAddress, server.address)
-    assert.equal(data.cta_url, `${process.env.WEBSITE_URL}/fr/servers/${server.id}/edit`)
+    assert.equal(data.server!.name, server.name)
+    assert.equal(data.server!.address, server.address)
+    assert.equal(data.url, `${process.env.WEBSITE_URL}/fr/servers/${server.id}/edit`)
     assert.isNull(data.note)
   })
 
@@ -126,12 +127,12 @@ test.group('Demandes de propriété — emails au demandeur', (group) => {
     const [sent] = reviewMails(mails)
     assert.equal(sent.decision, 'rejected')
     sent.message.assertTo(requester.email)
-    sent.message.assertSubject(`Your ownership request for ${server.name}`)
+    sent.message.assertSubject(`Ownership of ${server.name} declined`)
 
     const data = viewData(sent)
     assert.equal(data.note, 'Preuve insuffisante')
-    assert.equal(data.serverAddress, `${server.address}:25577`)
-    assert.equal(data.cta_url, `${process.env.WEBSITE_URL}/en/servers/${server.id}`)
+    assert.equal(data.server!.address, `${server.address}:25577`)
+    assert.equal(data.url, `${process.env.WEBSITE_URL}/en/servers/${server.id}`)
   })
 
   test('une vérification automatique par DNS n’envoie pas d’email', async ({ client, assert }) => {

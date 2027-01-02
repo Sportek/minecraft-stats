@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { BlockButton } from "@/components/ui/block-button";
 import type { AdminServerReport, ModerationVerdict } from "@/types/server";
 import { CheckCheck, Loader2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -36,20 +36,18 @@ const ReportRow = ({ report, acting, resolving, onVerdict, onResolve }: ReportRo
 
       <div className="flex flex-wrap items-center gap-2">
         <ModerationActions
+          serverName={report.server.name}
           status={report.server.moderationStatus}
           acting={acting}
           onVerdict={onVerdict}
         />
-        <Button
-          variant="outline"
-          size="sm"
+        <BlockButton variant="stone" size="sm"
           onClick={onResolve}
           disabled={resolving}
-          className="gap-1.5"
         >
           {resolving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCheck className="h-4 w-4" />}
           {t("resolveReport")}
-        </Button>
+        </BlockButton>
       </div>
     </li>
   );

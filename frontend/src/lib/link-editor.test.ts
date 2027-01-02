@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LinkPlatformType } from "@/types/link-page";
-import { detectPlatform, errorBlockIndex, newBlock, newItem, normalizeUrl, toPayload } from "./link-editor";
+import { detectPlatform, errorBlockIndex, newBlock, newItem, blockUrl, normalizeUrl, toPayload } from "./link-editor";
 
 const youtube = { id: 1, name: "YouTube", domains: ["youtube.com", "youtu.be"] } as LinkPlatformType;
 const shop = { id: 2, name: "Shop", domains: [] as string[] } as LinkPlatformType;
@@ -43,5 +43,13 @@ describe("errorBlockIndex", () => {
     expect(errorBlockIndex("blocks.3.items.0.url")).toBe(3);
     expect(errorBlockIndex("handle")).toBeNull();
     expect(errorBlockIndex(undefined)).toBeNull();
+  });
+});
+
+describe("blockUrl", () => {
+  it("turns a bare username into a Twitch address for a Twitch block only", () => {
+    expect(blockUrl("twitch", "@NovaBuilds")).toBe("https://www.twitch.tv/NovaBuilds");
+    expect(blockUrl("twitch", "twitch.tv/nova")).toBe("https://twitch.tv/nova");
+    expect(blockUrl("link", "nova")).toBe("https://nova");
   });
 });

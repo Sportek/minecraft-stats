@@ -42,7 +42,7 @@ export class AdvertisementEventSchema extends BaseModel {
 }
 
 export class AdvertisementSchema extends BaseModel {
-  static $columns = ['createdAt', 'enabled', 'endsAt', 'htmlContent', 'id', 'name', 'showOnHome', 'showOnServer', 'startsAt', 'type', 'updatedAt', 'weight'] as const
+  static $columns = ['createdAt', 'enabled', 'endsAt', 'htmlContent', 'id', 'name', 'showOnCompare', 'showOnHome', 'showOnRankings', 'showOnServer', 'startsAt', 'type', 'updatedAt', 'weight'] as const
   $columns = AdvertisementSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -57,7 +57,11 @@ export class AdvertisementSchema extends BaseModel {
   @column()
   declare name: string
   @column()
+  declare showOnCompare: boolean
+  @column()
   declare showOnHome: boolean
+  @column()
+  declare showOnRankings: boolean
   @column()
   declare showOnServer: boolean
   @column.dateTime()
@@ -156,12 +160,14 @@ export class LanguageSchema extends BaseModel {
 }
 
 export class LinkBlockSchema extends BaseModel {
-  static $columns = ['archivedAt', 'badge', 'description', 'highlighted', 'id', 'imageUrl', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
+  static $columns = ['archivedAt', 'badge', 'compact', 'description', 'highlighted', 'id', 'imageUrl', 'latestOnly', 'linkPageId', 'position', 'serverId', 'title', 'type', 'visible'] as const
   $columns = LinkBlockSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
   @column()
   declare badge: string | null
+  @column()
+  declare compact: boolean
   @column()
   declare description: string | null
   @column()
@@ -170,6 +176,8 @@ export class LinkBlockSchema extends BaseModel {
   declare id: number
   @column()
   declare imageUrl: string | null
+  @column()
+  declare latestOnly: boolean
   @column()
   declare linkPageId: number
   @column()
@@ -213,7 +221,7 @@ export class LinkHandleSchema extends BaseModel {
 }
 
 export class LinkItemSchema extends BaseModel {
-  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url'] as const
+  static $columns = ['archivedAt', 'id', 'label', 'linkBlockId', 'linkPlatformId', 'position', 'url', 'youtubeChannelId'] as const
   $columns = LinkItemSchema.$columns
   @column.dateTime()
   declare archivedAt: DateTime | null
@@ -229,6 +237,8 @@ export class LinkItemSchema extends BaseModel {
   declare position: number
   @column()
   declare url: string
+  @column()
+  declare youtubeChannelId: string | null
 }
 
 export class LinkPageDailySchema extends BaseModel {
@@ -272,7 +282,7 @@ export class LinkPageReportSchema extends BaseModel {
 }
 
 export class LinkPageSchema extends BaseModel {
-  static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
+  static $columns = ['accentColor', 'avatarUrl', 'bio', 'createdAt', 'displayName', 'featuredAt', 'featuredBy', 'id', 'listedInDirectory', 'locale', 'publishedAt', 'suspendedAt', 'theme', 'updatedAt', 'userId'] as const
   $columns = LinkPageSchema.$columns
   @column()
   declare accentColor: string | null
@@ -284,6 +294,10 @@ export class LinkPageSchema extends BaseModel {
   declare createdAt: DateTime
   @column()
   declare displayName: string
+  @column.dateTime()
+  declare featuredAt: DateTime | null
+  @column()
+  declare featuredBy: number | null
   @column({ isPrimary: true })
   declare id: number
   @column()
@@ -538,6 +552,21 @@ export class ServerCategorySchema extends BaseModel {
   declare serverId: number | null
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class ServerEventDailySchema extends BaseModel {
+  static $columns = ['count', 'date', 'serverId', 'source', 'type'] as const
+  $columns = ServerEventDailySchema.$columns
+  @column()
+  declare count: number
+  @column.date()
+  declare date: DateTime
+  @column({ isPrimary: true })
+  declare serverId: number
+  @column()
+  declare source: string
+  @column()
+  declare type: string
 }
 
 export class ServerGrowthStatSchema extends BaseModel {

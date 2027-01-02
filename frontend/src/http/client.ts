@@ -67,6 +67,8 @@ export async function apiFetch<T>(path: string, opts: ApiOptions = {}): Promise<
   const isForm = typeof FormData !== "undefined" && body instanceof FormData;
 
   const finalHeaders: Record<string, string> = { ...headers };
+  // Tells the API's rate limiter that this request renders a page, for any number of visitors.
+  if (globalThis.window === undefined) finalHeaders["X-Page-Render"] = "1";
   if (token) finalHeaders.Authorization = `Bearer ${token}`;
   if (body !== undefined && !isForm && finalHeaders["Content-Type"] === undefined) {
     finalHeaders["Content-Type"] = "application/json";

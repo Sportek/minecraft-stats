@@ -1,113 +1,81 @@
-import { Crown, Medal } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { serverPath } from "@/lib/server-url";
-import { cn } from "@/lib/utils";
-import { RankingEntry } from "@/http/rankings";
+import type { CSSProperties } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import ServerImage from "@/components/serveur/card/server-image";
-import ServerLanguages from "@/components/serveur/card/server-languages";
-import { RankingMetric } from "./metric";
+import type { RankingSort } from "@/http/rankings";
+import { cn } from "@/lib/utils";
+import { MEDALS } from "./medals";
+import { buildMetric } from "./metric";
+import { ServerName } from "./server-name";
+import type { ServerRow } from "./server-row";
+import { Offline } from "./values";
 
-export interface PodiumRow {
-  rank: number;
-  entry: RankingEntry;
-  metric: RankingMetric;
-}
+const steps = [
+  {
+    order: "order-2",
+    value: "text-[22px]",
+    image: "size-12",
+    block: "h-[104px] rounded-t-md text-[52px]",
+  },
+  {
+    order: "order-1",
+    value: "text-lg",
+    image: "size-10",
+    block: "h-[74px] rounded-tl-md text-[38px] -mr-[3px] w-[calc(100%+3px)]",
+  },
+  {
+    order: "order-3",
+    value: "text-lg",
+    image: "size-10",
+    block: "h-[54px] rounded-tr-md text-[28px] -ml-[3px] w-[calc(100%+3px)]",
+  },
+];
 
 interface PodiumProps {
-  rows: PodiumRow[];
+  rows: ServerRow[];
+  sort: RankingSort;
+  className?: string;
+  /** Off where the heading already says what the values count. */
+  captions?: boolean;
 }
 
-const toneClass: Record<RankingMetric["tone"], string> = {
-  up: "text-success",
-  down: "text-destructive",
-  neutral: "text-foreground",
-};
+/** Top three of a ranking. */
+export function Podium({ rows, sort, className, captions = true }: Readonly<PodiumProps>) {
+  const t = useTranslations("Rankings");
+  const format = useFormatter();
 
-// Habillage or / argent / bronze par rang. Les couleurs amber/slate/orange
-// rendent correctement en clair comme en sombre.
-const podiumStyle: Record<number, { ring: string; badge: string; Icon: typeof Crown; order: string; raised: string }> = {
-  1: {
-    ring: "ring-amber-400/50",
-    badge: "bg-amber-400/15 text-amber-500 ring-amber-400/40",
-    Icon: Crown,
-    order: "sm:order-2",
-    raised: "sm:pt-8",
-  },
-  2: {
-    ring: "ring-slate-300/50",
-    badge: "bg-slate-300/15 text-slate-400 ring-slate-300/40",
-    Icon: Medal,
-    order: "sm:order-1",
-    raised: "",
-  },
-  3: {
-    ring: "ring-orange-500/40",
-    badge: "bg-orange-500/15 text-orange-600 ring-orange-500/40 dark:text-orange-400",
-    Icon: Medal,
-    order: "sm:order-3",
-    raised: "",
-  },
-};
-
-/**
- * Podium des 3 premiers d'un classement. Le n°1 est mis en avant (centré et
- * surélevé en desktop). Rendu entièrement côté serveur.
- */
-const Podium = ({ rows }: PodiumProps) => {
   return (
-    <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end">
-      {rows.map(({ rank, entry, metric }) => {
-        const { server } = entry;
-        const style = podiumStyle[rank] ?? podiumStyle[3];
+    <ol className={cn("grid grid-cols-3 items-end", className)}>
+      {rows.map((row, i) => {
+        const step = steps[i];
+        const medal = MEDALS[i];
+        const metric = buildMetric(sort, row, format, t);
 
         return (
-          <li key={server.id} className={cn("flex", style.order)}>
-            <Link
-              href={serverPath(server.id, server.name)}
-              className={cn(
-                "group flex w-full flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 pb-5 pt-5 text-center text-card-foreground shadow-xs ring-1 transition-all duration-150 ease-in-out hover:-translate-y-0.5 hover:shadow-md",
-                style.ring,
-                style.raised,
+          <li key={row.id} className={cn("relative isolate grid min-w-0 justify-items-center text-center", step.order)}>
+            <div className="grid max-w-full min-w-0 justify-items-center gap-0.5 px-1">
+              <ServerName row={row} className="max-w-full text-[14.5px]" />
+              {metric.value === null ? (
+                <Offline />
+              ) : (
+                <b className={cn("leading-tight font-extrabold tracking-tight tabular-nums", step.value)}>{metric.value}</b>
               )}
+              {captions && metric.caption && <small className="text-xs text-ink-muted">{metric.caption}</small>}
+              <ServerImage imageUrl={row.imageUrl} name={row.name} className={cn("mt-2.5", step.image)} />
+            </div>
+            <div
+              aria-hidden="true"
+              className={cn(
+                "grid w-full place-items-center border-[3px] border-b-0 border-navy pt-2 font-extrabold text-navy shadow-[inset_0_11px_var(--light),inset_0_-5px_var(--shade)]",
+                medal.face,
+                step.block
+              )}
+              style={{ "--light": medal.light, "--shade": medal.shade } as CSSProperties}
             >
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold ring-1",
-                  style.badge,
-                )}
-              >
-                <style.Icon className="h-4 w-4" />
-                {rank}
-              </span>
-
-              <ServerImage imageUrl={server.imageUrl} name={server.name} className="h-16 w-16" />
-
-              <div className="flex min-w-0 max-w-full flex-col items-center gap-1">
-                <div className="flex min-w-0 max-w-full items-center gap-2">
-                  <span className="truncate text-lg font-bold leading-tight text-foreground group-hover:text-accent">
-                    {server.name}
-                  </span>
-                  {server.languages?.length > 0 && (
-                    <ServerLanguages languages={server.languages} className="shrink-0" />
-                  )}
-                </div>
-                <span className="max-w-full truncate font-mono text-xs text-muted-foreground">
-                  {server.address.toLowerCase()}
-                </span>
-              </div>
-
-              <div className="mt-1 flex flex-col items-center">
-                <span className={cn("text-2xl font-extrabold tabular-nums", toneClass[metric.tone])}>
-                  {metric.value}
-                </span>
-                <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{metric.label}</span>
-              </div>
-            </Link>
+              {i + 1}
+            </div>
           </li>
         );
       })}
     </ol>
   );
-};
-
-export default Podium;
+}

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{name} - Estadísticas y análisis del servidor de Minecraft",
-    "description": "Sigue {name}, un servidor de Minecraft {categories} con {playerCount} jugadores en línea. Estadísticas en tiempo real, gráficos del número de jugadores y tendencias de crecimiento. Idiomas: {languages}.",
+    "title": "{name}: jugadores en línea, IP y datos",
+    "description": "Servidor de Minecraft {name}{hasCategories, select, true { ({categories})} other {}}: IP {address}, jugadores en línea{peak, plural, =0 {} other {, récord de # jugadores}}, gráficos y mejores horas para jugar.",
     "notFoundTitle": "Servidor no encontrado - Estadísticas de servidores de Minecraft",
     "notFoundDescription": "No se pudo encontrar el servidor de Minecraft solicitado. Explora otros servidores de Minecraft y sus estadísticas.",
     "hiddenTitle": "Servidor no listado - Estadísticas de servidores de Minecraft",
@@ -17,15 +17,7 @@
     },
     "address": {
       "copy": "Copiar la dirección del servidor",
-      "copied": "Dirección copiada",
-      "clickToCopy": "Haz clic para copiar",
-      "copiedShort": "¡Copiado!"
-    },
-    "website": {
-      "visit": "Visitar {host}"
-    },
-    "status": {
-      "growthTooltip": "Esto compara el número medio de jugadores de esta semana con la media de los últimos 30 días. Los valores positivos indican crecimiento."
+      "copied": "Dirección copiada"
     }
   },
   "chart": {
@@ -45,14 +37,9 @@
     }
   },
   "detail": {
-    "playersOnline": "Jugadores en línea",
     "breadcrumbAria": "Ruta de navegación",
     "breadcrumb": "Servidores",
     "loading": "Cargando los datos del servidor…",
-    "history": {
-      "title": "Historial del número de jugadores",
-      "subtitle": "Jugadores en línea a lo largo del tiempo."
-    },
     "notFound": {
       "title": "Servidor no encontrado",
       "description": "El servidor que buscas no existe o ha sido eliminado.",
@@ -68,7 +55,11 @@
     "hidden": {
       "title": "Servidor no listado",
       "description": "El propietario de este servidor ha decidido no hacerlo visible en Minecraft Stats."
-    }
+    },
+    "offline": "Sin conexión",
+    "players": "jugadores",
+    "historyTitle": "Historial del número de jugadores",
+    "compare": "Comparar con otro servidor"
   },
   "faq": {
     "heading": "Preguntas frecuentes",
@@ -92,20 +83,23 @@
     "statistics": {
       "question": "¿Puedo ver las estadísticas de jugadores de {name}?",
       "answer": "Sí, esta página ofrece estadísticas completas de {name}, incluido el número actual de jugadores, el número máximo de jugadores, las tendencias históricas de jugadores, las estadísticas de crecimiento diarias y semanales, y la supervisión de la disponibilidad del servidor. Las estadísticas se actualizan cada 10 minutos."
+    },
+    "record": {
+      "question": "¿Cuál es el récord de jugadores de {name}?",
+      "answer": "El récord de {name} es de {count} jugadores, alcanzado el {date}."
+    },
+    "busiest": {
+      "question": "¿Cuándo hay más gente en {name}?",
+      "answer": "En los últimos 30 días, el momento con más gente es el {day} hacia las {hour}, hora local, con {count} jugadores de media."
     }
   },
   "edit": {
     "loading": "Cargando el servidor…",
-    "heroTitle": "Editar servidor",
-    "heroBadge": "Editar",
-    "heroSubtitle": "Actualiza los detalles y los ajustes de seguimiento de tu servidor.",
-    "detailsTitle": "Detalles del servidor",
-    "detailsSubtitle": "Actualiza los detalles, las categorías y los idiomas de tu servidor.",
+    "detailsTitle": "Ficha",
     "image": {
       "change": "Cambiar la imagen",
       "reset": "Usar el icono del juego",
       "requiresVerification": "Verifica que eres el propietario de este servidor para cambiar su imagen.",
-      "verify": "Verificar la propiedad",
       "cropTitle": "Recorta la imagen del servidor",
       "cropDescription": "La imagen se muestra en formato cuadrado.",
       "tooLargeTitle": "Imagen demasiado grande",
@@ -113,9 +107,16 @@
       "updated": "Imagen del servidor actualizada",
       "uploadFailed": "Error al subir",
       "resetDone": "Se vuelve a usar el icono del juego",
-      "resetFailed": "No se pudo volver al icono del juego",
-      "hint": "Haz clic en la imagen para reemplazarla. Se recorta en formato cuadrado."
-    }
+      "resetFailed": "No se pudo volver al icono del juego"
+    },
+    "imageTitle": "Imagen",
+    "ownership": "Propiedad",
+    "clicksTitle": "Clics",
+    "tabs": "Gestionar el servidor",
+    "rewardsLocked": "Disponible una vez verificada la propiedad.",
+    "visibility": "Visibilidad",
+    "deletion": "Eliminación",
+    "unavailable": "Esta cuenta no puede gestionar este servidor."
   },
   "admin": {
     "label": "Admin",
@@ -189,8 +190,8 @@
       "auto": "Verificando automáticamente…"
     },
     "banner": {
-      "title": "Este servidor no está reclamado, ¿es tuyo?",
-      "subtitle": "Verifica la propiedad para gestionar su ficha y obtener una insignia verificada."
+      "title": "¿Es tu servidor?",
+      "subtitle": "Reclámalo para gestionar su ficha y obtener la marca de verificado."
     },
     "back": "Volver",
     "close": "Cerrar",
@@ -205,7 +206,7 @@
     }
   },
   "boost": {
-    "badge": "Conectados no fiables"
+    "badge": "Jugadores no fiables"
   },
   "moderation": {
     "pendingBadge": "Pendiente de aprobación",
@@ -261,5 +262,44 @@
       "invalid_greeting": "no es un receptor Votifier v2",
       "http": "respuesta HTTP {status}"
     }
+  },
+  "voteRank": {
+    "rank": "<b>{rank}.º</b> en la clasificación de votos este mes.",
+    "next": "<b>{count, plural, one {# voto más} other {# votos más}}</b> para superar a {name}."
+  },
+  "week": {
+    "title": "¿Cuándo jugar?",
+    "subtitle": "Media de jugadores por hora en 30 días, en hora local.",
+    "noPlayers": "Sin jugadores registrados en este período.",
+    "empty": "Todavía no hay suficientes datos.",
+    "noReading": "sin datos",
+    "players": "{count} jugadores",
+    "vsAverage": "Respecto a la media",
+    "rank": "Puesto en la semana",
+    "quiet": "Tranquilo",
+    "full": "Lleno",
+    "best": "Mejor momento: {day}, {hour}",
+    "error": "No se han podido cargar los datos.",
+    "retry": "Reintentar"
+  },
+  "figures": {
+    "record": "Récord",
+    "month": "Media de 30 días",
+    "week": "Esta semana",
+    "since": "Seguido desde",
+    "players": "jugadores",
+    "overAWeek": "en una semana"
+  },
+  "ranks": {
+    "title": "Clasificaciones",
+    "names": {
+      "players": "Jugadores",
+      "peak": "Récords",
+      "votes": "Votos"
+    },
+    "online": "{count} en línea",
+    "record": "{count} jugadores",
+    "votes": "{count} este mes",
+    "all": "Ver las clasificaciones"
   }
 }

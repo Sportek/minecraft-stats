@@ -4,7 +4,6 @@
     "loadError": "Le captcha n'a pas pu se charger. Désactivez votre bloqueur de publicités ou vérifiez votre connexion, puis réessayez.",
     "retry": "Réessayer"
   },
-  "language": "Langue",
   "languageName": {
     "fr": "Français",
     "en": "Anglais",
@@ -12,13 +11,16 @@
   },
   "notFound": {
     "title": "Page introuvable",
-    "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
-    "backHome": "Retour à l'accueil"
+    "description": "Cette page n'existe pas ou a changé d'adresse.",
+    "backHome": "Retour à l'accueil",
+    "seeServers": "Voir les serveurs",
+    "allBroken": "Plus aucun bloc. La page reste introuvable."
   },
   "imageCrop": {
     "zoom": "Zoom",
     "hint": "Faites glisser l'image pour la placer, et utilisez le curseur pour zoomer.",
     "cancel": "Annuler",
     "save": "Enregistrer"
-  }
+  },
+  "holdToConfirm": "Maintenir pour confirmer"
 }

@@ -1,0 +1,312 @@
+@layer theme, base, components, utilities;
+
+@property --press {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer components {
+  .block-btn {
+    --edge: 3px;
+    --depth: 8px;
+    --press: 0px;
+    position: relative;
+    display: inline-block;
+    vertical-align: bottom;
+    max-width: 100%;
+    padding: 0;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: --press 0.3s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  /* Pressing only moves transform and clip-path, so the page is never laid out again. */
+  .block-btn-outline {
+    position: absolute;
+    inset: -6px 0 0;
+    clip-path: inset(calc(6px + var(--press)) 0 0 round 6px);
+    background: var(--navy);
+  }
+
+  .block-btn-side {
+    position: absolute;
+    inset: -3px var(--edge) var(--edge);
+    clip-path: inset(calc(var(--edge) + 3px + var(--press)) 0 0 round 3px);
+    background: var(--shade);
+  }
+
+  .block-btn-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    margin: var(--edge) var(--edge) calc(var(--edge) + var(--depth));
+    padding: 4px 22px 2px;
+    transform: translateY(var(--press));
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--face);
+    box-shadow: inset 0 3px 0 var(--highlight);
+    text-align: center;
+    line-height: 1.15;
+    transition: background 0.15s, filter 0.15s;
+  }
+
+  .block-btn-face svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .block-btn-sm {
+    --depth: 6px;
+    font-size: 15px;
+  }
+
+  .block-btn-sm .block-btn-face {
+    min-height: 36px;
+    gap: 8px;
+    padding-inline: 14px;
+  }
+
+  .block-btn-sm .block-btn-face svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .block-btn-lg {
+    --depth: 10px;
+    font-size: 22px;
+  }
+
+  .block-btn-lg .block-btn-face {
+    min-height: 60px;
+    gap: 14px;
+    padding-inline: 32px;
+  }
+
+  .block-btn-lg .block-btn-face svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .block-btn-icon .block-btn-face {
+    width: 46px;
+    padding-inline: 0;
+  }
+
+  .block-btn-icon.block-btn-sm .block-btn-face {
+    width: 36px;
+  }
+
+  .block-btn-icon.block-btn-lg .block-btn-face {
+    width: 60px;
+  }
+
+  .block-btn-blue {
+    --face: var(--block-blue);
+    --highlight: var(--block-blue-highlight);
+    --shade: var(--block-blue-shade);
+    --text: #fff;
+  }
+
+  .block-btn-gold {
+    --face: var(--medal-gold);
+    --highlight: var(--medal-gold-light);
+    --shade: var(--medal-gold-shade);
+    --text: var(--medal-gold-ink);
+  }
+
+  .block-btn-green {
+    --face: var(--block-green);
+    --highlight: var(--block-green-highlight);
+    --shade: var(--block-green-shade);
+    --text: var(--block-on-color);
+  }
+
+  .block-btn-red {
+    --face: #d5333c;
+    --highlight: #ff8f8a;
+    --shade: #8a1620;
+    --text: #fff;
+  }
+
+  .block-btn-white {
+    --face: #fff;
+    --highlight: #fff;
+    --shade: #b3e0ff;
+    --text: var(--navy);
+  }
+
+  .block-btn-discord {
+    --face: #5865f2;
+    --highlight: #98a1ff;
+    --shade: #343da8;
+    --text: #fff;
+  }
+
+  .block-btn-stone {
+    --face: #c6cbd3;
+    --highlight: #f1f3f6;
+    --shade: #868d99;
+    --text: #10141c;
+  }
+
+  @media (hover: hover) {
+    .block-btn:hover {
+      --press: -3px;
+    }
+
+    .block-btn:hover .block-btn-face {
+      filter: brightness(1.07);
+    }
+  }
+
+  .block-btn:is(:active, [aria-pressed="true"], [aria-current="page"]) {
+    --press: calc(var(--depth) - 2px);
+  }
+
+  .block-btn:is([aria-pressed="true"], [aria-current="page"]) {
+    --face: var(--block-blue);
+    --highlight: var(--block-blue-shade);
+    --shade: var(--block-blue-shade);
+    --text: #fff;
+  }
+
+  .block-btn:active {
+    transition-duration: 0.05s;
+    transition-timing-function: linear;
+  }
+
+  .block-btn:active .block-btn-face {
+    filter: brightness(0.92);
+  }
+
+  .block-btn:focus-visible {
+    outline: 3px solid var(--block-focus);
+    outline-offset: 4px;
+  }
+
+  /* Dark text on pale stone stays readable, whatever the variant. */
+  .block-btn:disabled {
+    --press: calc(var(--depth) - 2px);
+    --face: #c6cbd3;
+    --highlight: #f1f3f6;
+    --shade: #868d99;
+    --text: #10141c;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .block-btn-group .block-btn {
+    transition: --press 0.12s ease-out;
+  }
+
+  .block-btn-group .block-btn:hover:not([aria-pressed="true"], [aria-current="page"], :active, :disabled) {
+    --press: 0px;
+  }
+
+  /* On phones only the pressed choice looks like a key, the others are plain text. */
+  @media (max-width: 639px) {
+    .block-btn-group-quiet {
+      flex-wrap: nowrap;
+    }
+
+    .block-btn-group-quiet .block-btn-face {
+      padding-inline: 5px;
+      font-size: 13px;
+    }
+
+    .block-btn-group-quiet .block-btn:not([aria-pressed="true"]) :is(.block-btn-outline, .block-btn-side) {
+      opacity: 0;
+    }
+
+    .block-btn-group-quiet .block-btn:not([aria-pressed="true"]) .block-btn-face {
+      color: var(--ink-muted);
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  /* More specific than the size rules for icons. */
+  .block-btn .block-btn-face svg.pixel-arrow {
+    width: 16px;
+    height: 16px;
+  }
+
+  .block-btn .block-btn-face svg.hold-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(40 0 6 / 0.65);
+    stroke-width: 2px;
+    clip-path: circle(0);
+    pointer-events: none;
+  }
+
+  .hold-cracks path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .block-btn[data-holding] .block-btn-face svg.hold-cracks {
+    animation: hold-crack 1.2s steps(10) forwards;
+  }
+
+  .block-btn[data-holding] {
+    --press: calc(var(--depth) - 2px);
+  }
+
+  @keyframes hold-crack {
+    to {
+      clip-path: circle(75%);
+    }
+  }
+
+  .block-btn[aria-description] {
+    -webkit-touch-callout: none;
+  }
+
+  .block-btn-glint .block-btn-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(255 255 255 / 0.6) 0 0) 0 0 / 34px 100% no-repeat;
+    pointer-events: none;
+    transform: translateX(-70px) skewX(-24deg);
+    animation: block-btn-glint 5s ease-in-out infinite;
+  }
+
+  @keyframes block-btn-glint {
+    0%,
+    86% {
+      transform: translateX(-70px) skewX(-24deg);
+    }
+
+    100% {
+      transform: translateX(calc(100% + 40px)) skewX(-24deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block-btn,
+    .block-btn * {
+      transition: none !important;
+    }
+
+    .block-btn-glint .block-btn-face::after {
+      animation: none;
+    }
+  }
+}

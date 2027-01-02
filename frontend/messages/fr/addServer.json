@@ -1,0 +1,42 @@
+{
+  "title": "Ajouter un serveur",
+  "intro": "Le nombre de joueurs est relevé toutes les 10 minutes, dès l’approbation du serveur.",
+  "progress": "Avancement",
+  "steps": {
+    "address": "Adresse",
+    "categories": "Catégories",
+    "languages": "Langues"
+  },
+  "address": {
+    "label": "Adresse du serveur",
+    "check": "Vérifier",
+    "checking": "Recherche…",
+    "found": "Serveur trouvé",
+    "players": "{count} joueurs en ligne",
+    "silent": "Aucune réponse à cette adresse",
+    "silentHint": "Le serveur est peut-être éteint, ou son port est différent.",
+    "tracked": "Ce serveur est déjà suivi",
+    "trackedHint": "Il n’a pas besoin d’être ajouté à nouveau.",
+    "view": "Voir la page",
+    "claim": "Revendiquer ce serveur",
+    "advanced": "Changer l’édition ou le port",
+    "edition": "Édition",
+    "port": "Port",
+    "name": "Nom du serveur",
+    "error": "La vérification a échoué. Réessayer dans un instant."
+  },
+  "website": "Site web",
+  "optional": "(facultatif)",
+  "back": "Retour",
+  "next": "Continuer",
+  "submit": "Ajouter le serveur",
+  "submitError": "Le serveur n’a pas pu être ajouté.",
+  "done": {
+    "title": "Serveur envoyé",
+    "text": "{name} sera visible après son approbation. Un courriel sera envoyé à ce moment-là.",
+    "ownTitle": "Ce serveur est le vôtre ?",
+    "ownText": "Le revendiquer permet de gérer sa fiche et d’obtenir le badge vérifié.",
+    "claim": "Revendiquer ce serveur",
+    "again": "Ajouter un autre serveur"
+  }
+}

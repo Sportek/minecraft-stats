@@ -402,3 +402,125 @@ test.group('Link platforms: admin', (group) => {
     response.assertStatus(422)
   })
 })
+
+test.group('Link pages: YouTube block', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => {
+    const realFetch = globalThis.fetch
+    return () => {
+      globalThis.fetch = realFetch
+    }
+  })
+
+  function stubYoutube(channelId: string | null) {
+    globalThis.fetch = async (input) => {
+      const url = String(input)
+      if (!channelId) return new Response('', { status: 404 })
+      if (url.includes('/feeds/')) {
+        return new Response(
+          '<feed><title>Nova</title><entry><yt:videoId>abc</yt:videoId><title>Bed wars</title><published>2026-12-01T10:00:00+00:00</published></entry></feed>'
+        )
+      }
+      return new Response(
+        `<link rel="canonical" href="https://www.youtube.com/channel/${channelId}">`
+      )
+    }
+  }
+
+  const youtubeBlock = () => ({
+    type: 'youtube',
+    items: [{ url: `https://www.youtube.com/@${uid()}` }],
+  })
+
+  test('shows the latest videos of the channel', async ({ client, assert }) => {
+    const { token, handle } = await createPage(client)
+    stubYoutube(`UC${uid()}${uid()}ab`)
+
+    const saved = await saveBlocks(client, token, [{ ...youtubeBlock(), latestOnly: true }])
+
+    saved.assertStatus(200)
+    const response = await client.get(`/api/v1/link-pages/${handle}`)
+    const [block] = response.body().blocks
+    assert.isTrue(block.latestOnly)
+    assert.equal(block.youtube.name, 'Nova')
+    assert.equal(block.youtube.videos[0].title, 'Bed wars')
+  })
+
+  test('keeps the compact display', async ({ client, assert }) => {
+    const { token, handle } = await createPage(client)
+    stubYoutube(`UC${uid()}${uid()}ab`)
+
+    const saved = await saveBlocks(client, token, [
+      { ...youtubeBlock(), compact: true },
+      { type: 'section', title: 'Liens', compact: true },
+    ])
+
+    saved.assertStatus(200)
+    const response = await client.get(`/api/v1/link-pages/${handle}`)
+    assert.deepEqual(
+      response.body().blocks.map((block: { compact: boolean }) => block.compact),
+      [true, false]
+    )
+  })
+
+  test('refuses an address without a channel', async ({ client }) => {
+    const { token } = await createPage(client)
+    stubYoutube(null)
+
+    const response = await saveBlocks(client, token, [youtubeBlock()])
+
+    response.assertStatus(422)
+    response.assertBodyContains({ errors: [{ field: 'blocks.0.items.0.url' }] })
+  })
+})
+
+test.group('Link pages: Twitch block', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  async function twitchBlock(url: string) {
+    const twitch = await platform('Twitch')
+    return { type: 'twitch', items: [{ platformId: twitch.id, url }] }
+  }
+
+  test('publishes the channel, with nothing live without credentials', async ({
+    client,
+    assert,
+  }) => {
+    const { token, handle } = await createPage(client)
+
+    const saved = await saveBlocks(client, token, [
+      await twitchBlock('https://www.twitch.tv/NovaBuilds'),
+    ])
+    saved.assertStatus(200)
+
+    const published = await client.get(`/api/v1/link-pages/${handle}`)
+    assert.deepInclude(published.body().blocks[0].twitch, {
+      login: 'novabuilds',
+      available: false,
+      stream: null,
+    })
+  })
+
+  test('refuses an address that is not a channel', async ({ client }) => {
+    const { token } = await createPage(client)
+
+    const response = await saveBlocks(client, token, [
+      await twitchBlock('https://www.twitch.tv/videos/123'),
+    ])
+
+    response.assertStatus(422)
+    response.assertBodyContains({ errors: [{ field: 'blocks.0.items.0.url' }] })
+  })
+
+  test('previews a channel for the editor', async ({ client }) => {
+    const { token } = await createPage(client)
+
+    const response = await client
+      .get('/api/v1/account/link-page/twitch-channel')
+      .qs({ url: 'https://twitch.tv/novabuilds' })
+      .bearerToken(token)
+
+    response.assertStatus(200)
+    response.assertBodyContains({ login: 'novabuilds', available: false })
+  })
+})
