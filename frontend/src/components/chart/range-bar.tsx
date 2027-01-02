@@ -114,7 +114,7 @@ export function RangeBar({ from, to, min, max, onCommit, onStep }: RangeBarProps
       onKeyDown={nudge(grip)}
       onKeyUp={drop}
       onBlur={drop}
-      className="absolute top-1/2 h-7 w-4 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-[5px] border-[3px] border-navy bg-white shadow-[inset_0_-5px_0_var(--stone)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="absolute top-1/2 h-7 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-[5px] before:absolute before:inset-y-0 before:inset-x-1 before:rounded-[5px] before:border-[3px] before:border-navy before:bg-white before:shadow-[inset_0_-5px_0_var(--stone)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       style={{ left: grip === "from" ? fromX : toX }}
     />
   );

@@ -85,9 +85,9 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
       {stats && (
         <>
           <SectionTitle className={cn(ruleClass, "mt-10 max-sm:mt-8")}>{t("figures.title")}</SectionTitle>
-          <dl className="grid grid-cols-3 gap-2 md:gap-3.5">
+          <ul className="grid grid-cols-3 gap-2 md:gap-3.5">
             {FIGURES.map(({ key, icon, color }) => (
-              <div
+              <li
                 key={key}
                 className={cn(
                   "flex min-w-0 items-center gap-3.5 rounded-md border-[3px] border-navy px-2.5 pt-3 pb-4 shadow-[inset_0_5px_var(--top),inset_0_-8px_var(--bottom)] md:px-[18px]",
@@ -96,14 +96,14 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
               >
                 <PixelIcon name={icon} className="hidden shrink-0 md:block" />
                 <div className="flex min-w-0 flex-col-reverse">
-                  <dt className="text-xs font-semibold wrap-break-word md:text-sm">{t(`figures.${key}`)}</dt>
-                  <dd className="text-lg font-extrabold tracking-tight tabular-nums md:text-[28px]">
+                  <span className="text-xs font-semibold wrap-break-word md:text-sm">{t(`figures.${key}`)}</span>
+                  <span className="text-lg font-extrabold tracking-tight tabular-nums md:text-[28px]">
                     {format.number(stats[key], key === "totalRecords" ? { notation: "compact", maximumFractionDigits: 1 } : {})}
-                  </dd>
+                  </span>
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </>
       )}
     </main>

@@ -34,6 +34,7 @@ export function ServerSearch({ label, onPick, excludedIds, picked, autoFocus, cl
     () => searchServers(search),
     { keepPreviousData: true }
   );
+  const open = draft !== null && search.length > 1;
   const results = data?.data.filter(({ server }) => !excludedIds.includes(server.id)) ?? [];
 
   return (
@@ -45,25 +46,27 @@ export function ServerSearch({ label, onPick, excludedIds, picked, autoFocus, cl
         autoFocus={autoFocus}
         className="h-11"
       />
-      {draft !== null && search.length > 1 && (
-        <CommandList>
-          {data && results.length === 0 && <p className="px-3 py-3 text-sm text-ink-muted">{t("none")}</p>}
-          {results.map(({ server }) => (
-            <CommandItem
-              key={server.id}
-              value={String(server.id)}
-              onSelect={() => {
-                setDraft(null);
-                onPick({ id: server.id, name: server.name });
-              }}
-              className="cursor-pointer gap-2 py-2"
-            >
-              <ServerImage imageUrl={server.imageUrl} name={server.name} className="size-7 rounded-sm" />
-              <span className="truncate font-semibold">{server.name}</span>
-            </CommandItem>
-          ))}
-        </CommandList>
-      )}
+      <CommandList className={cn(!open && "hidden")}>
+        {open && (
+          <>
+            {data && results.length === 0 && <p className="px-3 py-3 text-sm text-ink-muted">{t("none")}</p>}
+            {results.map(({ server }) => (
+              <CommandItem
+                key={server.id}
+                value={String(server.id)}
+                onSelect={() => {
+                  setDraft(null);
+                  onPick({ id: server.id, name: server.name });
+                }}
+                className="cursor-pointer gap-2 py-2"
+              >
+                <ServerImage imageUrl={server.imageUrl} name={server.name} className="size-7 rounded-sm" />
+                <span className="truncate font-semibold">{server.name}</span>
+              </CommandItem>
+            ))}
+          </>
+        )}
+      </CommandList>
     </Command>
   );
 }
