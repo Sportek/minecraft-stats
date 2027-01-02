@@ -239,16 +239,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@adonisjs/cors@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "@adonisjs/cors@npm:3.0.0"
+"@adonisjs/cors@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "@adonisjs/cors@npm:3.0.1"
   peerDependencies:
     "@adonisjs/assembler": ^8.0.0-next.7 || ^8.0.0
     "@adonisjs/core": ^7.0.0-next.0 || ^7.0.0
   peerDependenciesMeta:
     "@adonisjs/assembler":
       optional: true
-  checksum: 10c0/51c47223efe7f57ca4772b06d36b7049db742f04e7a907369812c6ae6d18a239e4cae56dfcdb2f1b0d26aabe9a9820c1ad645f38a106aa6fee7aec77d8890b5d
+  checksum: 10c0/a0d97f9ae94e9c28bfc1b896e2093cc1910cb01ba5a1fd0195909e2b35d5ecba6bd8022b992d5de9e3b0d75e6210c6f036150f371bc8061a2d548bbd371bb50b
   languageName: node
   linkType: hard
 
@@ -2963,7 +2963,7 @@ __metadata:
     "@adonisjs/auth": "npm:^10.1.0"
     "@adonisjs/bouncer": "npm:^4.0.1"
     "@adonisjs/core": "npm:^7.7.2"
-    "@adonisjs/cors": "npm:^3.0.0"
+    "@adonisjs/cors": "npm:^3.0.1"
     "@adonisjs/drive": "npm:^4.0.0"
     "@adonisjs/eslint-config": "npm:^3.0.0"
     "@adonisjs/i18n": "npm:^3.0.1"

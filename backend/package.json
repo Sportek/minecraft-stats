@@ -68,7 +68,7 @@
     "@adonisjs/auth": "^10.1.0",
     "@adonisjs/bouncer": "^4.0.1",
     "@adonisjs/core": "^7.7.2",
-    "@adonisjs/cors": "^3.0.0",
+    "@adonisjs/cors": "^3.0.1",
     "@adonisjs/drive": "^4.0.0",
     "@adonisjs/i18n": "^3.0.1",
     "@adonisjs/limiter": "^3.1.0",
