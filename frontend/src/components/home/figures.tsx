@@ -18,7 +18,7 @@ export async function Figures({ stats }: Readonly<{ stats: WebsiteStats }>) {
         <div key={figure.icon} className={cn("flex items-center gap-2.5 sm:gap-3 rounded-md border-2 border-navy px-3 py-2.5 max-[389px]:px-2 shadow-[inset_0_3px_rgb(255_255_255/0.3),inset_0_-5px_rgb(0_0_0/0.2)]", figure.tone)}>
           <Image src={`/images/icons/${figure.icon}.webp`} alt="" width={40} height={40} className="size-8 shrink-0 max-[389px]:size-7 sm:size-10" />
           <div className="flex min-w-0 flex-col-reverse">
-            <dt className="text-xs font-semibold opacity-90 max-[389px]:text-[11px] max-[389px]:tracking-tight sm:text-sm">{figure.label}</dt>
+            <dt className="text-xs font-semibold max-[389px]:text-[11px] max-[389px]:tracking-tight sm:text-sm">{figure.label}</dt>
             <dd className="text-lg font-extrabold tracking-tight tabular-nums sm:text-2xl">{figure.value}</dd>
           </div>
         </div>
