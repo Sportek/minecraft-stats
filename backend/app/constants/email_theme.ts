@@ -10,7 +10,7 @@ const NEUTRAL = {
 }
 
 const BUTTONS = {
-  green: { face: '#2f8f2c', highlight: '#7cd05f', shade: '#1c5c1d', text: '#ffffff' },
+  green: { face: '#2a8228', highlight: '#7cd05f', shade: '#1c5c1d', text: '#ffffff' },
   stone: { face: '#c6cbd3', highlight: '#f1f3f6', shade: '#868d99', text: '#10141c' },
 }
 
@@ -20,7 +20,7 @@ const PRODUCTION = {
   navy: '#03205c',
   buttons: {
     ...BUTTONS,
-    brand: { face: '#0086e0', highlight: '#66c2ff', shade: '#005c99', text: '#ffffff' },
+    brand: { face: '#0072bf', highlight: '#66c2ff', shade: '#005c99', text: '#ffffff' },
   },
 }
 
