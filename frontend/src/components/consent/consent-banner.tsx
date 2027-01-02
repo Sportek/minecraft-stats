@@ -83,7 +83,7 @@ const ConsentBanner = () => {
     return () => clearTimeout(timer);
   }, [step, countdown]);
 
-  if (consent !== "unknown") return null;
+  if (consent === "granted" || consent === "denied") return null;
 
   const link = (chunks: ReactNode) => (
     <Link href="/privacy" className="font-medium text-foreground underline underline-offset-2">
@@ -108,7 +108,10 @@ const ConsentBanner = () => {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card p-4 text-card-foreground shadow-lg">
+      <div
+        data-consent-banner
+        data-nosnippet
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card p-4 text-card-foreground shadow-lg">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">{t.rich("description", { link })}</p>
           <div className="flex shrink-0 flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
