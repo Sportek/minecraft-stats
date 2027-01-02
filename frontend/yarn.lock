@@ -5313,7 +5313,7 @@ __metadata:
     postcss: "npm:^8"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-easy-crop: "npm:^6.2.5"
+    react-easy-crop: "npm:^6.3.0"
     react-hook-form: "npm:^7.51.5"
     react-simple-maps: "npm:^3"
     sharp: "npm:^0.35.5"
@@ -7229,9 +7229,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-easy-crop@npm:^6.2.5":
-  version: 6.2.5
-  resolution: "react-easy-crop@npm:6.2.5"
+"react-easy-crop@npm:^6.3.0":
+  version: 6.3.0
+  resolution: "react-easy-crop@npm:6.3.0"
   dependencies:
     normalize-wheel: "npm:^1.0.1"
   peerDependencies:
@@ -7241,7 +7241,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/d8454ff58594eac5198cf1e7b563698c6d8503df6c6961fb57a2878dd83b065ca08ca42bd11ec9a4ac918cc6b7fe35fe0f4250959821e72a95925bf75a7445e8
+  checksum: 10c0/2a57749b86331203efcb65119eb32c67748ff79916603aa58677268a4ce3b880025ed158f586d8ba2ae1b063c4beae87cd3dad1340ba66983adc874486d362db
   languageName: node
   linkType: hard
 
