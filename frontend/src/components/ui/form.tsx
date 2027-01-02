@@ -7,13 +7,22 @@ import {
   FieldPath,
   FieldValues,
   FormProvider,
+  FormProviderProps,
   useFormContext,
 } from "react-hook-form";
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import { ZodLocaleConfig } from "@/components/zod-locale-config";
 
-const Form = FormProvider;
+const Form = <TFieldValues extends FieldValues, TContext, TTransformedValues>(
+  props: FormProviderProps<TFieldValues, TContext, TTransformedValues>
+) => (
+  <>
+    <ZodLocaleConfig />
+    <FormProvider {...props} />
+  </>
+);
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
