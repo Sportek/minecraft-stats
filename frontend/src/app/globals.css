@@ -407,3 +407,7 @@
     @apply bg-accent/30 text-foreground;
   }
 }
+
+[data-consent="saved"] [data-consent-banner] {
+  display: none;
+}

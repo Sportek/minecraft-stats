@@ -1,11 +1,10 @@
 "use client";
 
+import { CONSENT_STORAGE_KEY } from "@/lib/consent-storage";
 import { createContext, useContext, useSyncExternalStore } from "react";
 
-// "pending" until the saved choice is read, so the banner is never in the server HTML.
+// "pending" until the saved choice is read, on the server and during hydration.
 type ConsentState = "pending" | "unknown" | "granted" | "denied";
-
-const STORAGE_KEY = "mcstats_analytics_consent";
 
 interface ConsentContextProps {
   consent: ConsentState;
@@ -35,14 +34,14 @@ const subscribe = (listener: () => void) => {
 };
 
 const readConsent = (): ConsentState => {
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
   return stored === "granted" || stored === "denied" ? stored : "unknown";
 };
 
 const readServerConsent = (): ConsentState => "pending";
 
 const save = (choice: "granted" | "denied") => {
-  localStorage.setItem(STORAGE_KEY, choice);
+  localStorage.setItem(CONSENT_STORAGE_KEY, choice);
   listeners.forEach((listener) => listener());
 };
 

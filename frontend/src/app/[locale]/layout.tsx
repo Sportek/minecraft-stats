@@ -1,6 +1,7 @@
 import { PublicMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { BRAND_ENV, BRAND_FAVICON, BRAND_LOGO, IS_STAGING } from "@/lib/brand";
+import { CONSENT_SCRIPT } from "@/lib/consent-storage";
 import { DOMAIN_CONFIG } from "@/lib/domain";
 import { getOpenGraphLocales, localeOrigin } from "@/lib/domain-server";
 import { ogImage } from "@/lib/og/image";
@@ -115,6 +116,7 @@ export default async function LocaleLayout({
     <html lang={locale} data-env={BRAND_ENV} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_SCRIPT }} />
         <link rel="icon" href={BRAND_FAVICON} sizes="any" />
         <link rel="apple-touch-icon" href={BRAND_LOGO} />
       </head>
